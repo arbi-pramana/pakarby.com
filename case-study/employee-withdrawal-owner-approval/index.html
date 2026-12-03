@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Withdrawals with Owner Approval — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: employee sub-accounts on a payment platform that share the owner's wallet, where an employee's withdrawal waits for the owner, and the approval endpoint was hardened so only the owner can approve or reject, once, while the balance still covers it." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/employee-withdrawal-owner-approval/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Employee Withdrawals with Owner Approval — Case Study" />
+    <meta property="og:description" content="Staff can request payouts from the company wallet; only the owner can release them, exactly once, and only while the balance still covers them." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/employee-withdrawal-owner-approval/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Employee Withdrawals with Owner Approval — Case Study" />
+    <meta name="twitter:description" content="Staff can request payouts from the company wallet; only the owner can release them, exactly once, and only while the balance still covers them." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Employee Withdrawals with Owner Approval",
+        "url": "https://www.pakarby.com/case-study/employee-withdrawal-owner-approval/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "B2B Payment & Disbursement Platform (Fintech / Payment Services)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DmNMJIjU.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-CM9f8i69.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-aTDDyTYI.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-DcGb9_EZ.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy with fictional accounts, captured by the
+      same two-browser test that verifies the fixes. The client's logo is hidden and its name
+      and domain are replaced with "Disbursement Portal".
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: data-lang="en" / data-lang="id"; elements without data-lang always show.
+    • Screenshots come from a local development copy with fictional companies and people, captured by the
+      end-to-end test that verifies the approval rules. The client's logo, name and domain are hidden.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #50</span>
+                <span data-lang="id">Studi Kasus #50</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Employee Withdrawals with Owner Approval</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Letting Staff Request Payouts from the Company Wallet While Only the Owner Can Release Them</span>
+              <span data-lang="id">Staf Bisa Mengajukan Penarikan dari Dompet Perusahaan, Hanya Pemilik yang Bisa Mencairkannya</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Confidential Client — B2B Payment &amp; Disbursement Platform (Fintech / Payment Services)</span>
+                <span data-lang="id">Klien (Rahasia) — Platform Pembayaran &amp; Disbursement B2B (Fintech / Jasa Pembayaran)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Multi-User Merchant Accounts, Maker-Checker &amp; Payout Safety</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Employee accounts, withdrawal requests and owner decisions, verified by an automated end-to-end test</span>
+                <span data-lang="id">Akun karyawan, pengajuan penarikan, dan keputusan pemilik, diverifikasi dengan tes end-to-end otomatis</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: owner queue -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Merchant Portal · Owner's withdrawal list</span>
+                  <span data-lang="id">Portal Merchant · Daftar penarikan milik pemilik akun</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/owner-queue-C36R4Pgz.jpg"
+                  width="1440"
+                  height="900"
+                  alt="Owner's withdrawal list with a Requested By column; three requests from two employees are Waiting for approval with Approve and Reject buttons, older owner withdrawals show Success (fictional company, platform brand hidden)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">Employees' requests land in the owner's list marked "Waiting for approval", with who asked for it, and the owner can approve or reject each one.</span>
+              <span data-lang="id">Pengajuan karyawan masuk ke daftar milik pemilik dengan status "Waiting for approval" beserta siapa yang mengajukan, dan pemilik bisa menyetujui atau menolak setiap pengajuan.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            Merchants on the platform are companies, and the person who opens the account is rarely the only one who handles
+            money. The owner can add <strong>employee accounts</strong> that sign in on their own and work on the
+            <strong>same company wallet</strong>, bank account and reports. An employee can ask to withdraw, but the request
+            <strong>waits for the owner</strong> instead of going straight to the bank. A review of that flow found the
+            approval step was enforced only by a hidden button, so we moved every rule to the server: <strong>owner only,
+            own requests only, once only, and only while the balance still covers it</strong>, with a new Reject action.
+          </p>
+          <p data-lang="id">
+            Merchant di platform ini adalah perusahaan, dan orang yang membuka akun jarang menjadi satu-satunya yang mengurus
+            uang. Pemilik akun bisa menambahkan <strong>akun karyawan</strong> yang login sendiri dan bekerja pada
+            <strong>dompet perusahaan yang sama</strong>, rekening bank, dan laporan. Karyawan bisa mengajukan penarikan, tetapi
+            pengajuannya <strong>menunggu pemilik</strong>, tidak langsung dikirim ke bank. Review alur ini menemukan bahwa tahap
+            persetujuan hanya dijaga dengan menyembunyikan tombol, sehingga semua aturannya kami pindahkan ke server:
+            <strong>hanya pemilik, hanya pengajuan miliknya, hanya sekali, dan hanya jika saldo masih cukup</strong>, ditambah aksi
+            Reject yang baru.
+          </p>
+
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Shared logins are a control failure:</strong> without employee accounts, finance staff would use the owner's password and one-time code, so nobody could tell who did what.</li>
+            <li><strong>A button is not a permission:</strong> the Approve button was hidden from employees, but the endpoint behind it accepted any signed-in merchant and any withdrawal id, including an employee approving their own request or one from another company.</li>
+            <li><strong>Approvals could repeat:</strong> the endpoint did not check whether a request was still waiting, so a second click resubmitted the payout and relied on the payment gateway's duplicate protection alone.</li>
+            <li><strong>No way to say no:</strong> there was no reject action, and the list did not show which employee asked for the money.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Berbagi login adalah kegagalan kontrol:</strong> tanpa akun karyawan, staf keuangan akan memakai password dan kode sekali pakai milik pemilik, sehingga tidak ada yang tahu siapa melakukan apa.</li>
+            <li><strong>Tombol bukan izin akses:</strong> tombol Approve disembunyikan dari karyawan, tetapi endpoint di baliknya menerima merchant mana pun yang sedang login dan id penarikan apa pun, termasuk karyawan yang menyetujui pengajuannya sendiri atau milik perusahaan lain.</li>
+            <li><strong>Persetujuan bisa terulang:</strong> endpoint tidak mengecek apakah pengajuan masih menunggu, sehingga klik kedua mengirim ulang payout dan hanya mengandalkan proteksi duplikat dari payment gateway.</li>
+            <li><strong>Tidak bisa menolak:</strong> tidak ada aksi reject, dan daftar tidak menampilkan karyawan mana yang mengajukan.</li>
+          </ul>
+
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>One Wallet, Many People:</strong> employees are sub-accounts of the owner, so balance, bank account, transactions and reports stay in one place while each person keeps their own login.</li>
+            <li><strong>Maker-Checker by Role:</strong> the owner's own withdrawals go straight to payout; an employee's become requests the owner decides on.</li>
+            <li><strong>Enforce on the Server, Explain in the UI:</strong> every rule is checked where the money moves, and a refused action comes back as a clear message instead of a silent reload.</li>
+            <li><strong>Claim Before Paying:</strong> the request is atomically moved out of "Waiting for approval" before the gateway is called, so two clicks or two tabs cannot both pay it.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satu Dompet, Banyak Orang:</strong> karyawan adalah sub-akun dari pemilik, sehingga saldo, rekening, transaksi, dan laporan tetap di satu tempat sementara setiap orang punya login sendiri.</li>
+            <li><strong>Maker-Checker Berdasarkan Peran:</strong> penarikan oleh pemilik langsung diproses; penarikan oleh karyawan menjadi pengajuan yang diputuskan pemilik.</li>
+            <li><strong>Ditegakkan di Server, Dijelaskan di UI:</strong> setiap aturan dicek di tempat uang bergerak, dan aksi yang ditolak memberi pesan yang jelas, bukan sekadar reload halaman.</li>
+            <li><strong>Klaim Dulu, Baru Bayar:</strong> status pengajuan dipindahkan dari "Waiting for approval" secara atomik sebelum gateway dipanggil, sehingga dua klik atau dua tab tidak bisa sama-sama mencairkannya.</li>
+          </ul>
+
+          <!-- Who can do what -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">Who can do what</span>
+              <span data-lang="id">Siapa bisa melakukan apa</span>
+            </div>
+            <div class="mt-3 overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="text-slate-500 dark:text-slate-400">
+                  <tr>
+                    <th class="py-2 pr-4 font-semibold"><span data-lang="en">Action</span><span data-lang="id">Aksi</span></th>
+                    <th class="py-2 pr-4 font-semibold"><span data-lang="en">Owner</span><span data-lang="id">Pemilik</span></th>
+                    <th class="py-2 font-semibold"><span data-lang="en">Employee</span><span data-lang="id">Karyawan</span></th>
+                  </tr>
+                </thead>
+                <tbody class="text-slate-700 dark:text-slate-300 align-top">
+                  <tr class="border-t border-slate-200 dark:border-slate-800">
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Withdraw from the company wallet</span><span data-lang="id">Menarik dari dompet perusahaan</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Sent for payout right away</span><span data-lang="id">Langsung diproses</span></td>
+                    <td class="py-2.5"><span data-lang="en">Becomes a request that waits for the owner</span><span data-lang="id">Menjadi pengajuan yang menunggu pemilik</span></td>
+                  </tr>
+                  <tr class="border-t border-slate-200 dark:border-slate-800">
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Approve or reject a request</span><span data-lang="id">Menyetujui atau menolak pengajuan</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Yes, for their own company's waiting requests</span><span data-lang="id">Ya, untuk pengajuan perusahaannya yang masih menunggu</span></td>
+                    <td class="py-2.5"><span data-lang="en">No, refused by the server</span><span data-lang="id">Tidak, ditolak oleh server</span></td>
+                  </tr>
+                  <tr class="border-t border-slate-200 dark:border-slate-800">
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Add, edit or remove employees</span><span data-lang="id">Menambah, mengubah, atau menghapus karyawan</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Yes, only their own employees</span><span data-lang="id">Ya, hanya karyawannya sendiri</span></td>
+                    <td class="py-2.5"><span data-lang="en">No, the page redirects away</span><span data-lang="id">Tidak, halaman dialihkan</span></td>
+                  </tr>
+                  <tr class="border-t border-slate-200 dark:border-slate-800">
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">See balance, transactions and withdrawals</span><span data-lang="id">Melihat saldo, transaksi, dan penarikan</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Yes</span><span data-lang="id">Ya</span></td>
+                    <td class="py-2.5"><span data-lang="en">Yes, the same company data</span><span data-lang="id">Ya, data perusahaan yang sama</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Owner Manages the Team</span>
+                <span data-lang="id">Pemilik Mengelola Tim</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/employees-toATwpT3.jpg" width="1440" height="620" alt="Employee List page for the owner with two active employees, their email and phone, and edit and delete buttons; an Add Employees button sits in the header (fictional people, platform brand hidden)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Each employee gets a separate login with a strong password; only the owner sees this page, and only their own staff.</span>
+                <span data-lang="id">Setiap karyawan mendapat login sendiri dengan password yang kuat; hanya pemilik yang melihat halaman ini, dan hanya untuk stafnya sendiri.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Employee Requests a Withdrawal</span>
+                <span data-lang="id">Karyawan Mengajukan Penarikan</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/employee-request-CaaDQs1J.jpg" width="1440" height="620" alt="Create Withdrawal wizard signed in as an employee, prefilled with the company's bank account and an amount; the sidebar has no Employees menu (fictional company, platform brand hidden)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The employee uses the company's registered bank account and balance; the request is saved as waiting, and nothing is sent to the bank yet.</span>
+                <span data-lang="id">Karyawan memakai rekening dan saldo perusahaan yang terdaftar; pengajuan disimpan sebagai menunggu, dan belum ada yang dikirim ke bank.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A Deliberate Confirmation</span>
+                <span data-lang="id">Konfirmasi yang Disengaja</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/approve-confirm-Dua48mCF.jpg" width="1440" height="760" alt="Confirmation dialog over the withdrawal list asking: Approve this withdrawal and send it for payout? with Yes, approve it and Cancel buttons (fictional company, platform brand hidden)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The dialog says what will happen. If the server refuses, for example because the balance dropped, the owner sees the reason.</span>
+                <span data-lang="id">Dialog menjelaskan apa yang akan terjadi. Jika server menolak, misalnya karena saldo sudah berkurang, pemilik melihat alasannya.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Decisions Leave a Clear Trail</span>
+                <span data-lang="id">Keputusan Terlihat Jelas</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/owner-decided-1-slgYJj.jpg" width="1440" height="760" alt="Withdrawal list after the owner decided: approved employee requests show Pending at the payment gateway, a rejected one shows Rejected, and the Approve and Reject buttons are gone (fictional company, platform brand hidden)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Approved requests move to the gateway's status; rejected ones close without any payout, and neither can be decided again.</span>
+                <span data-lang="id">Pengajuan yang disetujui mengikuti status dari gateway; yang ditolak ditutup tanpa payout, dan keduanya tidak bisa diputuskan ulang.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Employee Sub-Accounts:</strong> the owner creates staff with name, email, phone and a password that must mix cases, numbers and symbols; employees sign in with their own password and one-time code.</li>
+            <li><strong>Owner-Only Team Management:</strong> employee pages sit behind an owner-only middleware, and an ownership policy stops one owner from viewing, editing or removing another company's staff. A broken delete action was fixed along the way.</li>
+            <li><strong>Request Instead of Payout:</strong> an employee's withdrawal is checked against the minimum amount and the wallet balance, then saved as "Waiting for approval" without calling the gateway.</li>
+            <li><strong>Server-Side Approval Rules:</strong> approve and reject require the owner's own account, a request on that owner's wallet, and a request that is still waiting.</li>
+            <li><strong>Balance Re-Check:</strong> at approval time the wallet must still cover the full amount including fees and tax, because other payouts may have happened since the request.</li>
+            <li><strong>Atomic Claim:</strong> a single conditional update moves the request to "Processing" before the payout call, so only one approval can ever succeed.</li>
+            <li><strong>Reject and Requested By:</strong> owners can decline a request without moving money, and the list shows which person asked for each withdrawal.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Sub-Akun Karyawan:</strong> pemilik membuat akun staf dengan nama, email, telepon, dan password yang wajib memakai huruf besar-kecil, angka, dan simbol; karyawan login dengan password dan kode sekali pakai miliknya sendiri.</li>
+            <li><strong>Pengelolaan Tim Hanya oleh Pemilik:</strong> halaman karyawan dilindungi middleware khusus pemilik, dan policy kepemilikan mencegah pemilik melihat, mengubah, atau menghapus staf perusahaan lain. Aksi hapus yang rusak juga diperbaiki.</li>
+            <li><strong>Pengajuan, Bukan Payout:</strong> penarikan karyawan dicek terhadap nominal minimum dan saldo dompet, lalu disimpan sebagai "Waiting for approval" tanpa memanggil gateway.</li>
+            <li><strong>Aturan Persetujuan di Server:</strong> approve dan reject mensyaratkan akun pemilik, pengajuan pada dompet pemilik tersebut, dan pengajuan yang masih menunggu.</li>
+            <li><strong>Cek Ulang Saldo:</strong> saat disetujui, saldo harus masih cukup untuk total nominal termasuk biaya dan pajak, karena mungkin sudah ada payout lain sejak pengajuan dibuat.</li>
+            <li><strong>Klaim Atomik:</strong> satu update bersyarat memindahkan pengajuan ke "Processing" sebelum payout dipanggil, sehingga hanya satu persetujuan yang bisa berhasil.</li>
+            <li><strong>Reject dan Requested By:</strong> pemilik bisa menolak pengajuan tanpa memindahkan dana, dan daftar menampilkan siapa yang mengajukan setiap penarikan.</li>
+          </ul>
+
+          <!-- Verification -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">What the end-to-end test checks</span>
+              <span data-lang="id">Yang dicek oleh tes end-to-end</span>
+            </div>
+            <ul class="mt-3 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 list-disc pl-5" data-lang="en">
+              <li>An employee sees no Approve button, and calling the endpoint directly is refused.</li>
+              <li>An employee's new request is saved as waiting on the owner's wallet, with the requester recorded.</li>
+              <li>An owner from another company cannot approve it.</li>
+              <li>Approval is refused while the balance does not cover the request.</li>
+              <li>The owner's approval sends it for payout; approving it again is refused.</li>
+              <li>Two approvals sent together: one succeeds, one is refused.</li>
+              <li>A rejected request closes without payout, and an employee cannot open team management.</li>
+            </ul>
+            <ul class="mt-3 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 list-disc pl-5" data-lang="id">
+              <li>Karyawan tidak melihat tombol Approve, dan memanggil endpoint secara langsung ditolak.</li>
+              <li>Pengajuan baru dari karyawan tersimpan sebagai menunggu pada dompet pemilik, dengan pengaju tercatat.</li>
+              <li>Pemilik dari perusahaan lain tidak bisa menyetujuinya.</li>
+              <li>Persetujuan ditolak selama saldo tidak cukup untuk pengajuan tersebut.</li>
+              <li>Persetujuan pemilik mengirimnya ke payout; menyetujui lagi akan ditolak.</li>
+              <li>Dua persetujuan yang dikirim bersamaan: satu berhasil, satu ditolak.</li>
+              <li>Pengajuan yang ditolak selesai tanpa payout, dan karyawan tidak bisa membuka pengelolaan tim.</li>
+            </ul>
+          </div>
+
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Delegation without handing over the keys</span>
+                <span data-lang="id">Delegasi tanpa menyerahkan kunci</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Finance staff can prepare payouts on their own accounts, while money only leaves the company wallet when the owner says so.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Staf keuangan bisa menyiapkan penarikan dengan akunnya sendiri, sementara dana hanya keluar dari dompet perusahaan atas keputusan pemilik.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">One request, at most one payout</span>
+                <span data-lang="id">Satu pengajuan, paling banyak satu payout</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The platform itself now guarantees a request is paid once, instead of depending only on the payment gateway to catch a duplicate.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Platform kini memastikan sendiri bahwa satu pengajuan hanya dibayar sekali, tidak lagi hanya mengandalkan payment gateway untuk menangkap duplikat.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Every payout has a name on it</span>
+                <span data-lang="id">Setiap payout jelas pengajunya</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The withdrawal list shows who requested each payout, so a question from accounting can be answered from the list.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Daftar penarikan menampilkan siapa yang mengajukan setiap payout, sehingga pertanyaan dari bagian akuntansi bisa dijawab langsung dari daftar.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="employee-withdrawal-owner-approval"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

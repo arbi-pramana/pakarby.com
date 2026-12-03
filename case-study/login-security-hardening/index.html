@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Security Hardening for a Payment Platform — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a security review of a payment platform's three sign-in portals that removed a credential-free debug login, capped one-time-code guesses, bound each account to one browser session and throttled admin password attempts, verified with a two-browser end-to-end test." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/login-security-hardening/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Login Security Hardening for a Payment Platform — Case Study" />
+    <meta property="og:description" content="Closing the gaps between a password, a one-time code and a session: no debug back door, a hard limit on code guesses, and one active device per account." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/login-security-hardening/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Login Security Hardening for a Payment Platform — Case Study" />
+    <meta name="twitter:description" content="Closing the gaps between a password, a one-time code and a session: no debug back door, a hard limit on code guesses, and one active device per account." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Login Security Hardening for a Payment Platform",
+        "url": "https://www.pakarby.com/case-study/login-security-hardening/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "B2B Payment & Disbursement Platform (Fintech / Payment Services)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DmNMJIjU.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-CM9f8i69.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-aTDDyTYI.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-DcGb9_EZ.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy with fictional accounts, captured by the
+      same two-browser test that verifies the fixes. The client's logo is hidden and its name
+      and domain are replaced with "Disbursement Portal".
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #49</span>
+                <span data-lang="id">Studi Kasus #49</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Login Security Hardening for a Payment Platform</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Closing the Gaps Between a Password, a One-Time Code and a Session Across Three Sign-In Portals</span>
+              <span data-lang="id">Menutup Celah antara Password, Kode Sekali Pakai, dan Sesi di Tiga Portal Login</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Confidential Client — B2B Payment &amp; Disbursement Platform (Fintech / Payment Services)</span>
+                <span data-lang="id">Klien (Rahasia) — Platform Pembayaran &amp; Disbursement B2B (Fintech / Jasa Pembayaran)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer &amp; Security Reviewer</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Authentication, Brute-Force Resistance &amp; Session Integrity</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Admin, merchant and end-user sign-in, verified by an automated two-browser end-to-end test</span>
+                <span data-lang="id">Login admin, merchant, dan end-user, diverifikasi dengan tes end-to-end otomatis memakai dua browser</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: signed out elsewhere -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Merchant Portal · Device A, after Device B signed in</span>
+                  <span data-lang="id">Portal Merchant · Perangkat A, setelah Perangkat B login</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/signed-out-elsewhere-DNccIR20.jpg"
+                  width="1100"
+                  height="760"
+                  alt="Merchant login page showing the message: You were signed out because this account signed in on another device, above the email and password fields (fictional account, platform brand hidden)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">Each account is bound to one browser session. When the same account signs in elsewhere, the older device is signed out on its next click and told why.</span>
+              <span data-lang="id">Setiap akun terikat ke satu sesi browser. Saat akun yang sama login di tempat lain, perangkat lama otomatis keluar pada klik berikutnya dan diberi tahu alasannya.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            The platform already asked for a password and an emailed <strong>one-time code</strong>, and suspended merchants after
+            three wrong passwords. A security review of the <strong>admin, merchant and end-user</strong> portals found that the
+            pieces in between were weak: a <strong>debug login route</strong> that skipped both factors, <strong>unlimited guesses</strong>
+            on the one-time code, a "logged in" flag that <strong>could not tell two devices apart</strong>, and no limit on admin
+            password attempts. We closed each gap with one shared login module, then proved the fixes with an
+            <strong>automated test that drives two browsers</strong> through every scenario.
+          </p>
+          <p data-lang="id">
+            Platform ini sudah meminta password dan <strong>kode sekali pakai</strong> lewat email, serta menangguhkan merchant
+            setelah tiga kali salah password. Review keamanan pada portal <strong>admin, merchant, dan end-user</strong> menemukan
+            bahwa bagian di antaranya lemah: ada <strong>route login debug</strong> yang melewati kedua faktor, kode sekali pakai bisa
+            <strong>ditebak tanpa batas</strong>, penanda "sedang login" <strong>tidak bisa membedakan dua perangkat</strong>, dan
+            percobaan password admin tidak dibatasi. Kami menutup setiap celah dengan satu modul login bersama, lalu membuktikan
+            perbaikannya dengan <strong>tes otomatis yang menjalankan dua browser</strong> melalui setiap skenario.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>A back door left from development:</strong> a public test route signed the visitor in as a merchant without a password or a code, and a second one printed the signed-in account's data. On a platform that moves money, that alone outweighs every other control.</li>
+            <li><strong>Two factors, one of them guessable:</strong> the six-digit code could be tried again and again for its whole five-minute life, so the second factor only held as long as nobody automated it.</li>
+            <li><strong>"Single session" that was not:</strong> the old check refused one login attempt and reset a shared flag; the next attempt went through, and the first device's session started working again too.</li>
+            <li><strong>Uneven protection:</strong> merchants were suspended after repeated wrong passwords, but the admin portal, which holds the most power, had no limit at all.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Pintu belakang sisa pengembangan:</strong> ada route tes publik yang langsung memasukkan pengunjung sebagai merchant tanpa password maupun kode, dan satu route lagi menampilkan data akun yang sedang login. Di platform yang memindahkan dana, celah ini saja sudah mengalahkan semua kontrol lainnya.</li>
+            <li><strong>Dua faktor, salah satunya bisa ditebak:</strong> kode enam digit bisa dicoba berulang kali selama masa berlakunya yang lima menit, sehingga faktor kedua hanya aman selama tidak ada yang mengotomatiskan tebakan.</li>
+            <li><strong>"Satu sesi" yang sebenarnya tidak:</strong> pengecekan lama menolak satu percobaan login lalu mereset penanda bersama; percobaan berikutnya lolos, dan sesi di perangkat pertama ikut aktif kembali.</li>
+            <li><strong>Perlindungan yang tidak merata:</strong> merchant ditangguhkan setelah berulang kali salah password, tetapi portal admin, yang punya wewenang paling besar, tidak dibatasi sama sekali.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>One Login Module for Three Portals:</strong> code issuing, code checking, password throttling and session binding live in a single class, so the three portals cannot drift apart again.</li>
+            <li><strong>Bind the Session, Not a Flag:</strong> on sign-in the account stores the id of that browser session; every protected request must present the same id, so the newest sign-in always wins and older ones end.</li>
+            <li><strong>Make Guessing Pointless:</strong> five wrong codes destroy the code and send the person back to the password step, and new codes are rate-limited, so the number of guesses stays tiny compared with a million possible codes.</li>
+            <li><strong>Prove It with Two Browsers:</strong> an automated end-to-end test signs in from two isolated browsers and checks every rule, so the fixes are demonstrated, not assumed.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satu Modul Login untuk Tiga Portal:</strong> pembuatan kode, pengecekan kode, pembatasan password, dan pengikatan sesi berada dalam satu class, sehingga ketiga portal tidak bisa kembali berbeda perilaku.</li>
+            <li><strong>Ikat Sesinya, Bukan Penanda:</strong> saat login, akun menyimpan id sesi browser tersebut; setiap request yang dilindungi harus membawa id yang sama, sehingga login terbaru selalu menang dan sesi lama berakhir.</li>
+            <li><strong>Membuat Tebakan Sia-sia:</strong> lima kode salah akan menghapus kode dan mengembalikan pengguna ke tahap password, dan permintaan kode baru dibatasi, sehingga jumlah tebakan tetap sangat kecil dibanding satu juta kemungkinan kode.</li>
+            <li><strong>Dibuktikan dengan Dua Browser:</strong> tes end-to-end otomatis login dari dua browser terpisah dan mengecek setiap aturan, sehingga perbaikan terbukti, bukan diasumsikan.</li>
+          </ul>
+
+          <!-- Before / after -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">Before and after the review</span>
+              <span data-lang="id">Sebelum dan sesudah review</span>
+            </div>
+            <div class="mt-3 overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="text-slate-500 dark:text-slate-400">
+                  <tr>
+                    <th class="py-2 pr-4 font-semibold"><span data-lang="en">Area</span><span data-lang="id">Area</span></th>
+                    <th class="py-2 pr-4 font-semibold"><span data-lang="en">Before</span><span data-lang="id">Sebelum</span></th>
+                    <th class="py-2 font-semibold"><span data-lang="en">After</span><span data-lang="id">Sesudah</span></th>
+                  </tr>
+                </thead>
+                <tbody class="text-slate-700 dark:text-slate-300 align-top">
+                  <tr class="border-t border-slate-200 dark:border-slate-800">
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Debug routes</span><span data-lang="id">Route debug</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Public login without credentials; account data dump; a route that emailed any address</span><span data-lang="id">Login publik tanpa kredensial; dump data akun; route yang mengirim email ke alamat mana pun</span></td>
+                    <td class="py-2.5"><span data-lang="en">Removed (404)</span><span data-lang="id">Dihapus (404)</span></td>
+                  </tr>
+                  <tr class="border-t border-slate-200 dark:border-slate-800">
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">One-time code</span><span data-lang="id">Kode sekali pakai</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Unlimited guesses; old codes kept; non-cryptographic random</span><span data-lang="id">Tebakan tanpa batas; kode lama tetap ada; random non-kriptografis</span></td>
+                    <td class="py-2.5"><span data-lang="en">5 tries, then back to password; single-use; only the newest code valid; CSPRNG</span><span data-lang="id">5 kali coba, lalu kembali ke password; sekali pakai; hanya kode terbaru yang berlaku; CSPRNG</span></td>
+                  </tr>
+                  <tr class="border-t border-slate-200 dark:border-slate-800">
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Resend code</span><span data-lang="id">Kirim ulang kode</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Unlimited</span><span data-lang="id">Tanpa batas</span></td>
+                    <td class="py-2.5"><span data-lang="en">3 per 5 minutes per account</span><span data-lang="id">3 kali per 5 menit per akun</span></td>
+                  </tr>
+                  <tr class="border-t border-slate-200 dark:border-slate-800">
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Sessions</span><span data-lang="id">Sesi</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Shared flag; two devices could end up active</span><span data-lang="id">Penanda bersama; dua perangkat bisa sama-sama aktif</span></td>
+                    <td class="py-2.5"><span data-lang="en">Bound to one session id; newest sign-in wins; session regenerated on login</span><span data-lang="id">Terikat ke satu id sesi; login terbaru menang; sesi dibuat ulang saat login</span></td>
+                  </tr>
+                  <tr class="border-t border-slate-200 dark:border-slate-800">
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Admin password</span><span data-lang="id">Password admin</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">No limit</span><span data-lang="id">Tidak dibatasi</span></td>
+                    <td class="py-2.5"><span data-lang="en">5 failures per email and IP, then a 15-minute wait</span><span data-lang="id">5 kali gagal per email dan IP, lalu menunggu 15 menit</span></td>
+                  </tr>
+                  <tr class="border-t border-slate-200 dark:border-slate-800">
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Error messages</span><span data-lang="id">Pesan error</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Different text for existing, inactive and suspended accounts</span><span data-lang="id">Teks berbeda untuk akun yang ada, nonaktif, dan ditangguhkan</span></td>
+                    <td class="py-2.5"><span data-lang="en">One message for every wrong sign-in; status shown only after the right password</span><span data-lang="id">Satu pesan untuk setiap login yang salah; status hanya ditampilkan setelah password benar</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Code Tries Counted Down</span>
+                <span data-lang="id">Sisa Percobaan Kode Ditampilkan</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/otp-attempts-left-O5rYCM6d.jpg" width="1100" height="760" alt="Two-factor login page with the message: Your code is invalid. You can try 2 more times, above the code field, Verify button and a Resend Token link with a five-minute countdown (fictional account, platform brand hidden)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">A wrong code tells the person how many tries are left, so a typo is recoverable but a script is not.</span>
+                <span data-lang="id">Kode yang salah memberi tahu sisa percobaan, sehingga salah ketik masih bisa diperbaiki, tetapi skrip penebak tidak.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Code Destroyed After Five Misses</span>
+                <span data-lang="id">Kode Dihapus Setelah Lima Kali Salah</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/otp-locked-CoPP4P0S.jpg" width="1100" height="760" alt="Merchant login page with the message: Too many wrong codes. Please sign in again to get a new code (fictional account, platform brand hidden)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The fifth wrong code discards it and returns to the password step, where repeated failures suspend the merchant account.</span>
+                <span data-lang="id">Kode salah kelima membuat kode dihapus dan pengguna kembali ke tahap password, tempat kegagalan berulang akan menangguhkan akun merchant.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">One Answer for Every Wrong Sign-In</span>
+                <span data-lang="id">Satu Jawaban untuk Setiap Login yang Salah</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/password-generic-f2GiMsVa.jpg" width="1100" height="760" alt="Merchant login page with the message: Email or password incorrect. Repeated failed attempts will suspend the account (fictional account, platform brand hidden)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Known and unknown emails get the same message, so the form cannot be used to find accounts. The three-strike suspension stays and is only revealed to someone who enters the right password.</span>
+                <span data-lang="id">Email yang terdaftar maupun tidak mendapat pesan yang sama, sehingga form tidak bisa dipakai untuk mencari akun. Penangguhan setelah tiga kali salah tetap berlaku dan hanya diberitahukan kepada orang yang memasukkan password yang benar.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Admin Attempts Throttled</span>
+                <span data-lang="id">Percobaan Admin Dibatasi</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/admin-throttled-CJw1XqX5.jpg" width="1100" height="760" alt="Admin login page with the message: Too many failed sign-in attempts. Try again in 15 minute(s), shown even when the correct password is entered after five failures (fictional account, platform brand hidden)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">After five failures, even the right admin password is refused for fifteen minutes, without locking the admin out permanently.</span>
+                <span data-lang="id">Setelah lima kali gagal, password admin yang benar pun ditolak selama lima belas menit, tanpa mengunci admin secara permanen.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Back Door Removed:</strong> the credential-free test login, the account dump and a public route that sent mail to any address are gone from the merchant and admin route files, together with their controller methods.</li>
+            <li><strong>Hardened One-Time Codes:</strong> generated with a cryptographically secure random source, compared in constant time, valid for five minutes, used once, and replaced whenever a new code is sent.</li>
+            <li><strong>Attempt and Resend Limits:</strong> five wrong codes end the attempt; resending is capped at three codes per five minutes, and the 2FA page explains when a resend is refused.</li>
+            <li><strong>Session Binding:</strong> a new column stores the active session id per account; the session is regenerated at sign-in, every portal middleware rejects any other session, and logout clears the binding.</li>
+            <li><strong>Password Throttling:</strong> all three portals now allow five failures per email and IP before a fifteen-minute wait; merchants also keep their suspension rule, now reset on success.</li>
+            <li><strong>No Account Discovery:</strong> a wrong password and an unknown email get the same message and the same password-hashing work, and account status (inactive, suspended) is only shown after the right password.</li>
+            <li><strong>Consistent Delivery:</strong> the end-user portal sends its code through the same mailer as the other portals instead of an outside mail API that no longer resolved.</li>
+            <li><strong>Two-Browser Test:</strong> an automated end-to-end test covers removed routes, code countdown and lockout, single use, takeover between two devices, logout, resend limits, both password limits and the identical sign-in errors.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Pintu Belakang Dihapus:</strong> route login tes tanpa kredensial, route dump akun, dan route publik yang bisa mengirim email ke alamat mana pun dihapus dari file route merchant dan admin, beserta method controller-nya.</li>
+            <li><strong>Kode Sekali Pakai yang Diperkuat:</strong> dibuat dengan sumber acak yang aman secara kriptografis, dibandingkan dalam waktu konstan, berlaku lima menit, hanya sekali pakai, dan diganti setiap kali kode baru dikirim.</li>
+            <li><strong>Batas Percobaan dan Kirim Ulang:</strong> lima kode salah mengakhiri percobaan; kirim ulang dibatasi tiga kode per lima menit, dan halaman 2FA menjelaskan saat permintaan kirim ulang ditolak.</li>
+            <li><strong>Pengikatan Sesi:</strong> kolom baru menyimpan id sesi aktif per akun; sesi dibuat ulang saat login, setiap middleware portal menolak sesi lain, dan logout menghapus ikatannya.</li>
+            <li><strong>Pembatasan Password:</strong> ketiga portal kini mengizinkan lima kali gagal per email dan IP sebelum menunggu lima belas menit; merchant juga tetap memakai aturan penangguhan, yang kini direset saat login berhasil.</li>
+            <li><strong>Akun Tidak Bisa Ditebak:</strong> password yang salah dan email yang tidak terdaftar mendapat pesan yang sama dan proses hashing yang sama, dan status akun (nonaktif, ditangguhkan) baru ditampilkan setelah password benar.</li>
+            <li><strong>Pengiriman yang Konsisten:</strong> portal end-user mengirim kodenya lewat mailer yang sama dengan portal lain, bukan lewat API email pihak luar yang domainnya sudah tidak aktif.</li>
+            <li><strong>Tes Dua Browser:</strong> tes end-to-end otomatis mencakup route yang dihapus, hitung mundur dan penguncian kode, sekali pakai, pengambilalihan sesi antar dua perangkat, logout, batas kirim ulang, kedua batas password, dan pesan error login yang seragam.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Two factors that actually both count</span>
+                <span data-lang="id">Dua faktor yang benar-benar sama-sama berfungsi</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">With the back door gone and code guessing capped, reaching a merchant's payouts now requires both the password and access to the registered inbox, which is what the second factor promised.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Dengan pintu belakang dihapus dan tebakan kode dibatasi, akses ke payout merchant kini benar-benar membutuhkan password dan akses ke email terdaftar, sesuai janji faktor kedua.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A stolen or forgotten session ends itself</span>
+                <span data-lang="id">Sesi yang dicuri atau terlupa berakhir dengan sendirinya</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The legitimate owner signing in again is enough to cut off any other session on the account, including one left open on a shared computer.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Cukup dengan pemilik akun login kembali, sesi lain pada akun tersebut langsung terputus, termasuk sesi yang tertinggal di komputer bersama.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Security that can be re-checked on demand</span>
+                <span data-lang="id">Keamanan yang bisa dicek ulang kapan saja</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The two-browser test can be rerun after any change to the login code, so a regression such as a reintroduced test route shows up as a failed check instead of an incident.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Tes dua browser bisa dijalankan ulang setiap kali kode login berubah, sehingga kemunduran seperti route tes yang muncul lagi terdeteksi sebagai cek yang gagal, bukan sebagai insiden.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="login-security-hardening"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

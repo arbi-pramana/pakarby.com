@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manual Balance Adjustments with Maker-Checker — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: manual credits to merchant wallets on a payment platform, rebuilt as a maker-checker flow where the requester can never approve their own adjustment, each request is decided once, and an unguarded balance-decrease endpoint was removed." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/manual-balance-adjustment-maker-checker/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Manual Balance Adjustments with Maker-Checker — Case Study" />
+    <meta property="og:description" content="Every manual credit to a merchant wallet now needs a second admin, is decided exactly once, and shows who asked and who approved." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/manual-balance-adjustment-maker-checker/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Manual Balance Adjustments with Maker-Checker — Case Study" />
+    <meta name="twitter:description" content="Every manual credit to a merchant wallet now needs a second admin, is decided exactly once, and shows who asked and who approved." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Manual Balance Adjustments with Maker-Checker",
+        "url": "https://www.pakarby.com/case-study/manual-balance-adjustment-maker-checker/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "B2B Payment & Disbursement Platform (Fintech / Payment Services)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DmNMJIjU.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-CM9f8i69.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-aTDDyTYI.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-DcGb9_EZ.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: data-lang="en" / data-lang="id"; elements without data-lang always show.
+    • Screenshots come from a local development copy with fictional merchants and staff, captured by the
+      end-to-end test that verifies the approval rules. The client's logo, name and domain are hidden.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #51</span>
+                <span data-lang="id">Studi Kasus #51</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Manual Balance Adjustments with Maker-Checker</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Making Sure No Single Admin Can Change a Merchant's Balance Alone</span>
+              <span data-lang="id">Memastikan Tidak Ada Satu Admin pun yang Bisa Mengubah Saldo Merchant Sendirian</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Confidential Client — B2B Payment &amp; Disbursement Platform (Fintech / Payment Services)</span>
+                <span data-lang="id">Klien (Rahasia) — Platform Pembayaran &amp; Disbursement B2B (Fintech / Jasa Pembayaran)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Segregation of Duties, Back-Office Controls &amp; Ledger Integrity</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Admin fund management: request, approve, reject, verified by an automated three-admin end-to-end test</span>
+                <span data-lang="id">Fund management admin: pengajuan, persetujuan, penolakan, diverifikasi dengan tes end-to-end otomatis memakai tiga admin</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: checker queue -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin Portal · Fund Management, signed in as the compliance manager</span>
+                  <span data-lang="id">Portal Admin · Fund Management, login sebagai manajer kepatuhan</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/checker-queue-B4_GL5PF.jpg"
+                  width="1440"
+                  height="700"
+                  alt="Manual Fund Increasing list seen by the compliance manager: two adjustments requested by the operations admin are Waiting for approval with approve and reject buttons, and an older refund shows Approved with the approver's name and time (fictional data, platform brand hidden)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">Each manual credit shows its ticket reference, who requested it and who decided. Buttons only appear for an approver who did not create the request.</span>
+              <span data-lang="id">Setiap kredit manual menampilkan referensi tiket, siapa yang mengajukan, dan siapa yang memutuskan. Tombol hanya muncul untuk approver yang bukan pembuat pengajuan.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            Some balance changes cannot come from a payment: a refund for a transfer that failed at the bank, a deposit
+            that arrived without a reference, a correction after a support ticket. The platform handles these as
+            <strong>manual fund adjustments</strong> in the admin portal, linked to the support ticket that justifies them. The
+            original flow already split "create" and "approve" permissions, but the <strong>same admin could hold both</strong>,
+            an approval could be <strong>repeated</strong>, and a forgotten endpoint let <strong>any signed-in admin take money out</strong>
+            of a merchant wallet. We rebuilt it as a strict <strong>maker-checker</strong> flow with a recorded requester and decider.
+          </p>
+          <p data-lang="id">
+            Sebagian perubahan saldo tidak berasal dari pembayaran: refund untuk transfer yang gagal di bank, deposit yang masuk
+            tanpa referensi, atau koreksi setelah tiket support. Platform menanganinya sebagai <strong>penyesuaian dana manual</strong>
+            di portal admin, terhubung ke tiket support yang menjadi dasarnya. Alur awal sudah memisahkan izin "membuat" dan
+            "menyetujui", tetapi <strong>admin yang sama bisa memiliki keduanya</strong>, persetujuan bisa <strong>diulang</strong>, dan ada
+            endpoint terlupa yang membuat <strong>admin mana pun bisa mengurangi saldo</strong> merchant. Kami membangunnya ulang
+            menjadi alur <strong>maker-checker</strong> yang ketat, dengan pengaju dan pemutus yang tercatat.
+          </p>
+
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Four eyes on paper, two in practice:</strong> an admin with both permissions could create a credit and approve it a second later, and nothing recorded who did which step.</li>
+            <li><strong>Approve twice, credit twice:</strong> approval never checked whether the request was still waiting, so a repeated request added the same money again.</li>
+            <li><strong>A hidden debit with no guard:</strong> a leftover "decrease" endpoint had no permission check at all. It subtracted a request's amount from the merchant wallet, even for a credit that was never approved, and then deleted the record.</li>
+            <li><strong>Loose input:</strong> the amount only had to be an integer, so negative values passed, and the merchant list also offered employee sub-accounts.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Empat mata di atas kertas, dua mata dalam praktik:</strong> admin yang punya kedua izin bisa membuat kredit lalu menyetujuinya sedetik kemudian, dan tidak ada catatan siapa melakukan tahap mana.</li>
+            <li><strong>Disetujui dua kali, dikredit dua kali:</strong> persetujuan tidak pernah mengecek apakah pengajuan masih menunggu, sehingga request yang diulang menambahkan dana yang sama lagi.</li>
+            <li><strong>Debit tersembunyi tanpa penjagaan:</strong> endpoint "decrease" sisa pengembangan tidak punya pengecekan izin sama sekali. Endpoint ini mengurangi saldo merchant sebesar nominal pengajuan, bahkan untuk kredit yang belum pernah disetujui, lalu menghapus catatannya.</li>
+            <li><strong>Input yang longgar:</strong> nominal hanya wajib berupa bilangan bulat, sehingga nilai negatif lolos, dan daftar merchant juga menampilkan sub-akun karyawan.</li>
+          </ul>
+
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Separation by Person, Not Just by Permission:</strong> the system records who created each request and refuses an approval from that same person, even if they hold the approve permission.</li>
+            <li><strong>Decide Once:</strong> a request moves from waiting to approved or rejected in one conditional update; anything after that is refused.</li>
+            <li><strong>Credit Inside the Same Transaction:</strong> the status change and the wallet update commit together, with the wallet row locked, so the record and the balance cannot disagree.</li>
+            <li><strong>Reject Instead of Delete:</strong> declined requests stay in the list as Rejected, so the history is never rewritten.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Pemisahan Berdasarkan Orang, Bukan Hanya Izin:</strong> sistem mencatat siapa yang membuat setiap pengajuan dan menolak persetujuan dari orang yang sama, walaupun ia memiliki izin approve.</li>
+            <li><strong>Diputuskan Sekali:</strong> pengajuan berpindah dari menunggu ke disetujui atau ditolak dalam satu update bersyarat; aksi setelahnya akan ditolak.</li>
+            <li><strong>Kredit dalam Transaksi yang Sama:</strong> perubahan status dan update saldo di-commit bersamaan dengan baris dompet dikunci, sehingga catatan dan saldo tidak bisa berbeda.</li>
+            <li><strong>Tolak, Bukan Hapus:</strong> pengajuan yang ditolak tetap ada di daftar sebagai Rejected, sehingga riwayat tidak pernah ditulis ulang.</li>
+          </ul>
+
+          <!-- Request lifecycle -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">Life of an adjustment</span>
+              <span data-lang="id">Siklus sebuah penyesuaian</span>
+            </div>
+            <ol class="mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-300 list-decimal pl-5" data-lang="en">
+              <li><strong>Request:</strong> an admin with create permission picks the merchant, ticket, amount and type (Refund, Deposit or Other). Status: Waiting for approval. The balance does not change.</li>
+              <li><strong>Review:</strong> a different admin with approve permission sees the request with the requester's name. The requester sees "Needs another approver" instead of buttons.</li>
+              <li><strong>Decide:</strong> Approve credits the wallet and records the approver and time. Reject records the same details and leaves the balance untouched.</li>
+              <li><strong>Closed:</strong> any further approve or reject on the same request is refused.</li>
+            </ol>
+            <ol class="mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-300 list-decimal pl-5" data-lang="id">
+              <li><strong>Pengajuan:</strong> admin dengan izin create memilih merchant, tiket, nominal, dan tipe (Refund, Deposit, atau Other). Status: Waiting for approval. Saldo tidak berubah.</li>
+              <li><strong>Review:</strong> admin lain dengan izin approve melihat pengajuan beserta nama pengajunya. Pengaju melihat tulisan "Needs another approver", bukan tombol.</li>
+              <li><strong>Keputusan:</strong> Approve menambah saldo dan mencatat approver serta waktunya. Reject mencatat hal yang sama tanpa mengubah saldo.</li>
+              <li><strong>Selesai:</strong> approve atau reject berikutnya pada pengajuan yang sama akan ditolak.</li>
+            </ol>
+          </div>
+
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Maker's Request</span>
+                <span data-lang="id">Pengajuan oleh Maker</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/create-adjustment-U5o4KOb9.jpg" width="1440" height="700" alt="Create Fund form in the admin portal with Ticket, Customer Name, Amount and Type fields, filled with a refund for a fictional merchant (platform brand hidden)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The request names the merchant account, the amount and its reason. Only merchant owner accounts can be chosen, and the amount must be positive.</span>
+                <span data-lang="id">Pengajuan menyebut akun merchant, nominal, dan alasannya. Hanya akun pemilik merchant yang bisa dipilih, dan nominal wajib positif.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Checker's Confirmation</span>
+                <span data-lang="id">Konfirmasi oleh Checker</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/approve-confirm-Dryz4s_8.jpg" width="1440" height="700" alt="Confirmation dialog over the fund list asking: Approve this adjustment and credit the merchant balance? with Yes, approve and Cancel buttons (fictional data, platform brand hidden)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The dialog says exactly what approval does, and reject has its own confirmation that says the balance will not change.</span>
+                <span data-lang="id">Dialog menjelaskan apa yang dilakukan approve, dan reject memiliki konfirmasi sendiri yang menyatakan saldo tidak berubah.</span>
+              </figcaption>
+            </figure>
+            <figure class="sm:col-span-2">
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A History That Is Never Rewritten</span>
+                <span data-lang="id">Riwayat yang Tidak Pernah Ditulis Ulang</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/decided-BsHyX2yY.jpg" width="1440" height="600" alt="Fund list after decisions: one adjustment Approved and one Rejected, each with the requester, the approver's name and the decision time, and no action buttons left (fictional data, platform brand hidden)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Approved and rejected requests both stay visible with who requested them, who decided and when.</span>
+                <span data-lang="id">Pengajuan yang disetujui maupun ditolak tetap terlihat, lengkap dengan siapa yang mengajukan, siapa yang memutuskan, dan kapan.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Requester and Decider on Record:</strong> new fields store who created each adjustment, who decided it and when, shown as columns in the list.</li>
+            <li><strong>No Self-Approval:</strong> the server refuses an approve or reject from the admin who created the request, regardless of their role.</li>
+            <li><strong>Single Decision:</strong> approve and reject only act on a waiting request, through a conditional update that can succeed once.</li>
+            <li><strong>Atomic Credit:</strong> the wallet row is locked and credited in the same database transaction as the approval, and the transaction rolls back if the merchant has no wallet.</li>
+            <li><strong>Reject Action:</strong> protected by the same approve permission, it closes the request without touching the balance.</li>
+            <li><strong>Unguarded Debit Removed:</strong> the old decrease endpoint, which needed no permission and deleted the record, no longer exists.</li>
+            <li><strong>Stricter Input:</strong> amounts must be positive and within a limit, the type must be one of the listed reasons, and only merchant owner accounts can receive an adjustment.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Pengaju dan Pemutus Tercatat:</strong> field baru menyimpan siapa yang membuat setiap penyesuaian, siapa yang memutuskannya, dan kapan, ditampilkan sebagai kolom di daftar.</li>
+            <li><strong>Tanpa Persetujuan Sendiri:</strong> server menolak approve atau reject dari admin yang membuat pengajuan, apa pun perannya.</li>
+            <li><strong>Satu Keputusan:</strong> approve dan reject hanya berlaku untuk pengajuan yang masih menunggu, melalui update bersyarat yang hanya bisa berhasil sekali.</li>
+            <li><strong>Kredit Atomik:</strong> baris dompet dikunci dan dikredit dalam transaksi database yang sama dengan persetujuan, dan transaksi dibatalkan jika merchant tidak punya dompet.</li>
+            <li><strong>Aksi Reject:</strong> dilindungi izin approve yang sama, menutup pengajuan tanpa menyentuh saldo.</li>
+            <li><strong>Debit Tanpa Penjagaan Dihapus:</strong> endpoint decrease lama, yang tidak butuh izin dan menghapus catatan, sudah tidak ada.</li>
+            <li><strong>Input Lebih Ketat:</strong> nominal wajib positif dan dalam batas tertentu, tipe harus salah satu alasan yang tersedia, dan hanya akun pemilik merchant yang bisa menerima penyesuaian.</li>
+          </ul>
+
+          <!-- Verification -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">What the end-to-end test checks</span>
+              <span data-lang="id">Yang dicek oleh tes end-to-end</span>
+            </div>
+            <ul class="mt-3 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 list-disc pl-5" data-lang="en">
+              <li>A new request is saved as waiting and the balance does not move.</li>
+              <li>The requester sees "Needs another approver", and approving their own request directly is refused.</li>
+              <li>An admin without the approve permission gets HTTP 403 for approve and reject.</li>
+              <li>The old balance-decrease route returns 404.</li>
+              <li>The checker's approval credits the wallet exactly once; a second approval is refused.</li>
+              <li>A rejection keeps the record with the decider and leaves the balance unchanged.</li>
+              <li>Negative amounts and employee accounts are refused at creation.</li>
+            </ul>
+            <ul class="mt-3 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 list-disc pl-5" data-lang="id">
+              <li>Pengajuan baru tersimpan sebagai menunggu dan saldo tidak berubah.</li>
+              <li>Pengaju melihat "Needs another approver", dan menyetujui pengajuannya sendiri secara langsung ditolak.</li>
+              <li>Admin tanpa izin approve mendapat HTTP 403 untuk approve dan reject.</li>
+              <li>Route lama untuk mengurangi saldo mengembalikan 404.</li>
+              <li>Persetujuan checker menambah saldo tepat satu kali; persetujuan kedua ditolak.</li>
+              <li>Penolakan menyimpan catatan beserta pemutusnya dan tidak mengubah saldo.</li>
+              <li>Nominal negatif dan akun karyawan ditolak saat pengajuan dibuat.</li>
+            </ul>
+          </div>
+
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Two people for every manual credit</span>
+                <span data-lang="id">Dua orang untuk setiap kredit manual</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Money that does not come from a payment can only reach a merchant wallet after a second admin agrees, which is the control auditors expect for back-office adjustments.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Dana yang tidak berasal dari pembayaran hanya bisa masuk ke dompet merchant setelah admin kedua setuju, sesuai kontrol yang diharapkan auditor untuk penyesuaian back-office.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Balances that match their records</span>
+                <span data-lang="id">Saldo yang sesuai dengan catatannya</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because each request is credited once and never deleted, the adjustment list explains every manual change to a merchant balance.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena setiap pengajuan hanya dikredit sekali dan tidak pernah dihapus, daftar penyesuaian menjelaskan setiap perubahan manual pada saldo merchant.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">One less way to move money quietly</span>
+                <span data-lang="id">Satu cara lagi untuk memindahkan dana diam-diam telah ditutup</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Removing the unguarded debit endpoint means a merchant's balance can no longer be reduced by any admin account without a permission or a record.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Dengan dihapusnya endpoint debit tanpa penjagaan, saldo merchant tidak bisa lagi dikurangi oleh akun admin mana pun tanpa izin atau catatan.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="manual-balance-adjustment-maker-checker"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

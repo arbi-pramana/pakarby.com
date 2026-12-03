@@ -47,10 +47,10 @@
         "about": "B2B Payment & Disbursement Platform (Fintech / Payment Services)"
       }
     </script>
-    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
-    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
-    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+    <script type="module" crossorigin src="/assets/styles-DmNMJIjU.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-CM9f8i69.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-aTDDyTYI.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-DcGb9_EZ.css">
   </head>
 
   <!--
@@ -201,13 +201,13 @@
             <li><strong>Fail Strict, Not Open:</strong> a new entry is screened from the moment it is saved, even while it waits for review. A pending removal keeps the entry active until a checker approves it.</li>
             <li><strong>Pending Changes, Not Direct Writes:</strong> an edit is stored as a proposal next to the record, together with readable labels for the checker, so the live values cannot change until it is approved.</li>
             <li><strong>Separate Maker and Checker Roles:</strong> view, create, edit, delete, import and approve are six separate permissions, assigned to different admin roles.</li>
-            <li><strong>Screen at Validation Time:</strong> the payout flow checks recipient names against the list before the balance check and before anything is stored.</li>
+            <li><strong>Screen at Validation and Again at Submit:</strong> the payout flow checks recipient names against the list before the balance check, and again on the final submit, because the browser posts the recipient rows back and they could have changed.</li>
           </ul>
           <ul data-lang="id">
             <li><strong>Gagal ke Arah Ketat, Bukan Longgar:</strong> entri baru langsung dipakai untuk screening sejak disimpan, meskipun masih menunggu review. Penghapusan yang tertunda tetap membiarkan entri aktif sampai disetujui pemeriksa.</li>
             <li><strong>Perubahan Tertunda, Bukan Langsung Ditulis:</strong> perubahan disimpan sebagai usulan di samping data aslinya, lengkap dengan label yang mudah dibaca pemeriksa, sehingga nilai aktif tidak bisa berubah sebelum disetujui.</li>
             <li><strong>Peran Pembuat dan Pemeriksa Dipisah:</strong> lihat, tambah, ubah, hapus, impor, dan setujui adalah enam hak akses terpisah yang diberikan ke peran admin yang berbeda.</li>
-            <li><strong>Screening Saat Validasi:</strong> alur payout mencocokkan nama penerima dengan daftar sebelum cek saldo dan sebelum apa pun disimpan.</li>
+            <li><strong>Screening Saat Validasi dan Saat Submit:</strong> alur payout mencocokkan nama penerima dengan daftar sebelum cek saldo, lalu sekali lagi saat submit akhir, karena data penerima dikirim ulang oleh browser dan bisa saja berubah.</li>
           </ul>
 
           <!-- What each change does -->
@@ -322,7 +322,8 @@
             <li><strong>Pending-Change Records:</strong> each entry carries an approval flag and a stored proposal (create, update or delete) with human-readable labels for the review dialog.</li>
             <li><strong>Approve and Reject:</strong> approving applies the proposed edit or performs the deletion; rejecting clears the proposal and leaves the live entry untouched.</li>
             <li><strong>Granular Permissions:</strong> six permissions (view, create, edit, delete, import, approve) enforced on the list, form, import and approval routes and used to show or hide each button, so roles such as KYB Verifier and Compliance Manager get different powers.</li>
-            <li><strong>Payout Screening:</strong> during bulk disbursement validation, every recipient account name is checked against the list; any hit blocks the batch and names the matching recipient.</li>
+            <li><strong>Payout Screening:</strong> during bulk disbursement validation and submit, every recipient account name is checked against the list; any hit blocks the batch and names the matching recipient.</li>
+            <li><strong>Tolerant Name Matching:</strong> names are compared without case, punctuation or extra spaces; an entry hits when all of its words appear in the account name in any order, or when the account name is part of the entry, and aliases written as "alias", "als." or in brackets are checked separately. A title in front, a longer name or a different word order no longer slips through.</li>
           </ul>
           <ul data-lang="id">
             <li><strong>Modul Daftar AML-CFT:</strong> nama, kode Densus, perorangan atau korporasi, kewarganegaraan, tempat dan tanggal lahir, deskripsi, serta alamat untuk setiap pihak yang terdaftar.</li>
@@ -330,7 +331,8 @@
             <li><strong>Catatan Perubahan Tertunda:</strong> setiap entri membawa tanda persetujuan dan usulan yang tersimpan (tambah, ubah, atau hapus) beserta label yang mudah dibaca untuk dialog review.</li>
             <li><strong>Approve dan Reject:</strong> menyetujui akan menerapkan perubahan atau menjalankan penghapusan; menolak akan menghapus usulan dan membiarkan entri aktif apa adanya.</li>
             <li><strong>Hak Akses Granular:</strong> enam hak akses (lihat, tambah, ubah, hapus, impor, setujui) diterapkan pada route daftar, form, impor, dan persetujuan serta dipakai untuk menampilkan atau menyembunyikan tombol, sehingga peran seperti Verifikator KYB dan Manajer Kepatuhan memiliki wewenang berbeda.</li>
-            <li><strong>Screening Payout:</strong> saat validasi bulk disbursement, setiap nama rekening penerima dicocokkan dengan daftar; satu kecocokan menghentikan batch dan menyebutkan nama penerima yang cocok.</li>
+            <li><strong>Screening Payout:</strong> saat validasi dan submit bulk disbursement, setiap nama rekening penerima dicocokkan dengan daftar; satu kecocokan menghentikan batch dan menyebutkan nama penerima yang cocok.</li>
+            <li><strong>Pencocokan Nama yang Toleran:</strong> nama dibandingkan tanpa memperhatikan huruf besar-kecil, tanda baca, atau spasi berlebih; sebuah entri dianggap cocok jika semua katanya ada di nama rekening dalam urutan apa pun, atau jika nama rekening merupakan bagian dari entri, dan alias yang ditulis dengan "alias", "als.", atau dalam kurung dicek terpisah. Gelar di depan nama, nama yang lebih panjang, atau urutan kata yang berbeda tidak lagi lolos.</li>
           </ul>
 
           <!-- Operational impact -->

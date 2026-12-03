@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QCC Circle Step Progress with Evidence Uploads — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: QCC circles report progress through the improvement steps, each completed step backed by an uploaded evidence file, and a matrix shows every circle against every step." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/qcc-circle-step-progress-evidence/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="QCC Circle Step Progress with Evidence Uploads — Case Study" />
+    <meta property="og:description" content="Circle leaders tick the QCC steps their circle has finished, each ticked step needs an evidence file, and one matrix shows every circle against every step with an Excel export." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/qcc-circle-step-progress-evidence/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="QCC Circle Step Progress with Evidence Uploads — Case Study" />
+    <meta name="twitter:description" content="Circle leaders tick the QCC steps their circle has finished, each ticked step needs an evidence file, and one matrix shows every circle against every step with an Excel export." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "QCC Circle Step Progress with Evidence Uploads",
+        "url": "https://www.pakarby.com/case-study/qcc-circle-step-progress-evidence/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Automotive Manufacturer (Manufacturing / Quality Management)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-Z7cJU3ua.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-LYN6grD2.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-LazYfXU2.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-B7ZLBu83.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy filled with fictional demo data.
+      All employees (such as circle leader "Rizky Ramadhan" and "Admin QCC"), circle names
+      (Circle Green Paint, Circle Kaizen Press, Circle Smart Logistic, Circle Zero Defect),
+      registration numbers, questions, answers, scores, steps, due dates and evidence files
+      are fictional. The client's name and logos, the photo on the login page and the
+      vendor's name are hidden. The database dump was older than the code, so the local
+      schema was rebuilt from the code, and which question type sits on which axis was set
+      for the demo (the real mapping is not in the code).
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-amber-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-amber-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #77</span>
+                <span data-lang="id">Studi Kasus #77</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">QCC Circle Step Progress with Evidence Uploads</span>
+              <span data-lang="id">QCC Circle Step Progress with Evidence Uploads</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Every Ticked Step Comes With Its Evidence, and Every Circle Sits in One Matrix</span>
+              <span data-lang="id">Setiap Langkah yang Dicentang Disertai Buktinya, dan Semua Circle Tampil dalam Satu Matriks</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Confidential Client — Automotive Manufacturer (Manufacturing)</span>
+                <span data-lang="id">Klien (Rahasia) — Produsen Otomotif (Manufaktur)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer (contributor in a team)</span>
+                <span data-lang="id">Fullstack Engineer (kontributor dalam tim)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Evidence-Backed Progress, Shared Due Dates &amp; One View Across All Circles</span>
+                <span data-lang="id">Progres Berbasis Bukti, Tenggat yang Sama &amp; Satu Tampilan untuk Semua Circle</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">A step list with a due date per step, a step form per circle for circle leaders with a required evidence file for every ticked step, and a circles-by-steps progress matrix with an Excel export</span>
+                <span data-lang="id">Daftar langkah dengan tenggat per langkah, form langkah per circle untuk circle leader dengan file bukti wajib untuk setiap langkah yang dicentang, dan matriks progres circle terhadap langkah yang bisa diekspor ke Excel</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: Report Steps matrix -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web App · Report Steps (admin panel)</span>
+                  <span data-lang="id">Web App · Report Steps (panel admin)</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/admin-report-steps-DkFTmFKx.jpg"
+                  width="1440"
+                  height="900"
+                  alt="Report Steps page in the QCC Assesment Online admin panel, signed in as Admin QCC, with an Export to Excel button above a matrix of four circles against Step 1 to Step 8, each step header showing its due date from 15 Sep 2026 to 31 Jan 2027; Circle Green Paint has ticks for steps 1 to 5, Circle Kaizen Press for steps 1 to 6, Circle Smart Logistic for steps 1 to 3 and Circle Zero Defect for steps 1 to 4 (demo data, client branding removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">Report Steps puts every circle against every QCC step. Each column header carries the step's due date, and each tick is a link to the evidence file the circle uploaded for that step. Admins see all circles here; promotors, advisors and facilitators see only the circles they belong to.</span>
+              <span data-lang="id">Report Steps menampilkan setiap circle terhadap setiap langkah QCC. Judul setiap kolom memuat tenggat langkah tersebut, dan setiap centang adalah tautan ke file bukti yang diunggah circle untuk langkah itu. Admin melihat semua circle di sini; promotor, advisor, dan facilitator hanya melihat circle tempat mereka terdaftar.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-amber-700 dark:prose-a:text-amber-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            The manufacturer runs <strong>Quality Control Circles (QCC)</strong>: small teams of employees, each led by a
+            <strong>circle leader</strong> and supported by facilitators, advisors and a promotor. Every circle works through the
+            same sequence of QCC improvement steps. Next to the <a href="/case-study/qcc-survey-answer-key-scoring/">competency
+            surveys</a>, the QCC portal tracks where each circle stands in that sequence. Admins give every step a
+            <strong>due date</strong>. Circle leaders open their own circle, tick the steps they have finished and attach an
+            <strong>evidence file</strong> to each ticked step. A step cannot be saved as done without a file. The
+            <strong>Report Steps</strong> page then shows every circle against every step in one matrix, each tick linking to its
+            evidence, and exports the matrix to Excel.
+          </p>
+          <p data-lang="id">
+            Perusahaan ini menjalankan <strong>Quality Control Circle (QCC)</strong>: tim kecil karyawan yang masing-masing dipimpin
+            seorang <strong>circle leader</strong> dan didampingi facilitator, advisor, serta seorang promotor. Setiap circle
+            menempuh urutan langkah perbaikan QCC yang sama. Selain <a href="/case-study/qcc-survey-answer-key-scoring/">survei
+            kompetensi</a>, portal QCC mencatat sudah sampai langkah mana setiap circle. Admin menetapkan <strong>tenggat</strong>
+            untuk setiap langkah. Circle leader membuka circle-nya sendiri, mencentang langkah yang sudah selesai, dan melampirkan
+            <strong>file bukti</strong> untuk setiap langkah yang dicentang. Langkah tidak bisa disimpan sebagai selesai tanpa file.
+            Halaman <strong>Report Steps</strong> lalu menampilkan semua circle terhadap semua langkah dalam satu matriks, setiap
+            centang tertaut ke buktinya, dan matriks itu bisa diekspor ke Excel.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>No single picture of progress:</strong> each circle moves through the QCC steps at its own pace. Without one shared record, finding out which circle had reached which step meant asking around.</li>
+            <li><strong>"Done" without proof:</strong> a step reported as finished is only as good as the work behind it. When the evidence is collected separately, it has to be chased circle by circle later.</li>
+            <li><strong>Evidence files without a system:</strong> documents arrive under whatever name the sender chose, so matching a file to its circle and step takes effort.</li>
+            <li><strong>Deadlines kept away from the work:</strong> when due dates live with the organisers, the circle leader filling in progress does not see them next to the steps.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tidak ada gambaran progres yang utuh:</strong> setiap circle menempuh langkah QCC dengan kecepatannya sendiri. Tanpa satu catatan bersama, mengetahui circle mana sudah sampai langkah berapa berarti harus bertanya ke sana kemari.</li>
+            <li><strong>"Selesai" tanpa bukti:</strong> langkah yang dilaporkan selesai hanya berarti jika ada hasil kerjanya. Jika bukti dikumpulkan terpisah, nantinya bukti itu harus dikejar satu per satu ke setiap circle.</li>
+            <li><strong>File bukti tanpa aturan:</strong> dokumen datang dengan nama sesuka pengirimnya, sehingga mencocokkan file dengan circle dan langkahnya butuh usaha.</li>
+            <li><strong>Tenggat jauh dari pekerjaannya:</strong> jika tenggat hanya dipegang panitia, circle leader yang mengisi progres tidak melihatnya di samping langkah-langkahnya.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>One Schedule for Every Circle:</strong> the steps are defined once, each with a due date set by admins. Every circle is measured against the same dates, and the dates appear both on the leader's form and in the matrix headers.</li>
+            <li><strong>The Leader Reports, for Their Own Circle Only:</strong> the Step menu appears only for circle leaders, and the step form opens only for a circle the signed-in user belongs to. Any other circle returns a 403 (access denied).</li>
+            <li><strong>No Tick Without Evidence:</strong> the check runs on the server when the form is saved. A ticked step needs either a new file or one already on record, otherwise the save stops with a message.</li>
+            <li><strong>Name the File After What It Proves:</strong> every upload is stored as <code>&lt;circle-slug&gt; [step-N].&lt;ext&gt;</code>, for example <code>circle-smart-logistic [step-3]</code>. The file says which circle and step it belongs to without being opened.</li>
+            <li><strong>One Matrix for the People Who Supervise:</strong> Report Steps is in the menu of admins, promotors, advisors and facilitators. Admins see all circles; the others see only the circles they are registered in (see <a href="/case-study/role-based-report-visibility-qcc-hierarchy/">role-based report visibility</a>).</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satu Jadwal untuk Semua Circle:</strong> langkah-langkah didefinisikan sekali, masing-masing dengan tenggat yang ditetapkan admin. Semua circle diukur dengan tanggal yang sama, dan tanggal itu muncul di form circle leader maupun di judul kolom matriks.</li>
+            <li><strong>Circle Leader Melapor, Hanya untuk Circle-nya:</strong> menu Step hanya muncul untuk circle leader, dan form langkah hanya terbuka untuk circle tempat pengguna yang login terdaftar. Circle lain menghasilkan 403 (akses ditolak).</li>
+            <li><strong>Tidak Ada Centang Tanpa Bukti:</strong> pemeriksaan berjalan di server saat form disimpan. Langkah yang dicentang butuh file baru atau file yang sudah tersimpan sebelumnya; jika tidak ada, penyimpanan berhenti dengan pesan.</li>
+            <li><strong>Nama File Sesuai Isinya:</strong> setiap unggahan disimpan sebagai <code>&lt;circle-slug&gt; [step-N].&lt;ext&gt;</code>, misalnya <code>circle-smart-logistic [step-3]</code>. Dari namanya saja sudah jelas file itu milik circle dan langkah mana, tanpa perlu dibuka.</li>
+            <li><strong>Satu Matriks untuk Para Pembina:</strong> Report Steps ada di menu admin, promotor, advisor, dan facilitator. Admin melihat semua circle; yang lain hanya circle tempat mereka terdaftar (lihat <a href="/case-study/role-based-report-visibility-qcc-hierarchy/">visibilitas laporan berbasis peran</a>).</li>
+          </ul>
+
+          <!-- Save rules -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+              <span data-lang="en">What happens when a circle leader presses Save</span>
+              <span data-lang="id">Yang terjadi saat circle leader menekan Save</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">Tick + file = </span><span data-lang="id">Centang + file = </span><span class="text-amber-700 dark:text-amber-400"><span data-lang="en">a step marked done</span><span data-lang="id">langkah tercatat selesai</span></span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">On the form</span><span data-lang="id">Di form</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">Result</span><span data-lang="id">Hasilnya</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Ticked, new file chosen</span><span data-lang="id">Dicentang, file baru dipilih</span></td>
+                    <td class="py-2.5"><span data-lang="en">The file is stored as "&lt;circle-slug&gt; [step-N].&lt;ext&gt;" in the uploads folder and the step is saved as done</span><span data-lang="id">File disimpan sebagai "&lt;circle-slug&gt; [step-N].&lt;ext&gt;" di folder uploads dan langkah tersimpan sebagai selesai</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Ticked, file already on record</span><span data-lang="id">Dicentang, file sudah tersimpan</span></td>
+                    <td class="py-2.5"><span data-lang="en">Saved as done; the stored file is kept</span><span data-lang="id">Tersimpan sebagai selesai; file lama tetap dipakai</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Ticked, no file at all</span><span data-lang="id">Dicentang, tanpa file sama sekali</span></td>
+                    <td class="py-2.5"><span data-lang="en">The save stops at that step and the form returns with "File step N harus diisi." (the file for step N must be filled in)</span><span data-lang="id">Penyimpanan berhenti di langkah itu dan form kembali dengan pesan "File step N harus diisi."</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Not ticked</span><span data-lang="id">Tidak dicentang</span></td>
+                    <td class="py-2.5"><span data-lang="en">Saved as open; a file already on record stays linked</span><span data-lang="id">Tersimpan sebagai belum selesai; file yang sudah tersimpan tetap tertaut</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Every saved step</span><span data-lang="id">Setiap langkah yang disimpan</span></td>
+                    <td class="py-2.5"><span data-lang="en">Records the circle, step number, status, file name and the user who saved it</span><span data-lang="id">Mencatat circle, nomor langkah, status, nama file, dan pengguna yang menyimpannya</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="en">
+              A successful save returns to the same form with <strong>"Data telah disimpan."</strong> (the data has been saved), and each step with a file on record shows a download button next to its file input.
+            </p>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="id">
+              Penyimpanan yang berhasil kembali ke form yang sama dengan pesan <strong>"Data telah disimpan."</strong>, dan setiap langkah yang sudah punya file menampilkan tombol unduh di samping input file-nya.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Leader's Own Circles</span>
+                <span data-lang="id">Circle Milik Circle Leader</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Step Groups (admin panel)</span>
+                    <span data-lang="id">Web App · Step Groups (panel admin)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/leader-step-groups-uI2oTg7d.jpg" width="1440" height="900" loading="lazy" alt="Step Groups page in the QCC Assesment Online admin panel, signed in as circle leader Rizky Ramadhan, whose menu shows only Report Assesments and Step; a table with columns No., Group and Aksi lists one circle, Circle Smart Logistic, with a blue Edit button (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">A circle leader's menu has two entries: the assessment report and Step. Step lists only the circles the leader belongs to, and "Edit" (the Aksi, or action, column) opens that circle's step form.</span>
+                <span data-lang="id">Menu circle leader hanya berisi dua item: laporan asesmen dan Step. Step hanya menampilkan circle tempat circle leader itu terdaftar, dan tombol "Edit" di kolom Aksi membuka form langkah circle tersebut.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Step Form With Evidence</span>
+                <span data-lang="id">Form Langkah Beserta Buktinya</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Circle Step Form (admin panel)</span>
+                    <span data-lang="id">Web App · Form Langkah Circle (panel admin)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/leader-step-form-Cg7CWJM3.jpg" width="1440" height="900" loading="lazy" alt="List Steps form of circle leader Rizky Ramadhan's circle with columns Step, Due Date, Status and File: steps 1 to 8 with due dates from 2026-09-15 to 2027-01-31, steps 1 to 3 ticked with a download button for their uploaded evidence, steps 4 to 8 unticked, a Choose File input on every row, and Back and Save buttons below (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Each row is one QCC step with its due date, a status tick and a file input. Steps 1 to 3 are done and each shows a download button for the evidence already on record, so a ticked step can be saved again without re-uploading. Steps 4 to 8 are still open.</span>
+                <span data-lang="id">Setiap baris adalah satu langkah QCC dengan tenggatnya, centang status, dan input file. Langkah 1 sampai 3 sudah selesai dan masing-masing menampilkan tombol unduh untuk bukti yang sudah tersimpan, sehingga langkah yang sudah dicentang bisa disimpan lagi tanpa unggah ulang. Langkah 4 sampai 8 masih terbuka.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Due Dates Set by Admins</span>
+                <span data-lang="id">Tenggat yang Ditetapkan Admin</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Steps (admin panel)</span>
+                    <span data-lang="id">Web App · Steps (panel admin)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-steps-Dw7_GCGH.jpg" width="1440" height="900" loading="lazy" alt="List Steps page in the QCC Assesment Online admin panel, signed in as Admin QCC with the Steps menu active, showing steps 1 to 8 with due dates 2026-09-15, 2026-10-01, 2026-10-15, 2026-11-01, 2026-11-20, 2026-12-10, 2027-01-10 and 2027-01-31, each with a blue Edit button (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The admin's step list offers only Edit. The step number and name are read-only on the form, so what admins actually manage is the due date of each step. The same dates feed the leader's form and the matrix headers.</span>
+                <span data-lang="id">Daftar langkah di sisi admin hanya menyediakan tombol Edit. Nomor dan nama langkah bersifat read-only di form, jadi yang benar-benar dikelola admin adalah tenggat setiap langkah. Tanggal yang sama dipakai di form circle leader dan di judul kolom matriks.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Step List With Due Dates:</strong> the admin-only Steps menu lists each QCC step with its due date. The form fills in the step number and its name ("Step N") automatically and keeps them read-only; admins pick the due date with a date picker.</li>
+            <li><strong>Circle Step Form:</strong> under the Step menu, a circle leader sees their own circles and opens a form with every step, its due date, a status tick, a file input and a download button for evidence already stored. Opening another circle's form is refused with a 403.</li>
+            <li><strong>Required Evidence per Ticked Step:</strong> on save, a ticked step without a new or existing file stops the save with "File step N harus diisi." Uploaded files go to a public uploads folder under the name <code>&lt;circle-slug&gt; [step-N].&lt;ext&gt;</code>, and each step record stores the status, the file name and the user who saved it.</li>
+            <li><strong>Report Steps Matrix:</strong> one row per circle, one column per step with its due date in the header, and a tick for every finished step that links straight to its evidence file. Admins see every circle; promotors, advisors and facilitators see only their own circles.</li>
+            <li><strong>Excel Export:</strong> "Export to Excel" downloads <code>report-steps.xlsx</code> through Maatwebsite Excel, with the columns No, Nama Group (circle name) and one column per step, where a finished step is marked "O" and an open one is left blank.</li>
+            <li><strong>Shared With the Overdue Alert:</strong> the same step records and due dates drive the <a href="/case-study/overdue-qcc-step-reminders/">overdue step alert</a> a circle leader sees after signing in.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 with Blade views, an admin panel scaffolded from YAML table definitions with a code generator, the AdminBSB Material admin template, Maatwebsite Excel for exports, MySQL, and Laravel's filesystem for the evidence files. Access requires a session login with the user's registration number.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Daftar Langkah dengan Tenggat:</strong> menu Steps yang khusus admin menampilkan setiap langkah QCC beserta tenggatnya. Form mengisi nomor langkah dan namanya ("Step N") secara otomatis dan menguncinya; admin memilih tenggat lewat date picker.</li>
+            <li><strong>Form Langkah per Circle:</strong> di menu Step, circle leader melihat circle-nya sendiri lalu membuka form berisi semua langkah, tenggatnya, centang status, input file, dan tombol unduh untuk bukti yang sudah tersimpan. Membuka form circle lain ditolak dengan 403.</li>
+            <li><strong>Bukti Wajib untuk Setiap Centang:</strong> saat disimpan, langkah yang dicentang tanpa file baru maupun file lama menghentikan penyimpanan dengan pesan "File step N harus diisi." File yang diunggah masuk ke folder uploads publik dengan nama <code>&lt;circle-slug&gt; [step-N].&lt;ext&gt;</code>, dan setiap catatan langkah menyimpan status, nama file, serta pengguna yang menyimpannya.</li>
+            <li><strong>Matriks Report Steps:</strong> satu baris per circle, satu kolom per langkah dengan tenggat di judul kolomnya, dan centang untuk setiap langkah selesai yang langsung tertaut ke file buktinya. Admin melihat semua circle; promotor, advisor, dan facilitator hanya melihat circle mereka sendiri.</li>
+            <li><strong>Ekspor Excel:</strong> tombol "Export to Excel" mengunduh <code>report-steps.xlsx</code> lewat Maatwebsite Excel, dengan kolom No, Nama Group, dan satu kolom per langkah; langkah yang selesai ditandai "O" dan yang belum dibiarkan kosong.</li>
+            <li><strong>Dipakai Bersama Pengingat Tenggat:</strong> catatan langkah dan tenggat yang sama menjadi dasar <a href="/case-study/overdue-qcc-step-reminders/">peringatan langkah yang lewat tenggat</a> yang dilihat circle leader setelah login.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 dengan view Blade, panel admin yang di-scaffold dari definisi tabel YAML lewat code generator, template admin AdminBSB Material, Maatwebsite Excel untuk ekspor, MySQL, dan filesystem Laravel untuk file bukti. Akses membutuhkan login berbasis sesi dengan nomor registrasi pengguna.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Progress of every circle on one page</span>
+                <span data-lang="id">Semua circle kelihatan dalam satu layar</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Admins and the people who supervise circles read where each circle stands from one matrix, with the due dates in the column headers. A circle that is behind its peers is visible at a glance, without asking each leader.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Admin dan pembina circle cukup membuka satu matriks untuk tahu sudah sampai mana setiap circle, lengkap dengan tenggat di judul kolomnya. Circle yang ketinggalan langsung kelihatan, tanpa harus menanyakan satu per satu ke circle leader.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A finished step always has its proof</span>
+                <span data-lang="id">Setiap centang ada buktinya</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because the server refuses a tick without a file, every tick in the matrix leads to an evidence document. Reviewing a circle's work means clicking its ticks, not collecting files afterwards.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Sistem tidak mau menyimpan centang kalau file buktinya belum diunggah, jadi setiap centang di matriks pasti terhubung ke dokumennya. Mau mengecek pekerjaan sebuah circle tinggal klik centangnya, tidak perlu lagi mengumpulkan file belakangan.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Evidence that explains itself</span>
+                <span data-lang="id">Nama file langsung menjelaskan isinya</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Files are named after the circle and the step, whatever the uploader called them. Anyone looking at the uploads folder or a downloaded file knows which circle and step it belongs to.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Apa pun nama file yang diunggah, sistem menamainya ulang dengan nama circle dan nomor langkahnya. Jadi siapa pun yang membuka folder upload atau file hasil unduhan langsung tahu file itu milik circle mana dan untuk langkah ke berapa.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The same deadlines for everyone</span>
+                <span data-lang="id">Semua orang melihat tenggat yang sama</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">A due date changed by an admin shows up at once on every leader's form and in the matrix. Leaders see the deadline next to the step they are reporting, and the Excel export takes the same progress to anyone outside the portal.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Begitu admin mengubah tenggat, perubahannya langsung terlihat di form setiap circle leader dan di matriks. Circle leader melihat tenggat tepat di samping langkah yang sedang ia isi, dan ekspor Excel membawa progres yang sama untuk dibagikan ke orang di luar portal.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="qcc-circle-step-progress-evidence"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

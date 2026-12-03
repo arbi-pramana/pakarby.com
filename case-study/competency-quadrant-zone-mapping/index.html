@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Two-Axis Competency Mapping into Quadrant Zones — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: survey scores averaged on two axes and mapped into competency zones A to D on a scatter chart, per employee and per QCC circle, with an Excel export." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/competency-quadrant-zone-mapping/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Two-Axis Competency Mapping into Quadrant Zones — Case Study" />
+    <meta property="og:description" content="QCC survey scores averaged on an X and a Y axis and placed in competency zones A to D on a scatter chart, per employee and per circle, with drill-down and an Excel export." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/competency-quadrant-zone-mapping/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Two-Axis Competency Mapping into Quadrant Zones — Case Study" />
+    <meta name="twitter:description" content="QCC survey scores averaged on an X and a Y axis and placed in competency zones A to D on a scatter chart, per employee and per circle, with drill-down and an Excel export." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Two-Axis Competency Mapping into Quadrant Zones",
+        "url": "https://www.pakarby.com/case-study/competency-quadrant-zone-mapping/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Automotive Manufacturer (Manufacturing / Quality Management)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-Z7cJU3ua.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-LYN6grD2.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-LazYfXU2.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-B7ZLBu83.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy filled with fictional demo data.
+      All employees (such as "Dimas Prasetyo" and "Desi Ratnasari"), circle names (such as
+      "Circle Smart Logistic"), registration numbers, questions, answers, scores, steps,
+      due dates and evidence files are fictional. The client's name and logos, the photo on
+      the login page and the vendor's name are hidden.
+    • The database dump was older than the code, so the local schema was rebuilt from the
+      code. Which question type sits on which axis was set for the demo; the real mapping
+      is stored in the database and is not in the code.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-amber-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-amber-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #76</span>
+                <span data-lang="id">Studi Kasus #76</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Two-Axis Competency Mapping into Quadrant Zones</span>
+              <span data-lang="id">Two-Axis Competency Mapping into Quadrant Zones</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">QCC Survey Scores Turned Into an X and a Y, Then Into a Zone on One Shared Map, for Every Employee and Every Circle</span>
+              <span data-lang="id">Nilai Survey QCC Diubah Menjadi Nilai X dan Y, Lalu Menjadi Zona di Satu Peta yang Sama, untuk Setiap Karyawan dan Setiap Circle</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Confidential Client — Automotive Manufacturer (Manufacturing)</span>
+                <span data-lang="id">Klien (Rahasia) — Produsen Otomotif (Manufaktur)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer (contributor in a team)</span>
+                <span data-lang="id">Fullstack Engineer (kontributor dalam tim)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Two Axes Instead of One Total, Fixed Zone Rules &amp; Drill-Down from Circle to Member</span>
+                <span data-lang="id">Dua Sumbu Alih-alih Satu Total, Aturan Zona yang Baku &amp; Telusur dari Circle ke Anggotanya</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">X and Y scores per survey set, zones A to D with sub-zones, per-employee and per-circle reports, a scatter chart over the zone map, a circle drill-down and an Excel export</span>
+                <span data-lang="id">Nilai X dan Y per paket soal, zona A sampai D beserta sub-zonanya, laporan per karyawan dan per circle, scatter chart di atas peta zona, rincian anggota per circle, dan ekspor Excel</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: circle zoning detail -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web App · Circle Zoning Detail (admin panel)</span>
+                  <span data-lang="id">Web App · Detail Zoning Circle (panel admin)</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/admin-group-detail-Bohb_v9r.jpg"
+                  width="1440"
+                  height="900"
+                  alt="QCC Assesment Online admin panel with a modal titled Detail Zoning Circle Smart Logistic: a scatter chart with X and Y axes from 0 to 5 drawn over a zone map labelled Zone A, Zone B, Zone C-1, Zone C, Zone C-2, Zone D-1, Zone D and Zone D-2, four red dots for the circle members, and below it a table of Nama Karyawan, Zone, X and Y listing Desi Ratnasari (B, 4, 3), Eko Saputro (D-1, 1, 4), Nur Aisyah (D-2, 3, 1) and Rudi Hartono (C, 2, 2); behind the modal the per-circle report with Export to Excel and Detail buttons (demo data, client branding removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">Clicking "Detail" on a circle opens its members on the zone map. The modal is filled by an AJAX call: the server returns each member's X, Y and zone as JSON, Chart.js plots one dot per member over the zone map image, and the table underneath lists the same numbers. Members of one circle can sit in very different zones, which a single circle score would hide.</span>
+              <span data-lang="id">Tombol "Detail" pada sebuah circle membuka posisi para anggotanya di peta zona. Isi modal diambil lewat AJAX: server mengirim nilai X, Y, dan zona setiap anggota dalam bentuk JSON, Chart.js menggambar satu titik per anggota di atas gambar peta zona, dan tabel di bawahnya menampilkan angka yang sama. Anggota satu circle bisa berada di zona yang sangat berbeda, sesuatu yang tidak terlihat dari satu nilai circle saja.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-amber-700 dark:prose-a:text-amber-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            The manufacturer runs <strong>Quality Control Circles</strong> (QCC): small teams of employees led by a circle leader,
+            supported by facilitators, advisors and a promotor. Their QCC competency is assessed with surveys in a web portal
+            (see <a href="/case-study/qcc-survey-answer-key-scoring/">the survey and answer-key scoring</a>). This part turns the
+            answers into a position. Every <strong>question type</strong> is assigned to an <strong>X or a Y axis</strong>. For each
+            survey set, the system averages an employee's scores on each axis, and the resulting pair places the employee in a
+            <strong>zone</strong>, from <strong>A</strong> at the top right down to <strong>D</strong>, with sub-zones for uneven
+            profiles. The <strong>Report Assesments</strong> menu in the admin panel lists every employee or every circle with its
+            zone, opens a <strong>scatter chart over the zone map</strong>, drills from a circle into its members and exports the
+            circle view to <strong>Excel</strong>.
+          </p>
+          <p data-lang="id">
+            Perusahaan menjalankan <strong>Quality Control Circle</strong> (QCC): tim kecil karyawan yang dipimpin seorang circle
+            leader, didampingi facilitator, advisor, dan seorang promotor. Kompetensi QCC mereka dinilai lewat survey di sebuah
+            portal web (lihat <a href="/case-study/qcc-survey-answer-key-scoring/">survey dan penilaian dengan kunci jawaban</a>).
+            Bagian ini mengubah jawaban menjadi posisi. Setiap <strong>jenis soal</strong> dipetakan ke <strong>sumbu X atau
+            Y</strong>. Untuk setiap paket soal, sistem merata-ratakan nilai karyawan di masing-masing sumbu, lalu pasangan nilai itu
+            menempatkan karyawan di sebuah <strong>zona</strong>, dari <strong>A</strong> di kanan atas hingga <strong>D</strong>,
+            dengan sub-zona untuk profil yang tidak seimbang. Menu <strong>Report Assesments</strong> di panel admin menampilkan
+            setiap karyawan atau setiap circle beserta zonanya, membuka <strong>scatter chart di atas peta zona</strong>, menelusuri
+            anggota sebuah circle, dan mengekspor tampilan circle ke <strong>Excel</strong>.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>One total hides the shape:</strong> a single survey score cannot tell an employee who is strong on one competency and weak on another from one who is average on both. Both get the same number and the same follow-up.</li>
+            <li><strong>Raw scores need interpreting every time:</strong> a list of numbers per employee says little until someone decides what counts as good, and that judgement can differ from one reviewer to the next.</li>
+            <li><strong>Circles are where the work happens:</strong> QCC is run per circle, so the people supporting circles need a view per circle, and then the members behind it, not only a list of individuals.</li>
+            <li><strong>Results must travel:</strong> assessment results are discussed outside the system, so the circle view has to leave the screen in a form people can sort and annotate.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satu total menyembunyikan bentuknya:</strong> satu nilai survey tidak bisa membedakan karyawan yang kuat di satu kompetensi tetapi lemah di kompetensi lain dari karyawan yang sedang-sedang saja di keduanya. Keduanya mendapat angka yang sama dan tindak lanjut yang sama.</li>
+            <li><strong>Nilai mentah selalu perlu ditafsirkan:</strong> daftar angka per karyawan belum banyak bicara sampai ada yang menentukan batas "baik", dan penilaian itu bisa berbeda antar-peninjau.</li>
+            <li><strong>Pekerjaan berjalan di tingkat circle:</strong> QCC dijalankan per circle, sehingga pihak yang mendampingi circle membutuhkan tampilan per circle, lalu anggota di baliknya, bukan sekadar daftar perorangan.</li>
+            <li><strong>Hasil perlu dibawa keluar:</strong> hasil assessment dibahas di luar sistem, sehingga tampilan circle harus bisa dibawa keluar dalam bentuk yang bisa diurutkan dan diberi catatan.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Two Axes, Not One Total:</strong> each question type is assigned to the X or the Y axis, so every result is a point with two coordinates. An uneven profile shows up as a point far from the diagonal instead of disappearing into an average.</li>
+            <li><strong>Every Question Type Counts Equally:</strong> scores are averaged per question type first, then the type averages are averaged into the axis value. A type with many questions does not outweigh a type with few.</li>
+            <li><strong>Zones Are Rules, Not Opinions:</strong> the zone comes from fixed coordinate ranges checked in a fixed order on the server. The same X and Y always give the same zone, whoever opens the report.</li>
+            <li><strong>One Map for Everyone:</strong> employees, circles and members inside a circle are all drawn on the same zone map image, so a reader learns one picture and can read every report.</li>
+            <li><strong>Circle First, Then Members:</strong> the circle table loads with one row per circle. The member detail is fetched only when a circle is opened, so the overview stays short.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Dua Sumbu, Bukan Satu Total:</strong> setiap jenis soal dipetakan ke sumbu X atau Y, sehingga setiap hasil menjadi titik dengan dua koordinat. Profil yang tidak seimbang terlihat sebagai titik yang jauh dari diagonal, bukan hilang di dalam rata-rata.</li>
+            <li><strong>Setiap Jenis Soal Berbobot Sama:</strong> nilai dirata-rata per jenis soal terlebih dahulu, lalu rata-rata tiap jenis dirata-ratakan lagi menjadi nilai sumbu. Jenis soal dengan banyak pertanyaan tidak mengalahkan jenis soal yang pertanyaannya sedikit.</li>
+            <li><strong>Zona Adalah Aturan, Bukan Opini:</strong> zona ditentukan dari rentang koordinat yang baku dan diperiksa dengan urutan yang tetap di server. Nilai X dan Y yang sama selalu menghasilkan zona yang sama, siapa pun yang membuka laporannya.</li>
+            <li><strong>Satu Peta untuk Semua:</strong> karyawan, circle, dan anggota di dalam circle semuanya digambar di atas gambar peta zona yang sama, sehingga cukup memahami satu gambar untuk membaca semua laporan.</li>
+            <li><strong>Circle Dulu, Baru Anggota:</strong> tabel circle dimuat dengan satu baris per circle. Rincian anggota baru diambil saat sebuah circle dibuka, sehingga tampilan ringkasnya tetap pendek.</li>
+          </ul>
+
+          <!-- How a point becomes a zone -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+              <span data-lang="en">How answers become a zone</span>
+              <span data-lang="id">Dari jawaban menjadi zona</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">Answer scores → average per type → X and Y → </span><span data-lang="id">Nilai jawaban → rata-rata per jenis → X dan Y → </span><span class="text-amber-700 dark:text-amber-400"><span data-lang="en">a zone</span><span data-lang="id">satu zona</span></span>
+            </p>
+            <ol class="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed list-decimal pl-5" data-lang="en">
+              <li>Each answer scores <strong>5</strong> if it matches the answer key and <strong>1</strong> if it does not.</li>
+              <li>For one survey set and one axis, the system takes the questions whose type is assigned to that axis and averages the scores <strong>per question type</strong>.</li>
+              <li>The type averages are averaged again. The result is the axis value, between 1 and 5. Without answers it shows as 0.</li>
+              <li>For a circle, the same calculation runs over the answers of all the circle's members together.</li>
+              <li>The X and Y pair is checked against the zone rules below <strong>in this order</strong>: A, B, C-1, C-2, C, D-1, D-2, D. The first match wins, and boundaries count as inside, so a point on a shared edge goes to the zone checked first.</li>
+            </ol>
+            <ol class="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed list-decimal pl-5" data-lang="id">
+              <li>Setiap jawaban bernilai <strong>5</strong> jika sesuai kunci jawaban dan <strong>1</strong> jika tidak.</li>
+              <li>Untuk satu paket soal dan satu sumbu, sistem mengambil pertanyaan yang jenis soalnya dipetakan ke sumbu itu, lalu merata-ratakan nilainya <strong>per jenis soal</strong>.</li>
+              <li>Rata-rata tiap jenis dirata-ratakan lagi. Hasilnya adalah nilai sumbu, antara 1 dan 5. Jika belum ada jawaban, nilainya tampil 0.</li>
+              <li>Untuk circle, perhitungan yang sama dijalankan atas jawaban seluruh anggota circle sekaligus.</li>
+              <li>Pasangan X dan Y dicocokkan dengan aturan zona di bawah <strong>sesuai urutan ini</strong>: A, B, C-1, C-2, C, D-1, D-2, D. Kecocokan pertama yang dipakai, dan batas rentang dihitung masuk, sehingga titik yang tepat di garis batas masuk ke zona yang diperiksa lebih dulu.</li>
+            </ol>
+            <div class="mt-5 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Zone</span><span data-lang="id">Zona</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">Where it sits</span><span data-lang="id">Posisinya</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">A</td>
+                    <td class="py-2.5"><span data-lang="en">Top right: X and Y both 4 or higher</span><span data-lang="id">Kanan atas: X dan Y sama-sama 4 atau lebih</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">B</td>
+                    <td class="py-2.5"><span data-lang="en">Upper right: X and Y both 3 or higher, outside A</span><span data-lang="id">Kanan atas yang lebih luas: X dan Y sama-sama 3 atau lebih, di luar A</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">C-1</td>
+                    <td class="py-2.5"><span data-lang="en">High Y (3.5 or higher) with X between 2 and 3</span><span data-lang="id">Y tinggi (3,5 atau lebih) dengan X antara 2 dan 3</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">C-2</td>
+                    <td class="py-2.5"><span data-lang="en">High X (3.5 or higher) with a low Y</span><span data-lang="id">X tinggi (3,5 atau lebih) dengan Y rendah</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">C</td>
+                    <td class="py-2.5"><span data-lang="en">The middle: X and Y both between 2 and 3.5</span><span data-lang="id">Bagian tengah: X dan Y sama-sama antara 2 dan 3,5</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">D-1</td>
+                    <td class="py-2.5"><span data-lang="en">Upper left: Y 3 or higher with X 2 or lower</span><span data-lang="id">Kiri atas: Y 3 atau lebih dengan X 2 atau kurang</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">D-2</td>
+                    <td class="py-2.5"><span data-lang="en">Lower right: X 3 or higher with Y 2 or lower, when C-2 did not match first</span><span data-lang="id">Kanan bawah: X 3 atau lebih dengan Y 2 atau kurang, jika belum cocok dengan C-2</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">D</td>
+                    <td class="py-2.5"><span data-lang="en">Bottom left: X and Y both 3 or lower</span><span data-lang="id">Kiri bawah: X dan Y sama-sama 3 atau kurang</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="en">
+              Sub-zones ending in <strong>-1</strong> sit high on Y and low on X; sub-zones ending in <strong>-2</strong> sit high on X and low on Y. Which question types belong to X and which to Y is stored per question type in the database, so the same rules work whatever the assessment measures on each axis.
+            </p>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="id">
+              Sub-zona berakhiran <strong>-1</strong> berada tinggi di Y dan rendah di X; sub-zona berakhiran <strong>-2</strong> berada tinggi di X dan rendah di Y. Jenis soal mana yang masuk X dan mana yang masuk Y disimpan per jenis soal di database, sehingga aturan yang sama tetap berlaku apa pun yang diukur di masing-masing sumbu.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">One Row per Survey Set</span>
+                <span data-lang="id">Satu Baris per Paket Soal</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Assessment Results (admin panel)</span>
+                    <span data-lang="id">Web App · Hasil Assesment (panel admin)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-report-index-Dt0sP8t4.jpg" width="1440" height="900" loading="lazy" alt="Hasil Assesment page in the QCC Assesment Online admin panel, signed in as Admin QCC with the Report Assesments menu active; a table with columns Kode Soal, Jumlah Penjawab and Aksi lists QCC Batch 1 and QCC Batch 2, each with a Detail per group and a Detail per karyawan button (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The entry point of Report Assesments. Each survey set shows how many people answered it ("Jumlah Penjawab", number of respondents) and two ways in: "Detail per group" for circles and "Detail per karyawan" for individual employees.</span>
+                <span data-lang="id">Halaman awal Report Assesments. Setiap paket soal menampilkan jumlah penjawabnya dan dua pintu masuk: "Detail per group" untuk circle dan "Detail per karyawan" untuk karyawan perorangan.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Every Circle with Its Zone</span>
+                <span data-lang="id">Setiap Circle Beserta Zonanya</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Results per Circle (admin panel)</span>
+                    <span data-lang="id">Web App · Hasil per Circle (panel admin)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-report-group-TTEOJA4-.jpg" width="1440" height="900" loading="lazy" alt="Hasil Assesment QCC Batch 1 page in the admin panel with a green Export to Excel button and a table with columns Nama Group, Zone, X, Y and Aksi listing Circle Green Paint (B, 3.75, 3.25), Circle Kaizen Press (A, 4, 4.5), Circle Smart Logistic (C, 2.5, 2.5) and Circle Zero Defect (B, 3.25, 3.75), each with a blue Detail button (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">One row per circle for the chosen survey set, with the circle's zone and its X and Y. "Detail" opens the member view shown at the top of this page. "Export to Excel" downloads the same set as a spreadsheet with one row per employee, grouped under the circle name, with zone, X and Y.</span>
+                <span data-lang="id">Satu baris per circle untuk paket soal yang dipilih, lengkap dengan zona serta nilai X dan Y circle tersebut. "Detail" membuka tampilan anggota seperti di bagian atas halaman ini. "Export to Excel" mengunduh data yang sama sebagai spreadsheet berisi satu baris per karyawan, dikelompokkan di bawah nama circle-nya, lengkap dengan zona, X, dan Y.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Every Employee with Their Zone</span>
+                <span data-lang="id">Setiap Karyawan Beserta Zonanya</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Results per Employee (admin panel)</span>
+                    <span data-lang="id">Web App · Hasil per Karyawan (panel admin)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-report-user-eiv1d_ub.jpg" width="1440" height="973" loading="lazy" alt="Hasil Assesment QCC Batch 1 per-employee table in the admin panel with columns Nama Karyawan, Zone, X and Y and a Detail button per row, listing sixteen employees such as Dimas Prasetyo (A, 5, 5), Yoga Pratama (B, 3, 4), Maya Lestari (C-1, 2, 4), Rudi Hartono (C, 2, 2), Desi Ratnasari (B, 4, 3), Eko Saputro (D-1, 1, 4), Nur Aisyah (D-2, 3, 1) and Intan Permata (D, 1, 1) (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">One row per employee who answered the set. Only accounts with the employee role ("karyawan") are listed, so circle leaders and other roles do not appear among the respondents. For anyone other than an admin, the list is narrowed to the people they supervise in their own circles (see <a href="/case-study/role-based-report-visibility-qcc-hierarchy/" class="underline">role-based report visibility</a>).</span>
+                <span data-lang="id">Satu baris per karyawan yang sudah mengisi paket soal. Hanya akun dengan role karyawan yang ditampilkan, sehingga circle leader dan role lain tidak ikut terhitung sebagai penjawab. Untuk pengguna selain admin, daftarnya dipersempit menjadi orang-orang yang mereka bawahi di circle mereka sendiri (lihat <a href="/case-study/role-based-report-visibility-qcc-hierarchy/" class="underline">visibilitas laporan berbasis role</a>).</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">One Employee on the Map</span>
+                <span data-lang="id">Satu Karyawan di Peta</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Employee Zone Detail (admin panel)</span>
+                    <span data-lang="id">Web App · Detail Zona Karyawan (panel admin)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-user-detail-BY0brFMn.jpg" width="1440" height="900" loading="lazy" alt="Detail modal over the per-employee report in the admin panel: a scatter chart from 0 to 5 on both axes drawn over the zone map with Zone A to Zone D-2 labels, a single red dot in the top right corner of Zone A, and a one-row table for Dimas Prasetyo with zone A, X 5 and Y 5 (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">"Detail" on an employee row draws that employee's single point on the zone map. The values are already on the page, so this modal needs no extra request. The chart always includes an invisible point at (5, 5), which keeps both axes running from 0 to 5 so the dots line up with the zone map behind them. Employees with no answers yet are left off the chart.</span>
+                <span data-lang="id">"Detail" pada baris karyawan menggambar satu titik milik karyawan itu di peta zona. Nilainya sudah ada di halaman, jadi modal ini tidak membutuhkan request tambahan. Chart selalu menyertakan satu titik tak terlihat di (5, 5) agar kedua sumbu tetap berjalan dari 0 sampai 5, sehingga titik-titiknya sejajar dengan peta zona di belakangnya. Karyawan yang belum punya jawaban tidak digambar di chart.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">An Employee Sees Only Their Own Result</span>
+                <span data-lang="id">Karyawan Hanya Melihat Hasilnya Sendiri</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · My Assessment Results (admin panel, employee)</span>
+                    <span data-lang="id">Web App · Hasil Assesment Saya (panel admin, karyawan)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/employee-own-detail-BVkd85Hx.jpg" width="1440" height="900" loading="lazy" alt="Admin panel signed in as Dimas Prasetyo with role karyawan, whose menu shows only Report Assesments; a Detail modal shows the same scatter chart over the zone map with one red dot in the top right corner and a one-row table for QCC Batch 1 with zone A, X 5 and Y 5 (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Employees sign in to the admin panel with their registration number and see a single menu, Report Assesments. Instead of a list of people, they get one row per survey set with their own zone, X and Y, and "Detail" opens the same chart with their own point. The map they read is the same one their circle leader and admins use.</span>
+                <span data-lang="id">Karyawan masuk ke panel admin dengan nomor registrasinya dan hanya melihat satu menu, Report Assesments. Alih-alih daftar orang, mereka mendapat satu baris per paket soal berisi zona, X, dan Y milik mereka sendiri, dan "Detail" membuka chart yang sama dengan titik milik mereka. Peta yang mereka baca sama dengan yang dipakai circle leader dan admin.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Axis Scoring per Survey Set:</strong> X and Y are calculated for each survey set from the questions whose type belongs to each axis, averaged per question type and then across types. The same method gives a value per employee and per circle.</li>
+            <li><strong>Ordered Zone Rules:</strong> a single server-side function maps an X and Y pair to zone A, B, C-1, C-2, C, D-1, D-2 or D, checking the ranges in a fixed order so every point gets exactly one zone.</li>
+            <li><strong>Per-Employee Report:</strong> "Detail per karyawan" lists every employee who answered the set, with zone, X and Y, and a chart for each person. Only employee accounts are counted.</li>
+            <li><strong>Per-Circle Report with Drill-Down:</strong> "Detail per group" lists circles with their zone, X and Y. Opening a circle fetches its members as JSON over AJAX and shows them on one chart with a member table.</li>
+            <li><strong>Scatter Chart over the Zone Map:</strong> Chart.js draws the points on a canvas layered over a zone map image (<code>bg-chart.png</code>), with both axes fixed at 0 to 5.</li>
+            <li><strong>Excel Export:</strong> "Export to Excel" on the circle report downloads an .xlsx built with Maatwebsite Excel: No., circle name, employee name, zone, X and Y, one row per employee, grouped by circle.</li>
+            <li><strong>Own Results for Employees:</strong> an employee who signs in to the admin panel sees only their own zone, X and Y for each survey set that has answers.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 with Blade views, an admin panel scaffolded from YAML table definitions with a code generator, the AdminBSB Material admin template, jQuery/AJAX, Chart.js, Maatwebsite Excel and MySQL. Admins and the QCC hierarchy roles sign in at <code>/admin/auth/login</code> with their registration number.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Perhitungan Sumbu per Paket Soal:</strong> nilai X dan Y dihitung untuk setiap paket soal dari pertanyaan yang jenis soalnya masuk ke sumbu tersebut, dirata-rata per jenis soal lalu antar-jenis. Cara yang sama menghasilkan nilai per karyawan dan per circle.</li>
+            <li><strong>Aturan Zona Berurutan:</strong> satu fungsi di server memetakan pasangan X dan Y ke zona A, B, C-1, C-2, C, D-1, D-2, atau D, dengan memeriksa rentangnya dalam urutan tetap sehingga setiap titik mendapat tepat satu zona.</li>
+            <li><strong>Laporan per Karyawan:</strong> "Detail per karyawan" menampilkan setiap karyawan yang sudah mengisi paket soal, lengkap dengan zona, X, Y, dan chart untuk masing-masing orang. Hanya akun karyawan yang dihitung.</li>
+            <li><strong>Laporan per Circle dengan Rincian Anggota:</strong> "Detail per group" menampilkan circle beserta zona, X, dan Y-nya. Membuka sebuah circle mengambil data anggotanya dalam JSON lewat AJAX dan menampilkannya di satu chart lengkap dengan tabel anggota.</li>
+            <li><strong>Scatter Chart di Atas Peta Zona:</strong> Chart.js menggambar titik-titik di canvas yang ditumpuk di atas gambar peta zona (<code>bg-chart.png</code>), dengan kedua sumbu dikunci dari 0 sampai 5.</li>
+            <li><strong>Ekspor Excel:</strong> tombol "Export to Excel" di laporan circle mengunduh file .xlsx yang dibuat dengan Maatwebsite Excel: No., nama circle, nama karyawan, zona, X, dan Y, satu baris per karyawan, dikelompokkan per circle.</li>
+            <li><strong>Hasil Sendiri untuk Karyawan:</strong> karyawan yang masuk ke panel admin hanya melihat zona, X, dan Y miliknya sendiri untuk setiap paket soal yang sudah ada jawabannya.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 dengan view Blade, panel admin yang di-scaffold dari definisi tabel YAML dengan code generator, template admin AdminBSB Material, jQuery/AJAX, Chart.js, Maatwebsite Excel, dan MySQL. Admin dan role hierarki QCC masuk lewat <code>/admin/auth/login</code> dengan nomor registrasinya.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Uneven profiles become visible</span>
+                <span data-lang="id">Profil yang timpang jadi terlihat</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because results are kept on two axes, an employee who is strong on one side and weak on the other lands in a sub-zone instead of an average-looking total. The follow-up can then aim at the weaker axis rather than at the person in general.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena hasil disimpan dalam dua sumbu, karyawan yang kuat di satu sisi tetapi lemah di sisi lain masuk ke sub-zona, bukan tersamarkan oleh total yang terlihat rata-rata. Tindak lanjutnya bisa diarahkan ke sumbu yang lemah, bukan ke orangnya secara umum.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Everyone reads the same zones</span>
+                <span data-lang="id">Semua orang membaca zona yang sama</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The zone is computed by fixed rules on the server and drawn on one shared map. An admin, a circle leader and the employee looking at the same survey set see the same zone for the same result, so discussions start from the result rather than from how to interpret it.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Zona dihitung dengan aturan baku di server dan digambar di satu peta yang sama. Admin, circle leader, dan karyawan yang melihat paket soal yang sama mendapati zona yang sama untuk hasil yang sama, sehingga diskusi berangkat dari hasilnya, bukan dari cara menafsirkannya.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">From circle to member in one click, and out to Excel</span>
+                <span data-lang="id">Dari circle ke anggota dalam satu klik, lalu ke Excel</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The circle table gives the overview, and one click shows which members sit where behind a circle's zone. The same view leaves the system as a spreadsheet with every member's zone, ready for review meetings without copying numbers by hand.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Tabel circle memberi gambaran umum, dan satu klik menunjukkan posisi tiap anggota di balik zona sebuah circle. Tampilan yang sama bisa dibawa keluar sebagai spreadsheet berisi zona setiap anggota, siap dipakai di rapat tinjauan tanpa menyalin angka secara manual.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="competency-quadrant-zone-mapping"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Overdue Step Alerts for Circle Leaders — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: when a circle leader signs in, the system checks each of their circles for steps past the due date without evidence and shows a reminder listing them." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/overdue-qcc-step-reminders/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Overdue Step Alerts for Circle Leaders — Case Study" />
+    <meta property="og:description" content="At sign-in, each of the leader's QCC circles is checked against the step due dates. Steps more than three days overdue and not yet completed with evidence appear in a reminder." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/overdue-qcc-step-reminders/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Overdue Step Alerts for Circle Leaders — Case Study" />
+    <meta name="twitter:description" content="At sign-in, each of the leader's QCC circles is checked against the step due dates. Steps more than three days overdue and not yet completed with evidence appear in a reminder." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Overdue Step Alerts for Circle Leaders",
+        "url": "https://www.pakarby.com/case-study/overdue-qcc-step-reminders/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Automotive Manufacturer (Manufacturing / Quality Management)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-Z7cJU3ua.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-LYN6grD2.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-LazYfXU2.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-B7ZLBu83.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy filled with fictional demo data:
+      fictional employees such as circle leader "Rizky Ramadhan" and "Admin QCC", fictional
+      circles such as "Circle Smart Logistic" and "Circle Kaizen Press", fictional
+      registration numbers, survey sets, questions, answers, scores, step progress, step
+      due dates and evidence files. The client's name and logos, the photo on the login
+      page and the vendor's name are hidden.
+    • The client's database dump was older than the code, so the local schema was rebuilt
+      from the code. Which question type sits on which axis was set for the demo; the real
+      mapping is not in the code.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-amber-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-amber-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #78</span>
+                <span data-lang="id">Studi Kasus #78</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Overdue Step Alerts for Circle Leaders</span>
+              <span data-lang="id">Overdue Step Alerts for Circle Leaders</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Every Sign-In Checks the Leader's Circles Against the Step Due Dates and Lists What Is Overdue</span>
+              <span data-lang="id">Setiap Login Mencocokkan Circle Milik Leader dengan Tenggat Setiap Step dan Menampilkan yang Sudah Lewat</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Confidential Client — Automotive Manufacturer (Manufacturing)</span>
+                <span data-lang="id">Klien (Rahasia) — Produsen Otomotif (Manufaktur)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer (contributor in a team)</span>
+                <span data-lang="id">Fullstack Engineer (kontributor dalam tim)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Overdue Steps Raised at Sign-In, Checked per Circle, with Three Days of Leeway</span>
+                <span data-lang="id">Step yang Terlambat Diingatkan Saat Login, Dicek per Circle, dengan Kelonggaran Tiga Hari</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">A due-date check when a circle leader signs in, a reminder pop-up listing the overdue steps, the circle's step form where ticking a step with evidence closes it, and step due dates set centrally by admins</span>
+                <span data-lang="id">Pengecekan tenggat saat circle leader login, pop-up pengingat berisi step yang terlambat, form step circle tempat step ditutup dengan centang dan bukti, serta tenggat step yang diatur terpusat oleh admin</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: reminder after sign-in -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web App · Sign-In Reminder</span>
+                  <span data-lang="id">Web App · Pengingat Saat Login</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/leader-reminder-B-82zCiv.jpg"
+                  width="1440"
+                  height="900"
+                  alt="Admin panel of QCC Assesment Online signed in as circle leader Rizky Ramadhan, with only the Report Assesments and Step menus, dimmed behind a pop-up titled REMINDER that reads Step 4, 5 sudah jatuh tempo. Harap segera diisi.; behind it the Hasil Assesment table lists survey sets QCC Batch 1 with 4 respondents and QCC Batch 2 with 0, each with Detail per group and Detail per karyawan buttons (demo data, client branding removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The first page a circle leader sees after signing in. The pop-up says "Step 4, 5 sudah jatuh tempo. Harap segera diisi.": steps 4 and 5 are past due, please fill them in. Nobody wrote this message by hand. It is built at sign-in from the step due dates and the circle's own progress.</span>
+              <span data-lang="id">Halaman pertama yang dilihat circle leader setelah login. Pop-up berbunyi "Step 4, 5 sudah jatuh tempo. Harap segera diisi." Pesan ini tidak ditulis siapa pun secara manual. Isinya disusun saat login dari tenggat setiap step dan progres circle itu sendiri.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-amber-700 dark:prose-a:text-amber-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            The manufacturer runs <strong>Quality Control Circles</strong> (QCC): small teams of employees, each led by a
+            <strong>circle leader</strong>, that work through a fixed sequence of eight improvement steps. Admins give every step a
+            due date, and each circle marks a step done by ticking it and uploading evidence (see
+            <a href="/case-study/qcc-circle-step-progress-evidence/">circle step progress with evidence uploads</a>). This part
+            makes sure the leader notices when the circle falls behind. Every time a circle leader signs in to the admin panel,
+            the system compares the step due dates with the progress of <strong>each circle the leader belongs to</strong>. Any
+            step whose due date lies <strong>more than three days in the past</strong> and that the circle has not completed is
+            collected, and the first page after sign-in opens with a <strong>REMINDER</strong> pop-up that names those steps.
+          </p>
+          <p data-lang="id">
+            Perusahaan menjalankan <strong>Quality Control Circle</strong> (QCC): tim kecil karyawan yang masing-masing dipimpin
+            seorang <strong>circle leader</strong> dan mengerjakan delapan step perbaikan secara berurutan. Admin memberi tenggat
+            untuk setiap step, dan setiap circle menandai step selesai dengan mencentangnya dan mengunggah bukti (lihat
+            <a href="/case-study/qcc-circle-step-progress-evidence/">progres step circle dengan unggahan bukti</a>). Bagian ini
+            memastikan leader tahu ketika circle-nya tertinggal. Setiap kali circle leader login ke panel admin, sistem
+            mencocokkan tenggat step dengan progres <strong>setiap circle yang diikuti leader tersebut</strong>. Step yang
+            tenggatnya sudah lewat <strong>lebih dari tiga hari</strong> dan belum diselesaikan circle dikumpulkan, lalu halaman
+            pertama setelah login terbuka dengan pop-up <strong>REMINDER</strong> yang menyebutkan step-step itu.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Due dates set in one place, progress made in many:</strong> the step schedule applies to every circle, but each circle moves at its own pace. A due date only helps if the people doing the work are reminded of it.</li>
+            <li><strong>Someone had to notice who was late:</strong> without a check in the system, spotting an overdue step meant comparing the schedule with each circle's progress and then contacting the leader.</li>
+            <li><strong>A leader can belong to more than one circle:</strong> a leader has to keep track of every circle they are part of, not just one.</li>
+            <li><strong>"Done" had to mean done:</strong> a reminder is only fair if it is based on real completion. A step should count as finished only when the circle has handed in evidence for it.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tenggat diatur di satu tempat, progres terjadi di banyak tempat:</strong> jadwal step berlaku untuk semua circle, tetapi setiap circle punya kecepatan sendiri. Tenggat baru berguna kalau orang yang mengerjakannya diingatkan.</li>
+            <li><strong>Harus ada yang menyadari siapa yang terlambat:</strong> tanpa pengecekan di sistem, menemukan step yang terlambat berarti membandingkan jadwal dengan progres setiap circle, lalu menghubungi leader-nya.</li>
+            <li><strong>Leader bisa tergabung di lebih dari satu circle:</strong> seorang leader harus memantau semua circle yang ia ikuti, bukan hanya satu.</li>
+            <li><strong>"Selesai" harus benar-benar selesai:</strong> pengingat hanya adil kalau didasarkan pada penyelesaian yang nyata. Step baru dihitung selesai jika circle sudah menyerahkan buktinya.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Check at the Moment the Leader Shows Up:</strong> the comparison runs as part of signing in, so the reminder reaches the leader exactly when they are in the system and can act on it. No scheduled job is needed.</li>
+            <li><strong>Compare per Circle, Not per Person:</strong> progress belongs to the circle. For each circle the leader belongs to, the overdue steps are worked out separately against that circle's own completed steps.</li>
+            <li><strong>Give Three Days of Leeway:</strong> a step is not flagged on its due date. It appears in the reminder only once its due date is earlier than today minus three days, so the circle has a short window to upload before being reminded.</li>
+            <li><strong>Done Means Ticked With Evidence:</strong> the check only accepts steps the circle has marked done, and the step form will not accept a tick without an evidence file. A reminder disappears only when the evidence is in.</li>
+            <li><strong>Say It Once per Sign-In:</strong> the list is flashed to the session and shown as a pop-up on the first page after login. It does not follow the leader through every page, and it comes back at the next sign-in while the steps are still open.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Cek Saat Leader Masuk ke Sistem:</strong> pencocokan dijalankan sebagai bagian dari proses login, sehingga pengingat sampai ke leader tepat ketika ia sedang berada di sistem dan bisa langsung menindaklanjutinya. Tidak perlu job terjadwal.</li>
+            <li><strong>Bandingkan per Circle, Bukan per Orang:</strong> progres adalah milik circle. Untuk setiap circle yang diikuti leader, step yang terlambat dihitung terpisah terhadap step yang sudah diselesaikan circle tersebut.</li>
+            <li><strong>Beri Kelonggaran Tiga Hari:</strong> step tidak langsung ditandai pada hari tenggatnya. Step baru masuk pengingat jika tenggatnya lebih awal dari tanggal hari ini dikurangi tiga hari, sehingga circle masih punya waktu singkat untuk mengunggah sebelum diingatkan.</li>
+            <li><strong>Selesai Berarti Dicentang dengan Bukti:</strong> pengecekan hanya menerima step yang sudah ditandai selesai oleh circle, dan form step menolak centang tanpa file bukti. Pengingat baru hilang setelah buktinya masuk.</li>
+            <li><strong>Cukup Sekali per Login:</strong> daftarnya disimpan sebagai flash di session dan muncul sebagai pop-up di halaman pertama setelah login. Pop-up tidak mengikuti leader ke setiap halaman, dan muncul lagi di login berikutnya selama step itu masih terbuka.</li>
+          </ul>
+
+          <!-- The three-day rule -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+              <span data-lang="en">When a step enters the reminder</span>
+              <span data-lang="id">Kapan sebuah step masuk pengingat</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">Due date earlier than (today − 3 days) + not done by the circle = </span><span data-lang="id">Tenggat lebih awal dari (hari ini − 3 hari) + belum selesai di circle = </span><span class="text-amber-700 dark:text-amber-400"><span data-lang="en">listed in the reminder</span><span data-lang="id">masuk pengingat</span></span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold">Step</th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Due date (demo)</span><span data-lang="id">Tenggat (demo)</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">First sign-in that lists it, if still not done</span><span data-lang="id">Login pertama yang memunculkannya, jika belum selesai</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Step 4</td>
+                    <td class="py-2.5 pr-4 whitespace-nowrap">2026-11-01</td>
+                    <td class="py-2.5">2026-11-05</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Step 5</td>
+                    <td class="py-2.5 pr-4 whitespace-nowrap">2026-11-20</td>
+                    <td class="py-2.5">2026-11-24</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Step 6</td>
+                    <td class="py-2.5 pr-4 whitespace-nowrap">2026-12-10</td>
+                    <td class="py-2.5">2026-12-14</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Step 7</td>
+                    <td class="py-2.5 pr-4 whitespace-nowrap">2027-01-10</td>
+                    <td class="py-2.5">2027-01-14</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Step 8</td>
+                    <td class="py-2.5 pr-4 whitespace-nowrap">2027-01-31</td>
+                    <td class="py-2.5">2027-02-04</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="en">
+              The comparison is strict and uses the server's date. On the due date itself and on the three days after it, the step is not listed. From the fourth day after the due date it is, until the circle ticks it with evidence. Steps 1 to 3 of the demo circle are already done, so they never appear.
+            </p>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="id">
+              Perbandingannya ketat dan memakai tanggal server. Pada hari tenggat dan tiga hari sesudahnya, step belum dimunculkan. Mulai hari keempat setelah tenggat, step itu masuk pengingat sampai circle mencentangnya dengan bukti. Step 1 sampai 3 pada circle demo sudah selesai, jadi tidak pernah muncul.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Where the Reminder Comes From</span>
+                <span data-lang="id">Asal Isi Pengingat</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Circle Step Form</span>
+                    <span data-lang="id">Web App · Form Step Circle</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/leader-step-form-Cg7CWJM3.jpg" width="1440" height="900" loading="lazy" alt="List Steps form opened by circle leader Rizky Ramadhan for his circle, with columns Step, Due Date, Status and File: steps 1 to 3, due 2026-09-15, 2026-10-01 and 2026-10-15, are ticked and each has a download button for its uploaded evidence; steps 4 to 8, due 2026-11-01, 2026-11-20, 2026-12-10, 2027-01-10 and 2027-01-31, are unticked with empty file inputs; Back and Save buttons below (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The same circle's step form. Steps 1 to 3 are ticked with evidence. Step 4 (due 2026-11-01) and step 5 (due 2026-11-20) are still open and more than three days late, which is exactly what the reminder lists. Step 6 is not late yet. Ticking a step and uploading its file here removes it from the next reminder.</span>
+                <span data-lang="id">Form step dari circle yang sama. Step 1 sampai 3 sudah dicentang beserta buktinya. Step 4 (tenggat 2026-11-01) dan step 5 (tenggat 2026-11-20) masih terbuka dan sudah terlambat lebih dari tiga hari, persis seperti yang disebutkan pengingat. Step 6 belum terlambat. Mencentang step dan mengunggah file-nya di sini akan menghapusnya dari pengingat berikutnya.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Due Dates Set by Admins</span>
+                <span data-lang="id">Tenggat Diatur oleh Admin</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Step Due Dates</span>
+                    <span data-lang="id">Web App · Tenggat Step</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-steps-Dw7_GCGH.jpg" width="1440" height="900" loading="lazy" alt="List Steps page in the admin panel signed in as Admin QCC, with the menus Soal, Jenis Soal, Report Assesments, Steps, Report Steps, User and Group, and a table of steps 1 to 8 with due dates 2026-09-15, 2026-10-01, 2026-10-15, 2026-11-01, 2026-11-20, 2026-12-10, 2027-01-10 and 2027-01-31, each with an Edit button (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The Steps menu, visible to admins only. The eight steps share one schedule for all circles, and each due date is edited here with a date picker. Whatever is saved here is what the next sign-in check compares against.</span>
+                <span data-lang="id">Menu Steps, hanya terlihat oleh admin. Delapan step memakai satu jadwal untuk semua circle, dan setiap tenggat diubah di sini lewat date picker. Apa pun yang disimpan di sini langsung menjadi acuan pengecekan pada login berikutnya.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Same Gap in the Progress Matrix</span>
+                <span data-lang="id">Celah yang Sama di Matriks Progres</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Report Steps</span>
+                    <span data-lang="id">Web App · Report Steps</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-report-steps-DkFTmFKx.jpg" width="1440" height="900" loading="lazy" alt="Report Steps page signed in as Admin QCC with an Export to Excel button and a matrix of four circles against Step 1 to Step 8, each column header showing its due date from 15 Sep 2026 to 31 Jan 2027: Circle Green Paint is ticked through step 5, Circle Kaizen Press through step 6, Circle Smart Logistic through step 3 only and Circle Zero Defect through step 4 (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Report Steps shows every circle against every step, with each step's due date in the column header and a tick that links to the evidence file. Circle Smart Logistic, the leader's circle from the reminder, stops at step 3 while the other circles are further ahead. Admins, advisors, facilitators and promotors see this matrix (non-admins only for their own circles) and can export it to Excel.</span>
+                <span data-lang="id">Report Steps menampilkan setiap circle terhadap setiap step, dengan tenggat di judul kolom dan tanda centang yang menautkan ke file bukti. Circle Smart Logistic, circle milik leader pada pengingat tadi, berhenti di step 3 sementara circle lain sudah lebih jauh. Admin, advisor, facilitator, dan promotor bisa melihat matriks ini (selain admin, hanya untuk circle-nya sendiri) dan mengekspornya ke Excel.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Due-Date Check at Sign-In:</strong> after a successful login to the admin panel (by registration number), the post-login redirect runs the check for users with the circle leader role. Admins go straight to their own start page; other roles are not checked.</li>
+            <li><strong>Per-Circle Overdue Steps:</strong> the system takes every step whose due date is earlier than today minus three days, then, for each circle the leader belongs to, removes the steps that circle has marked done. Whatever remains for any circle goes into the reminder.</li>
+            <li><strong>Reminder Pop-Up:</strong> the overdue step numbers are flashed to the session and the admin layout opens a <strong>REMINDER</strong> modal on the next page with the text "Step … sudah jatuh tempo. Harap segera diisi." ("Step … is past due. Please fill it in promptly."). If nothing is overdue, no pop-up appears.</li>
+            <li><strong>Completion Backed by Evidence:</strong> on the circle's step form a ticked step must carry a file. Saving a tick without one is refused with "File step N harus diisi." ("A file is required for step N."), so a step only leaves the reminder once its evidence is uploaded.</li>
+            <li><strong>Central Step Schedule:</strong> admins maintain one due date per step in the Steps menu. Changing a date changes which steps the next sign-in flags for every circle.</li>
+            <li><strong>Matching Oversight View:</strong> the Report Steps matrix reads the same completion records as the reminder, shows each step's due date in its header and exports to Excel, so the people above the leader see the same gaps.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 with Blade views on the AdminBSB Material admin template, a Bootstrap modal opened with jQuery, Laravel session flash data, Maatwebsite Excel for the matrix export, and MySQL.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Cek Tenggat Saat Login:</strong> setelah login ke panel admin berhasil (dengan nomor registrasi), proses redirect setelah login menjalankan pengecekan untuk user dengan role circle leader. Admin langsung diarahkan ke halaman awalnya sendiri; role lain tidak dicek.</li>
+            <li><strong>Step Terlambat per Circle:</strong> sistem mengambil semua step yang tenggatnya lebih awal dari hari ini dikurangi tiga hari, lalu untuk setiap circle yang diikuti leader, membuang step yang sudah ditandai selesai oleh circle itu. Sisa step dari circle mana pun dimasukkan ke pengingat.</li>
+            <li><strong>Pop-Up Pengingat:</strong> nomor step yang terlambat disimpan sebagai flash di session, dan layout admin membuka modal <strong>REMINDER</strong> di halaman berikutnya dengan teks "Step … sudah jatuh tempo. Harap segera diisi." Jika tidak ada yang terlambat, pop-up tidak muncul.</li>
+            <li><strong>Penyelesaian Didukung Bukti:</strong> di form step circle, step yang dicentang wajib disertai file. Menyimpan centang tanpa file ditolak dengan pesan "File step N harus diisi.", sehingga step baru keluar dari pengingat setelah buktinya diunggah.</li>
+            <li><strong>Jadwal Step Terpusat:</strong> admin mengelola satu tenggat untuk setiap step di menu Steps. Mengubah tanggal berarti mengubah step mana yang ditandai pada login berikutnya, untuk semua circle.</li>
+            <li><strong>Tampilan Pengawasan yang Selaras:</strong> matriks Report Steps membaca catatan penyelesaian yang sama dengan pengingat, menampilkan tenggat setiap step di judul kolom, dan bisa diekspor ke Excel, sehingga atasan leader melihat celah yang sama.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 dengan view Blade di atas template admin AdminBSB Material, modal Bootstrap yang dibuka lewat jQuery, flash data di session Laravel, Maatwebsite Excel untuk ekspor matriks, dan MySQL.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Late steps reach the leader without anyone chasing</span>
+                <span data-lang="id">Leader tahu sendiri step mana yang telat</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The check runs every time a circle leader signs in, so an overdue step is raised by the system itself. Admins and the people above the leader no longer have to compare the schedule with each circle and send reminders by hand.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Setiap kali circle leader login, sistem langsung mengecek step mana yang sudah lewat tenggat. Jadi admin dan atasan tidak perlu lagi mencocokkan jadwal dengan tiap circle, lalu mengingatkan mereka satu per satu.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A short grace period before the reminder</span>
+                <span data-lang="id">Telat sedikit masih diberi kelonggaran</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because a step is only flagged once it is more than three days past due, a circle that uploads just after the deadline is not reminded. The pop-up is kept for steps that are really behind.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Step baru masuk pengingat kalau sudah lewat tenggat lebih dari tiga hari. Circle yang mengunggah bukti sedikit terlambat tidak langsung kena pop-up, jadi pengingat hanya muncul untuk step yang benar-benar tertinggal.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The reminder and the report tell the same story</span>
+                <span data-lang="id">Pengingat dan laporan selalu sejalan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Both read the circle's completed steps, and a step only counts as completed with evidence attached. When the leader uploads the missing file, the step drops out of the next reminder and its tick appears in the progress matrix at the same time.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Pengingat dan matriks progres mengambil data yang sama, dan sebuah step baru dianggap selesai kalau buktinya sudah diunggah. Begitu leader mengunggah file yang kurang, centangnya langsung muncul di matriks, dan step itu tidak muncul lagi di pengingat saat login berikutnya.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="overdue-qcc-step-reminders"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

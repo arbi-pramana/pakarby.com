@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Role-Based Report Visibility Across the QCC Hierarchy — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: six QCC roles from promotor to employee, where each user sees assessment reports only for people below their role in the circles they belong to." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/role-based-report-visibility-qcc-hierarchy/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Role-Based Report Visibility Across the QCC Hierarchy — Case Study" />
+    <meta property="og:description" content="Six QCC roles and circle membership decide who sees which assessment results: people below your role, in the circles you share. Admins see everything, employees see only their own position." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/role-based-report-visibility-qcc-hierarchy/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Role-Based Report Visibility Across the QCC Hierarchy — Case Study" />
+    <meta name="twitter:description" content="Six QCC roles and circle membership decide who sees which assessment results: people below your role, in the circles you share. Admins see everything, employees see only their own position." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Role-Based Report Visibility Across the QCC Hierarchy",
+        "url": "https://www.pakarby.com/case-study/role-based-report-visibility-qcc-hierarchy/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Automotive Manufacturer (Manufacturing / Quality Management)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-Z7cJU3ua.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-LYN6grD2.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-LazYfXU2.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-B7ZLBu83.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy filled with fictional demo data.
+      All employees (such as "Bayu Nugroho", "Rizky Ramadhan" and "Dimas Prasetyo"), circle
+      names (such as "Circle Kaizen Press" and "Circle Smart Logistic"), registration numbers,
+      questions, answers, scores, steps, due dates and evidence files are fictional. The
+      client's name and logos, the photo on the login page and the vendor's name are hidden.
+    • The database dump available was older than the code, so the local schema was rebuilt
+      from the code. Which question type sits on which axis was set for the demo; the real
+      mapping is not in the code.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-amber-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-amber-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #79</span>
+                <span data-lang="id">Studi Kasus #79</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Role-Based Report Visibility Across the QCC Hierarchy</span>
+              <span data-lang="id">Role-Based Report Visibility Across the QCC Hierarchy</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Each User Sees Results Only for the People Below Their Role, in the Circles They Share</span>
+              <span data-lang="id">Setiap Pengguna Hanya Melihat Hasil Orang di Bawah Perannya, di Circle yang Sama dengannya</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Confidential Client — Automotive Manufacturer (Manufacturing)</span>
+                <span data-lang="id">Klien (Rahasia) — Produsen Otomotif (Manufaktur)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer (contributor in a team)</span>
+                <span data-lang="id">Fullstack Engineer (kontributor dalam tim)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Reports Scoped by Role &amp; Circle Membership, One Panel for Every Level</span>
+                <span data-lang="id">Laporan Dibatasi Peran &amp; Keanggotaan Circle, Satu Panel untuk Semua Level</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Six roles with a fixed subordinate chain, circle membership per user, own-circle and subordinate-only assessment reports, a menu per role, and an own-result view for employees</span>
+                <span data-lang="id">Enam peran dengan rantai bawahan yang tetap, keanggotaan circle per pengguna, laporan assessment yang hanya memuat circle sendiri dan bawahan, menu per peran, serta tampilan hasil pribadi untuk karyawan</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: facilitator's per-circle report -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web App · Admin Panel · Per-Circle Report (Facilitator)</span>
+                  <span data-lang="id">Web App · Panel Admin · Laporan per Circle (Facilitator)</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/facilitator-report-group-Bd1ZAuxH.jpg"
+                  width="1440"
+                  height="900"
+                  alt="Admin panel signed in as Bayu Nugroho with role facilitator, whose menu holds only Report Assesments and Report Steps; the page Hasil Assesment QCC Batch 1 shows an Export to Excel button and a table with columns No., Nama Group, Zone, X, Y and Aksi listing just two circles, Circle Kaizen Press in zone A and Circle Zero Defect in zone B, each with a Detail button (demo data, client branding removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The same per-circle report every role opens, seen by a facilitator. The demo has four circles, but this facilitator is a member of two, so only those two are listed. Nothing on the page is filtered by hand: the list comes from the circles linked to the signed-in user.</span>
+              <span data-lang="id">Laporan per circle yang sama dengan yang dibuka semua peran, dilihat oleh seorang facilitator. Demo ini punya empat circle, tetapi facilitator ini hanya anggota di dua circle, sehingga hanya dua itu yang tampil. Tidak ada penyaringan manual: daftarnya berasal dari circle yang terhubung dengan pengguna yang sedang login.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-amber-700 dark:prose-a:text-amber-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            The manufacturer runs <strong>Quality Control Circles (QCC)</strong>: small teams of employees led by a
+            <strong>circle leader</strong> and supported by <strong>facilitators</strong>, <strong>advisors</strong> and a
+            <strong>promotor</strong>. Employees take competency surveys in a separate portal, and the results are mapped onto
+            quadrant zones (see <a href="/case-study/competency-quadrant-zone-mapping/">two-axis competency mapping</a>). This part
+            decides <strong>who may look at which results</strong>. Every user of the admin panel has one of six roles and belongs
+            to one or more circles. A user's reports contain only people whose role sits below their own and who share at least
+            one of their circles. The per-circle view lists only the user's own circles. Admins see every circle and every
+            respondent. Employees see only their own position.
+          </p>
+          <p data-lang="id">
+            Produsen otomotif ini menjalankan <strong>Quality Control Circle (QCC)</strong>: tim kecil karyawan yang dipimpin
+            seorang <strong>circle leader</strong> dan didampingi <strong>facilitator</strong>, <strong>advisor</strong>, serta
+            seorang <strong>promotor</strong>. Karyawan mengisi survei kompetensi di portal terpisah, lalu hasilnya dipetakan ke
+            zona kuadran (lihat <a href="/case-study/competency-quadrant-zone-mapping/">pemetaan kompetensi dua sumbu</a>). Bagian
+            ini menentukan <strong>siapa boleh melihat hasil yang mana</strong>. Setiap pengguna panel admin memiliki salah satu
+            dari enam peran dan tergabung dalam satu atau beberapa circle. Laporan seorang pengguna hanya memuat orang dengan peran
+            di bawahnya yang berada di setidaknya satu circle yang sama. Tampilan per circle hanya menampilkan circle miliknya
+            sendiri. Admin melihat semua circle dan semua responden. Karyawan hanya melihat posisinya sendiri.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>One set of results, many audiences:</strong> a circle leader needs their own team's results, a facilitator needs the circles they coach, a promotor oversees more. A single results table for everyone would show each of them far more than their job requires.</li>
+            <li><strong>Hierarchy and teams cut across each other:</strong> roles say who is senior, circles say who works together. A facilitator is above circle leaders in general, but should not be reading the results of circles they have nothing to do with.</li>
+            <li><strong>Assessment scores are personal:</strong> an employee's competency position is something their own leader should see, not every other employee or every leader in the plant.</li>
+            <li><strong>Separate reports per level multiply work:</strong> preparing a different extract for each leader, by hand, every time a survey closes, would put the QCC admins in the middle of every request.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satu kumpulan hasil, banyak pembaca:</strong> circle leader butuh hasil timnya sendiri, facilitator butuh circle yang ia dampingi, promotor mengawasi lebih banyak lagi. Satu tabel hasil untuk semua orang akan memperlihatkan jauh lebih banyak daripada yang dibutuhkan masing-masing.</li>
+            <li><strong>Hierarki dan tim saling bersilangan:</strong> peran menunjukkan siapa yang lebih senior, circle menunjukkan siapa bekerja dengan siapa. Facilitator secara umum berada di atas circle leader, tetapi tidak semestinya membaca hasil circle yang tidak ia dampingi.</li>
+            <li><strong>Nilai assessment bersifat pribadi:</strong> posisi kompetensi seorang karyawan layak dilihat atasannya sendiri, bukan oleh semua karyawan lain atau semua pimpinan di pabrik.</li>
+            <li><strong>Laporan terpisah per level menambah pekerjaan:</strong> menyiapkan potongan data yang berbeda untuk setiap atasan secara manual, setiap kali survei selesai, akan membuat admin QCC menjadi perantara di setiap permintaan.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Two Facts per User, Not a Permission Matrix:</strong> each user carries one role and a list of circles. Every visibility rule is derived from those two facts, so there is no per-report permission screen to maintain.</li>
+            <li><strong>The Hierarchy Lives in One Method:</strong> the user model answers one question, "which roles are below mine?". A promotor gets advisor, circle leader and employee. An advisor or facilitator gets circle leader and employee. A circle leader gets employee. Admins get all other roles.</li>
+            <li><strong>Below You AND Beside You:</strong> a respondent is visible only if both rules hold: their role is in that list, and they share at least one circle with the viewer through the user-to-circle table. One query scope applies this, and the respondent counts and per-employee lists both use it.</li>
+            <li><strong>Same Pages for Everyone:</strong> there is one results page, one per-circle report and one per-employee report. They are filtered by who is signed in, so a facilitator, a promotor and a circle leader open the same screens and simply see different rows.</li>
+            <li><strong>Menus Follow Roles:</strong> the admin panel's menu is built per user. Setup screens appear only for admins, the step report for the coaching roles, and the step form only for circle leaders.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Dua Data per Pengguna, Bukan Matriks Izin:</strong> setiap pengguna punya satu peran dan daftar circle. Semua aturan visibilitas diturunkan dari dua data itu, jadi tidak ada layar izin per laporan yang perlu dirawat.</li>
+            <li><strong>Hierarki Ada di Satu Method:</strong> model pengguna menjawab satu pertanyaan, "peran apa saja yang ada di bawah saya?". Promotor mendapat advisor, circle leader, dan karyawan. Advisor atau facilitator mendapat circle leader dan karyawan. Circle leader mendapat karyawan. Admin mendapat semua peran lainnya.</li>
+            <li><strong>Di Bawah DAN Satu Circle:</strong> seorang responden hanya terlihat jika kedua syarat terpenuhi: perannya ada di daftar tersebut, dan ia berada di setidaknya satu circle yang sama dengan pengguna melalui tabel relasi pengguna dan circle. Satu query scope menerapkan aturan ini, dan dipakai baik untuk jumlah responden maupun daftar per karyawan.</li>
+            <li><strong>Halaman yang Sama untuk Semua:</strong> hanya ada satu halaman hasil, satu laporan per circle, dan satu laporan per karyawan. Isinya disaring berdasarkan siapa yang login, sehingga facilitator, promotor, dan circle leader membuka layar yang sama dan hanya melihat baris yang berbeda.</li>
+            <li><strong>Menu Mengikuti Peran:</strong> menu panel admin disusun per pengguna. Layar pengaturan hanya muncul untuk admin, laporan step untuk peran pendamping, dan form step hanya untuk circle leader.</li>
+          </ul>
+
+          <!-- Who sees what -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+              <span data-lang="en">Who sees what</span>
+              <span data-lang="id">Siapa melihat apa</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">Roles below yours + circles you share = </span><span data-lang="id">Peran di bawah Anda + circle yang sama = </span><span class="text-amber-700 dark:text-amber-400"><span data-lang="en">the results you see</span><span data-lang="id">hasil yang Anda lihat</span></span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Role</span><span data-lang="id">Peran</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Results visible from</span><span data-lang="id">Hasil yang terlihat dari</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">Menu</span><span data-lang="id">Menu</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Admin</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Everyone, in every circle</span><span data-lang="id">Semua orang, di semua circle</span></td>
+                    <td class="py-2.5">Soal, Jenis Soal, Report Assesments, Steps, Report Steps, User, Group</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Promotor</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Advisors, circle leaders and employees in the promotor's circles</span><span data-lang="id">Advisor, circle leader, dan karyawan di circle milik promotor</span></td>
+                    <td class="py-2.5">Report Assesments, Report Steps</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Advisor, Facilitator</span><span data-lang="id">Advisor, Facilitator</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Circle leaders and employees in their circles</span><span data-lang="id">Circle leader dan karyawan di circle mereka</span></td>
+                    <td class="py-2.5">Report Assesments, Report Steps</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Circle Leader</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Employees in their own circle(s)</span><span data-lang="id">Karyawan di circle miliknya</span></td>
+                    <td class="py-2.5">Report Assesments, Step</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Employee (Karyawan)</span><span data-lang="id">Karyawan</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Only themselves</span><span data-lang="id">Hanya dirinya sendiri</span></td>
+                    <td class="py-2.5">Report Assesments</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="en">
+              Both entry points sign in by <strong>registration number</strong>. The employee survey portal admits only the employee role; any other role is turned away with "Akun anda tidak diizinkan masuk" ("your account is not allowed to sign in"). The admin panel is where every role, employees included, reads results.
+            </p>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="id">
+              Kedua pintu masuk memakai login dengan <strong>nomor registrasi</strong>. Portal survei karyawan hanya menerima peran karyawan; peran lain ditolak dengan pesan "Akun anda tidak diizinkan masuk". Panel admin adalah tempat semua peran, termasuk karyawan, membaca hasil.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A Promotor's View: Every Circle They Belong To</span>
+                <span data-lang="id">Tampilan Promotor: Semua Circle Tempat Ia Bergabung</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Admin Panel · Per-Circle Report (Promotor)</span>
+                    <span data-lang="id">Web App · Panel Admin · Laporan per Circle (Promotor)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/promotor-report-group-BPu79GLj.jpg" width="1440" height="900" loading="lazy" alt="Admin panel signed in as Hendra Saputra with role promotor, menu Report Assesments and Report Steps; Hasil Assesment QCC Batch 1 per-circle table with an Export to Excel button listing four circles: Circle Green Paint in zone B, Circle Kaizen Press in zone A, Circle Smart Logistic in zone C and Circle Zero Defect in zone B, each with a Detail button (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The same report opened by a promotor. In the demo the promotor is linked to all four circles, so all four appear. The wider view comes from wider membership, not from a special promotor screen.</span>
+                <span data-lang="id">Laporan yang sama dibuka oleh promotor. Di demo ini promotor terhubung ke keempat circle, sehingga keempatnya tampil. Cakupan yang lebih luas berasal dari keanggotaan yang lebih luas, bukan dari layar khusus promotor.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A Circle Leader's View: One Circle</span>
+                <span data-lang="id">Tampilan Circle Leader: Satu Circle</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Admin Panel · Per-Circle Report (Circle Leader)</span>
+                    <span data-lang="id">Web App · Panel Admin · Laporan per Circle (Circle Leader)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/leader-report-group-CPpMxi0d.jpg" width="1440" height="900" loading="lazy" alt="Admin panel signed in as Rizky Ramadhan with role circle_leader, menu Report Assesments and Step; Hasil Assesment QCC Batch 1 per-circle table with an Export to Excel button and a single row, Circle Smart Logistic in zone C, with a Detail button (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">A circle leader sees one row: their own circle. Their menu also differs from the coaching roles. Instead of Report Steps they get Step, the form where they record their circle's progress (see <a href="/case-study/qcc-circle-step-progress-evidence/" class="text-amber-700 dark:text-amber-400 font-semibold hover:underline">circle step progress</a>).</span>
+                <span data-lang="id">Circle leader hanya melihat satu baris: circle miliknya. Menunya pun berbeda dari peran pendamping. Alih-alih Report Steps, ia mendapat Step, form tempat ia mencatat progres circle-nya (lihat <a href="/case-study/qcc-circle-step-progress-evidence/" class="text-amber-700 dark:text-amber-400 font-semibold hover:underline">progres step circle</a>).</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Per-Employee Report for a Circle Leader</span>
+                <span data-lang="id">Laporan per Karyawan untuk Circle Leader</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Admin Panel · Per-Employee Report (Circle Leader)</span>
+                    <span data-lang="id">Web App · Panel Admin · Laporan per Karyawan (Circle Leader)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/leader-report-user-ui1Ngzh_.jpg" width="1440" height="900" loading="lazy" alt="Admin panel signed in as circle leader Rizky Ramadhan; Hasil Assesment QCC Batch 1 per-employee table with columns No., Nama Karyawan, Zone, X, Y listing four employees, Rudi Hartono in zone C, Desi Ratnasari in zone B, Eko Saputro in zone D-1 and Nur Aisyah in zone D-2, each with a Detail button (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The per-employee list for the same circle leader holds exactly the four employees of their circle. Employees of other circles answered the same survey, but they share no circle with this leader, so they are not in the list.</span>
+                <span data-lang="id">Daftar per karyawan untuk circle leader yang sama berisi tepat empat karyawan di circle-nya. Karyawan circle lain juga mengisi survei yang sama, tetapi tidak berada di circle yang sama dengan circle leader ini, sehingga tidak muncul di daftar.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Per-Employee Report for a Facilitator</span>
+                <span data-lang="id">Laporan per Karyawan untuk Facilitator</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Admin Panel · Per-Employee Report (Facilitator)</span>
+                    <span data-lang="id">Web App · Panel Admin · Laporan per Karyawan (Facilitator)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/facilitator-report-user-BM1r-C1F.jpg" width="1440" height="900" loading="lazy" alt="Admin panel signed in as facilitator Bayu Nugroho; Hasil Assesment QCC Batch 1 per-employee table listing eight employees, Dimas Prasetyo, Fajar Hidayat, Lina Marlina, Yoga Pratama, Putri Anggraini, Arif Setiawan, Maya Lestari and Galih Wicaksono, with zones A, B and C-1 and their X and Y values, each with a Detail button (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The facilitator's per-employee list spans the employees of both their circles in one table. The employees of Circle Smart Logistic and Circle Green Paint are left out, because this facilitator is not a member of those circles.</span>
+                <span data-lang="id">Daftar per karyawan milik facilitator mencakup karyawan dari kedua circle-nya dalam satu tabel. Karyawan Circle Smart Logistic dan Circle Green Paint tidak ikut tampil, karena facilitator ini bukan anggota circle tersebut.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Users, Roles and Circles in One List</span>
+                <span data-lang="id">Pengguna, Peran, dan Circle dalam Satu Daftar</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Admin Panel · Users</span>
+                    <span data-lang="id">Web App · Panel Admin · User</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-users-BmMRrfWF.jpg" width="1440" height="900" loading="lazy" alt="Admin panel signed in as Admin QCC with the full menu Soal, Jenis Soal, Report Assesments, Steps, Report Steps, User and Group; the List User page has a Create button, a search box and a table with columns id, Nama, Noreg, Role, Group and Action, listing employees with role karyawan and registration numbers from 1021006 to 1021015 in Circle Green Paint, Circle Smart Logistic and Circle Zero Defect, each with Show, Edit and Delete buttons, and pagination below (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Admins manage users in one list showing each user's registration number (Noreg), role and circles, searchable by name, registration number or role. The admin's menu is the full one; setup screens such as Soal, Jenis Soal, User and Group appear only here.</span>
+                <span data-lang="id">Admin mengelola pengguna dalam satu daftar yang menampilkan nomor registrasi (Noreg), peran, dan circle setiap pengguna, dan bisa dicari berdasarkan nama, nomor registrasi, atau peran. Menu admin adalah menu lengkap; layar pengaturan seperti Soal, Jenis Soal, User, dan Group hanya muncul di sini.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">One Role, Several Circles</span>
+                <span data-lang="id">Satu Peran, Beberapa Circle</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Admin Panel · Edit User</span>
+                    <span data-lang="id">Web App · Panel Admin · Edit User</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-user-edit-BC7-rbIj.jpg" width="1440" height="926" loading="lazy" alt="Edit User form in the admin panel for Bayu Nugroho with Noreg FAC01, a contact field, an empty Password field and Role set to Facilitator; below it a Groups section with a green Tambah button and a table of two circles, Circle Kaizen Press and Circle Zero Defect, each with Edit and Delete buttons, then Cancel and Save buttons (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The two facts that drive every report are set here. Role is a single select with six options: Admin, Karyawan, Circle Leader, Facilitator, Advisor and Promotor. Groups is a repeatable table: "Tambah" (add) appends another circle row. This facilitator's two rows are exactly the two circles in their reports. Leaving the password empty keeps the current one.</span>
+                <span data-lang="id">Dua data yang menggerakkan semua laporan diatur di sini. Role adalah satu pilihan dengan enam opsi: Admin, Karyawan, Circle Leader, Facilitator, Advisor, dan Promotor. Groups adalah tabel berulang: tombol "Tambah" menambahkan satu baris circle lagi. Dua baris milik facilitator ini sama persis dengan dua circle di laporannya. Jika password dikosongkan, password lama tetap dipakai.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">An Employee Sees Only Their Own Position</span>
+                <span data-lang="id">Karyawan Hanya Melihat Posisinya Sendiri</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Admin Panel · Own Result (Employee)</span>
+                    <span data-lang="id">Web App · Panel Admin · Hasil Pribadi (Karyawan)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/employee-own-position-DB23JeYx.jpg" width="1440" height="900" loading="lazy" alt="Admin panel signed in as Dimas Prasetyo with role karyawan, whose menu holds only Report Assesments; the Hasil Assesment page has a table with columns No., Kode Soal, Zone, X, Y and Aksi and one row, QCC Batch 1 in zone A, with a Detail button (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">An employee signed in to the admin panel gets a different results page: one row per survey set with their own zone and axis values, and a Detail button that shows their own point on the zone map. There is no per-circle or per-employee link, because no role sits below theirs.</span>
+                <span data-lang="id">Karyawan yang login ke panel admin mendapat halaman hasil yang berbeda: satu baris per set soal berisi zona dan nilai sumbunya sendiri, serta tombol Detail yang menampilkan titik dirinya di peta zona. Tidak ada tautan per circle atau per karyawan, karena tidak ada peran di bawahnya.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Six Roles on the User Record:</strong> admin, promotor, advisor, facilitator, circle leader and employee (<em>karyawan</em>), chosen from a select on the user form, with a helper per role on the user model.</li>
+            <li><strong>Subordinate Role Chain:</strong> one method returns the roles below a user. Promotor: advisor, circle leader, employee. Advisor and facilitator: circle leader, employee. Circle leader: employee. Admin: all other roles. Employee: none.</li>
+            <li><strong>Circle Membership:</strong> users link to circles through a user-to-circle table, edited as a repeatable "Groups" table on the user form, so one person can belong to several circles.</li>
+            <li><strong>Subordinate-Only Query Scope:</strong> a scope on the answers model keeps only respondents whose role is in the viewer's subordinate list and who share a circle with the viewer. The respondent count on the results page and the per-employee report both go through it; admins bypass it and see everyone.</li>
+            <li><strong>Own-Circle Reports:</strong> for promotors, advisors, facilitators and circle leaders, the per-circle assessment report lists only the circles they belong to. The <a href="/case-study/qcc-circle-step-progress-evidence/">step progress report</a> follows the same rule.</li>
+            <li><strong>Role-Aware Results Page:</strong> users with subordinates see the respondent count per survey set with "Detail per group" and "Detail per karyawan" links. Employees get a separate page with only their own zone per set.</li>
+            <li><strong>Menus per Role:</strong> the admin panel's menu is generated for the signed-in user. Admins get the setup screens, coaching roles get Report Steps, circle leaders get the Step form, and employees get Report Assesments only.</li>
+            <li><strong>Two Entry Points:</strong> the employee survey portal (<code>/auth/login</code>) and the admin panel (<code>/admin/auth/login</code>) both sign in by registration number. The portal accepts only employees.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 with Blade views on the AdminBSB Material admin template, Eloquent query scopes for the visibility rules, Maatwebsite Excel for exports, and MySQL.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Enam Peran di Data Pengguna:</strong> admin, promotor, advisor, facilitator, circle leader, dan karyawan, dipilih lewat pilihan di form pengguna, dengan helper untuk setiap peran di model pengguna.</li>
+            <li><strong>Rantai Peran Bawahan:</strong> satu method mengembalikan peran-peran di bawah seorang pengguna. Promotor: advisor, circle leader, karyawan. Advisor dan facilitator: circle leader, karyawan. Circle leader: karyawan. Admin: semua peran lainnya. Karyawan: tidak ada.</li>
+            <li><strong>Keanggotaan Circle:</strong> pengguna terhubung ke circle melalui tabel relasi pengguna dan circle, yang diedit sebagai tabel "Groups" berulang di form pengguna, sehingga satu orang bisa tergabung di beberapa circle.</li>
+            <li><strong>Query Scope Khusus Bawahan:</strong> sebuah scope di model jawaban hanya menyisakan responden yang perannya ada di daftar bawahan pengguna dan berada di circle yang sama dengannya. Jumlah responden di halaman hasil dan laporan per karyawan sama-sama melewati scope ini; admin tidak melewatinya dan melihat semua orang.</li>
+            <li><strong>Laporan Circle Sendiri:</strong> untuk promotor, advisor, facilitator, dan circle leader, laporan assessment per circle hanya menampilkan circle tempat mereka bergabung. <a href="/case-study/qcc-circle-step-progress-evidence/">Laporan progres step</a> mengikuti aturan yang sama.</li>
+            <li><strong>Halaman Hasil yang Mengenali Peran:</strong> pengguna yang punya bawahan melihat jumlah responden per set soal beserta tautan "Detail per group" dan "Detail per karyawan". Karyawan mendapat halaman tersendiri yang hanya berisi zonanya per set.</li>
+            <li><strong>Menu per Peran:</strong> menu panel admin dibentuk untuk pengguna yang sedang login. Admin mendapat layar pengaturan, peran pendamping mendapat Report Steps, circle leader mendapat form Step, dan karyawan hanya mendapat Report Assesments.</li>
+            <li><strong>Dua Pintu Masuk:</strong> portal survei karyawan (<code>/auth/login</code>) dan panel admin (<code>/admin/auth/login</code>) sama-sama memakai login nomor registrasi. Portal survei hanya menerima karyawan.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 dengan view Blade di atas template admin AdminBSB Material, Eloquent query scope untuk aturan visibilitas, Maatwebsite Excel untuk ekspor, dan MySQL.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Each leader reads their own people's results directly</span>
+                <span data-lang="id">Setiap atasan membaca hasil orangnya sendiri secara langsung</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Circle leaders, facilitators, advisors and promotors sign in and find their circles and their employees already filtered. QCC admins do not have to cut a separate extract for every leader after each survey.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Circle leader, facilitator, advisor, dan promotor cukup login dan langsung mendapati circle serta karyawannya sudah tersaring. Admin QCC tidak perlu menyiapkan potongan data terpisah untuk setiap atasan setelah setiap survei.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Personal results stay within the circle</span>
+                <span data-lang="id">Hasil pribadi tetap di dalam circle</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">An employee's competency position is shown to the people above them in their own circles, and to the employee. Leaders of unrelated circles and fellow employees do not see it in their reports.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Posisi kompetensi seorang karyawan ditampilkan kepada orang-orang di atasnya dalam circle yang sama, dan kepada karyawan itu sendiri. Pimpinan circle lain dan sesama karyawan tidak melihatnya di laporan mereka.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Reassigning someone is one edit</span>
+                <span data-lang="id">Memindahkan seseorang cukup satu suntingan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because visibility is derived from role and circle membership, moving a facilitator to another circle or promoting an employee to circle leader is done on the user form. Their reports change with it, with no permission lists to update.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena visibilitas diturunkan dari peran dan keanggotaan circle, memindahkan facilitator ke circle lain atau mengangkat karyawan menjadi circle leader cukup dilakukan di form pengguna. Laporannya ikut berubah, tanpa daftar izin yang perlu diperbarui.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="role-based-report-visibility-qcc-hierarchy"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

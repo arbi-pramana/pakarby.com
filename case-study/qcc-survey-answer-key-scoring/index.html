@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QCC Competency Survey with Answer-Key Scoring — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: an online QCC competency survey where admins build question sets by type, employees answer with their registration number, and every answer is scored against the key." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/qcc-survey-answer-key-scoring/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="QCC Competency Survey with Answer-Key Scoring — Case Study" />
+    <meta property="og:description" content="Admins build multiple-choice survey sets grouped by question type, each question with an answer key. Employees sign in with their registration number, and every answer is scored against the key when it is saved." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/qcc-survey-answer-key-scoring/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="QCC Competency Survey with Answer-Key Scoring — Case Study" />
+    <meta name="twitter:description" content="Admins build multiple-choice survey sets grouped by question type, each question with an answer key. Employees sign in with their registration number, and every answer is scored against the key when it is saved." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "QCC Competency Survey with Answer-Key Scoring",
+        "url": "https://www.pakarby.com/case-study/qcc-survey-answer-key-scoring/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Automotive Manufacturer (Manufacturing / Quality Management)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-Z7cJU3ua.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-LYN6grD2.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-LazYfXU2.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-B7ZLBu83.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy filled with fictional demo data.
+      All employees (such as "Dimas Prasetyo"), circle names, registration numbers, survey
+      sets ("QCC Batch 1", "QCC Batch 2"), questions, answers, scores, steps, due dates and
+      evidence files are fictional. The client's name and logos, the photo on the login page
+      and the vendor's name are hidden.
+    • The available database dump was older than the code, so the local schema was rebuilt
+      from the code. Which question type sits on which axis was set for the demo; the real
+      mapping is not in the code.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-amber-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-amber-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #75</span>
+                <span data-lang="id">Studi Kasus #75</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">QCC Competency Survey with Answer-Key Scoring</span>
+              <span data-lang="id">QCC Competency Survey with Answer-Key Scoring</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Admins Build Question Sets With an Answer Key, Employees Answer With Their Registration Number, and Every Answer Is Scored on Save</span>
+              <span data-lang="id">Admin Menyusun Set Soal Lengkap dengan Kunci Jawaban, Karyawan Menjawab dengan Nomor Registrasi, dan Setiap Jawaban Langsung Dinilai Saat Disimpan</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Confidential Client — Automotive Manufacturer (Manufacturing)</span>
+                <span data-lang="id">Klien (Rahasia) — Produsen Otomotif (Manufaktur)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer (contributor in a team)</span>
+                <span data-lang="id">Fullstack Engineer (kontributor dalam tim)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">One Question Bank per Survey Set, Scored Against the Key the Moment Answers Are Saved</span>
+                <span data-lang="id">Satu Bank Soal per Set Survei, Dinilai terhadap Kunci Begitu Jawaban Disimpan</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Survey sets with a code and an open/closed lock, four-option questions with an answer key and a question type, employee sign-in by registration number, a survey form split by question type, and scoring of every answer on save</span>
+                <span data-lang="id">Set survei dengan kode dan status buka/tutup, soal empat pilihan lengkap dengan kunci jawaban dan jenis soal, login karyawan dengan nomor registrasi, formulir survei yang dibagi per jenis soal, dan penilaian setiap jawaban saat disimpan</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: employee survey form -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web App · Survey Form (Employee Portal)</span>
+                  <span data-lang="id">Web App · Formulir Survei (Portal Karyawan)</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/front-survey-bqv71rLq.jpg"
+                  width="1440"
+                  height="1282"
+                  alt="Employee survey page titled SURVEY QCC Batch 1, signed in as Dimas Prasetyo, showing the 8 Step QCC section with four multiple-choice questions, each with options a to d such as Langkah pertama dalam 8 Step QCC adalah with a. Menetapkan target, b. Menentukan tema, c. Standarisasi and d. Evaluasi hasil, and a yellow KEMBALI button on the left and a blue SELANJUTNYA button on the right (demo data, client branding removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The survey form an employee sees after pressing "Isi" (fill in). Questions are grouped by question type, one type per section. This is the first section, 8 Step QCC; <strong>SELANJUTNYA</strong> (next) moves on to Leadership and then 7 Tools, and <strong>KEMBALI</strong> (back) returns to the survey list. The last section ends with <strong>KIRIM</strong> (send), which submits the whole set at once.</span>
+              <span data-lang="id">Formulir survei yang dilihat karyawan setelah menekan "Isi". Soal dikelompokkan per jenis soal, satu jenis per bagian. Ini bagian pertama, 8 Step QCC; <strong>SELANJUTNYA</strong> berpindah ke Leadership lalu 7 Tools, dan <strong>KEMBALI</strong> kembali ke daftar soal. Bagian terakhir ditutup dengan tombol <strong>KIRIM</strong> yang mengirim seluruh set sekaligus.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-amber-700 dark:prose-a:text-amber-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            The manufacturer runs <strong>Quality Control Circles (QCC)</strong>: small teams of employees led by a circle leader and
+            supported by facilitators, advisors and a promotor. To see how well circle members know the QCC method, the plant uses a
+            QCC assessment portal built in 2018. This part of it is the survey itself. Admins create <strong>survey sets</strong>
+            (<em>Soal</em>), each with a code such as "QCC Batch 1" and an open or closed status. Inside a set they write
+            multiple-choice questions with four options, an <strong>answer key</strong> and a <strong>question type</strong>
+            (<em>Jenis Soal</em>) such as 8 Step QCC, Leadership or 7 Tools. Employees sign in to a separate portal with their
+            <strong>registration number</strong>, pick an open set and answer it section by section. When the set is sent, each
+            answer is compared with the key and stored with a score: <strong>5</strong> for the key, <strong>1</strong> for any
+            other option.
+          </p>
+          <p data-lang="id">
+            Produsen otomotif ini menjalankan <strong>Quality Control Circle (QCC)</strong>: tim kecil karyawan yang dipimpin circle
+            leader dan didampingi facilitator, advisor, serta promotor. Untuk melihat seberapa jauh anggota circle memahami metode
+            QCC, pabrik memakai portal asesmen QCC yang dibangun pada 2018. Bagian ini adalah survei itu sendiri. Admin membuat
+            <strong>set survei</strong> (<em>Soal</em>), masing-masing dengan kode seperti "QCC Batch 1" dan status buka atau tutup.
+            Di dalam set, admin menulis soal pilihan ganda dengan empat pilihan, <strong>kunci jawaban</strong>, dan
+            <strong>jenis soal</strong> seperti 8 Step QCC, Leadership, atau 7 Tools. Karyawan masuk ke portal terpisah dengan
+            <strong>nomor registrasi</strong>, memilih set yang masih terbuka, lalu menjawabnya bagian demi bagian. Saat set
+            dikirim, setiap jawaban dibandingkan dengan kunci dan disimpan beserta nilainya: <strong>5</strong> jika sesuai kunci,
+            <strong>1</strong> untuk pilihan lain.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Marking by hand:</strong> a multiple-choice test on paper or in a spreadsheet has to be checked against the key one sheet at a time, and every checker can make a slip.</li>
+            <li><strong>No shared question bank:</strong> questions, options and keys lived wherever the last round was prepared, so reusing or correcting a question meant finding the right file first.</li>
+            <li><strong>Results mixed across topics:</strong> QCC competency covers different areas, such as the improvement steps, leadership in the circle and the quality tools. A single total hides which area is weak.</li>
+            <li><strong>Hard to close a round:</strong> once a test is handed out there is no clean way to stop late answers, and a second attempt by the same person can end up counted twice.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Koreksi manual:</strong> tes pilihan ganda di kertas atau spreadsheet harus dicocokkan dengan kunci lembar demi lembar, dan setiap pemeriksa bisa saja keliru.</li>
+            <li><strong>Tidak ada bank soal bersama:</strong> soal, pilihan, dan kunci tersimpan di mana pun putaran terakhir disiapkan, sehingga memakai ulang atau membetulkan soal berarti mencari file yang tepat terlebih dahulu.</li>
+            <li><strong>Hasil bercampur antar topik:</strong> kompetensi QCC mencakup beberapa area, misalnya langkah perbaikan, kepemimpinan dalam circle, dan alat bantu mutu. Satu angka total menyembunyikan area mana yang lemah.</li>
+            <li><strong>Sulit menutup satu putaran:</strong> setelah tes dibagikan, tidak ada cara rapi untuk menghentikan jawaban yang terlambat, dan jawaban kedua dari orang yang sama bisa ikut terhitung dua kali.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>The Key Lives With the Question:</strong> every question row carries its four options and its answer key. Scoring needs nothing else, so it can happen the moment an answer is saved.</li>
+            <li><strong>Type Every Question:</strong> each question belongs to a question type, kept in its own small master list. The form groups questions by type, and the reports can average each type separately instead of one flat total.</li>
+            <li><strong>A Set Is the Unit of a Round:</strong> questions belong to a survey set, and the set has a lock. Opening or closing a round is one field on one record.</li>
+            <li><strong>One Answer per Person per Question:</strong> saving an answer first looks for an earlier one from the same employee for the same question. If it exists, it is updated. Answering again replaces, it never duplicates.</li>
+            <li><strong>Employees Get Their Own Door:</strong> the survey portal is separate from the admin panel and only accepts accounts with the employee role. The form shows questions and options, never the key.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Kunci Melekat pada Soal:</strong> setiap baris soal menyimpan empat pilihan dan kunci jawabannya. Penilaian tidak butuh data lain, jadi bisa dilakukan begitu jawaban disimpan.</li>
+            <li><strong>Setiap Soal Punya Jenis:</strong> setiap soal masuk ke satu jenis soal yang disimpan di daftar master tersendiri. Formulir mengelompokkan soal per jenis, dan laporan bisa merata-ratakan setiap jenis secara terpisah, bukan satu total datar.</li>
+            <li><strong>Satu Set untuk Satu Putaran:</strong> soal berada di dalam set survei, dan set itu punya status kunci. Membuka atau menutup satu putaran cukup dengan satu isian di satu data.</li>
+            <li><strong>Satu Jawaban per Orang per Soal:</strong> sebelum menyimpan, sistem mencari jawaban sebelumnya dari karyawan yang sama untuk soal yang sama. Jika ada, jawaban itu yang diperbarui. Menjawab ulang berarti mengganti, bukan menambah.</li>
+            <li><strong>Pintu Masuk Khusus Karyawan:</strong> portal survei terpisah dari panel admin dan hanya menerima akun dengan peran karyawan. Formulirnya hanya menampilkan soal dan pilihan, tidak pernah kuncinya.</li>
+          </ul>
+
+          <!-- Scoring rules -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+              <span data-lang="en">How an answer becomes a score</span>
+              <span data-lang="id">Bagaimana jawaban menjadi nilai</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">Chosen option vs. answer key = </span><span data-lang="id">Pilihan karyawan vs. kunci jawaban = </span><span class="text-amber-700 dark:text-amber-400"><span data-lang="en">a score of 5 or 1</span><span data-lang="id">nilai 5 atau 1</span></span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Situation</span><span data-lang="id">Kondisi</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">What is stored</span><span data-lang="id">Yang disimpan</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Option matches the key</span><span data-lang="id">Pilihan sama dengan kunci</span></td>
+                    <td class="py-2.5"><span data-lang="en">The chosen letter and a score of 5</span><span data-lang="id">Huruf yang dipilih dan nilai 5</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Any other option</span><span data-lang="id">Pilihan lain</span></td>
+                    <td class="py-2.5"><span data-lang="en">The chosen letter and a score of 1</span><span data-lang="id">Huruf yang dipilih dan nilai 1</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Same employee answers the same question again</span><span data-lang="id">Karyawan yang sama menjawab soal yang sama lagi</span></td>
+                    <td class="py-2.5"><span data-lang="en">The earlier answer row is updated with the new letter and score</span><span data-lang="id">Baris jawaban sebelumnya diperbarui dengan huruf dan nilai yang baru</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">A whole set is sent</span><span data-lang="id">Satu set dikirim</span></td>
+                    <td class="py-2.5"><span data-lang="en">All answers are written inside one database transaction</span><span data-lang="id">Semua jawaban ditulis dalam satu transaksi database</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="en">
+              The stored scores are what the reports read. There, question types are assigned to the X and Y axes, and each person or
+              circle lands in a zone; see <a class="font-semibold text-amber-700 dark:text-amber-400 hover:underline" href="/case-study/competency-quadrant-zone-mapping/">two-axis competency mapping</a>.
+            </p>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="id">
+              Nilai yang tersimpan inilah yang dibaca laporan. Di sana, jenis soal dipetakan ke sumbu X dan Y, dan setiap orang atau
+              circle jatuh ke satu zona; lihat <a class="font-semibold text-amber-700 dark:text-amber-400 hover:underline" href="/case-study/competency-quadrant-zone-mapping/">pemetaan kompetensi dua sumbu</a>.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Employee Sign-In by Registration Number</span>
+                <span data-lang="id">Login Karyawan dengan Nomor Registrasi</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Login (Employee Portal)</span>
+                    <span data-lang="id">Web App · Login (Portal Karyawan)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/front-login-ZcyvklNS.jpg" width="1440" height="900" loading="lazy" alt="Employee portal login page on a plain dark red background with the heading LOGIN QCC ASSESMENT, a No. Reg field, a Password field and a red LOGIN button (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Employees sign in with their <strong>No. Reg</strong> (registration number) and a password. The portal only lets in accounts whose role is employee (<em>karyawan</em>); other roles are told their account is not allowed here and use the admin panel instead. The background photo is removed here.</span>
+                <span data-lang="id">Karyawan masuk dengan <strong>No. Reg</strong> (nomor registrasi) dan password. Portal ini hanya menerima akun dengan peran karyawan; peran lain mendapat pesan bahwa akunnya tidak diizinkan masuk dan memakai panel admin. Foto latar di sini dihapus.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Open Sets Get an "Isi" Button, Closed Sets Do Not</span>
+                <span data-lang="id">Set Terbuka Punya Tombol "Isi", Set Tertutup Tidak</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Survey List (Employee Portal)</span>
+                    <span data-lang="id">Web App · Daftar Soal (Portal Karyawan)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/front-home-DylT5Ssj.jpg" width="1440" height="900" loading="lazy" alt="Employee portal home page signed in as Dimas Prasetyo with a Login berhasil notice and the heading DAFTAR SOAL, listing QCC Batch 1 with 12 pertanyaan and a dark Isi button, and QCC Batch 2 with 6 pertanyaan and no button (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">After "Login berhasil" (login successful), <strong>DAFTAR SOAL</strong> (survey list) shows every set with its number of questions. QCC Batch 1 is open and has an <strong>Isi</strong> (fill in) button. QCC Batch 2 is locked, so it has no button, and opening its form directly returns a 403 "Soal sudah ditutup" (survey closed).</span>
+                <span data-lang="id">Setelah "Login berhasil", <strong>DAFTAR SOAL</strong> menampilkan setiap set beserta jumlah pertanyaannya. QCC Batch 1 masih terbuka dan punya tombol <strong>Isi</strong>. QCC Batch 2 terkunci sehingga tidak punya tombol, dan membuka formulirnya langsung menghasilkan 403 "Soal sudah ditutup".</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Survey Sets and Their Lock</span>
+                <span data-lang="id">Set Survei dan Status Kuncinya</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Survey Sets (Admin Panel)</span>
+                    <span data-lang="id">Web App · Set Soal (Panel Admin)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-soal-DVGKKg5l.jpg" width="1440" height="900" loading="lazy" alt="Admin panel List Soal page for Admin QCC with the Soal menu active and a table of survey sets: QCC Batch 1 with status open and QCC Batch 2 with status closed, each with Show, Edit and Delete buttons, plus a Create button and a search box (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The <strong>Soal</strong> menu, shown only to admins, lists every survey set by its code (<em>Kode Soal</em>) with its status. "open" and "closed" come from the set's Lock field, the same field that decides whether employees see the Isi button.</span>
+                <span data-lang="id">Menu <strong>Soal</strong>, yang hanya tampil untuk admin, menampilkan setiap set survei berdasarkan <em>Kode Soal</em> beserta statusnya. "open" dan "closed" berasal dari isian Lock pada set, isian yang sama yang menentukan apakah karyawan melihat tombol Isi.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Questions Edited Inside Their Set</span>
+                <span data-lang="id">Soal Disunting di Dalam Set-nya</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Edit Survey Set (Admin Panel)</span>
+                    <span data-lang="id">Web App · Edit Set Soal (Panel Admin)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-soal-edit-5qrpYzWK.jpg" width="1440" height="1850" loading="lazy" alt="Admin panel Edit Soal form for the set QCC Batch 1 with the Lock field set to Open and a Soal Detail table with a green Tambah button, listing twelve questions with columns Id Jenis Soal, Soal, Jawab A to Jawab D, Jawaban and Bobot, for example the 7 Tools question Alat untuk menentukan prioritas masalah dengan prinsip 80/20 with b. Diagram Pareto as the key, each row with Edit and Delete buttons, followed by Cancel and Save (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">One form holds the set and all of its questions. <strong>Tambah</strong> (add) adds a question row with its question type, the question text, options <strong>Jawab A</strong> to <strong>Jawab D</strong>, the key (<strong>Jawaban</strong>) and a weight (<strong>Bobot</strong>). Saving the form saves the set and its questions together.</span>
+                <span data-lang="id">Satu formulir memuat set beserta semua soalnya. Tombol <strong>Tambah</strong> menambahkan baris soal berisi jenis soal, teks soal, pilihan <strong>Jawab A</strong> sampai <strong>Jawab D</strong>, kunci (<strong>Jawaban</strong>), dan bobot (<strong>Bobot</strong>). Menyimpan formulir berarti menyimpan set dan soal-soalnya sekaligus.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Every Question in One Searchable List</span>
+                <span data-lang="id">Semua Soal dalam Satu Daftar yang Bisa Dicari</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Question List (Admin Panel)</span>
+                    <span data-lang="id">Web App · Daftar Soal Detail (Panel Admin)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-soal-detail-DFn-udx3.jpg" width="1440" height="1815" loading="lazy" alt="Admin panel List Soal Detail page with a Create button, a search box and a paginated table of ten questions from QCC Batch 1, with columns Id Soal, Id Jenis Soal showing 8 Step QCC, Leadership or 7 Tools, Soal, Jawab A to Jawab D, Jawaban and Bobot, and Show, Edit and Delete buttons on each row (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The same questions as one flat list across all sets, with the set code and the question type resolved to their names. The search box looks through the question text, the four options and the key.</span>
+                <span data-lang="id">Soal yang sama dalam satu daftar datar lintas set, dengan kode set dan jenis soal sudah ditampilkan sebagai nama. Kotak pencarian menelusuri teks soal, keempat pilihan, dan kuncinya.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Survey Sets With a Lock:</strong> each set has a code (<em>Kode Soal</em>) and a Lock of Open or Closed. A closed set shows no "Isi" button in the employee list, and its form page returns 403.</li>
+            <li><strong>Question Bank With Answer Keys:</strong> each question stores its text, options a to d, the key, a weight (<em>Bobot</em>) and its question type. Questions can be edited inside their set or from a flat, searchable question list.</li>
+            <li><strong>Question Types:</strong> the <em>Jenis Soal</em> master holds the types, such as 8 Step QCC, Leadership and 7 Tools. Admins maintain it from its own menu.</li>
+            <li><strong>Employee Portal:</strong> a separate sign-in at <code>/auth/login</code> by registration number and password, open only to accounts with the employee role. The home page lists every set with its question count.</li>
+            <li><strong>Sectioned Survey Form:</strong> one form per set, split into one section per question type. The browser checks that every question in a section is answered before moving on, and checks the whole set again before sending.</li>
+            <li><strong>Scoring on Save:</strong> sent answers are written in one database transaction. Each answer is compared with the key, ignoring letter case, and stored with a score of 5 or 1. An existing answer from the same employee to the same question is updated instead of duplicated. After saving, the employee sees "Jawaban telah disimpan" (answers saved).</li>
+            <li><strong>Feeds the Reports:</strong> the stored scores are averaged per question type for the <a href="/case-study/competency-quadrant-zone-mapping/">two-axis competency mapping</a> per employee and per circle.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 with Blade views and MySQL. The admin panel was scaffolded from YAML table definitions with a code generator and uses the AdminBSB Material admin template; the survey form uses jQuery. Admins and the QCC hierarchy roles sign in to the admin panel at <code>/admin/auth/login</code>, also by registration number.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Set Survei dengan Kunci:</strong> setiap set punya kode (<em>Kode Soal</em>) dan status Lock Open atau Closed. Set yang tertutup tidak menampilkan tombol "Isi" di daftar karyawan, dan halaman formulirnya mengembalikan 403.</li>
+            <li><strong>Bank Soal dengan Kunci Jawaban:</strong> setiap soal menyimpan teks soal, pilihan a sampai d, kunci, bobot (<em>Bobot</em>), dan jenis soalnya. Soal bisa disunting di dalam set-nya atau dari daftar soal datar yang bisa dicari.</li>
+            <li><strong>Jenis Soal:</strong> master <em>Jenis Soal</em> menyimpan jenis-jenis soal, seperti 8 Step QCC, Leadership, dan 7 Tools. Admin mengelolanya dari menu tersendiri.</li>
+            <li><strong>Portal Karyawan:</strong> login terpisah di <code>/auth/login</code> dengan nomor registrasi dan password, khusus untuk akun berperan karyawan. Halaman utamanya menampilkan setiap set beserta jumlah pertanyaannya.</li>
+            <li><strong>Formulir Survei Bertahap:</strong> satu formulir per set, dibagi menjadi satu bagian per jenis soal. Browser memastikan semua soal di satu bagian sudah dijawab sebelum lanjut, lalu memeriksa seluruh set sekali lagi sebelum dikirim.</li>
+            <li><strong>Penilaian Saat Disimpan:</strong> jawaban yang dikirim ditulis dalam satu transaksi database. Setiap jawaban dibandingkan dengan kunci tanpa membedakan huruf besar-kecil, lalu disimpan dengan nilai 5 atau 1. Jawaban yang sudah ada dari karyawan yang sama untuk soal yang sama diperbarui, bukan digandakan. Setelah tersimpan, karyawan melihat pesan "Jawaban telah disimpan".</li>
+            <li><strong>Menjadi Bahan Laporan:</strong> nilai yang tersimpan dirata-ratakan per jenis soal untuk <a href="/case-study/competency-quadrant-zone-mapping/">pemetaan kompetensi dua sumbu</a> per karyawan dan per circle.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 dengan view Blade dan MySQL. Panel admin di-scaffold dari definisi tabel YAML dengan code generator dan memakai template admin AdminBSB Material; formulir survei memakai jQuery. Admin dan peran hierarki QCC masuk ke panel admin di <code>/admin/auth/login</code>, juga dengan nomor registrasi.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">No marking step</span>
+                <span data-lang="id">Tidak perlu lagi mengoreksi jawaban</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The key is stored with each question, so every answer already has its score when it is saved. Nobody checks sheets against a key, and the same answer always gets the same score.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Setiap soal sudah menyimpan kunci jawabannya, jadi nilai langsung keluar begitu jawaban disimpan. Tidak ada lagi yang perlu mencocokkan lembar jawaban dengan kunci, dan jawaban yang sama pasti mendapat nilai yang sama.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Results that can be read per topic</span>
+                <span data-lang="id">Hasilnya bisa dilihat per topik</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because every question has a type, scores can be averaged per type rather than lumped into one total. That is what lets the reports place people and circles on two axes and show which area needs attention.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Setiap soal punya jenisnya sendiri, jadi nilai dirata-rata per jenis, bukan dijumlah jadi satu angka. Dari situlah laporan bisa memetakan karyawan dan circle di dua sumbu, dan memperlihatkan bagian mana yang masih perlu dibenahi.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Clean rounds, one answer per person</span>
+                <span data-lang="id">Satu orang, satu jawaban per soal</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Admins open or close a set with one field, and a closed set loses its Isi button in the employee's list. An employee who sends a set twice still has one answer per question, so averages are not skewed by repeat attempts.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Admin cukup mengubah satu pilihan untuk membuka atau menutup sebuah set, dan set yang sudah ditutup tidak lagi menampilkan tombol Isi di daftar karyawan. Kalau karyawan mengirim set yang sama dua kali, jawaban lamanya diganti, bukan ditambah, jadi rata-rata nilai tidak melenceng gara-gara jawaban dikirim berulang kali.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="qcc-survey-answer-key-scoring"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

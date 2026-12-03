@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fleet and Driver Availability Across Trips — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: vehicle and driver registers whose Ready or Not Ready status follows the travel orders, set when a trip is dispatched and released when the trip is marked as arrived." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/fleet-driver-availability-tracking/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Fleet and Driver Availability Across Trips — Case Study" />
+    <meta property="og:description" content="Vehicle and driver registers with a Ready or Not Ready status that changes with the travel orders: Not Ready when a trip is dispatched, Ready again when the trip is marked as arrived." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/fleet-driver-availability-tracking/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fleet and Driver Availability Across Trips — Case Study" />
+    <meta name="twitter:description" content="Vehicle and driver registers with a Ready or Not Ready status that changes with the travel orders: Not Ready when a trip is dispatched, Ready again when the trip is marked as arrived." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Fleet and Driver Availability Across Trips",
+        "url": "https://www.pakarby.com/case-study/fleet-driver-availability-tracking/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Power Generation Business Unit (Energy / Power Generation)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-G7pr6oY-.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-4GF8ozMF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-DDfPJZ-i.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-2a_WfHHg.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy with an anonymised database.
+      Employees, managers, drivers, plate numbers ("B nnnn DMO"), funding-source names,
+      bookings, meal and vehicle requests and travel orders are fictional demo data.
+      The client's name, logo and footer branding, and the vendor's name, are hidden.
+      The seating-layout diagrams are demo images; the room photos come from the app's own
+      room records. The route distance on the travel-order form was entered by hand,
+      because the maps key only works on the client's domain.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #73</span>
+                <span data-lang="id">Studi Kasus #73</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Fleet and Driver Availability Across Trips</span>
+              <span data-lang="id">Fleet and Driver Availability Across Trips</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Issuing a Travel Order Takes the Vehicle and Driver Out, Marking the Trip as Arrived Brings Them Back</span>
+              <span data-lang="id">Surat Perintah Jalan Terbit, Kendaraan dan Driver Keluar; Perjalanan Ditandai Sampai, Keduanya Kembali Siap</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Power Generation Business Unit (Energy / Power Generation)</span>
+                <span data-lang="id">Unit Bisnis Pembangkitan Listrik (Energi / Pembangkitan)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer (contributor in a team)</span>
+                <span data-lang="id">Fullstack Engineer (kontributor dalam tim)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Availability That Follows the Travel Orders, Not a Separate Board</span>
+                <span data-lang="id">Ketersediaan yang Mengikuti Surat Perintah Jalan, Bukan Papan Terpisah</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">A vehicle register with fuel type, plate number and status, a driver register with email and status, automatic status changes on dispatch and on arrival, and a trip status on every travel order</span>
+                <span data-lang="id">Register kendaraan berisi jenis BBM, nomor polisi, dan status; register driver berisi email dan status; perubahan status otomatis saat berangkat dan saat sampai; serta status perjalanan di setiap surat perintah jalan</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: vehicle register -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web App · Vehicle Register (admin panel)</span>
+                  <span data-lang="id">Web App · Register Kendaraan (panel admin)</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/admin-vehicles-GLcGJ8By.jpg"
+                  width="1440"
+                  height="900"
+                  alt="List Kendaraan page in the admin panel with a Create button, a search box and a table with columns No, Nama Kendaraan, Tipe BBM, Nomor Polisi, Status Kendaraan and Action: ten vehicles on page one (a CRV, five Xpander Cross, an Innova Venturer on diesel and three Innova on bensin) with plates from B 1137 DMO to B 1470 DMO, all showing Ready, each with Edit and Delete buttons, and pagination to a second page (demo data, client branding removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The vehicle register (<em>List Kendaraan</em>). Each vehicle has a name, a fuel type (<em>bensin</em> for petrol or diesel), a plate number and a status. Every vehicle on this first page is Ready, including B 1433 DMO, which went back to Ready when its last trip was marked as arrived. The register continues on a second page.</span>
+              <span data-lang="id">Register kendaraan (<em>List Kendaraan</em>). Setiap kendaraan punya nama, tipe BBM (bensin atau diesel), nomor polisi, dan status. Semua kendaraan di halaman pertama ini berstatus Ready, termasuk B 1433 DMO yang kembali Ready ketika perjalanan terakhirnya ditandai sudah sampai. Daftarnya berlanjut ke halaman kedua.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            The general services team of a power generation unit runs a small vehicle pool with its own drivers. Employees request a
+            vehicle in the employee portal, and admins answer an approved request with a travel order, the
+            <strong>Surat Perintah Jalan</strong> (SPJ), which names the driver and the vehicle (see
+            <a href="/case-study/vehicle-request-travel-order-costing/">vehicle request to travel order</a>). This part keeps track of
+            who and what is out. The admin panel holds a <strong>vehicle register</strong> and a <strong>driver register</strong>,
+            each with a <strong>Ready</strong> or <strong>Not Ready</strong> status. Saving a travel order sets its driver and
+            vehicle to Not Ready. When the trip is over, an admin presses <strong>Sampai</strong> ("arrived") on the travel order
+            list: the order changes to <strong>Sudah Sampai</strong> ("has arrived") and both go back to Ready.
+          </p>
+          <p data-lang="id">
+            Tim layanan umum di sebuah unit pembangkitan mengelola pool kendaraan kecil beserta driver-nya. Pegawai mengajukan
+            permohonan kendaraan lewat portal pegawai, lalu admin menjawab permohonan yang disetujui dengan
+            <strong>Surat Perintah Jalan</strong> (SPJ) yang menyebut driver dan kendaraannya (lihat
+            <a href="/case-study/vehicle-request-travel-order-costing/">permohonan kendaraan sampai surat perintah jalan</a>). Bagian
+            ini mencatat siapa dan apa yang sedang keluar. Panel admin menyimpan <strong>register kendaraan</strong> dan
+            <strong>register driver</strong>, masing-masing dengan status <strong>Ready</strong> atau <strong>Not Ready</strong>.
+            Menyimpan surat perintah jalan membuat driver dan kendaraannya berstatus Not Ready. Setelah perjalanan selesai, admin
+            menekan tombol <strong>Sampai</strong> di daftar surat perintah jalan: status surat berubah menjadi
+            <strong>Sudah Sampai</strong> dan keduanya kembali Ready.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Availability lived in someone's head:</strong> whether a car or a driver was free depended on who remembered the last dispatch. A pool admin covering for a colleague had no record to check.</li>
+            <li><strong>Double dispatch risk:</strong> without a shared status, the same vehicle or the same driver could be promised to two trips that overlap.</li>
+            <li><strong>Returns went unrecorded:</strong> a trip that ended was rarely written down anywhere, so a vehicle could look busy long after it was back in the yard.</li>
+            <li><strong>Vehicle details scattered:</strong> plate numbers and fuel types were needed for every travel order and its fuel estimate, but were kept outside the system that issued the orders.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Ketersediaan hanya diingat-ingat:</strong> apakah mobil atau driver sedang kosong bergantung pada siapa yang ingat pengiriman terakhir. Admin pool yang menggantikan rekannya tidak punya catatan untuk dicek.</li>
+            <li><strong>Risiko dobel tugas:</strong> tanpa status bersama, kendaraan atau driver yang sama bisa saja dijanjikan untuk dua perjalanan yang waktunya bertabrakan.</li>
+            <li><strong>Kepulangan tidak tercatat:</strong> perjalanan yang sudah selesai jarang dicatat di mana pun, sehingga kendaraan bisa terlihat sibuk padahal sudah lama kembali ke pool.</li>
+            <li><strong>Data kendaraan tercecer:</strong> nomor polisi dan jenis BBM dibutuhkan untuk setiap surat perintah jalan dan estimasi BBM-nya, tetapi disimpan di luar sistem yang menerbitkan surat.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Let the Travel Order Drive the Status:</strong> nobody has to remember to flip a status. The two events that matter, dispatch and arrival, already happen in the travel order list, so that is where the status changes.</li>
+            <li><strong>Two Plain Registers:</strong> vehicles and drivers are kept as simple master lists in the admin panel, with a status column that admins can read at a glance and still edit by hand when needed, for example for a vehicle in the workshop.</li>
+            <li><strong>One Save, One Transaction:</strong> the travel order and the two status changes are written together in a single database transaction, so an order is never saved without its driver and vehicle being marked as out.</li>
+            <li><strong>Arrival Is a Button, Not a Form:</strong> closing a trip is one click on <strong>Sampai</strong>. The row turns green, its editing buttons disappear, and the driver and vehicle are free again.</li>
+            <li><strong>Register Data Feeds the Order:</strong> the vehicle's fuel type drives the fuel-cost estimate on the travel order, and the driver's email is where the travel order is sent.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Status Digerakkan oleh Surat Perintah Jalan:</strong> tidak ada yang perlu ingat untuk mengubah status. Dua kejadian penting, berangkat dan sampai, memang sudah terjadi di daftar surat perintah jalan, jadi di situlah statusnya berubah.</li>
+            <li><strong>Dua Register Sederhana:</strong> kendaraan dan driver disimpan sebagai daftar master di panel admin, dengan kolom status yang bisa langsung dibaca admin dan tetap bisa diubah manual bila perlu, misalnya untuk kendaraan yang sedang di bengkel.</li>
+            <li><strong>Satu Simpan, Satu Transaksi:</strong> surat perintah jalan dan dua perubahan status ditulis bersamaan dalam satu transaksi database, sehingga tidak ada surat yang tersimpan tanpa driver dan kendaraannya ditandai sedang keluar.</li>
+            <li><strong>Sampai Cukup Satu Tombol:</strong> menutup perjalanan cukup satu klik pada <strong>Sampai</strong>. Barisnya berubah hijau, tombol suntingnya hilang, dan driver serta kendaraannya kembali tersedia.</li>
+            <li><strong>Data Register Dipakai Surat:</strong> jenis BBM kendaraan menentukan estimasi biaya BBM di surat perintah jalan, dan email driver menjadi alamat pengiriman surat tersebut.</li>
+          </ul>
+
+          <!-- Status lifecycle -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">How the statuses move with a trip</span>
+              <span data-lang="id">Perubahan status sepanjang perjalanan</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">Travel order saved → out; </span><span data-lang="id">Surat disimpan → keluar; </span><span class="text-emerald-700 dark:text-emerald-400"><span data-lang="en">Sampai pressed → Ready again</span><span data-lang="id">Sampai ditekan → Ready lagi</span></span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Event</span><span data-lang="id">Kejadian</span></th>
+                    <th class="py-2 pr-4 font-bold">Status Perjalanan</th>
+                    <th class="py-2 pr-4 font-bold">Status Driver</th>
+                    <th class="py-2 font-bold">Status Kendaraan</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Admin saves a new travel order</span><span data-lang="id">Admin menyimpan surat perintah jalan baru</span></td>
+                    <td class="py-2.5 pr-4 whitespace-nowrap">Belum Sampai</td>
+                    <td class="py-2.5 pr-4 whitespace-nowrap">Not Ready</td>
+                    <td class="py-2.5 whitespace-nowrap">Not Ready</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Admin presses Sampai on the order</span><span data-lang="id">Admin menekan Sampai pada surat</span></td>
+                    <td class="py-2.5 pr-4 whitespace-nowrap">Sudah Sampai</td>
+                    <td class="py-2.5 pr-4 whitespace-nowrap">Ready</td>
+                    <td class="py-2.5 whitespace-nowrap">Ready</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Admin edits a register entry</span><span data-lang="id">Admin menyunting data register</span></td>
+                    <td class="py-2.5 pr-4 whitespace-nowrap">–</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Set by hand</span><span data-lang="id">Diatur manual</span></td>
+                    <td class="py-2.5"><span data-lang="en">Set by hand</span><span data-lang="id">Diatur manual</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="en">
+              <strong>Belum Sampai</strong> means "not yet arrived" and is the default for every new travel order. When a new order is created, the driver and vehicle lists on the form offer the entries currently marked Ready.
+            </p>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="id">
+              <strong>Belum Sampai</strong> adalah status bawaan setiap surat perintah jalan baru. Saat surat baru dibuat, pilihan driver dan kendaraan di form menampilkan data yang sedang berstatus Ready.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Driver Register</span>
+                <span data-lang="id">Register Driver</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Driver Register (admin panel)</span>
+                    <span data-lang="id">Web App · Register Driver (panel admin)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-drivers-Den0BdwV.jpg" width="1440" height="900" loading="lazy" alt="List Driver page in the admin panel with a Create button, a search box and a table with columns No, Nama Driver, Email, Status Driver and Action: Agus Setiawan, driver.agus@example.com, Not Ready; Dedi Kurniawan, Slamet Wibowo and Yusuf Maulana, each with an example.com address and Ready; every row has Edit and Delete buttons (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Each driver has a name, an email address and a status. Agus Setiawan is Not Ready because his travel order is still open. Dedi Kurniawan, whose trip was marked as arrived, is Ready again. The email is where the travel order is sent when an admin presses Send Email.</span>
+                <span data-lang="id">Setiap driver punya nama, alamat email, dan status. Agus Setiawan berstatus Not Ready karena surat perintah jalannya masih berjalan. Dedi Kurniawan, yang perjalanannya sudah ditandai sampai, kembali Ready. Email-nya menjadi alamat tujuan surat perintah jalan saat admin menekan Send Email.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Trip Status on the Travel Order List</span>
+                <span data-lang="id">Status Perjalanan di Daftar Surat Perintah Jalan</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Travel Orders (admin panel)</span>
+                    <span data-lang="id">Web App · Surat Perintah Jalan (panel admin)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-spj-list-CXtEf5ke.jpg" width="2300" height="600" loading="lazy" alt="List Surat Perintah Jalan page in the admin panel with a table of columns Nama Pengemudi, Nama Kendaraan, Nomor Polisi, Tujuan, departure and return dates and times, fuel and cost estimates, toll and Status Perjalanan: trip 1 by Agus Setiawan in an Innova, B 1618 DMO, to Kantor Pusat, Jl. Demo Raya No. 1, Jakarta Selatan on 2026-12-14 shows Belum Sampai with Sampai, Edit, Delete and Send Email buttons; trip 2 by Dedi Kurniawan in an Innova, B 1433 DMO, to Kantor Pajak Pratama, Jakarta Utara on 2026-11-27 shows Sudah Sampai on a green row without those buttons (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The first trip is still out (<em>Belum Sampai</em>) and offers the green <strong>Sampai</strong> button. The second has been marked as arrived: its row is green, it reads <em>Sudah Sampai</em>, and its Sampai, Edit, Delete and Send Email buttons are gone. Its driver and vehicle, Dedi Kurniawan and B 1433 DMO, show as Ready in the registers.</span>
+                <span data-lang="id">Perjalanan pertama masih berlangsung (<em>Belum Sampai</em>) dan menampilkan tombol hijau <strong>Sampai</strong>. Perjalanan kedua sudah ditandai sampai: barisnya hijau, statusnya <em>Sudah Sampai</em>, dan tombol Sampai, Edit, Delete, serta Send Email-nya tidak muncul lagi. Driver dan kendaraannya, Dedi Kurniawan dan B 1433 DMO, tampil Ready di register.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Vehicle Register:</strong> under Data Master in the admin panel, each vehicle has a name, a fuel type (<em>bensin</em> or diesel), a plate number (<em>Nomor Polisi</em>) and a status. The list is paginated and searchable by name, fuel type or plate.</li>
+            <li><strong>Driver Register:</strong> each driver has a name, an email address and a status, with search by name or email.</li>
+            <li><strong>Status Set on Dispatch:</strong> saving a travel order marks the chosen driver and vehicle Not Ready in the same database transaction as the order itself.</li>
+            <li><strong>Status Released on Arrival:</strong> the <strong>Sampai</strong> button sets the order's trip status to <em>Sudah Sampai</em> and returns the driver and vehicle to Ready. Arrived trips are highlighted green and lose their editing buttons.</li>
+            <li><strong>Ready-Only Choices on New Orders:</strong> the driver and vehicle dropdowns on a new travel order list the entries marked Ready, with name and email for drivers and name, fuel type and plate for vehicles.</li>
+            <li><strong>Connected to Costing and Email:</strong> picking a vehicle on the travel order reads its fuel type for the fuel-cost estimate, and Send Email mails the order with the vehicle and plate to the driver's address through Laravel Mail. See <a href="/case-study/vehicle-request-travel-order-costing/">vehicle request to travel order</a>.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 with Blade views, MySQL and Laravel Mail. The registers sit in the admin panel, which requires an email login.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Register Kendaraan:</strong> di menu Data Master panel admin, setiap kendaraan punya nama, tipe BBM (bensin atau diesel), nomor polisi, dan status. Daftarnya dipaginasi dan bisa dicari berdasarkan nama, tipe BBM, atau nomor polisi.</li>
+            <li><strong>Register Driver:</strong> setiap driver punya nama, alamat email, dan status, dengan pencarian berdasarkan nama atau email.</li>
+            <li><strong>Status Diatur saat Berangkat:</strong> menyimpan surat perintah jalan membuat driver dan kendaraan yang dipilih berstatus Not Ready, dalam satu transaksi database dengan suratnya.</li>
+            <li><strong>Status Dilepas saat Sampai:</strong> tombol <strong>Sampai</strong> mengubah status perjalanan menjadi <em>Sudah Sampai</em> dan mengembalikan driver serta kendaraannya ke Ready. Perjalanan yang sudah sampai ditandai hijau dan tidak lagi menampilkan tombol suntingnya.</li>
+            <li><strong>Pilihan Hanya yang Ready di Surat Baru:</strong> dropdown driver dan kendaraan di surat perintah jalan baru menampilkan data yang berstatus Ready, berisi nama dan email untuk driver serta nama, tipe BBM, dan nomor polisi untuk kendaraan.</li>
+            <li><strong>Terhubung ke Perhitungan Biaya dan Email:</strong> memilih kendaraan di surat perintah jalan membaca tipe BBM-nya untuk estimasi biaya BBM, dan Send Email mengirim surat beserta kendaraan dan nomor polisinya ke alamat driver lewat Laravel Mail. Lihat <a href="/case-study/vehicle-request-travel-order-costing/">permohonan kendaraan sampai surat perintah jalan</a>.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 dengan view Blade, MySQL, dan Laravel Mail. Register berada di panel admin yang membutuhkan login dengan email.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Who is out is on the screen</span>
+                <span data-lang="id">Siapa yang sedang bertugas terlihat di layar</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The registers show which drivers and vehicles are tied to an open travel order. Any admin covering the pool can read it without asking the colleague who dispatched the last trip.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Register menunjukkan driver dan kendaraan mana yang terikat surat perintah jalan yang masih berjalan. Admin mana pun yang memegang pool bisa membacanya tanpa bertanya ke rekan yang menerbitkan surat terakhir.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The status keeps itself up to date</span>
+                <span data-lang="id">Status memperbarui dirinya sendiri</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because the change happens inside the dispatch and the arrival steps the team already performs, there is no second list to maintain. The status is only as stale as the last trip not yet marked Sampai.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena perubahan terjadi di dalam langkah berangkat dan sampai yang memang sudah dijalankan tim, tidak ada daftar kedua yang harus dirawat. Status hanya tertinggal sejauh perjalanan terakhir yang belum ditandai Sampai.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Closed trips are easy to tell apart</span>
+                <span data-lang="id">Perjalanan yang selesai mudah dibedakan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Arrived trips turn green and drop their editing buttons, so the travel order list reads as a log of finished trips with the open ones standing out.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Perjalanan yang sudah sampai berubah hijau dan tombol suntingnya hilang, sehingga daftar surat perintah jalan terbaca sebagai catatan perjalanan yang selesai, dengan perjalanan yang masih berlangsung langsung menonjol.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="fleet-driver-availability-tracking"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

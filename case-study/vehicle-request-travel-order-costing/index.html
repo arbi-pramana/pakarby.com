@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vehicle Request to Travel Order with Fuel and Toll Costs — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: employee vehicle requests that admins approve and turn into a travel order with driver, vehicle, round-trip distance from the route, estimated fuel, two fuel price estimates and toll." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/vehicle-request-travel-order-costing/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Vehicle Request to Travel Order with Fuel and Toll Costs — Case Study" />
+    <meta property="og:description" content="An approved vehicle request becomes a travel order: destination and times carry over, the route distance is doubled for the round trip, and fuel and toll costs are estimated before the car leaves." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/vehicle-request-travel-order-costing/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vehicle Request to Travel Order with Fuel and Toll Costs — Case Study" />
+    <meta name="twitter:description" content="An approved vehicle request becomes a travel order: destination and times carry over, the route distance is doubled for the round trip, and fuel and toll costs are estimated before the car leaves." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Vehicle Request to Travel Order with Fuel and Toll Costs",
+        "url": "https://www.pakarby.com/case-study/vehicle-request-travel-order-costing/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Power Generation Business Unit (Energy / Power Generation)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-G7pr6oY-.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-4GF8ozMF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-DDfPJZ-i.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-2a_WfHHg.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy with an anonymised database.
+      Employees, managers, drivers, plate numbers ("B nnnn DMO"), funding-source names,
+      bookings, meal and vehicle requests and travel orders are fictional demo data.
+      The client's name, logo and footer branding, and the vendor's name, are hidden.
+      The seating-layout diagrams are demo images; the room photos come from the app's
+      own room records. The route distance on the travel-order form was entered by hand,
+      because the maps key only works on the client's domain.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #72</span>
+                <span data-lang="id">Studi Kasus #72</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Vehicle Request to Travel Order with Fuel and Toll Costs</span>
+              <span data-lang="id">Vehicle Request to Travel Order with Fuel and Toll Costs</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">The Approved Request Fills the Travel Order, the Route Sets the Distance, and the Trip Is Costed Before the Car Leaves</span>
+              <span data-lang="id">Permohonan yang Disetujui Mengisi Surat Perintah Jalan, Rute Menentukan Jarak, dan Biaya Perjalanan Sudah Terhitung Sebelum Mobil Berangkat</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Power Generation Business Unit (Energy / Power Generation)</span>
+                <span data-lang="id">Unit Bisnis Pembangkitan Listrik (Energi / Pembangkitan)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer (contributor in a team)</span>
+                <span data-lang="id">Fullstack Engineer (kontributor dalam tim)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Request-to-Order Hand-off, Route-Based Distance &amp; Fuel and Toll Estimates Up Front</span>
+                <span data-lang="id">Permohonan Langsung Jadi Surat Perintah Jalan, Jarak dari Rute &amp; Estimasi BBM dan Tol Sejak Awal</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">An employee vehicle request form with a route preview, admin approval, a travel-order form filled from the request, round-trip distance from Google Directions, fuel and two cost estimates from the vehicle's fuel type plus toll, an email to the driver and the employee's own travel-order list</span>
+                <span data-lang="id">Formulir permohonan kendaraan dengan pratinjau rute, persetujuan admin, form surat perintah jalan yang terisi dari permohonan, jarak pulang pergi dari Google Directions, estimasi BBM dan dua estimasi biaya dari jenis BBM kendaraan ditambah tol, email ke driver, serta daftar surat perintah jalan milik karyawan</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: travel order form -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web App · Admin Panel · Create Travel Order</span>
+                  <span data-lang="id">Web App · Panel Admin · Buat Surat Perintah Jalan</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/admin-spj-form-Zfzj0KkU.jpg"
+                  width="1440"
+                  height="1486"
+                  alt="Create Surat Perintah Jalan form in the admin panel with the request Rina Kartika - Made Lestari - Kantor Pusat, Jl. Demo Raya No. 1, Jakarta Selatan (2026-12-14) selected, driver Agus Setiawan - driver.agus@example.com, vehicle Innova - bensin - B 1618 DMO, Biaya Toll filled in, Tujuan carried over from the request, an empty Koordinat map area, Jarak (Pulang Pergi) 56.8, Tanggal Berangkat and Tanggal Kembali 2026-12-14, Jam Berangkat 07:30, Jam Kembali 16:00, Pengisian Bbm 9.467, the calculated Total Biaya Ke 1 and Total Biaya Ke 2, and Cancel and Create buttons (demo data, client branding removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">A travel order (<em>Surat Perintah Jalan</em>, SPJ) being created. Picking the request filled the destination, dates and times. The round-trip distance gives the fuel estimate (56.8 km ÷ 6 = 9.467 litres), the vehicle's fuel type sets the two prices, and the toll is added to both totals. The map area is empty here because the maps key only works on the client's domain, so the distance in this demo copy was typed in.</span>
+              <span data-lang="id">Surat Perintah Jalan (SPJ) yang sedang dibuat. Begitu permohonan dipilih, tujuan, tanggal, dan jam langsung terisi. Jarak pulang pergi menghasilkan estimasi BBM (56,8 km ÷ 6 = 9,467 liter), jenis BBM kendaraan menentukan dua harga, dan biaya tol ditambahkan ke kedua total. Area peta di sini kosong karena kunci Maps hanya berlaku di domain klien, jadi jarak di salinan demo ini diisi manual.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            The general services portal of a power generation unit handles meeting rooms, meals and vehicles. This part covers
+            vehicles. An employee requests a car in the portal with a destination, purpose, the person responsible and the travel
+            times. The request lands in the admin panel, where the general services team approves or rejects it. For an approved
+            trip, admins create a <strong>travel order</strong>, called <strong>Surat Perintah Jalan</strong> (SPJ). Choosing the
+            request fills the destination, dates and times, and the form asks Google Directions for the route from the office. The
+            one-way distance is doubled for the <strong>round trip</strong>, fuel is estimated from it, and choosing the vehicle
+            produces <strong>two cost estimates</strong> from its fuel type, each with the toll added. The order can be emailed to
+            the driver, and the employee sees it in the portal.
+          </p>
+          <p data-lang="id">
+            Portal layanan umum di sebuah unit pembangkitan mengurus ruang rapat, konsumsi, dan kendaraan. Bagian ini membahas
+            kendaraan. Karyawan mengajukan mobil lewat portal dengan tujuan, keperluan, penanggung jawab, dan jam perjalanan.
+            Permohonan masuk ke panel admin, lalu tim layanan umum menyetujui atau menolaknya. Untuk perjalanan yang disetujui, admin
+            membuat <strong>Surat Perintah Jalan</strong> (SPJ). Begitu permohonan dipilih, tujuan, tanggal, dan jam terisi, dan form
+            meminta rute dari kantor ke Google Directions. Jarak sekali jalan dikalikan dua untuk <strong>pulang pergi</strong>,
+            kebutuhan BBM diestimasi dari jarak itu, dan pemilihan kendaraan menghasilkan <strong>dua estimasi biaya</strong>
+            berdasarkan jenis BBM-nya, masing-masing ditambah biaya tol. SPJ bisa dikirim ke driver lewat email, dan karyawan bisa
+            melihatnya di portal.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Requests and orders kept apart:</strong> a vehicle request and the travel order issued for it were separate pieces of paper. The destination, dates and times had to be copied from one to the other.</li>
+            <li><strong>Distance by guesswork:</strong> how far a trip would go was estimated from memory, so the fuel to budget for a trip changed with whoever wrote the order.</li>
+            <li><strong>Costs worked out by hand:</strong> fuel and toll had to be calculated per trip, and the fuel price depends on whether the car runs on petrol or diesel and which grade is bought.</li>
+            <li><strong>The driver and the employee left asking:</strong> the driver needed the trip details in hand, and the employee who asked for the car had no place to see whether a driver and vehicle had been assigned.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Permohonan dan SPJ terpisah:</strong> permohonan kendaraan dan surat perintah jalan untuknya adalah dua lembar yang berbeda. Tujuan, tanggal, dan jam harus disalin dari satu ke yang lain.</li>
+            <li><strong>Jarak berdasarkan perkiraan:</strong> jauhnya perjalanan diperkirakan dari ingatan, sehingga anggaran BBM satu perjalanan bisa berbeda tergantung siapa yang menulis SPJ-nya.</li>
+            <li><strong>Biaya dihitung manual:</strong> BBM dan tol harus dihitung untuk setiap perjalanan, padahal harga BBM bergantung pada apakah mobilnya bensin atau diesel dan jenis BBM yang dibeli.</li>
+            <li><strong>Driver dan karyawan bertanya-tanya:</strong> driver perlu memegang rincian perjalanan, sementara karyawan yang meminta mobil tidak punya tempat untuk melihat apakah driver dan kendaraan sudah ditetapkan.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>The Travel Order Starts From the Request:</strong> the SPJ form opens with a list of vehicle requests that do not have a travel order yet. Picking one loads it over AJAX and fills destination, dates and times, so nothing is retyped.</li>
+            <li><strong>Let the Route Set the Distance:</strong> the destination goes to Google Directions as a driving route from the office. The one-way distance comes back, is doubled for the round trip and drawn on a map.</li>
+            <li><strong>One Simple Fuel Rule:</strong> fuel is the round-trip distance divided by 6, a fixed 6 km per litre. Everyone gets the same estimate for the same trip.</li>
+            <li><strong>Two Prices, Not One Guess:</strong> the vehicle's fuel type (petrol or diesel) is read when it is chosen, and the litres are priced at a lower and a higher grade. The list labels them "Pertalite / Dexlite" and "Pertamax / Dex", so admins see a range rather than a single figure.</li>
+            <li><strong>Toll on Top:</strong> typing the toll adds it to both fuel costs, giving two estimated trip totals.</li>
+            <li><strong>Close the Loop With People:</strong> one button mails the order to the driver, and the employee's portal lists the travel orders issued for their requests.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>SPJ Berangkat dari Permohonan:</strong> form SPJ dibuka dengan daftar permohonan kendaraan yang belum punya surat perintah jalan. Memilih salah satunya memuat datanya lewat AJAX dan mengisi tujuan, tanggal, dan jam, jadi tidak ada yang diketik ulang.</li>
+            <li><strong>Jarak Ditentukan Rute:</strong> tujuan dikirim ke Google Directions sebagai rute mengemudi dari kantor. Jarak sekali jalan yang kembali dikalikan dua untuk pulang pergi dan ditampilkan di peta.</li>
+            <li><strong>Satu Aturan BBM yang Sederhana:</strong> kebutuhan BBM adalah jarak pulang pergi dibagi 6, yaitu patokan 6 km per liter. Perjalanan yang sama selalu menghasilkan estimasi yang sama.</li>
+            <li><strong>Dua Harga, Bukan Satu Tebakan:</strong> jenis BBM kendaraan (bensin atau diesel) dibaca saat kendaraan dipilih, lalu jumlah liternya dihitung dengan harga BBM kelas bawah dan kelas atas. Di daftar SPJ keduanya diberi label "Pertalite / Dexlite" dan "Pertamax / Dex", sehingga admin melihat rentang biaya, bukan satu angka saja.</li>
+            <li><strong>Tol Ditambahkan:</strong> mengetik biaya tol langsung menambahkannya ke kedua biaya BBM, sehingga muncul dua estimasi total perjalanan.</li>
+            <li><strong>Menutup Lingkaran ke Orangnya:</strong> satu tombol mengirim SPJ ke email driver, dan portal karyawan menampilkan surat perintah jalan yang terbit untuk permohonannya.</li>
+          </ul>
+
+          <!-- Cost formula -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">How the travel order is costed</span>
+              <span data-lang="id">Cara biaya SPJ dihitung</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">Route × 2 ÷ 6 × fuel price + toll = </span><span data-lang="id">Rute × 2 ÷ 6 × harga BBM + tol = </span><span class="text-emerald-700 dark:text-emerald-400"><span data-lang="en">two trip estimates</span><span data-lang="id">dua estimasi perjalanan</span></span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Field on the form</span><span data-lang="id">Isian di form</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">How it is filled</span><span data-lang="id">Cara terisinya</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Destination, dates, times</span><span data-lang="id">Tujuan, tanggal, jam</span></td>
+                    <td class="py-2.5"><span data-lang="en">Copied from the chosen vehicle request</span><span data-lang="id">Disalin dari permohonan kendaraan yang dipilih</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Jarak (Pulang Pergi)</td>
+                    <td class="py-2.5"><span data-lang="en">One-way driving distance from the office (Google Directions) × 2</span><span data-lang="id">Jarak mengemudi sekali jalan dari kantor (Google Directions) × 2</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Pengisian BBM</td>
+                    <td class="py-2.5"><span data-lang="en">Round-trip km ÷ 6, in litres (6 km per litre)</span><span data-lang="id">Km pulang pergi ÷ 6, dalam liter (6 km per liter)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Fuel cost 1 and 2</span><span data-lang="id">Biaya BBM 1 dan 2</span></td>
+                    <td class="py-2.5"><span data-lang="en">Litres × the lower and the higher price for the vehicle's fuel type (petrol or diesel)</span><span data-lang="id">Liter × harga kelas bawah dan kelas atas untuk jenis BBM kendaraan (bensin atau diesel)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Total Biaya Ke 1 / Ke 2</td>
+                    <td class="py-2.5"><span data-lang="en">Fuel cost 1 or 2 + the toll typed by the admin</span><span data-lang="id">Biaya BBM 1 atau 2 + biaya tol yang diketik admin</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="en">
+              <strong>BBM</strong> (<em>bahan bakar minyak</em>) means fuel. <strong>Ke 1</strong> and <strong>Ke 2</strong> are simply the first and second estimate.
+            </p>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="id">
+              <strong>Ke 1</strong> dan <strong>Ke 2</strong> hanyalah estimasi pertama dan kedua, dengan harga BBM kelas bawah dan kelas atas.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Employee Asks for a Vehicle</span>
+                <span data-lang="id">Karyawan Mengajukan Kendaraan</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Employee Portal · Vehicle Request</span>
+                    <span data-lang="id">Web App · Portal Karyawan · Permohonan Kendaraan</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/vehicle-request-form-CTYdNlgl.jpg" width="1440" height="900" loading="lazy" alt="Formulir Permohonan Kendaraan in the employee portal, logged in as Rina Kartika, with Tujuan Kantor Pusat, Jl. Demo Raya No. 1, Jakarta Selatan in the destination box, Pemohon Rina Kartika read-only, Keperluan Rapat evaluasi kinerja triwulan, Nama Pemesan Made Lestari, Tanggal Berangkat and Tanggal Kembali 14/12/2026, Jam Berangkat 07.30, Jam Kembali 16.00, Keterangan 3 penumpang and a Submit button (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The request form in the employee portal. The requester's name comes from the login and cannot be edited. The employee adds the destination, purpose, the person responsible for the trip, departure and return dates and times, and notes such as the number of passengers. In this demo copy the destination box is greyed and the route map below it is hidden, because the maps script only loads on the client's domain.</span>
+                <span data-lang="id">Formulir permohonan di portal karyawan. Nama pemohon diambil dari akun yang login dan tidak bisa diubah. Karyawan mengisi tujuan, keperluan, penanggung jawab perjalanan, tanggal dan jam berangkat serta kembali, dan keterangan seperti jumlah penumpang. Di salinan demo ini kolom tujuan tampak abu-abu dan peta rute di bawahnya disembunyikan, karena script Maps hanya termuat di domain klien.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Requests Waiting for a Decision</span>
+                <span data-lang="id">Permohonan yang Menunggu Keputusan</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Admin Panel · Vehicle Requests</span>
+                    <span data-lang="id">Web App · Panel Admin · Permohonan Kendaraan</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-vehicle-requests-BxfVvyvY.jpg" width="1440" height="900" loading="lazy" alt="List Permohonan Pemakaian Kendaraan in the admin panel with columns Pemohon, Tujuan, Keperluan, travel dates and times, Status and Action: requests from Rina Kartika to Kantor Pusat, Jl. Demo Raya No. 1, Jakarta Selatan, Citra Rahayu to Kantor Pajak Pratama, Jakarta Utara, and Rahmat Pratama to Gudang Suku Cadang, Cikarang are Approved and highlighted green with Edit and Delete buttons, while Indra Hidayat's request to Balai Diklat, Bogor to drive training participants is Pending with Approve, Reject, Edit and Delete buttons (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Every vehicle request reaches the admin panel with destination, purpose and travel times, and also appears in the admin notification bell. Approve and Reject show only while a request is Pending. Approved rows turn green, and approving also clears the request from the bell.</span>
+                <span data-lang="id">Setiap permohonan kendaraan masuk ke panel admin lengkap dengan tujuan, keperluan, dan jam perjalanan, dan juga muncul di lonceng notifikasi admin. Tombol Approve dan Reject hanya tampil selama permohonan masih Pending. Baris yang disetujui berubah hijau, dan persetujuan sekaligus menghapus permohonan itu dari lonceng notifikasi.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Travel Orders With Their Estimates</span>
+                <span data-lang="id">Daftar SPJ Beserta Estimasinya</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Admin Panel · Travel Orders</span>
+                    <span data-lang="id">Web App · Panel Admin · Surat Perintah Jalan</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-spj-list-CXtEf5ke.jpg" width="2300" height="600" loading="lazy" alt="List Surat Perintah Jalan in the admin panel with columns Nama Pengemudi, Nama Kendaraan, Nomor Polisi, Tujuan, travel dates and times, Estimasi Pengisian Bbm, Estimasi Bbm Ke 1 labelled Pertalite / Dexlite, Estimasi Bbm Ke 2 labelled Pertamax / Dex, Biaya Tol, the two Estimasi Total Biaya Perjalanan columns and Status Perjalanan: driver Agus Setiawan in an Innova, B 1618 DMO, to Kantor Pusat is Belum Sampai with Sampai, Edit, Delete and Send Email buttons, and driver Dedi Kurniawan in an Innova, B 1433 DMO, to Kantor Pajak Pratama, Jakarta Utara is Sudah Sampai and highlighted green (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Each travel order shows driver, vehicle, plate, destination, times, estimated litres, both fuel costs, toll and both trip totals. "Send Email" mails the order to the driver. "Sampai" (arrived) marks the trip "Sudah Sampai" and frees the driver and vehicle again; that status cycle is covered in <a href="/case-study/fleet-driver-availability-tracking/" class="text-emerald-700 dark:text-emerald-400 underline">fleet and driver availability</a>.</span>
+                <span data-lang="id">Setiap SPJ menampilkan driver, kendaraan, nomor polisi, tujuan, jam, estimasi liter, kedua biaya BBM, tol, dan kedua total perjalanan. "Send Email" mengirim SPJ ke email driver. "Sampai" menandai perjalanan "Sudah Sampai" dan membuat driver serta kendaraan siap lagi; siklus status ini dibahas di <a href="/case-study/fleet-driver-availability-tracking/" class="text-emerald-700 dark:text-emerald-400 underline">ketersediaan armada dan driver</a>.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Employee Sees the Order</span>
+                <span data-lang="id">Karyawan Melihat SPJ-nya</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Employee Portal · My Travel Orders</span>
+                    <span data-lang="id">Web App · Portal Karyawan · Surat Perintah Jalan Saya</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/spj-list-employee-DG9XqY0G.jpg" width="1440" height="900" loading="lazy" alt="List Surat Perintah Jalan page in the employee portal for Rina Kartika, Officer, with a side menu of Dashboard, Pengaturan, Pemesanan Ruangan, Permohonan Konsumsi, Permohonan Kendaraan and Surat Perintah Jalan, and a table with one travel order: driver Agus Setiawan, destination Kantor Pusat, Jl. Demo Raya No. 1, Jakarta Selatan, Jarak 56.8 Km, departure and return on 2026-12-14 and Jam Berangkat 07:30 (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">In the portal, the employee finds the travel order issued for their request: driver, destination, round-trip distance, dates and times, with fuel, toll and total further along the table. Their vehicle request list also shows the assigned driver once the order exists.</span>
+                <span data-lang="id">Di portal, karyawan menemukan surat perintah jalan untuk permohonannya: driver, tujuan, jarak pulang pergi, tanggal, dan jam, dengan BBM, tol, dan total di kolom berikutnya. Daftar permohonan kendaraannya juga menampilkan nama driver begitu SPJ dibuat.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Vehicle Request Form:</strong> the employee portal's "Formulir Permohonan Kendaraan" takes a destination (a text area with Google Places autocomplete and a route preview on a map), purpose, the person responsible, departure and return dates and times, and notes. The requester's name comes from the login. A new request is saved as Pending and raises an admin notification.</li>
+            <li><strong>Approval in the Admin Panel:</strong> the vehicle request list shows every request with Approve and Reject while it is Pending. Statuses are colour-coded, and approving marks the related notification as handled.</li>
+            <li><strong>Travel Order From the Request:</strong> the SPJ form lists requests without a travel order yet. Choosing one fetches it over AJAX and fills destination, dates and times. The driver and vehicle dropdowns offer only drivers and vehicles marked Ready, so a car already out on a trip is not offered again (the status cycle is covered in <a href="/case-study/fleet-driver-availability-tracking/">fleet and driver availability</a>).</li>
+            <li><strong>Route Distance:</strong> the form asks the Google Maps Directions service for a driving route from the office to the destination, draws it, and fills the round-trip distance as twice the one-way distance.</li>
+            <li><strong>Fuel and Cost Estimates:</strong> litres are the round-trip distance ÷ 6. Choosing the vehicle reads its fuel type through <code>api/getdetailkendaraan</code> and prices the litres at two levels; typing the toll adds it to both, giving Total Biaya Ke 1 and Ke 2.</li>
+            <li><strong>Driver Email:</strong> "Send Email" sends the driver a message with destination, dates and times, car and plate, distance, toll and both totals, using Laravel Mail.</li>
+            <li><strong>Employee Travel-Order List:</strong> employees see the travel orders issued for their own requests, with driver, distance, times, fuel, toll and total.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 with Blade views, jQuery/AJAX, MySQL, the Google Maps JavaScript API (Directions and Places autocomplete), Laravel Mail, and database notifications for the admin bell. Employees log in to the portal by employee number; admins log in to the panel by email.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Formulir Permohonan Kendaraan:</strong> formulir di portal karyawan menerima tujuan (kolom teks dengan autocomplete Google Places dan pratinjau rute di peta), keperluan, penanggung jawab, tanggal dan jam berangkat serta kembali, dan keterangan. Nama pemohon diambil dari akun yang login. Permohonan baru disimpan berstatus Pending dan memunculkan notifikasi untuk admin.</li>
+            <li><strong>Persetujuan di Panel Admin:</strong> daftar permohonan kendaraan menampilkan semua permohonan dengan tombol Approve dan Reject selama masih Pending. Status diberi warna, dan persetujuan menandai notifikasi terkait sebagai sudah ditangani.</li>
+            <li><strong>SPJ dari Permohonan:</strong> form SPJ menampilkan permohonan yang belum punya surat perintah jalan. Memilih salah satunya mengambil datanya lewat AJAX dan mengisi tujuan, tanggal, dan jam. Pilihan driver dan kendaraan hanya berisi yang berstatus Ready, sehingga mobil yang sedang dipakai perjalanan tidak ditawarkan lagi (siklus statusnya dibahas di <a href="/case-study/fleet-driver-availability-tracking/">ketersediaan armada dan driver</a>).</li>
+            <li><strong>Jarak dari Rute:</strong> form meminta rute mengemudi dari kantor ke tujuan ke layanan Google Maps Directions, menggambarnya, lalu mengisi jarak pulang pergi sebesar dua kali jarak sekali jalan.</li>
+            <li><strong>Estimasi BBM dan Biaya:</strong> kebutuhan liter adalah jarak pulang pergi ÷ 6. Memilih kendaraan membaca jenis BBM-nya lewat <code>api/getdetailkendaraan</code> dan menghitung biaya liter itu dengan dua tingkat harga; mengetik biaya tol menambahkannya ke keduanya, menjadi Total Biaya Ke 1 dan Ke 2.</li>
+            <li><strong>Email ke Driver:</strong> "Send Email" mengirim pesan ke driver berisi tujuan, tanggal dan jam, mobil dan nomor polisi, jarak, tol, dan kedua total, lewat Laravel Mail.</li>
+            <li><strong>Daftar SPJ untuk Karyawan:</strong> karyawan melihat surat perintah jalan yang terbit untuk permohonannya sendiri, lengkap dengan driver, jarak, jam, BBM, tol, dan total.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 dengan view Blade, jQuery/AJAX, MySQL, Google Maps JavaScript API (Directions dan autocomplete Places), Laravel Mail, dan notifikasi database untuk lonceng admin. Karyawan login ke portal dengan nomor induk pegawai; admin login ke panel dengan email.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The travel order matches the request</span>
+                <span data-lang="id">SPJ sama dengan permohonannya</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Destination, dates and times flow from the employee's request into the travel order. Admins add the driver, the vehicle and the toll instead of copying details from one form to another.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Tujuan, tanggal, dan jam mengalir dari permohonan karyawan ke surat perintah jalan. Admin cukup menambahkan driver, kendaraan, dan tol, tanpa menyalin rincian dari satu form ke form lain.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Every trip is costed the same way</span>
+                <span data-lang="id">Setiap perjalanan dihitung dengan cara yang sama</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The distance comes from the route and the fuel from one rule, so two admins costing the same trip get the same figures. The two estimates give a range for the fuel grade actually bought, and both are on record before the car leaves.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Jarak berasal dari rute dan BBM dari satu aturan, sehingga dua admin yang menghitung perjalanan yang sama mendapat angka yang sama. Dua estimasi memberi rentang sesuai jenis BBM yang benar-benar dibeli, dan keduanya sudah tercatat sebelum mobil berangkat.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Driver and employee know the plan</span>
+                <span data-lang="id">Driver dan karyawan tahu rencananya</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The driver receives the trip details by email, and the employee sees the assigned driver and the travel order in the portal. Neither has to ask the general services team where things stand.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Driver menerima rincian perjalanan lewat email, dan karyawan melihat driver yang ditugaskan serta surat perintah jalannya di portal. Keduanya tidak perlu bertanya ke tim layanan umum soal perkembangannya.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="vehicle-request-travel-order-costing"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

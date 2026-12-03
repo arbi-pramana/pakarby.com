@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Configurable Digital Log Sheet Builder — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a form builder that turned the paper and Excel equipment log sheets of a combined-cycle power plant into 31 configurable digital forms with 812 parameters, alarm and trip limits, and a new form version on every change so old readings keep their original structure." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/configurable-digital-log-sheet-builder/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Configurable Digital Log Sheet Builder — Case Study" />
+    <meta property="og:description" content="Paper and Excel equipment log sheets turned into versioned digital forms that plant engineers can change themselves, without rewriting the readings already taken." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/configurable-digital-log-sheet-builder/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Configurable Digital Log Sheet Builder — Case Study" />
+    <meta name="twitter:description" content="Paper and Excel equipment log sheets turned into versioned digital forms that plant engineers can change themselves, without rewriting the readings already taken." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Configurable Digital Log Sheet Builder",
+        "url": "https://www.pakarby.com/case-study/configurable-digital-log-sheet-builder/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Combined-Cycle Power Plant Operator (Energy / Power Generation)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-G7pr6oY-.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-4GF8ozMF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-DDfPJZ-i.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-2a_WfHHg.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy filled with fictional demo data:
+      30 days of generated readings (November to December 2026), fictional operator names
+      such as "Andi Pratama", and fictional work-order and equipment numbers. The client's
+      logo, company name, site name and grid dispatcher organisation are hidden or replaced.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #52</span>
+                <span data-lang="id">Studi Kasus #52</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Configurable Digital Log Sheet Builder</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Turning Paper and Excel Equipment Log Sheets into Versioned Digital Forms Engineers Can Change Themselves</span>
+              <span data-lang="id">Mengubah Log Sheet Peralatan dari Kertas dan Excel Menjadi Form Digital Berversi yang Bisa Diubah Sendiri oleh Engineer</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Combined-Cycle Power Plant Operator (Energy / Power Generation)</span>
+                <span data-lang="id">Operator Pembangkit Listrik Tenaga Gas-Uap (Energi / Pembangkitan)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer &amp; System Architect</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Configurable Forms, Form Versioning &amp; Paper-to-Digital Migration</span>
+                <span data-lang="id">Form yang Bisa Dikonfigurasi, Versi Form &amp; Migrasi dari Kertas ke Digital</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Master data, log sheet editor, generated data-entry form, per-date reports and the form definitions served to the Android field app</span>
+                <span data-lang="id">Master data, editor log sheet, form input yang dibuat otomatis, laporan per tanggal, dan definisi form yang dikirim ke aplikasi Android lapangan</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: log sheet editor with parameter rows -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web Admin · Edit Equipment Form</span>
+                  <span data-lang="id">Web Admin · Edit Form Peralatan</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/builder-parameters-C7qMMab3.jpg"
+                  width="1600"
+                  height="1091"
+                  alt="Edit Form Peralatan (edit equipment form) page in the web admin for LOGSHEET GTG 1.1 [1], with unit GTG 1.1, area GTG dan HRSG 1.1 and print type Tipe 1, followed by the OPERATION DATA parameter group: a table with columns for KKS number, parameter, unit, input type, min, max, alarm note and trip, and rows such as Load Generator in MW from -4 to 107, Generator Vars in Mvar from -50 to 86, Turbin Speed in rpm from 2910 to 3100, Average Exhaust Temp up to 579, Maximum Vibration in mm/s up to 12,7 and a compressor discharge pressure row with the alarm note Alarm = CPD &lt; 9,5 Bar, each row with a delete button (fictional demo data, client brand removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">A log sheet is data, not code: a unit, an area, a print layout and groups of parameter rows, each row carrying its own unit of measure, input type, limits, alarm note and trip value.</span>
+              <span data-lang="id">Log sheet disimpan sebagai data, bukan kode: satu unit, satu area, satu layout cetak, dan grup-grup baris parameter, masing-masing dengan satuan, tipe input, batas, catatan alarm, dan nilai trip sendiri.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            A combined-cycle power plant recorded its equipment readings on paper log sheets and Excel workbooks: gas turbines,
+            heat recovery steam generators, the steam turbine and auxiliaries such as the condenser, cooling water, demin and
+            hydrogen plants. Each sheet is a grid of parameters, and those sheets keep changing. We built a
+            <strong>log sheet builder</strong> in the web admin where each log sheet is a <strong>definition</strong>: a unit, an
+            area, a print layout and <strong>groups of parameters</strong>, each with its own unit of measure, input type,
+            <strong>min/max limits</strong>, alarm note and <strong>trip value</strong>. The data-entry form on the web and in the
+            Android field app is <strong>generated from that definition</strong>. Every structural change saves a
+            <strong>new form version</strong>, and every reading keeps the version it was taken against, so a form can evolve
+            without rewriting history. The configured system holds <strong>31 log sheets</strong> with <strong>812 parameters</strong>
+            in 159 groups.
+          </p>
+          <p data-lang="id">
+            Sebuah pembangkit listrik tenaga gas-uap mencatat pembacaan peralatannya di log sheet kertas dan workbook Excel:
+            turbin gas, heat recovery steam generator, turbin uap, serta peralatan bantu seperti kondensor, air pendingin, demin
+            plant, dan hydrogen plant. Setiap lembar berisi deretan parameter, dan lembar-lembar itu terus berubah. Kami membangun
+            <strong>log sheet builder</strong> di web admin, tempat setiap log sheet disimpan sebagai <strong>definisi</strong>:
+            satu unit, satu area, satu layout cetak, dan <strong>grup-grup parameter</strong>, masing-masing dengan satuan, tipe
+            input, <strong>batas min/max</strong>, catatan alarm, dan <strong>nilai trip</strong> sendiri. Form input di web dan di
+            aplikasi Android lapangan <strong>dibuat otomatis dari definisi tersebut</strong>. Setiap perubahan struktur disimpan
+            sebagai <strong>versi form baru</strong>, dan setiap pembacaan menyimpan versi yang dipakai saat dicatat, sehingga form
+            bisa berkembang tanpa mengubah riwayat. Sistem yang sudah dikonfigurasi berisi <strong>31 log sheet</strong> dengan
+            <strong>812 parameter</strong> dalam 159 grup.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Forms never stand still:</strong> a new instrument is fitted, a limit is revised, a pump is added to a group. Each change meant reprinting the paper form or editing yet another copy of a workbook.</li>
+            <li><strong>Copies drift apart:</strong> once a sheet exists as several printouts and Excel files, nobody can say for sure which limits were on the form on a given day.</li>
+            <li><strong>A table per form needs a developer per change:</strong> modelling every log sheet as its own database table means a migration and a release each time a parameter is added. Across dozens of forms, that becomes a permanent backlog.</li>
+            <li><strong>Old readings must stay readable:</strong> shift handovers and investigations look back. If a parameter is renamed or removed, it must still be clear which structure and limits last month's readings were taken against.</li>
+            <li><strong>Existing forms had to come along:</strong> the plant's log sheets already lived in Excel workbooks, and retyping every parameter by hand would invite the same errors the project was meant to remove.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Form tidak pernah diam:</strong> ada instrumen baru dipasang, batas direvisi, atau pompa ditambahkan ke sebuah grup. Setiap perubahan berarti mencetak ulang form kertas atau mengedit satu lagi salinan workbook.</li>
+            <li><strong>Salinan saling berbeda:</strong> begitu satu lembar ada dalam beberapa cetakan dan file Excel, tidak ada yang bisa memastikan batas mana yang berlaku di form pada tanggal tertentu.</li>
+            <li><strong>Satu tabel per form berarti developer untuk setiap perubahan:</strong> jika setiap log sheet dibuat sebagai tabel database sendiri, setiap parameter baru butuh migrasi dan rilis. Dengan puluhan form, antrean pekerjaan itu tidak akan pernah habis.</li>
+            <li><strong>Pembacaan lama harus tetap terbaca:</strong> serah terima shift dan investigasi selalu melihat ke belakang. Jika parameter diganti nama atau dihapus, tetap harus jelas struktur dan batas mana yang berlaku saat pembacaan bulan lalu diambil.</li>
+            <li><strong>Form yang sudah ada harus ikut pindah:</strong> log sheet pembangkit sudah tersimpan di workbook Excel, dan mengetik ulang setiap parameter secara manual justru mengundang kesalahan yang ingin dihilangkan proyek ini.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Master Data First:</strong> units (GTG 1.1, STG 1.0, HRSG, AUX and others, 12 in total) and plant areas (CCR, Ground Floor, Mezzanine Floor, Demin Plant, Hydrogen Plant and others, 17 in total). Every log sheet belongs to exactly one unit and one area, and its equipment code is built from both.</li>
+            <li><strong>Forms as Data:</strong> parameter groups and rows are stored as a JSON definition and edited in the browser. Adding a group or a row is a form edit, not a schema change.</li>
+            <li><strong>Version, Never Overwrite:</strong> saving a changed structure creates a new form version instead of editing the old one, and readings point at the version they were taken against.</li>
+            <li><strong>Generate the Entry Screens:</strong> the web data-entry page and the Android field app both render their inputs from the same definition, so a change in the editor reaches every screen without new code.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Master Data Lebih Dulu:</strong> unit (GTG 1.1, STG 1.0, HRSG, AUX, dan lainnya, total 12) dan area pembangkit (CCR, Ground Floor, Mezzanine Floor, Demin Plant, Hydrogen Plant, dan lainnya, total 17). Setiap log sheet terikat pada tepat satu unit dan satu area, dan kode peralatannya disusun dari keduanya.</li>
+            <li><strong>Form Disimpan sebagai Data:</strong> grup dan baris parameter disimpan sebagai definisi JSON dan diedit di browser. Menambah grup atau baris cukup lewat form, tanpa mengubah skema database.</li>
+            <li><strong>Buat Versi Baru, Jangan Menimpa:</strong> menyimpan struktur yang berubah membuat versi form baru alih-alih mengedit versi lama, dan setiap pembacaan menunjuk ke versi yang dipakai saat dicatat.</li>
+            <li><strong>Layar Input Dibuat Otomatis:</strong> halaman input data di web dan aplikasi Android lapangan sama-sama menampilkan isian dari definisi yang sama, sehingga perubahan di editor sampai ke semua layar tanpa kode baru.</li>
+          </ul>
+
+          <!-- How versioning works -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">How versioning works</span>
+              <span data-lang="id">Cara kerja versi form</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white"><span data-lang="en">Editing a form adds a version. </span><span data-lang="id">Mengedit form menambah versi. </span><span class="text-emerald-700 dark:text-emerald-400"><span data-lang="en">It never rewrites a reading.</span><span data-lang="id">Pembacaan lama tidak pernah ditulis ulang.</span></span></p>
+            <ol class="mt-4 space-y-2.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed list-decimal pl-5" data-lang="en">
+              <li>An engineer edits the log sheet and presses save.</li>
+              <li>The API compares the submitted parameter and column JSON with the log sheet's active form version.</li>
+              <li>If the structure is unchanged, no new version is created.</li>
+              <li>If anything differs, a <strong>new form version row</strong> is inserted and the log sheet is pointed at it, both inside one database transaction.</li>
+              <li>Every reading stores the <strong>id of the form version</strong> it was taken against, so the record always shows which structure and limits applied when it was filled in, and the condition report checks each reading against the limits of its own version.</li>
+            </ol>
+            <ol class="mt-4 space-y-2.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed list-decimal pl-5" data-lang="id">
+              <li>Engineer mengedit log sheet lalu menekan simpan.</li>
+              <li>API membandingkan JSON parameter dan kolom yang dikirim dengan versi form yang sedang aktif.</li>
+              <li>Jika strukturnya sama, tidak ada versi baru yang dibuat.</li>
+              <li>Jika ada perbedaan, <strong>baris versi form baru</strong> disisipkan dan log sheet diarahkan ke versi itu, keduanya dalam satu transaksi database.</li>
+              <li>Setiap pembacaan menyimpan <strong>id versi form</strong> yang dipakai saat dicatat, sehingga catatan selalu menunjukkan struktur dan batas yang berlaku saat diisi, dan laporan kondisi mengecek setiap pembacaan terhadap batas versinya sendiri.</li>
+            </ol>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="en">
+              The 31 log sheets have accumulated <strong>110 saved form versions</strong>; one of them went through
+              <strong>13</strong>. None of those edits touched a reading that was already recorded.
+            </p>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="id">
+              Ke-31 log sheet tersebut sudah mengumpulkan <strong>110 versi form tersimpan</strong>; salah satunya melewati
+              <strong>13</strong> versi. Tidak satu pun perubahan itu menyentuh pembacaan yang sudah tercatat.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Entry Form Generated from the Definition</span>
+                <span data-lang="id">Form Input Dibuat dari Definisi</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/input-generated-form-k71D7y81.jpg" width="1600" height="996" loading="lazy" alt="Tambah Data Peralatan (add equipment data) page in the web admin with equipment LOGSHEET GTG 1.1 [1], date 03/12/2026 and time slot 08:00 selected, followed by the generated OPERATION DATA table with columns for number, parameter, unit, input and alarm, starting with Load Generator in MW (Min -4 | Max 107) and Generator Vars in Mvar (Min -50 | Max 86) (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Pick the equipment, the date and a 30-minute time slot; the parameters appear in their groups with unit and alarm note, straight from the active form version.</span>
+                <span data-lang="id">Pilih peralatan, tanggal, dan slot waktu 30 menit; parameter langsung tampil per grup lengkap dengan satuan dan catatan alarm, diambil dari versi form yang aktif.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Readings by Date, Ready to Print</span>
+                <span data-lang="id">Pembacaan per Tanggal, Siap Dicetak</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/report-date-list-DhCaQg3o.jpg" width="1600" height="1054" loading="lazy" alt="Report page for LOGSHEET GTG 1.1 [1] listing the dates that have readings, from 2026-11-03 through 2026-11-13 and onward, each row with a print button in the action column (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Each log sheet lists the dates that have readings, with one print action per date, so a supervisor can pull up any day's sheet in its original layout.</span>
+                <span data-lang="id">Setiap log sheet menampilkan daftar tanggal yang memiliki pembacaan, dengan satu tombol cetak per tanggal, sehingga supervisor bisa membuka lembar hari mana pun dalam layout aslinya.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Unit and Area Master Data:</strong> 12 units and 17 plant areas maintained in the web admin, used to classify every log sheet.</li>
+            <li><strong>Log Sheet Editor:</strong> title, unit, area, print type (one of 13 paper-faithful layouts) and any number of named parameter groups such as <em>OPERATION DATA</em>, <em>HYDRAULIC &amp; CONT.OIL</em> or <em>AIR &amp; COOLING WATER</em>, with groups and rows added or removed in place.</li>
+            <li><strong>Rich Parameter Rows:</strong> optional KKS number (the plant's equipment tag), parameter name, unit of measure, input type, min, max, a free-text alarm note such as <em>"Alarm = CPD &lt; 9,5 Bar pada saat beban &gt; 85 MW"</em>, and a trip value. Across the plant, 481 parameters carry min/max limits and 76 carry trip limits.</li>
+            <li><strong>Configurable Input Types:</strong> text, whole number and decimal, defined in configuration with properties such as required, unsigned, min and max.</li>
+            <li><strong>Equipment Code for QR Labels:</strong> each log sheet gets a code built from its unit, its area and the next sequence number. The same code is printed on the QR label that the field app scans.</li>
+            <li><strong>Automatic Form Versioning:</strong> structural changes are detected by comparing JSON definitions and saved as a new version in one transaction; readings keep their version id.</li>
+            <li><strong>Generated Data Entry:</strong> equipment, date and a 30-minute time slot (48 per day), then the grouped parameter inputs with unit and alarm note.</li>
+            <li><strong>Same Definitions in the Field App:</strong> the Android app (Cordova + Vue) downloads the form definitions through a sync endpoint, so patrol rounds use exactly what the editor saved.</li>
+            <li><strong>Per-Date Reports:</strong> each log sheet lists its recorded dates with a print button per day.</li>
+            <li><strong>Excel Migration Helper:</strong> a console command, <code>logsheet:convert</code>, used PhpSpreadsheet to read the plant's legacy log sheet workbooks and write each sheet to CSV with formatted and calculated values, so existing forms could be brought over without retyping.</li>
+            <li><strong>Stack:</strong> Laravel 6 REST API with JWT authentication, a Vue.js single-page admin and MySQL.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Master Data Unit dan Area:</strong> 12 unit dan 17 area pembangkit dikelola di web admin dan dipakai untuk mengelompokkan setiap log sheet.</li>
+            <li><strong>Editor Log Sheet:</strong> judul, unit, area, tipe cetak (salah satu dari 13 layout yang meniru form kertas), dan grup parameter sebanyak yang dibutuhkan seperti <em>OPERATION DATA</em>, <em>HYDRAULIC &amp; CONT.OIL</em>, atau <em>AIR &amp; COOLING WATER</em>, dengan grup dan baris yang bisa ditambah atau dihapus langsung di tempat.</li>
+            <li><strong>Baris Parameter yang Lengkap:</strong> nomor KKS (tag peralatan pembangkit, opsional), nama parameter, satuan, tipe input, min, max, catatan alarm bebas seperti <em>"Alarm = CPD &lt; 9,5 Bar pada saat beban &gt; 85 MW"</em>, dan nilai trip. Di seluruh pembangkit, 481 parameter memiliki batas min/max dan 76 memiliki batas trip.</li>
+            <li><strong>Tipe Input yang Bisa Dikonfigurasi:</strong> teks, bilangan bulat, dan bilangan desimal, didefinisikan lewat konfigurasi dengan properti seperti wajib diisi, unsigned, min, dan max.</li>
+            <li><strong>Kode Peralatan untuk Label QR:</strong> setiap log sheet mendapat kode yang disusun dari unit, area, dan nomor urut berikutnya. Kode yang sama dicetak di label QR yang dipindai aplikasi lapangan.</li>
+            <li><strong>Versi Form Otomatis:</strong> perubahan struktur dideteksi dengan membandingkan definisi JSON dan disimpan sebagai versi baru dalam satu transaksi; pembacaan tetap menyimpan id versinya.</li>
+            <li><strong>Input Data yang Dibuat Otomatis:</strong> pilih peralatan, tanggal, dan slot waktu 30 menit (48 slot per hari), lalu isian parameter per grup tampil lengkap dengan satuan dan catatan alarm.</li>
+            <li><strong>Definisi yang Sama di Aplikasi Lapangan:</strong> aplikasi Android (Cordova + Vue) mengunduh definisi form melalui endpoint sinkronisasi, sehingga patroli memakai persis apa yang disimpan di editor.</li>
+            <li><strong>Laporan per Tanggal:</strong> setiap log sheet menampilkan tanggal-tanggal yang sudah tercatat dengan tombol cetak untuk setiap hari.</li>
+            <li><strong>Alat Bantu Migrasi Excel:</strong> perintah konsol <code>logsheet:convert</code> memakai PhpSpreadsheet untuk membaca workbook log sheet lama milik pembangkit dan menulis setiap sheet ke CSV dengan nilai yang sudah diformat dan dihitung, sehingga form yang ada bisa dipindahkan tanpa diketik ulang.</li>
+            <li><strong>Stack:</strong> REST API Laravel 6 dengan autentikasi JWT, admin single-page berbasis Vue.js, dan MySQL.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Form changes without a software release</span>
+                <span data-lang="id">Perubahan form tanpa rilis software</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">When an instrument is added or a limit is revised, the change is made in the editor and the next readings use it, on the web and, after a sync, on the phones. No migration, no deployment, no developer in the loop.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Saat instrumen ditambah atau batas direvisi, perubahan dilakukan di editor dan pembacaan berikutnya langsung memakainya, di web maupun di ponsel setelah sinkronisasi. Tanpa migrasi, tanpa deployment, tanpa perlu menunggu developer.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">History that stays true to the day it was recorded</span>
+                <span data-lang="id">Riwayat yang tetap sesuai dengan hari pencatatannya</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because every reading keeps its form version, editing a form never rewrites what was recorded: each old reading stays linked to the parameters and limits that applied when it was filled in, even after many edits.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena setiap pembacaan menyimpan versi form-nya, mengedit form tidak pernah mengubah apa yang sudah tercatat: setiap pembacaan lama tetap terhubung ke parameter dan batas yang berlaku saat diisi, meskipun form sudah diedit berkali-kali.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">One definition instead of many drifting copies</span>
+                <span data-lang="id">Satu definisi, bukan banyak salinan yang berbeda-beda</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The web form, the field app and the printout all read the same definition, so there is no second copy of a sheet to fall out of date, and operators no longer copy readings from paper into Excel at the end of the shift.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Form web, aplikasi lapangan, dan hasil cetak semuanya membaca definisi yang sama, sehingga tidak ada salinan lain yang tertinggal versinya, dan operator tidak perlu lagi menyalin pembacaan dari kertas ke Excel di akhir shift.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="configurable-digital-log-sheet-builder"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

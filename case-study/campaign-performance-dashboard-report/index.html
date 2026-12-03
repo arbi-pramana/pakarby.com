@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campaign Performance Dashboard — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a campaign dashboard with like, engagement, video view, favorite and retweet rates, a per-platform split, a daily trend chart and per-post tables for running and completed campaigns." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/campaign-performance-dashboard-report/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Campaign Performance Dashboard — Case Study" />
+    <meta property="og:description" content="The latest statistics of every live post become like, engagement, video view, favorite and retweet rates, with a platform chart, a daily trend and per-post tables." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/campaign-performance-dashboard-report/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Campaign Performance Dashboard — Case Study" />
+    <meta name="twitter:description" content="The latest statistics of every live post become like, engagement, video view, favorite and retweet rates, with a platform chart, a daily trend and per-post tables." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Campaign Performance Dashboard",
+        "url": "https://www.pakarby.com/case-study/campaign-performance-dashboard-report/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Influencer Marketing Agency (Digital Advertising / Influencer Marketing)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-G7pr6oY-.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-4GF8ozMF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-DDfPJZ-i.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-2a_WfHHg.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy of the admin panel. Three influencer
+      profiles are real public creators
+      shown only with public profile data (name, avatar, categories, public follower counts as
+      last crawled in 2018); their contact details and rates were removed. Every other
+      influencer, advertiser, brand, brief, campaign, post, rate and statistic is fictional demo
+      data (handles end in ".demo", brands are marked "(demo)"). The two dashboards on this
+      page show only fictional campaigns and fictional influencers; none of the real creators
+      appear in them. The product's name and logo and the agency's name are hidden.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-700 dark:hover:text-indigo-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-indigo-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #69</span>
+                <span data-lang="id">Studi Kasus #69</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Campaign Performance Dashboard</span>
+              <span data-lang="id">Campaign Performance Dashboard</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Latest Post Statistics Turned Into Rates, a Platform Chart, a Daily Trend and Per-Post Tables</span>
+              <span data-lang="id">Statistik Terbaru Setiap Posting Diolah Menjadi Rate, Grafik Platform, Tren Harian, dan Tabel per Posting</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Influencer Marketing Agency (Digital Advertising)</span>
+                <span data-lang="id">Agensi Influencer Marketing (Periklanan Digital)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer (contributor in a team)</span>
+                <span data-lang="id">Fullstack Engineer (kontributor dalam tim)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Comparable Rates, Platform Comparison &amp; Daily Trend From Crawled Statistics</span>
+                <span data-lang="id">Rate yang Bisa Dibandingkan, Perbandingan Platform &amp; Tren Harian dari Statistik Hasil Crawl</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Five rate tiles, a platform pie chart, a daily line chart and per-platform tables with post preview cards, for started and completed campaigns</span>
+                <span data-lang="id">Lima tile rate, pie chart platform, line chart harian, serta tabel per platform dengan kartu preview posting, untuk campaign yang sedang berjalan maupun selesai</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: running campaign dashboard -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web App · Campaign Dashboard</span>
+                  <span data-lang="id">Web App · Dashboard Campaign</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/dashboard-running-9j4eAJYr.jpg"
+                  width="1440"
+                  height="2445"
+                  alt="Campaign Dashboard of the started campaign Kopi Rasa Morning Ritual with five rate tiles (Like Rate, Engagement Rate, Video View Rate, Favorite Rate, Retweet Rate), a pie chart split by Instagram, YouTube and Twitter, a daily line chart across the campaign period, and Instagram, YouTube and Twitter tables with a post preview card under each table (demo data, product branding removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The dashboard of a fictional started campaign. Everything on it is calculated from the statistics the crawlers saved for the campaign's live posts. Nothing is typed in by hand. The influencers, handles and numbers are demo data.</span>
+              <span data-lang="id">Dashboard sebuah campaign fiktif yang sedang berjalan. Seluruh isinya dihitung dari statistik yang disimpan crawler untuk posting yang tayang di campaign itu. Tidak ada yang diinput manual. Influencer, handle, dan angkanya adalah data demo.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-indigo-700 dark:prose-a:text-indigo-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            An influencer marketing agency runs campaigns with creators on Instagram, YouTube and Twitter, and the advertiser asks
+            the same question at the end: how did the posts perform? The platform already records daily statistics for every live
+            post through scheduled crawlers. This part turns those statistics into a <strong>campaign dashboard</strong>. Five
+            <strong>rate tiles</strong> (like, engagement, video view, favorite, retweet) show the campaign at a glance, a
+            <strong>pie chart</strong> compares the platforms, a <strong>line chart</strong> follows each platform day by day
+            across the campaign period, and a <strong>table per platform</strong> lists every post with its numbers, followed by
+            preview cards. Each rate is measured against the audience of the influencer who posted, so a large account and a small
+            one can be compared fairly.
+          </p>
+          <p data-lang="id">
+            Agensi influencer marketing menjalankan campaign bersama kreator di Instagram, YouTube, dan Twitter, dan di akhir
+            advertiser selalu bertanya hal yang sama: bagaimana performa posting-nya? Platform ini sudah mencatat statistik harian
+            setiap posting yang tayang lewat crawler terjadwal. Bagian ini mengubah statistik tersebut menjadi
+            <strong>dashboard campaign</strong>. Lima <strong>tile rate</strong> (like, engagement, video view, favorite, retweet)
+            memperlihatkan kondisi campaign sekilas, <strong>pie chart</strong> membandingkan platform, <strong>line chart</strong>
+            mengikuti tiap platform hari demi hari sepanjang periode campaign, dan <strong>tabel per platform</strong> mencantumkan
+            setiap posting beserta angkanya, diikuti kartu preview. Setiap rate diukur terhadap audiens influencer yang memposting,
+            sehingga akun besar dan akun kecil bisa dibandingkan secara adil.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Raw counts say little on their own:</strong> 5,000 likes is a strong result for a small account and a weak one for a large account. Without the audience size next to it, a count cannot be compared across influencers.</li>
+            <li><strong>Three platforms, three sets of numbers:</strong> Instagram shows likes and comments, YouTube adds views and dislikes, Twitter has favorites and retweets. Reading them one app at a time makes a campaign-level view hard to build.</li>
+            <li><strong>A final number hides the shape of the campaign:</strong> advertisers want to know whether results kept growing or flattened after the first days, not only where they ended.</li>
+            <li><strong>Reports were assembled by hand:</strong> someone had to collect each post's figures and arrange them for the advertiser, and the figures went stale the moment they were pasted.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Angka mentah tidak bercerita banyak:</strong> 5.000 like adalah hasil yang kuat untuk akun kecil dan lemah untuk akun besar. Tanpa ukuran audiens di sampingnya, angka itu tidak bisa dibandingkan antar influencer.</li>
+            <li><strong>Tiga platform, tiga set angka:</strong> Instagram menampilkan like dan komentar, YouTube menambah view dan dislike, Twitter punya favorite dan retweet. Membacanya satu aplikasi demi satu aplikasi menyulitkan pandangan di tingkat campaign.</li>
+            <li><strong>Angka akhir menyembunyikan alur campaign:</strong> advertiser ingin tahu apakah hasilnya terus naik atau mendatar setelah beberapa hari pertama, bukan hanya di mana ia berakhir.</li>
+            <li><strong>Laporan disusun manual:</strong> seseorang harus mengumpulkan angka setiap posting lalu menatanya untuk advertiser, dan angka itu sudah usang begitu ditempel.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Rates, Not Raw Counts:</strong> each post's likes, comments, views, favorites or retweets are divided by the follower or subscriber count of the influencer's account on that platform. The result is a percentage that reads the same for a large and a small account.</li>
+            <li><strong>Only the Latest Statistics Count:</strong> the crawlers write one statistics row per post per day for running posts. The headline rates use the newest row of each post, so the dashboard always reflects the most recent crawl.</li>
+            <li><strong>Only Rates That Make Sense for the Post:</strong> a like rate is calculated for Instagram photos, Instagram videos and YouTube videos. A video view rate is calculated for videos. Favorite and retweet rates are calculated for Twitter posts. A post is left out of a rate that does not apply to it, instead of dragging the average down with a zero.</li>
+            <li><strong>One Trend Per Platform:</strong> the line chart repeats the same calculation for every day of the campaign period, using that day's statistics row, and draws one line per platform. The pie chart uses the same per-platform figure for the whole campaign.</li>
+            <li><strong>Show the Evidence Under the Numbers:</strong> below the charts, each platform gets a table of its posts and a row of preview cards, so a headline rate can be traced to the posts behind it.</li>
+            <li><strong>Only Where There Is Data:</strong> the dashboard shows statistics for campaigns that are started or completed. For any other status it shows a notice that the campaign is not running yet, and a platform with no live posts gets no section.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Rate, Bukan Angka Mentah:</strong> like, komentar, view, favorite, atau retweet setiap posting dibagi jumlah follower atau subscriber akun influencer di platform itu. Hasilnya persentase yang terbaca sama untuk akun besar maupun kecil.</li>
+            <li><strong>Hanya Statistik Terbaru yang Dihitung:</strong> crawler menulis satu baris statistik per posting per hari untuk posting yang sedang berjalan. Rate utama memakai baris terbaru setiap posting, sehingga dashboard selalu mencerminkan crawl terakhir.</li>
+            <li><strong>Hanya Rate yang Relevan untuk Postingnya:</strong> like rate dihitung untuk foto Instagram, video Instagram, dan video YouTube. Video view rate dihitung untuk video. Favorite rate dan retweet rate dihitung untuk posting Twitter. Posting dikeluarkan dari rate yang tidak berlaku baginya, bukan menurunkan rata-rata dengan nilai nol.</li>
+            <li><strong>Satu Tren per Platform:</strong> line chart mengulang perhitungan yang sama untuk setiap hari dalam periode campaign, memakai baris statistik hari itu, dan menggambar satu garis per platform. Pie chart memakai angka per platform yang sama untuk seluruh campaign.</li>
+            <li><strong>Bukti di Bawah Angka:</strong> di bawah grafik, setiap platform punya tabel posting dan deretan kartu preview, sehingga rate utama bisa ditelusuri ke posting di baliknya.</li>
+            <li><strong>Hanya Jika Ada Data:</strong> dashboard menampilkan statistik untuk campaign berstatus Started atau Completed. Untuk status lain tampil pemberitahuan bahwa campaign belum berjalan, dan platform tanpa posting yang tayang tidak mendapat bagian.</li>
+          </ul>
+
+          <!-- How a rate is calculated -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
+              <span data-lang="en">How each rate is calculated</span>
+              <span data-lang="id">Cara menghitung setiap rate</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">Latest count of a post ÷ followers of its influencer = </span><span data-lang="id">Angka terbaru sebuah posting ÷ follower influencernya = </span><span class="text-indigo-700 dark:text-indigo-400"><span data-lang="en">one rate per post</span><span data-lang="id">satu rate per posting</span></span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Rate</span><span data-lang="id">Rate</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Counted from</span><span data-lang="id">Dihitung dari</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">Applies to</span><span data-lang="id">Berlaku untuk</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Like Rate</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Likes</span><span data-lang="id">Like</span></td>
+                    <td class="py-2.5"><span data-lang="en">Instagram photo and video, YouTube video</span><span data-lang="id">Foto dan video Instagram, video YouTube</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Engagement Rate</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Likes + comments</span><span data-lang="id">Like + komentar</span></td>
+                    <td class="py-2.5"><span data-lang="en">Instagram photo and video, YouTube video</span><span data-lang="id">Foto dan video Instagram, video YouTube</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Video View Rate</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Views</span><span data-lang="id">View</span></td>
+                    <td class="py-2.5"><span data-lang="en">Instagram video, YouTube video</span><span data-lang="id">Video Instagram, video YouTube</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Favorite Rate</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Favorites</span><span data-lang="id">Favorite</span></td>
+                    <td class="py-2.5"><span data-lang="en">Twitter caption, image and video</span><span data-lang="id">Caption, gambar, dan video Twitter</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Retweet Rate</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Retweets</span><span data-lang="id">Retweet</span></td>
+                    <td class="py-2.5"><span data-lang="en">Twitter caption, image and video</span><span data-lang="id">Caption, gambar, dan video Twitter</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="en">
+              The tile for a campaign is the average of the per-post rates that apply, shown as a percentage. A tile reads 0.00% when no post of that kind exists, as the favorite and retweet tiles do on an Instagram-only campaign.
+            </p>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="id">
+              Tile sebuah campaign adalah rata-rata rate per posting yang berlaku, ditampilkan dalam persen. Tile menunjukkan 0,00% bila tidak ada posting jenis itu, seperti tile favorite dan retweet pada campaign yang hanya memakai Instagram.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A Completed Campaign on One Platform</span>
+                <span data-lang="id">Campaign Selesai di Satu Platform</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Campaign Dashboard</span>
+                    <span data-lang="id">Web App · Dashboard Campaign</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/dashboard-completed-CYGkTZJ1.jpg" width="1440" height="1588" loading="lazy" alt="Campaign Dashboard of the completed campaign Glowa Night Routine with five rate tiles, a single-colour Instagram pie chart, an Instagram line chart across the whole campaign period, an Instagram table with four posts and four post preview cards (demo data, product branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">A fictional completed campaign that used Instagram only. The video view, favorite and retweet tiles read zero, the pie chart is a single slice, and only the Instagram section appears. The line chart covers the full period, so it shows how the result built up and when it levelled off.</span>
+                <span data-lang="id">Campaign fiktif yang sudah selesai dan hanya memakai Instagram. Tile video view, favorite, dan retweet bernilai nol, pie chart hanya satu irisan, dan hanya bagian Instagram yang muncul. Line chart mencakup seluruh periode, sehingga terlihat bagaimana hasilnya terbentuk dan kapan mulai mendatar.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Five Rate Tiles:</strong> like, engagement, video view, favorite and retweet rate for the whole campaign, each the average of the per-post rates that apply, taken from the latest statistics row of each post.</li>
+            <li><strong>Platform Pie Chart:</strong> one slice per platform used in the campaign, sized by that platform's rate. It compares how each platform performed relative to its audience, not how much was posted on it.</li>
+            <li><strong>Daily Line Chart:</strong> one line per platform across the campaign dates, drawn with Chart.js. The rate for each day is calculated from that day's statistics rows, and a day without a row counts as zero.</li>
+            <li><strong>Per-Platform Tables:</strong> Instagram lists influencer, account, caption, type of post, reach, like and comment. YouTube lists influencer, channel, title, description, views, like, dislike and comment. Twitter lists influencer, account, caption, type of post, reach, favorite and retweet. Account names link to the profile on the platform.</li>
+            <li><strong>Post Preview Cards:</strong> under each table, a card per post shows the preview image, the influencer's name and the main counts.</li>
+            <li><strong>Posts That Are Live or Finished:</strong> the tables and cards include posts whose status is running or finished, so a completed campaign keeps showing its posts.</li>
+            <li><strong>Reach From the Influencer's Audience:</strong> the reach in the tables and the denominator of every rate come from the influencer's follower or subscriber count on the platform used, which the crawlers keep current (see <a href="/case-study/influencer-database-scheduled-social-sync/">the influencer database and scheduled sync</a>).</li>
+            <li><strong>Fed by Scheduled Crawlers:</strong> Instagram, YouTube and Twitter crawlers run twice a day through the Laravel scheduler and save a statistics row per running post per day, using Guzzle and the YouTube Data API and Twitter API clients. See <a href="/case-study/campaign-post-lifecycle-auto-close/">the campaign post lifecycle</a> for how a post becomes running and how it is closed.</li>
+            <li><strong>Entry From the Campaign List:</strong> a campaign with a dashboard gets a chart button in the admin campaign list that opens its dashboard. The advertiser and sales portals carry their own copy of the dashboard page.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 with a modular structure (nwidart/laravel-modules), a Vue.js single-page app per role with JWT authentication, MySQL and Chart.js for the charts.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Lima Tile Rate:</strong> like, engagement, video view, favorite, dan retweet rate untuk seluruh campaign, masing-masing rata-rata rate per posting yang berlaku, diambil dari baris statistik terbaru setiap posting.</li>
+            <li><strong>Pie Chart Platform:</strong> satu irisan untuk setiap platform yang dipakai di campaign, besarnya mengikuti rate platform itu. Ia membandingkan performa tiap platform relatif terhadap audiensnya, bukan seberapa banyak posting di platform tersebut.</li>
+            <li><strong>Line Chart Harian:</strong> satu garis per platform sepanjang tanggal campaign, digambar dengan Chart.js. Rate setiap hari dihitung dari baris statistik hari itu, dan hari tanpa baris dianggap nol.</li>
+            <li><strong>Tabel per Platform:</strong> Instagram memuat influencer, akun, caption, jenis posting, reach, like, dan komentar. YouTube memuat influencer, channel, judul, deskripsi, view, like, dislike, dan komentar. Twitter memuat influencer, akun, caption, jenis posting, reach, favorite, dan retweet. Nama akun menaut ke profilnya di platform.</li>
+            <li><strong>Kartu Preview Posting:</strong> di bawah setiap tabel, satu kartu per posting menampilkan gambar preview, nama influencer, dan angka utamanya.</li>
+            <li><strong>Posting yang Tayang atau Selesai:</strong> tabel dan kartu mencakup posting berstatus running atau finished, sehingga campaign yang sudah selesai tetap menampilkan postingnya.</li>
+            <li><strong>Reach dari Audiens Influencer:</strong> reach di tabel dan pembagi setiap rate berasal dari jumlah follower atau subscriber influencer di platform yang dipakai, yang dijaga tetap terbaru oleh crawler (lihat <a href="/case-study/influencer-database-scheduled-social-sync/">database influencer dan sinkronisasi terjadwal</a>).</li>
+            <li><strong>Diisi Crawler Terjadwal:</strong> crawler Instagram, YouTube, dan Twitter berjalan dua kali sehari lewat Laravel scheduler dan menyimpan satu baris statistik per posting yang berjalan per hari, memakai Guzzle serta klien YouTube Data API dan Twitter API. Lihat <a href="/case-study/campaign-post-lifecycle-auto-close/">siklus hidup posting campaign</a> untuk alur sebuah posting menjadi berjalan dan cara ditutup.</li>
+            <li><strong>Akses dari Daftar Campaign:</strong> campaign yang punya dashboard mendapat tombol grafik di daftar campaign admin yang membuka dashboard-nya. Portal advertiser dan sales memiliki salinan halaman dashboard sendiri.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 dengan struktur modular (nwidart/laravel-modules), aplikasi Vue.js single-page per peran dengan autentikasi JWT, MySQL, dan Chart.js untuk grafik.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Results are on screen without anyone compiling them</span>
+                <span data-lang="id">Hasil tampil tanpa perlu disusun siapa pun</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The crawlers collect the numbers and the dashboard calculates the rates when it opens. Admins no longer gather each post's figures by hand, and the page is current as of the last crawl instead of the last time someone pasted numbers.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Crawler mengumpulkan angkanya dan dashboard menghitung rate saat dibuka. Admin tidak lagi mengumpulkan angka setiap posting secara manual, dan halamannya mutakhir sampai crawl terakhir, bukan sampai terakhir kali seseorang menempelkan angka.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Influencers of any size can be compared</span>
+                <span data-lang="id">Influencer berbagai ukuran bisa dibandingkan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because every rate is measured against the influencer's own audience, a mid-size creator with an engaged following is not hidden behind a larger account's raw counts. That helps when the agency explains results to an advertiser and when it plans the next campaign.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena setiap rate diukur terhadap audiens influencer itu sendiri, kreator berukuran menengah dengan pengikut yang aktif tidak tertutup oleh angka mentah akun yang lebih besar. Ini membantu saat agensi menjelaskan hasil kepada advertiser dan saat merencanakan campaign berikutnya.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The shape of a campaign is visible, not only its end</span>
+                <span data-lang="id">Alur campaign terlihat, bukan hanya akhirnya</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The daily line chart shows when a platform picked up and when it flattened. A conversation about timing, such as how long a post needs before the result settles, can start from the chart instead of from a single closing figure.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Line chart harian memperlihatkan kapan sebuah platform mulai naik dan kapan mendatar. Pembicaraan soal waktu, misalnya berapa lama sebuah posting butuh sebelum hasilnya stabil, bisa dimulai dari grafik, bukan dari satu angka penutup.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="campaign-performance-dashboard-report"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

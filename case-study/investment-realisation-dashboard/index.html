@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Investment Programme Realisation Dashboard — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a yearly dashboard for a power generation unit that compares contract targets with signed contracts and planned disbursement with actual payments, with a cumulative monthly chart and a detail page per investment programme." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/investment-realisation-dashboard/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Investment Programme Realisation Dashboard — Case Study" />
+    <meta property="og:description" content="Contract and disbursement targets for a power generation unit's investment programmes, set against what has actually been signed and paid, one budget year at a time." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/investment-realisation-dashboard/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Investment Programme Realisation Dashboard — Case Study" />
+    <meta name="twitter:description" content="Contract and disbursement targets for a power generation unit's investment programmes, set against what has actually been signed and paid, one budget year at a time." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Investment Programme Realisation Dashboard",
+        "url": "https://www.pakarby.com/case-study/investment-realisation-dashboard/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Power Generation Business Unit (Energy / Power Generation)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-G7pr6oY-.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-4GF8ozMF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-DDfPJZ-i.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-2a_WfHHg.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy filled with fictional demo data:
+      budget year 2026, 14 fictional investment programmes such as "Penggantian Boiler
+      Feed Pump Cartridge Unit 2", fictional project numbers (26-UPB-…), fictional vendors
+      and PIC names, and example.com email addresses. All rupiah amounts are fictional.
+      The client's logo, company name and unit name are hidden or replaced.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #58</span>
+                <span data-lang="id">Studi Kasus #58</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Investment Programme Realisation Dashboard</span>
+              <span data-lang="id">Investment Programme Realisation Dashboard</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Contract and Disbursement Targets Against What Has Actually Been Signed and Paid, Year by Year</span>
+              <span data-lang="id">Target Kontrak dan Penyerapan Anggaran Dibandingkan dengan yang Benar-Benar Sudah Dikontrak dan Dibayar, Tahun demi Tahun</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Power Generation Business Unit (Energy / Power Generation)</span>
+                <span data-lang="id">Unit Bisnis Pembangkitan Listrik (Energi / Pembangkitan)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer &amp; System Architect</span>
+                <span data-lang="id">Fullstack Engineer &amp; System Architect</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Investment &amp; Procurement Control: Contract and Disbursement Realisation</span>
+                <span data-lang="id">Pengendalian Investasi &amp; Pengadaan: Realisasi Kontrak dan Penyerapan Anggaran</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">A yearly dashboard with 4 headline cards and 3 charts, plus a detail page for each investment programme</span>
+                <span data-lang="id">Dashboard tahunan dengan 4 kartu utama dan 3 grafik, ditambah halaman detail untuk setiap program investasi</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: dashboard overview -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web App · Dashboard</span>
+                  <span data-lang="id">Web App · Dashboard</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/dashboard-overview-DuqxI8bv.jpg"
+                  width="1440"
+                  height="705"
+                  alt="Monitoring Investasi dashboard with the year selector set to 2026 and four headline cards: 10 Target Kontrak, 7 Buah Realisasi Kontrak, Rp. 69,408,000,000 Target Disburse and 52.54 % Realisasi Disburse; below them the Program Mendekati / Jatuh Tempo panel with a Kirim Semua Notifikasi button and the Due Date Kontrak tab listing two programmes, 26-UPB-EFI-01 and 26-UPB-KEA-05, with their target contract and disbursement dates and a green Kirim button on each row (fictional demo data, client brand removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The dashboard for one budget year: contracts targeted and signed, the planned disbursement for the year and the share already paid. The panel below lists programmes whose contract, BA or payment date is close. All figures are demo values.</span>
+              <span data-lang="id">Dashboard untuk satu tahun anggaran: jumlah kontrak yang ditargetkan dan yang sudah terkontrak, rencana disburse setahun, dan porsi yang sudah dibayar. Panel di bawahnya menampilkan program yang tanggal kontrak, BA, atau pembayarannya sudah dekat. Semua angka adalah nilai demo.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            A power generation business unit runs a yearly portfolio of investment programmes: equipment replacement,
+            rehabilitation, efficiency, environment and safety, and supporting facilities. Each year is judged on two things:
+            how many of the planned contracts are actually signed, and how much of the planned budget is actually paid out
+            (disbursed). The plan lived in spreadsheets and the payments in ERP extracts, so every review started with
+            someone compiling the numbers by hand. We built a <strong>yearly dashboard</strong> that computes both from the
+            system's own records: <strong>four headline cards</strong>, a <strong>cumulative monthly target-vs-actual chart</strong>,
+            a chart of the money waiting at each procurement stage and a chart of contracts signed over the year. Behind it,
+            every programme has a <strong>detail page</strong> with its budget, forecast, contract progress and ERP lines.
+            The system holds 73 investment programmes.
+          </p>
+          <p data-lang="id">
+            Sebuah unit bisnis pembangkitan listrik menjalankan portofolio program investasi setiap tahun: penggantian peralatan,
+            rehabilitasi, efisiensi, lingkungan dan K3, serta sarana penunjang. Setiap tahun dinilai dari dua hal: berapa banyak
+            kontrak yang direncanakan benar-benar ditandatangani, dan berapa besar anggaran yang benar-benar terserap (disburse).
+            Rencananya ada di spreadsheet dan pembayarannya ada di ekstrak ERP, sehingga setiap rapat evaluasi diawali dengan
+            seseorang yang merekap angka secara manual. Kami membangun <strong>dashboard tahunan</strong> yang menghitung keduanya
+            langsung dari data di sistem: <strong>empat kartu utama</strong>, <strong>grafik kumulatif bulanan target vs realisasi</strong>,
+            grafik nilai rupiah yang tertahan di setiap tahap pengadaan, dan grafik kontrak yang terealisasi sepanjang tahun.
+            Di belakangnya, setiap program punya <strong>halaman detail</strong> berisi anggaran, prognosa, progres kontrak, dan
+            baris-baris ERP-nya. Sistem ini memuat 73 program investasi.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Two yearly targets, no single source:</strong> contract targets and the monthly disbursement plan sat in the programme spreadsheet, contract numbers came from procurement, and payments came from ERP extracts. Answering "how far are we this year" meant joining all three by hand.</li>
+            <li><strong>Every review rebuilt the same numbers:</strong> the contract count and the absorption percentage were compiled again for each progress review, and two people compiling them could easily arrive at different figures.</li>
+            <li><strong>A year-end percentage hides the path:</strong> knowing that absorption is behind says nothing about when the gap opened. The plan is monthly, so the comparison needed to be monthly too.</li>
+            <li><strong>Programme detail was spread out:</strong> a single programme has a budget split into carry-over and new money, rupiah and foreign currency, a monthly forecast, a contract with a vendor and due dates, and payment lines in the ERP. No one place showed all of it.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Dua target tahunan, tanpa satu sumber data:</strong> target kontrak dan rencana disburse bulanan ada di spreadsheet program, nomor kontrak datang dari pengadaan, dan pembayaran datang dari ekstrak ERP. Menjawab "sudah sejauh mana kita tahun ini" berarti menggabungkan ketiganya secara manual.</li>
+            <li><strong>Setiap evaluasi menyusun ulang angka yang sama:</strong> jumlah kontrak dan persentase penyerapan direkap lagi untuk setiap rapat progres, dan dua orang yang merekap bisa saja mendapat angka yang berbeda.</li>
+            <li><strong>Persentase akhir tahun menyembunyikan prosesnya:</strong> mengetahui penyerapan tertinggal tidak menjelaskan sejak kapan selisihnya muncul. Rencananya per bulan, jadi perbandingannya juga harus per bulan.</li>
+            <li><strong>Detail program tersebar:</strong> satu program punya anggaran yang terbagi antara luncuran dan murni, rupiah dan valas, prognosa bulanan, kontrak dengan vendor beserta tanggal jatuh temponya, serta baris pembayaran di ERP. Tidak ada satu tempat yang menampilkan semuanya.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Compute, Don't Compile:</strong> every number on the dashboard is calculated from the programme master and the imported ERP payment lines (see <a href="/case-study/procurement-stage-tracker-erp-import/">the procurement stage tracker</a>). Nobody types a percentage in.</li>
+            <li><strong>Fixed, Written-Down Definitions:</strong> "realised" means one thing for contracts (a contract number exists) and one thing for money (a payment marked Paid with a payment date in that year). The same rule applies to every programme and every review.</li>
+            <li><strong>One Budget Year at a Time:</strong> a year selector at the top drives the whole page, and it opens on the current year. Earlier years stay available with the same view.</li>
+            <li><strong>Cumulative, as a Share of the Target:</strong> the disbursement chart adds up the plan and the payments month by month and shows both as a percentage of the yearly target, so the gap is visible in the month it appears.</li>
+            <li><strong>Deadlines on the Same Screen:</strong> a panel under the cards lists programmes whose contract, BA or payment date is close, with a button to email a reminder. That part is covered in <a href="/case-study/due-date-reminder-emails/">the due-date reminders case study</a>.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Dihitung, Bukan Direkap:</strong> setiap angka di dashboard dihitung dari master program dan baris pembayaran ERP yang sudah diimpor (lihat <a href="/case-study/procurement-stage-tracker-erp-import/">studi kasus pelacak tahap pengadaan</a>). Tidak ada yang mengetik persentase secara manual.</li>
+            <li><strong>Definisi yang Tetap dan Tertulis:</strong> "realisasi" punya satu arti untuk kontrak (nomor kontraknya sudah ada) dan satu arti untuk uang (pembayaran berstatus Paid dengan tanggal bayar di tahun itu). Aturan yang sama berlaku untuk setiap program dan setiap evaluasi.</li>
+            <li><strong>Satu Tahun Anggaran per Tampilan:</strong> pemilih tahun di bagian atas mengendalikan seluruh halaman dan langsung terbuka di tahun berjalan. Tahun-tahun sebelumnya tetap bisa dilihat dengan tampilan yang sama.</li>
+            <li><strong>Kumulatif, sebagai Persentase dari Target:</strong> grafik disburse menjumlahkan rencana dan pembayaran bulan demi bulan dan menampilkan keduanya sebagai persentase dari target tahunan, sehingga selisihnya terlihat di bulan ketika selisih itu muncul.</li>
+            <li><strong>Tenggat Waktu di Layar yang Sama:</strong> panel di bawah kartu menampilkan program yang tanggal kontrak, BA, atau pembayarannya sudah dekat, lengkap dengan tombol untuk mengirim email pengingat. Bagian ini dibahas di <a href="/case-study/due-date-reminder-emails/">studi kasus pengingat jatuh tempo</a>.</li>
+          </ul>
+
+          <!-- How each card is calculated -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">How each card is calculated</span>
+              <span data-lang="id">Cara setiap kartu dihitung</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">One selected year, </span><span data-lang="id">Satu tahun terpilih, </span><span class="text-emerald-700 dark:text-emerald-400"><span data-lang="en">four numbers from the records</span><span data-lang="id">empat angka langsung dari data</span></span>
+            </p>
+            <ol class="mt-4 space-y-2.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed list-decimal pl-5" data-lang="en">
+              <li><strong>Target Kontrak:</strong> the number of programmes flagged with a contract target in the selected year.</li>
+              <li><strong>Realisasi Kontrak:</strong> of those programmes, how many already have a contract number.</li>
+              <li><strong>Target Disburse:</strong> the sum of the planned disbursement for the year, taken from each programme's monthly plan.</li>
+              <li><strong>Realisasi Disburse:</strong> payments with status Paid and a payment date in that year, as a percentage of the disbursement target.</li>
+            </ol>
+            <ol class="mt-4 space-y-2.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed list-decimal pl-5" data-lang="id">
+              <li><strong>Target Kontrak:</strong> jumlah program yang ditandai memiliki target kontrak di tahun terpilih.</li>
+              <li><strong>Realisasi Kontrak:</strong> dari program-program tersebut, berapa yang sudah memiliki nomor kontrak.</li>
+              <li><strong>Target Disburse:</strong> total rencana disburse untuk tahun itu, diambil dari rencana bulanan setiap program.</li>
+              <li><strong>Realisasi Disburse:</strong> pembayaran berstatus Paid dengan tanggal bayar di tahun itu, dinyatakan sebagai persentase dari target disburse.</li>
+            </ol>
+          </div>
+
+          <!-- The charts -->
+          <a id="charts" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Three Charts for the Year</h2>
+          <h2 data-lang="id">Tiga Grafik untuk Satu Tahun</h2>
+          <p data-lang="en">
+            Under the cards, three Chart.js charts answer the next questions. Is absorption on track month by month? Where is
+            the money that has not been paid yet? Are contracts being signed as planned? The procurement stages follow the ERP:
+            purchase requisition (PR), purchase order (PO), BA (<em>berita acara</em>, the signed work acceptance report that
+            unlocks payment), then payment.
+          </p>
+          <p data-lang="id">
+            Di bawah kartu, tiga grafik Chart.js menjawab pertanyaan berikutnya. Apakah penyerapan sesuai rencana bulan demi bulan?
+            Di tahap mana uang yang belum dibayar sedang tertahan? Apakah kontrak ditandatangani sesuai rencana? Tahap pengadaan
+            mengikuti ERP: purchase requisition (PR), purchase order (PO), BA (berita acara serah terima pekerjaan yang menjadi
+            syarat pembayaran), lalu pembayaran.
+          </p>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Cumulative Disbursement: Target vs Realisation</span>
+                <span data-lang="id">Disburse Kumulatif: Target vs Realisasi</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/disburse-chart-XlthNXyP.jpg" width="1190" height="745" loading="lazy" alt="Realisasi Disburse bar chart with paired Target and Realisasi bars for each month from January to December on a percentage axis from 0 to 100 percent; the cumulative target climbs to 100 percent by November, while cumulative realisation runs ahead of the target until July and then levels off at about 52 percent from October (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The target bars add up each programme's monthly plan; the realisation bars add up paid payments by payment date. Both are shown as a share of the yearly target, so in this demo year it is clear the plan pulls ahead from August.</span>
+                <span data-lang="id">Batang target menjumlahkan rencana bulanan setiap program; batang realisasi menjumlahkan pembayaran yang sudah dibayar berdasarkan tanggal bayarnya. Keduanya ditampilkan sebagai persentase dari target tahunan, sehingga pada tahun demo ini terlihat jelas bahwa rencana mulai melampaui realisasi sejak Agustus.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Money per Stage and Contracts Signed</span>
+                <span data-lang="id">Nilai per Tahap dan Kontrak yang Terealisasi</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/stage-contract-charts-B-iX9ovm.jpg" width="1190" height="362" loading="lazy" alt="Two charts side by side: Monitoring Progress Investasi, a bar chart of the rupiah amount currently at each stage, PR Belum PO, PO Belum BA, BA Belum Bayar and Pembayaran; and Realisasi terkontrak, paired monthly bars from January to December comparing the cumulative number of contracts targeted (Kontrak) with contracts signed (Ter-Realisasi), ending at 10 targeted and 7 signed in December (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Left: the rupiah currently sitting at each procurement stage, from requisitions without a PO to completed payments. Right: contracts targeted against contracts signed, month by month, ending at the same demo count as the cards.</span>
+                <span data-lang="id">Kiri: nilai rupiah yang saat ini berada di setiap tahap pengadaan, dari PR yang belum menjadi PO sampai pembayaran. Kanan: kontrak yang ditargetkan dibandingkan dengan kontrak yang sudah ditandatangani, bulan demi bulan, berakhir di angka demo yang sama dengan kartu di atas.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Programme detail page -->
+          <a id="programme-detail" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">One Page per Programme</h2>
+          <h2 data-lang="id">Satu Halaman per Program</h2>
+          <p data-lang="en">
+            The dashboard shows the year; the programme detail page shows why. It opens with the programme's identity: its
+            project costing number (No. Procost), description, group, programme and sub-programme, the responsible field (BIC)
+            and the budget, plus unit, funding, SKI number, overhaul, volume and function. The budget table splits every figure
+            into <strong>luncuran</strong> (budget carried over from a previous year) and <strong>murni</strong> (new budget for
+            this year), each in rupiah, foreign currency and total, for both budget and disbursement. It continues with a
+            12-month forecast (<em>prognosa</em>) and cumulative quarterly figures: TW I, up to TW II, up to TW III and up to TW IV.
+          </p>
+          <p data-lang="id">
+            Dashboard menunjukkan kondisi setahun; halaman detail program menunjukkan penyebabnya. Halaman ini dibuka dengan
+            identitas program: nomor project costing (No. Procost), uraian, kelompok, program dan sub program, bidang penanggung
+            jawab (BIC), dan anggaran, ditambah unit, sumber dana, nomor SKI, overhaul, volume, dan fungsi. Tabel anggaran memecah
+            setiap angka menjadi <strong>luncuran</strong> (anggaran lanjutan dari tahun sebelumnya) dan <strong>murni</strong>
+            (anggaran baru tahun berjalan), masing-masing dalam rupiah, valas, dan total, baik untuk anggaran maupun disburse.
+            Setelah itu ada prognosa 12 bulan dan angka kumulatif per triwulan: TW I, s.d. TW II, s.d. TW III, dan s.d. TW IV.
+          </p>
+          <p data-lang="en">
+            Below the budget sits the procurement progress table: procurement status, constraints and the agreed solution,
+            contract number, PO status, vendor, contract date, work due date, PR data, procurement efficiency, physical progress
+            (plan, actual and on-site), guarantee due dates, target and estimated finish, and the PIC. The page ends with the
+            four ERP stage tables for that programme, each with its own add, import and export buttons.
+          </p>
+          <p data-lang="id">
+            Di bawah anggaran ada tabel proses pengadaan: status pengadaan, kendala dan solusinya, nomor kontrak, status PO,
+            vendor, tanggal kontrak, jatuh tempo pekerjaan, data PR, efisiensi pengadaan, progres fisik (rencana, realisasi, dan
+            di lapangan), jatuh tempo jaminan, target dan perkiraan selesai, serta PIC. Halaman ditutup dengan empat tabel tahap
+            ERP untuk program tersebut, masing-masing dengan tombol tambah, impor, dan ekspor sendiri.
+          </p>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Programme Header and Budget Table</span>
+                <span data-lang="id">Identitas Program dan Tabel Anggaran</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/program-detail-CVYLoMnH.jpg" width="1600" height="1040" loading="lazy" alt="Details Progress Investasi page for programme 26-UPB-KEA-01, Penggantian Boiler Feed Pump Cartridge Unit 2, group MURNI, under A. Program Keandalan Pembangkit, sub-programme Pengadaan/Penggantian peralatan instalasi, BIC UPB-ENG-MEK and its budget, with fields for Unit, Dana, No SKI, Overhaul, Volume, Fungsi 1, Fungsi 2 and PRK and an Edit button; below it the Tabel Anggaran with grouped headers for Anggaran and Disburse, each split into Luncuran and Murni with RP, Valas and Total columns, total budget and total disbursement columns, and monthly columns starting at January (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The programme's identity on top, then the budget table: budget and disbursement, each split into luncuran and murni, and each of those into rupiah, foreign currency and total, followed by the monthly columns.</span>
+                <span data-lang="id">Identitas program di bagian atas, lalu tabel anggaran: anggaran dan disburse, masing-masing dipecah menjadi luncuran dan murni, dan masing-masing lagi menjadi rupiah, valas, dan total, diikuti kolom-kolom bulanan.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Procurement Progress</span>
+                <span data-lang="id">Proses Pengadaan</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/procurement-contract-CqVkjqEL.jpg" width="1510" height="400" loading="lazy" alt="Tabel Proses Pengadaan with one row: contract level Unit, procurement progress Terkontrak, empty constraint and solution columns, contract number 001.PJ/UPB/2026, PO status Approved, vendor PT Mitra Fluida Teknik, contract date 2026-02-23 and work due date 2026-12-16 (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">A contracted programme: once the contract number is filled in, it counts towards Realisasi Kontrak on the dashboard, and the work due date becomes the date the BA reminder watches.</span>
+                <span data-lang="id">Program yang sudah terkontrak: begitu nomor kontrak terisi, program ini ikut dihitung dalam Realisasi Kontrak di dashboard, dan jatuh tempo pekerjaannya menjadi tanggal yang dipantau pengingat BA.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Year Selector:</strong> one dropdown sets the budget year for every card and chart; the dashboard opens on the current year.</li>
+            <li><strong>Four Headline Cards:</strong> contracts targeted, contracts realised, the disbursement target in rupiah and the realised disbursement as a percentage, all computed from programme and payment records.</li>
+            <li><strong>Cumulative Disbursement Chart:</strong> monthly target from the programmes' January to December plan, actual from payment dates, both as a percentage of the yearly target.</li>
+            <li><strong>Stage Totals Chart:</strong> the rupiah currently at PR not yet PO, PO not yet BA, BA not yet paid, and paid.</li>
+            <li><strong>Contracts Chart:</strong> cumulative contracts targeted against contracts signed, per month.</li>
+            <li><strong>Due-Date Panel:</strong> three tabs for contract, BA and payment dates that are close, with per-programme email reminders (<a href="/case-study/due-date-reminder-emails/">details</a>).</li>
+            <li><strong>Programme Detail Page:</strong> identity, a luncuran/murni budget table in rupiah, foreign currency and total, a 12-month forecast, cumulative quarterly figures, the procurement progress table and the four ERP stage tables with add, import and export.</li>
+            <li><strong>Stack:</strong> Laravel 7, Blade with AdminLTE (Bootstrap), jQuery DataTables, Chart.js, Laravel Excel for imports and exports, and MySQL.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Pemilih Tahun:</strong> satu dropdown menentukan tahun anggaran untuk semua kartu dan grafik; dashboard langsung terbuka di tahun berjalan.</li>
+            <li><strong>Empat Kartu Utama:</strong> kontrak yang ditargetkan, kontrak yang terealisasi, target disburse dalam rupiah, dan realisasi disburse dalam persen, semuanya dihitung dari data program dan pembayaran.</li>
+            <li><strong>Grafik Disburse Kumulatif:</strong> target bulanan dari rencana Januari sampai Desember setiap program, realisasi dari tanggal bayar, keduanya sebagai persentase dari target tahunan.</li>
+            <li><strong>Grafik Nilai per Tahap:</strong> nilai rupiah yang saat ini berada di PR belum PO, PO belum BA, BA belum bayar, dan pembayaran.</li>
+            <li><strong>Grafik Kontrak:</strong> jumlah kumulatif kontrak yang ditargetkan dibandingkan kontrak yang sudah ditandatangani, per bulan.</li>
+            <li><strong>Panel Jatuh Tempo:</strong> tiga tab untuk tanggal kontrak, BA, dan pembayaran yang sudah dekat, dengan email pengingat per program (<a href="/case-study/due-date-reminder-emails/">selengkapnya</a>).</li>
+            <li><strong>Halaman Detail Program:</strong> identitas program, tabel anggaran luncuran/murni dalam rupiah, valas, dan total, prognosa 12 bulan, angka kumulatif per triwulan, tabel proses pengadaan, serta empat tabel tahap ERP dengan tombol tambah, impor, dan ekspor.</li>
+            <li><strong>Stack:</strong> Laravel 7, Blade dengan AdminLTE (Bootstrap), jQuery DataTables, Chart.js, Laravel Excel untuk impor dan ekspor, serta MySQL.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">One agreed source of numbers</span>
+                <span data-lang="id">Satu sumber angka yang disepakati</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The contract count and the absorption percentage always refer to the same data and the same definitions. Progress meetings can go straight to follow-up actions from the dashboard, instead of spending time reconciling spreadsheet recaps.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Jumlah kontrak dan persentase penyerapan selalu merujuk pada data serta definisi yang sama. Rapat progres pun bisa langsung membahas langkah tindak lanjut dari dashboard, bukan lagi habis waktu menyamakan rekap spreadsheet.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Delays spotted earlier</span>
+                <span data-lang="id">Keterlambatan terdeteksi lebih awal</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Planned and actual payments are compared cumulatively every month. If absorption starts to slow down, the team can act right away while there is still time left in the year, instead of scrambling at year end.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Rencana dan realisasi pembayaran dibandingkan secara kumulatif tiap bulan. Jika penyerapan mulai melambat, tim bisa segera bertindak selagi tahun berjalan masih menyisakan waktu—bukan baru panik di akhir tahun.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Straight to the root of a programme's problem</span>
+                <span data-lang="id">Langsung tembus ke akar masalah program</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">When a number looks odd, the programme page brings together the budget breakdown, forecast, contract status, vendor and the related ERP lines. The programme owner no longer has to piece together several export files just to find out where the money is held up.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Saat muncul angka yang ganjil, halaman program langsung menyatukan rincian anggaran, prognosa, status kontrak, vendor, hingga baris ERP terkait. Pemilik program tidak perlu lagi bongkar-pasang banyak file ekspor hanya untuk mencari tahu di mana dana tertahan.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="investment-realisation-dashboard"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

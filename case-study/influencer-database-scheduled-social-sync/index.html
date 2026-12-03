@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Influencer Database with Scheduled Instagram, YouTube and Twitter Sync — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: an influencer database with categories, tier, rating and a per-format rate card, kept up to date by scheduled crawlers that refresh Instagram, YouTube and Twitter follower counts and recent posts." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/influencer-database-scheduled-social-sync/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Influencer Database with Scheduled Instagram, YouTube and Twitter Sync — Case Study" />
+    <meta property="og:description" content="Each influencer has one profile with categories, tier, rating, contact person and a rate card per post format. Scheduled crawlers refresh follower counts and recent posts from Instagram, YouTube and Twitter." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/influencer-database-scheduled-social-sync/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Influencer Database with Scheduled Instagram, YouTube and Twitter Sync — Case Study" />
+    <meta name="twitter:description" content="Each influencer has one profile with categories, tier, rating, contact person and a rate card per post format. Scheduled crawlers refresh follower counts and recent posts from Instagram, YouTube and Twitter." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Influencer Database with Scheduled Instagram, YouTube and Twitter Sync",
+        "url": "https://www.pakarby.com/case-study/influencer-database-scheduled-social-sync/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Influencer Marketing Agency (Digital Advertising / Influencer Marketing)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-G7pr6oY-.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-4GF8ozMF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-DDfPJZ-i.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-2a_WfHHg.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy of the admin panel. Three influencer
+      profiles (Ria Sukma Wijaya, Tiara Pangestika, Gita Savitri Devi) are real public
+      creators shown only with public profile data (name, avatar, categories, public follower
+      counts as last crawled in 2018); their contact details and rates were removed. Every
+      other influencer, advertiser, brand, brief, campaign, post, rate and statistic is
+      fictional demo data (handles end in ".demo", brands marked "(demo)"). The product's
+      name and logo and the agency's name are hidden.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-700 dark:hover:text-indigo-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-indigo-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #65</span>
+                <span data-lang="id">Studi Kasus #65</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Influencer Database with Scheduled Instagram, YouTube and Twitter Sync</span>
+              <span data-lang="id">Influencer Database with Scheduled Instagram, YouTube and Twitter Sync</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">One Profile per Creator, Kept Current by Scheduled Crawlers</span>
+              <span data-lang="id">Satu Profil per Kreator, Dijaga Tetap Terbaru oleh Crawler Terjadwal</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Influencer Marketing Agency (Digital Advertising)</span>
+                <span data-lang="id">Agensi Influencer Marketing (Periklanan Digital)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer (contributor in a team)</span>
+                <span data-lang="id">Fullstack Engineer (kontributor dalam tim)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">One Profile per Creator, Rate Card per Format &amp; Platform Data Refreshed on a Schedule</span>
+                <span data-lang="id">Satu Profil per Kreator, Rate Card per Format &amp; Data Platform Diperbarui Terjadwal</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">An influencer list with filters, a profile page with rate card and recent posts, linked Instagram, YouTube and Twitter accounts, and scheduled crawlers that refresh follower counts, avatars and recent posts</span>
+                <span data-lang="id">Daftar influencer dengan filter, halaman profil dengan rate card dan posting terbaru, akun Instagram, YouTube, dan Twitter yang terhubung, serta crawler terjadwal yang memperbarui jumlah follower, avatar, dan posting terbaru</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: influencer list -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web App · Influencers List</span>
+                  <span data-lang="id">Web App · Daftar Influencer</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/infl-list-CBqEvZSn.jpg"
+                  width="1440"
+                  height="1266"
+                  alt="Influencers List page of the admin panel with a Filter Influencers bar (select categories, influencer name, all platforms, all tier, follower range from and to, search button) and green Import and blue Add New buttons, above a grid of 11 influencer cards with avatar, category tags, contact and follower counts per platform; the first three are real creators with public profile data, the other eight have initial avatars and fictional names (public profile data; other data fictional)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The admin's starting point. One card per creator shows the avatar, categories, contact person and the follower count on each linked platform. The filter bar narrows the list by category, name, platform, tier and follower range. The first three cards are real public creators shown with public profile data only; the rest is fictional.</span>
+              <span data-lang="id">Titik awal admin. Satu kartu per kreator menampilkan avatar, kategori, contact person, dan jumlah follower di setiap platform yang terhubung. Bar filter mempersempit daftar berdasarkan kategori, nama, platform, tier, dan rentang follower. Tiga kartu pertama adalah kreator publik asli yang hanya ditampilkan dengan data profil publik; sisanya fiktif.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-indigo-700 dark:prose-a:text-indigo-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            An influencer marketing agency matches advertisers with creators on Instagram, YouTube, Twitter and blogs. The creators
+            are the agency's inventory, so the admins who run the platform need one trustworthy list of them. This part of the
+            platform is that list. Each influencer has a <strong>profile</strong> with categories, tier, rating, contact person, notes
+            and a <strong>rate card per post format</strong>, plus linked Instagram, YouTube and Twitter accounts. The accounts are
+            refreshed by <strong>scheduled crawlers</strong> that pull follower counts, avatars and recent posts from the platforms
+            and save them in the database. Admins then search and filter the list by category, name, platform, tier and follower range.
+          </p>
+          <p data-lang="id">
+            Agensi influencer marketing mempertemukan advertiser dengan kreator di Instagram, YouTube, Twitter, dan blog. Para kreator
+            adalah "stok" agensi, sehingga admin yang menjalankan platform butuh satu daftar yang bisa dipercaya. Bagian platform ini
+            adalah daftar itu. Setiap influencer punya <strong>profil</strong> berisi kategori, tier, rating, contact person, catatan,
+            dan <strong>rate card per format posting</strong>, ditambah akun Instagram, YouTube, dan Twitter yang terhubung. Akun-akun itu
+            diperbarui oleh <strong>crawler terjadwal</strong> yang mengambil jumlah follower, avatar, dan posting terbaru dari platform
+            lalu menyimpannya di database. Admin kemudian mencari dan memfilter daftar berdasarkan kategori, nama, platform, tier, dan
+            rentang follower.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Creator data scattered across files:</strong> names, contacts and prices lived in spreadsheets and chats. Finding the right creator for a brief meant searching several places.</li>
+            <li><strong>Follower counts go stale:</strong> a number typed into a sheet is right on the day it was typed. Creators grow, and the sheet does not know.</li>
+            <li><strong>One creator, several platforms:</strong> the same person has an Instagram, a YouTube channel and a Twitter account. Tracking each as a separate row hides that it is one person with one price list.</li>
+            <li><strong>Prices differ per format:</strong> a story, a photo and a video are priced differently, and so are YouTube and Twitter posts. The rate card needs a place that follows the creator.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Data kreator tersebar di banyak file:</strong> nama, kontak, dan harga tersimpan di spreadsheet dan chat. Mencari kreator yang tepat untuk sebuah brief berarti mencari di beberapa tempat.</li>
+            <li><strong>Angka follower cepat usang:</strong> angka yang diketik di sheet hanya benar pada hari pengetikannya. Kreator terus bertambah follower-nya, dan sheet tidak tahu.</li>
+            <li><strong>Satu kreator, beberapa platform:</strong> orang yang sama punya akun Instagram, channel YouTube, dan akun Twitter. Mencatat masing-masing sebagai baris terpisah menyembunyikan bahwa itu satu orang dengan satu daftar harga.</li>
+            <li><strong>Harga berbeda per format:</strong> story, foto, dan video punya harga berbeda, begitu pula posting YouTube dan Twitter. Rate card butuh tempat yang mengikuti kreatornya.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>One Profile per Creator:</strong> the admin keeps one record per influencer. It holds the person, the linked accounts and the prices, instead of one spreadsheet row per platform.</li>
+            <li><strong>Rate Card Next to the Profile:</strong> prices are stored per post format on the influencer, so the agency can quote from the same screen it uses to find the creator.</li>
+            <li><strong>Let Crawlers Do the Counting:</strong> follower counts, avatars and recent posts come from the platforms through the Laravel scheduler. Nobody retypes a number that the platform already publishes.</li>
+            <li><strong>Cache the Result, Then Read Locally:</strong> crawled data is saved on the influencer's account rows. The list and the profile read the local copy, so browsing never waits for an external API.</li>
+            <li><strong>Work Through the Backlog in Batches:</strong> a sync run only takes accounts that were not refreshed recently, and a failed lookup is flagged instead of retried forever.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satu Profil per Kreator:</strong> admin menyimpan satu data per influencer. Isinya orangnya, akun-akun yang terhubung, dan harganya, bukan satu baris spreadsheet per platform.</li>
+            <li><strong>Rate Card Menempel pada Profil:</strong> harga disimpan per format posting pada influencer, sehingga agensi bisa menyusun penawaran dari layar yang sama dengan yang dipakai untuk mencari kreator.</li>
+            <li><strong>Biarkan Crawler yang Menghitung:</strong> jumlah follower, avatar, dan posting terbaru diambil dari platform lewat scheduler Laravel. Tidak ada yang mengetik ulang angka yang sudah dipublikasikan platform.</li>
+            <li><strong>Simpan Hasilnya, Baca dari Lokal:</strong> data hasil crawl disimpan pada baris akun milik influencer. Daftar dan profil membaca salinan lokal, sehingga menelusuri data tidak pernah menunggu API eksternal.</li>
+            <li><strong>Kerjakan Antrean Bertahap:</strong> setiap putaran sinkronisasi hanya mengambil akun yang belum lama diperbarui, dan akun yang gagal dicari diberi tanda, bukan dicoba terus-menerus.</li>
+          </ul>
+
+          <!-- Schedule -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
+              <span data-lang="en">The crawler schedule</span>
+              <span data-lang="id">Jadwal crawler</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">Laravel scheduler + artisan commands = </span><span data-lang="id">Scheduler Laravel + perintah artisan = </span><span class="text-indigo-700 dark:text-indigo-400"><span data-lang="en">profiles that refresh themselves</span><span data-lang="id">profil yang memperbarui dirinya sendiri</span></span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Command</span><span data-lang="id">Perintah</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">When and what</span><span data-lang="id">Kapan dan apa</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap font-mono text-xs">Crawler:instagram</td>
+                    <td class="py-2.5"><span data-lang="en">01:00 and 06:00 daily. Reads the Instagram posts of running campaigns and stores their likes and comments (see the campaign case studies).</span><span data-lang="id">Setiap hari pukul 01:00 dan 06:00. Membaca posting Instagram milik campaign yang sedang berjalan dan menyimpan like serta komentarnya (lihat studi kasus campaign).</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap font-mono text-xs">Crawler:youtube</td>
+                    <td class="py-2.5"><span data-lang="en">02:00 and 07:00 daily. Refreshes each linked channel: avatar, title, description, subscribers, video count, views and comments, plus its latest uploads. Also reads running YouTube campaign posts.</span><span data-lang="id">Setiap hari pukul 02:00 dan 07:00. Memperbarui setiap channel yang terhubung: avatar, judul, deskripsi, subscriber, jumlah video, views, dan komentar, ditambah upload terbarunya. Juga membaca posting campaign YouTube yang sedang berjalan.</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap font-mono text-xs">Crawler:twitter</td>
+                    <td class="py-2.5"><span data-lang="en">03:00 and 08:00 daily. Refreshes each linked account: avatar, followers and tweet count, plus the latest 12 tweets. Also reads running Twitter campaign posts.</span><span data-lang="id">Setiap hari pukul 03:00 dan 08:00. Memperbarui setiap akun yang terhubung: avatar, follower, dan jumlah tweet, ditambah 12 tweet terbaru. Juga membaca posting campaign Twitter yang sedang berjalan.</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap font-mono text-xs">instagram-profile:update</td>
+                    <td class="py-2.5"><span data-lang="en">Every hour at :30. Picks up to 100 Instagram accounts not updated in the last day, oldest first, and refreshes avatar, title, bio, followers and post count, then replaces the 12 recent posts.</span><span data-lang="id">Setiap jam pada menit ke-30. Mengambil hingga 100 akun Instagram yang belum diperbarui dalam sehari terakhir, mulai dari yang paling lama, lalu memperbarui avatar, judul, bio, follower, dan jumlah posting, kemudian mengganti 12 posting terbaru.</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap font-mono text-xs">Crawler:expiredpost</td>
+                    <td class="py-2.5"><span data-lang="en">Every hour. Closes campaign posts whose period has ended. It belongs to the campaign lifecycle, not to the influencer database.</span><span data-lang="id">Setiap jam. Menutup posting campaign yang periodenya sudah berakhir. Perintah ini bagian dari siklus campaign, bukan dari database influencer.</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="en">
+              Times are in the Asia/Jakarta timezone. Each command appends its output to its own log file.
+            </p>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="id">
+              Waktu memakai zona Asia/Jakarta. Setiap perintah menambahkan outputnya ke file log masing-masing.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">One Profile per Creator, with a Rate Card</span>
+                <span data-lang="id">Satu Profil per Kreator, Lengkap dengan Rate Card</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Influencer Profile</span>
+                    <span data-lang="id">Web App · Profil Influencer</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/infl-profile-B6Q-byb2.jpg" width="1440" height="1065" loading="lazy" alt="Influencer Profile page for the fictional influencer Kirana Ayu with a yellow KA initial avatar, birthplace and age, categories Fashion and Beauty, follower counts for Instagram and YouTube, a rating, contact person, keep posting periods of 1 month and 3 months, a note, a Pricing panel with Instagram photo, video, instastory highlight and instastory link prices and a YouTube video price, and Instagram and YouTube tabs above an empty Recent Instagram activities panel (demo data, product branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Everything the agency knows about a creator sits on one page: birth place and date, categories, rating, contact person, keep-posting periods, notes and a pricing panel that shows only the formats of the platforms the creator is on. Rupiah values here are fictional. The Recent activities panel is empty in this local copy because no crawler ran against real accounts.</span>
+                <span data-lang="id">Semua yang diketahui agensi tentang seorang kreator ada di satu halaman: tempat dan tanggal lahir, kategori, rating, contact person, periode keep-posting, catatan, dan panel harga yang hanya menampilkan format dari platform yang dipakai kreator. Nilai rupiah di sini fiktif. Panel Recent activities kosong di salinan lokal ini karena tidak ada crawler yang dijalankan ke akun asli.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A Profile Built from Public Data</span>
+                <span data-lang="id">Profil yang Dibangun dari Data Publik</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Influencer Profile</span>
+                    <span data-lang="id">Web App · Profil Influencer</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/infl-public-profile-DZThbFSr.jpg" width="1440" height="900" loading="lazy" alt="Influencer Profile page for the real public creator Ria Sukma Wijaya with her public avatar, categories Culinary and Lifestyle, public YouTube and Twitter follower counts, contact info unavailable, an empty Keep Posting Period and YouTube and Twitter tabs above a Recent Youtube activities panel (public profile data; other data fictional)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">A profile that has only public data. Contact details and rates were removed for this page, so the contact shows as unavailable and the pricing panel is hidden. The follower counts are public figures as last crawled in 2018. The platform tabs below the header switch between the creator's linked accounts and their recent posts.</span>
+                <span data-lang="id">Profil yang hanya memuat data publik. Kontak dan tarif dihapus untuk halaman ini, sehingga kontak tampil sebagai tidak tersedia dan panel harga disembunyikan. Jumlah follower adalah angka publik yang terakhir di-crawl pada 2018. Tab platform di bawah header berpindah antara akun-akun kreator yang terhubung beserta posting terbarunya.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Influencer Profile:</strong> name, birth place and date, categories, tier, rating, contact person and phone, notes, a testimony, keep-posting periods (for example 1 month or 3 months) and Discount and Package flags.</li>
+            <li><strong>Rate Card per Format:</strong> Instagram photo, video, story highlight and story link, Twitter caption, image and video, YouTube video and blog post. The profile page shows the prices of the platforms the creator is linked to.</li>
+            <li><strong>Linked Platform Accounts:</strong> each influencer can have Instagram, YouTube and Twitter accounts. Each account stores its avatar, followers or subscribers, post count and the latest posts.</li>
+            <li><strong>Filterable List:</strong> admins filter by categories, influencer name, platform, tier (1, 2, 3 or all) and a follower range, and load more cards as they scroll through results.</li>
+            <li><strong>Recent Activity Tabs:</strong> the profile has one tab per linked platform, showing the latest posts that the crawlers saved.</li>
+            <li><strong>Adding Creators:</strong> a form for one creator at a time, and an Excel import for many (see <a href="/case-study/bulk-influencer-import-account-validation/">bulk influencer import</a>).</li>
+            <li><strong>Stack:</strong> Laravel 5.5 with a modular structure (nwidart/laravel-modules), a Vue.js single-page app for the admin role with JWT auth (tymon/jwt-auth), MySQL, the Laravel scheduler running artisan crawler commands, and the YouTube Data API and Twitter API clients. The platform has three portals: admin, sales and advertiser.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Profil Influencer:</strong> nama, tempat dan tanggal lahir, kategori, tier, rating, contact person dan telepon, catatan, testimoni, periode keep-posting (misalnya 1 bulan atau 3 bulan), serta flag Discount dan Package.</li>
+            <li><strong>Rate Card per Format:</strong> foto, video, story highlight, dan story link Instagram, caption, gambar, dan video Twitter, video YouTube, serta posting blog. Halaman profil menampilkan harga untuk platform yang terhubung dengan kreator.</li>
+            <li><strong>Akun Platform Terhubung:</strong> setiap influencer bisa punya akun Instagram, YouTube, dan Twitter. Setiap akun menyimpan avatar, follower atau subscriber, jumlah posting, dan posting terbarunya.</li>
+            <li><strong>Daftar yang Bisa Difilter:</strong> admin memfilter berdasarkan kategori, nama influencer, platform, tier (1, 2, 3, atau semua), dan rentang follower, lalu memuat kartu tambahan lewat tombol Load More.</li>
+            <li><strong>Tab Aktivitas Terbaru:</strong> profil punya satu tab per platform yang terhubung, berisi posting terbaru yang disimpan crawler.</li>
+            <li><strong>Menambah Kreator:</strong> form untuk satu kreator, dan impor Excel untuk banyak sekaligus (lihat <a href="/case-study/bulk-influencer-import-account-validation/">impor influencer massal</a>).</li>
+            <li><strong>Stack:</strong> Laravel 5.5 dengan struktur modular (nwidart/laravel-modules), single-page app Vue.js untuk peran admin dengan autentikasi JWT (tymon/jwt-auth), MySQL, scheduler Laravel yang menjalankan perintah artisan crawler, serta klien YouTube Data API dan Twitter API. Platform ini punya tiga portal: admin, sales, dan advertiser.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Admins find a creator from one screen</span>
+                <span data-lang="id">Admin menemukan kreator dari satu layar</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Category, platform, tier and follower range are filters on the same list. Matching a brief to creators starts from a filtered view, not from a spreadsheet and a browser full of profile tabs.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Kategori, platform, tier, dan rentang follower adalah filter pada daftar yang sama. Mencocokkan brief dengan kreator dimulai dari tampilan yang sudah difilter, bukan dari spreadsheet dan banyak tab profil di browser.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Numbers stay current without anyone updating them</span>
+                <span data-lang="id">Angka tetap terbaru tanpa ada yang memperbaruinya</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Follower counts, avatars and recent posts are refreshed on a schedule, several times a day for the busiest source. A creator who grew or changed their avatar is reflected in the next run, with no manual edit.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Jumlah follower, avatar, dan posting terbaru diperbarui sesuai jadwal, beberapa kali sehari untuk sumber yang paling sering berubah. Kreator yang bertambah follower-nya atau mengganti avatar akan terlihat pada putaran berikutnya, tanpa suntingan manual.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Prices and relationship notes live with the creator</span>
+                <span data-lang="id">Harga dan catatan hubungan menyatu dengan kreator</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The rate card, contact person, keep-posting periods and notes are on the profile, so whoever picks up the work sees the same context as the colleague before them.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Rate card, contact person, periode keep-posting, dan catatan ada di profil, sehingga siapa pun yang melanjutkan pekerjaan melihat konteks yang sama dengan rekan sebelumnya.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Slow external APIs stay out of the admin's way</span>
+                <span data-lang="id">API eksternal yang lambat tidak mengganggu admin</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because crawlers write to the database ahead of time, the list and profile pages read local data. A rate limit or an outage at a platform delays the next refresh, not the admin's page.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena crawler menulis ke database lebih dulu, halaman daftar dan profil membaca data lokal. Pembatasan atau gangguan di sebuah platform hanya menunda pembaruan berikutnya, bukan halaman admin.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="influencer-database-scheduled-social-sync"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

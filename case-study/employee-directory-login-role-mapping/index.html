@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Microsoft Entra Single Sign-On with Unit Restriction and Role Mapping — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: employees sign in to an investment tracker with their company Microsoft account through Microsoft Entra single sign-on. Access is limited to permitted organisation units and each employee is mapped to Admin, Supervisor or User." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/employee-directory-login-role-mapping/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Microsoft Entra Single Sign-On with Unit Restriction and Role Mapping — Case Study" />
+    <meta property="og:description" content="Sign-in through Microsoft Entra SSO with the company Microsoft account, limited to two organisation units and mapped to Admin, Supervisor or User, with no employee passwords stored in the app." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/employee-directory-login-role-mapping/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Microsoft Entra Single Sign-On with Unit Restriction and Role Mapping — Case Study" />
+    <meta name="twitter:description" content="Sign-in through Microsoft Entra SSO with the company Microsoft account, limited to two organisation units and mapped to Admin, Supervisor or User, with no employee passwords stored in the app." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Microsoft Entra Single Sign-On with Unit Restriction and Role Mapping",
+        "url": "https://www.pakarby.com/case-study/employee-directory-login-role-mapping/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Power Generation Business Unit (Energy / Power Generation)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-G7pr6oY-.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-4GF8ozMF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-DDfPJZ-i.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-2a_WfHHg.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy filled with fictional demo data:
+      budget year 2026, 14 fictional investment programmes such as "Penggantian Boiler
+      Feed Pump Cartridge Unit 2", fictional project numbers (26-UPB-…), fictional vendors
+      and PIC names, and example.com email addresses. Rupiah amounts are fictional.
+      The client's logo, company name and unit name are hidden or replaced.
+    • The hero is an inline HTML/CSS flow diagram (no image file), styled with the
+      site's Tailwind classes so it follows light and dark mode.
+    • Sign-in is described as Microsoft Entra SSO, as confirmed by the author.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #60</span>
+                <span data-lang="id">Studi Kasus #60</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Microsoft Entra Single Sign-On with Unit Restriction and Role Mapping</span>
+              <span data-lang="id">Microsoft Entra Single Sign-On with Unit Restriction and Role Mapping</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">One Company Microsoft Account, Limited to the Right Units, Mapped to Three Roles</span>
+              <span data-lang="id">Satu Akun Microsoft Kantor, Dibatasi ke Unit yang Tepat, lalu Dipetakan ke Tiga Peran</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Power Generation Business Unit (Energy / Power Generation)</span>
+                <span data-lang="id">Unit Bisnis Pembangkitan Listrik (Energi / Pembangkitan)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer &amp; System Architect</span>
+                <span data-lang="id">Fullstack Engineer &amp; System Architect</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Microsoft Entra SSO, Unit Restriction &amp; Role-Based Access</span>
+                <span data-lang="id">Microsoft Entra SSO, Pembatasan Unit &amp; Akses Berbasis Peran</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Sign-in through Microsoft Entra SSO, an organisation-unit check, 3 roles mapped by employee ID, and an admin user page fed by the employee directory</span>
+                <span data-lang="id">Login melalui Microsoft Entra SSO, pengecekan unit organisasi, 3 peran yang dipetakan lewat ID karyawan, dan halaman user admin yang datanya diambil dari direktori karyawan</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main figure: sign-in flow diagram (inline HTML, not an image) -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web App · Sign-in Flow</span>
+                  <span data-lang="id">Web App · Alur Login</span>
+                </span>
+              </div>
+              <ol class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3" aria-label="Sign-in flow in five steps">
+                <!-- 1 -->
+                <li class="flex flex-col p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                  <div class="flex items-center gap-2.5">
+                    <span class="flex-none w-7 h-7 rounded-full bg-slate-900 dark:bg-slate-700 text-white text-xs font-bold flex items-center justify-center" aria-hidden="true">1</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Sign in</span><span data-lang="id">Login</span></span>
+                  </div>
+                  <div class="mt-2.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Sign in with Microsoft</span><span data-lang="id">Login dengan Microsoft</span></div>
+                  <p class="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">The employee signs in with the company Microsoft account through Microsoft Entra single sign-on.</span><span data-lang="id">Karyawan login dengan akun Microsoft kantor melalui single sign-on Microsoft Entra.</span></p>
+                </li>
+                <!-- 2 -->
+                <li class="flex flex-col p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                  <div class="flex items-center gap-2.5">
+                    <span class="flex-none w-7 h-7 rounded-full bg-slate-900 dark:bg-slate-700 text-white text-xs font-bold flex items-center justify-center" aria-hidden="true">2</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Identity</span><span data-lang="id">Identitas</span></span>
+                  </div>
+                  <div class="mt-2.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Employee profile</span><span data-lang="id">Profil karyawan</span></div>
+                  <p class="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">With the identity confirmed, the app reads the employee ID, name, organisation code, email, phone and position from the corporate employee directory.</span><span data-lang="id">Setelah identitas terkonfirmasi, aplikasi membaca ID karyawan, nama, kode organisasi, email, nomor telepon, dan jabatan dari direktori karyawan perusahaan.</span></p>
+                </li>
+                <!-- 3 -->
+                <li class="flex flex-col p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                  <div class="flex items-center gap-2.5">
+                    <span class="flex-none w-7 h-7 rounded-full bg-slate-900 dark:bg-slate-700 text-white text-xs font-bold flex items-center justify-center" aria-hidden="true">3</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Check</span><span data-lang="id">Pengecekan</span></span>
+                  </div>
+                  <div class="mt-2.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Organisation code allowed?</span><span data-lang="id">Kode organisasi diizinkan?</span></div>
+                  <p class="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">Only two codes pass: head office and the generation unit.</span><span data-lang="id">Hanya dua kode yang lolos: kantor pusat dan unit pembangkitan.</span></p>
+                  <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] sm:text-xs font-semibold">
+                    <span class="px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 text-rose-600 dark:text-rose-400"><span data-lang="en">Other unit → rejected</span><span data-lang="id">Unit lain → ditolak</span></span>
+                  </div>
+                </li>
+                <!-- 4 -->
+                <li class="flex flex-col p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                  <div class="flex items-center gap-2.5">
+                    <span class="flex-none w-7 h-7 rounded-full bg-slate-900 dark:bg-slate-700 text-white text-xs font-bold flex items-center justify-center" aria-hidden="true">4</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Check</span><span data-lang="id">Pengecekan</span></span>
+                  </div>
+                  <div class="mt-2.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Employee ID in a role list?</span><span data-lang="id">ID karyawan ada di daftar peran?</span></div>
+                  <p class="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">Exact match against the Admin, Supervisor and User lists.</span><span data-lang="id">Dicocokkan persis dengan daftar Admin, Supervisor, dan User.</span></p>
+                  <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] sm:text-xs font-semibold">
+                    <span class="px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 text-rose-600 dark:text-rose-400"><span data-lang="en">In no list → refused</span><span data-lang="id">Tidak ada di daftar → ditolak</span></span>
+                  </div>
+                </li>
+                <!-- 5 -->
+                <li class="flex flex-col p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+                  <div class="flex items-center gap-2.5">
+                    <span class="flex-none w-7 h-7 rounded-full bg-emerald-700 dark:bg-emerald-600 text-white text-xs font-bold flex items-center justify-center" aria-hidden="true">5</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Session</span><span data-lang="id">Sesi</span></span>
+                  </div>
+                  <div class="mt-2.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Signed in with profile and role</span><span data-lang="id">Masuk dengan profil dan peran</span></div>
+                  <p class="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">The session keeps the profile: name, full name, unit, email, phone and position.</span><span data-lang="id">Sesi menyimpan profil: nama, nama lengkap, unit, email, nomor telepon, dan jabatan.</span></p>
+                  <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] sm:text-xs font-semibold">
+                    <span class="px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-400">Admin</span>
+                    <span class="px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-400">Supervisor</span>
+                    <span class="px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-400">User</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">One Microsoft sign-in, two checks, one of three roles. Microsoft Entra proves who the employee is; the app decides whether that employee belongs here and what they may do.</span>
+              <span data-lang="id">Satu kali login Microsoft, dua pengecekan, satu dari tiga peran. Microsoft Entra membuktikan siapa karyawannya; aplikasi menentukan apakah karyawan itu berhak masuk dan apa yang boleh dilakukannya.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            A power generation business unit tracks its yearly investment programmes in a web app built with Laravel 7 and
+            AdminLTE. Its staff already had company Microsoft accounts. Instead of issuing a second set of passwords, the app
+            lets employees <strong>sign in with Microsoft Entra single sign-on (SSO)</strong>. Microsoft Entra confirms who the
+            employee is, and the employee's ID, unit, email, phone and position come from the <strong>corporate employee
+            directory</strong>. The app then accepts only staff of <strong>head office and the generation unit</strong>, and maps
+            each employee ID to one of <strong>three roles: Admin, Supervisor or User</strong>. The profile travels with the
+            session, so pages and records know who is working, and <strong>the app stores no employee passwords</strong>.
+          </p>
+          <p data-lang="id">
+            Sebuah unit bisnis pembangkitan listrik memantau program investasi tahunannya lewat aplikasi web berbasis Laravel 7
+            dan AdminLTE. Para pegawainya sudah punya akun Microsoft kantor. Alih-alih membuat password baru lagi, aplikasi ini
+            mengizinkan karyawan <strong>login dengan single sign-on (SSO) Microsoft Entra</strong>. Microsoft Entra memastikan
+            siapa karyawannya, sedangkan ID, unit, email, nomor telepon, dan jabatan karyawan diambil dari
+            <strong>direktori karyawan perusahaan</strong>. Setelah itu aplikasi hanya menerima pegawai <strong>kantor pusat dan
+            unit pembangkitan</strong>, lalu memetakan setiap ID karyawan ke salah satu dari <strong>tiga peran: Admin,
+            Supervisor, atau User</strong>. Profil ikut tersimpan di sesi, sehingga setiap halaman dan data tahu siapa yang sedang
+            bekerja, dan <strong>aplikasi tidak menyimpan password karyawan</strong>.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>No appetite for another account system:</strong> a separate user table means creating accounts for new staff, resetting forgotten passwords and remembering to disable people who leave. The company already managed all of that in Microsoft Entra.</li>
+            <li><strong>A valid company account is not enough:</strong> the company identity covers everyone, but the investment tracker belongs to the generation unit and head office. Staff of other units should not get in.</li>
+            <li><strong>Three different levels of access:</strong> some people manage the whole portfolio, programme owners maintain their own programmes, and others only need to read. A supervisor's list should show the programmes that supervisor owns.</li>
+            <li><strong>Records need real people:</strong> who created a programme, and who receives a due-date reminder, should be an employee with a real name and email address, and those details already lived in the company directory.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tidak ada yang mau sistem akun baru:</strong> tabel user terpisah berarti membuat akun untuk pegawai baru, mereset password yang lupa, dan tidak lupa menonaktifkan pegawai yang keluar. Semua itu sudah dikelola perusahaan di Microsoft Entra.</li>
+            <li><strong>Akun kantor yang valid saja belum cukup:</strong> identitas perusahaan mencakup semua pegawai, sedangkan aplikasi pemantauan investasi ini milik unit pembangkitan dan kantor pusat. Pegawai unit lain tidak boleh masuk.</li>
+            <li><strong>Tiga tingkat akses yang berbeda:</strong> ada yang mengelola seluruh portofolio, ada pemilik program yang mengurus programnya sendiri, ada juga yang cukup melihat. Daftar program seorang supervisor sebaiknya hanya berisi program miliknya.</li>
+            <li><strong>Data harus terhubung ke orang sungguhan:</strong> pembuat program dan penerima pengingat jatuh tempo harus pegawai dengan nama dan email yang jelas, dan data itu sudah ada di direktori perusahaan.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Microsoft Entra Owns Identity:</strong> employees sign in once with their company Microsoft account through Microsoft Entra SSO. Passwords, resets and leavers stay with the company's identity platform, and the app keeps no credentials.</li>
+            <li><strong>The Directory Supplies the Profile:</strong> the employee's ID, name, organisation code, email, phone and position come from the corporate employee directory, an internal REST API, so the app never asks people to fill in a profile.</li>
+            <li><strong>Gate on the Organisation Code:</strong> only two organisation codes are accepted. Anyone else is turned away with the same generic message, so the sign-in does not reveal which check failed.</li>
+            <li><strong>Roles as Lists of Employee IDs:</strong> each role holds a list of employee IDs, and the signed-in employee's ID must match one exactly. Granting access means adding an ID to a list; changing a role means moving it to another.</li>
+            <li><strong>Ownership Comes from the Session:</strong> the profile is kept in the session, so a programme created by a supervisor carries that supervisor's name, and the supervisor's programme list is filtered to it. Admins see every programme.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Identitas Dipegang Microsoft Entra:</strong> karyawan login sekali dengan akun Microsoft kantor melalui SSO Microsoft Entra. Password, reset, dan pegawai yang keluar tetap diurus platform identitas perusahaan, dan aplikasi tidak menyimpan kredensial apa pun.</li>
+            <li><strong>Profil dari Direktori:</strong> ID, nama, kode organisasi, email, nomor telepon, dan jabatan karyawan diambil dari direktori karyawan perusahaan, sebuah REST API internal, sehingga pengguna tidak perlu mengisi profil sendiri.</li>
+            <li><strong>Saring dengan Kode Organisasi:</strong> hanya dua kode organisasi yang diterima. Selain itu ditolak dengan pesan umum yang sama, sehingga proses login tidak membocorkan pengecekan mana yang gagal.</li>
+            <li><strong>Peran sebagai Daftar ID Karyawan:</strong> setiap peran menyimpan daftar ID karyawan, dan ID karyawan yang login harus cocok persis dengan salah satunya. Memberi akses berarti menambahkan ID ke daftar; mengganti peran berarti memindahkannya ke daftar lain.</li>
+            <li><strong>Kepemilikan Diambil dari Sesi:</strong> profil disimpan di sesi, sehingga program yang dibuat seorang supervisor membawa nama supervisor itu, dan daftar program supervisor tersebut disaring berdasarkan nama itu. Admin melihat semua program.</li>
+          </ul>
+
+          <!-- Sign-in, step by step -->
+          <a id="flow" class="block scroll-mt-28" aria-hidden="true"></a>
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">Sign-in, step by step</span>
+              <span data-lang="id">Login, langkah demi langkah</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">Microsoft account + allowed unit + role list = </span><span data-lang="id">Akun Microsoft + unit yang diizinkan + daftar peran = </span><span class="text-emerald-700 dark:text-emerald-400"><span data-lang="en">a session with a name and a role</span><span data-lang="id">sesi dengan nama dan peran</span></span>
+            </p>
+            <ol class="mt-4 space-y-2.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed list-decimal pl-5" data-lang="en">
+              <li><strong>Sign in with Microsoft:</strong> the employee uses the company Microsoft account through Microsoft Entra SSO.</li>
+              <li><strong>Employee profile:</strong> with the identity confirmed, the app gets the employee's ID, name, username, organisation code, email, phone and position from the corporate employee directory.</li>
+              <li><strong>Organisation code check:</strong> head office or the generation unit continue; any other unit is rejected.</li>
+              <li><strong>Role lookup:</strong> the employee ID is matched exactly against the Admin, Supervisor and User lists. An employee in no list is refused.</li>
+              <li><strong>Session:</strong> the profile (name, full name, unit, email, phone, position) and the role are kept for the rest of the visit.</li>
+            </ol>
+            <ol class="mt-4 space-y-2.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed list-decimal pl-5" data-lang="id">
+              <li><strong>Login dengan Microsoft:</strong> karyawan memakai akun Microsoft kantor melalui SSO Microsoft Entra.</li>
+              <li><strong>Profil karyawan:</strong> setelah identitas terkonfirmasi, aplikasi mengambil ID karyawan, nama, username, kode organisasi, email, nomor telepon, dan jabatan dari direktori karyawan perusahaan.</li>
+              <li><strong>Cek kode organisasi:</strong> kantor pusat atau unit pembangkitan boleh lanjut; unit lain ditolak.</li>
+              <li><strong>Pencarian peran:</strong> ID karyawan dicocokkan persis dengan daftar Admin, Supervisor, dan User. Karyawan yang tidak ada di daftar mana pun ditolak.</li>
+              <li><strong>Sesi:</strong> profil (nama, nama lengkap, unit, email, nomor telepon, jabatan) dan perannya disimpan selama pengguna bekerja.</li>
+            </ol>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Three Roles</span>
+                <span data-lang="id">Tiga Peran</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/roles-CfkfMEgQ.jpg" width="1190" height="480" loading="lazy" alt="Role page of the web app with a searchable table of three roles and their descriptions: 1 Admin, All Privileges; 2 Suvervisor, Read,Add,Edit; 3 User, Read Only; with the footer Showing 1 to 3 of 3 entries (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The role page: Admin with all privileges, Supervisor with read, add and edit, and User with read only. Behind each row is the list of employee IDs that hold that role.</span>
+                <span data-lang="id">Halaman peran: Admin dengan semua hak akses, Supervisor dengan baca, tambah, dan ubah, serta User yang hanya bisa membaca. Di balik setiap baris ada daftar ID karyawan yang memegang peran tersebut.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Microsoft Entra Single Sign-On:</strong> employees sign in with their company Microsoft account; there is no separate password for the tracker.</li>
+            <li><strong>Profile from the Corporate Employee Directory:</strong> employee ID, name, username, organisation code, email, phone and position are read from the directory after sign-in.</li>
+            <li><strong>Organisation-Unit Restriction:</strong> only head office and the generation unit are accepted; other units are turned away with a generic message.</li>
+            <li><strong>Three Roles Mapped by Employee ID:</strong> Admin (all privileges), Supervisor (read, add, edit) and User (read only), each holding a list of employee IDs matched exactly at sign-in. An employee in no list is refused.</li>
+            <li><strong>Profile in the Session:</strong> name, full name, unit, email, phone and position are available to every page and to the records the employee creates.</li>
+            <li><strong>Programme Lists Scoped by Owner:</strong> programmes created by a supervisor carry that supervisor's name, supervisors see only their own programmes, and admins see all of them.</li>
+            <li><strong>Admin User Page Fed by the Directory:</strong> lists the unit's employees straight from the directory with their current role. Changing an employee's role moves their ID from one role list to another.</li>
+            <li><strong>Reminder Groups from the Same List:</strong> the person groups that receive <a href="/case-study/due-date-reminder-emails/">due-date reminder emails</a> are built from the same directory list of employees.</li>
+            <li><strong>No Employee Passwords Stored:</strong> the app holds role assignments, not credentials.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Single Sign-On Microsoft Entra:</strong> karyawan login dengan akun Microsoft kantor; tidak ada password terpisah untuk aplikasi ini.</li>
+            <li><strong>Profil dari Direktori Karyawan Perusahaan:</strong> ID karyawan, nama, username, kode organisasi, email, nomor telepon, dan jabatan dibaca dari direktori setelah login.</li>
+            <li><strong>Pembatasan Unit Organisasi:</strong> hanya kantor pusat dan unit pembangkitan yang diterima; unit lain ditolak dengan pesan umum.</li>
+            <li><strong>Tiga Peran yang Dipetakan lewat ID Karyawan:</strong> Admin (semua hak akses), Supervisor (baca, tambah, ubah), dan User (hanya baca), masing-masing menyimpan daftar ID karyawan yang dicocokkan persis saat login. Karyawan yang tidak ada di daftar mana pun ditolak.</li>
+            <li><strong>Profil di Sesi:</strong> nama, nama lengkap, unit, email, nomor telepon, dan jabatan tersedia untuk setiap halaman dan untuk data yang dibuat karyawan tersebut.</li>
+            <li><strong>Daftar Program Sesuai Pemiliknya:</strong> program yang dibuat seorang supervisor membawa nama supervisor itu, supervisor hanya melihat programnya sendiri, dan admin melihat semuanya.</li>
+            <li><strong>Halaman User Admin dari Direktori:</strong> menampilkan pegawai unit langsung dari direktori beserta perannya saat ini. Mengganti peran seorang karyawan berarti memindahkan ID-nya dari satu daftar peran ke daftar lain.</li>
+            <li><strong>Grup Penerima dari Daftar yang Sama:</strong> grup orang (person group) yang menerima <a href="/case-study/due-date-reminder-emails/">email pengingat jatuh tempo</a> disusun dari daftar karyawan direktori yang sama.</li>
+            <li><strong>Tanpa Menyimpan Password Karyawan:</strong> aplikasi hanya menyimpan penetapan peran, bukan kredensial.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">No password administration inside the app</span>
+                <span data-lang="id">Tidak ada urusan password di dalam aplikasi</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Employees never get an app-specific password, so there is nothing to issue, reset or forget. Their account stays in Microsoft Entra, and giving someone access comes down to placing their employee ID in a role.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karyawan tidak pernah mendapat password khusus aplikasi, jadi tidak ada yang perlu diterbitkan, direset, atau dilupakan. Akun mereka tetap dikelola di Microsoft Entra, dan memberi akses cukup dengan menempatkan ID karyawannya di sebuah peran.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Access limited by unit and by role</span>
+                <span data-lang="id">Akses dibatasi menurut unit dan peran</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">A valid company account from another unit does not open the tracker, and an employee of the right unit still needs a role. Read-only users can look without changing anything, and supervisors work in a list of their own programmes.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Akun kantor yang valid dari unit lain tidak bisa membuka aplikasi ini, dan pegawai dari unit yang tepat pun tetap harus punya peran. User yang hanya bisa membaca dapat melihat tanpa mengubah apa pun, dan supervisor bekerja di daftar yang hanya berisi programnya sendiri.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Real names on records and reminders</span>
+                <span data-lang="id">Nama asli di data dan pengingat</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because the profile comes from the company directory, programmes carry the name of the person who created them, and reminder groups are picked from the same employee list. Nobody has to retype a name or an email address to get it into the system.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena profilnya berasal dari direktori, setiap program membawa nama orang yang membuatnya, dan grup penerima pengingat dipilih dari daftar karyawan yang sama. Tidak ada yang perlu mengetik ulang nama atau alamat email agar masuk ke sistem.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="employee-directory-login-role-mapping"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

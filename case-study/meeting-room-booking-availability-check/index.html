@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meeting Room Booking with Capacity and Schedule Availability Check — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: employees search meeting rooms by date, time and headcount, see only rooms that fit and are not already booked, choose a seating layout, attach the invitation and send the booking for approval." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/meeting-room-booking-availability-check/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Meeting Room Booking with Capacity and Schedule Availability Check — Case Study" />
+    <meta property="og:description" content="Employees enter a date, time slot and headcount and see only rooms large enough that are not already booked in that slot, then book with a seating layout and an invitation file for admin approval." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/meeting-room-booking-availability-check/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Meeting Room Booking with Capacity and Schedule Availability Check — Case Study" />
+    <meta name="twitter:description" content="Employees enter a date, time slot and headcount and see only rooms large enough that are not already booked in that slot, then book with a seating layout and an invitation file for admin approval." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Meeting Room Booking with Capacity and Schedule Availability Check",
+        "url": "https://www.pakarby.com/case-study/meeting-room-booking-availability-check/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Power Generation Business Unit (Energy / Power Generation)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-G7pr6oY-.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-4GF8ozMF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-DDfPJZ-i.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-2a_WfHHg.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy with an anonymised database.
+      Employees, managers, drivers, plate numbers ("B nnnn DMO"), funding-source names,
+      bookings, meal and vehicle requests and travel orders are fictional demo data, such as
+      the employee "Rina Kartika" and the event "Rapat Koordinasi Pemeliharaan Bulanan".
+      The client's name, logo and footer branding, and the vendor's name, are hidden.
+      The seating-layout diagrams are demo images; the room photos come from the app's own
+      room records. The route distance on the travel-order form was entered by hand, because
+      the maps key only works on the client's domain.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #70</span>
+                <span data-lang="id">Studi Kasus #70</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Meeting Room Booking with Capacity and Schedule Availability Check</span>
+              <span data-lang="id">Meeting Room Booking with Capacity and Schedule Availability Check</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Only Rooms That Fit and Are Free Show Up</span>
+              <span data-lang="id">Hanya Ruangan yang Cukup dan Masih Kosong yang Muncul</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Power Generation Business Unit (Energy / Power Generation)</span>
+                <span data-lang="id">Unit Bisnis Pembangkitan Listrik (Energi / Pembangkitan)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer (contributor in a team)</span>
+                <span data-lang="id">Fullstack Engineer (kontributor dalam tim)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Search Before You Book, Complete Requests &amp; One Approval Queue for Admins</span>
+                <span data-lang="id">Cari Dulu Baru Pesan, Permohonan Lengkap &amp; Satu Antrean Persetujuan untuk Admin</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Room search by date, time and headcount, a numbered booking form with seating layout and invitation file, an employee booking list, and an admin list with approve and reject</span>
+                <span data-lang="id">Pencarian ruangan berdasarkan tanggal, jam, dan jumlah peserta, form pemesanan bernomor dengan pilihan layout dan file undangan, daftar pemesanan milik karyawan, serta daftar admin dengan tombol setuju dan tolak</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: available rooms -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web App · Available Rooms</span>
+                  <span data-lang="id">Web App · Daftar Ruangan Tersedia</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/room-available-before-XGB4SoFl.jpg"
+                  width="1440"
+                  height="1170"
+                  alt="Employee portal page titled Daftar Ruangan tersedia untuk 30 orang pada tanggal 2026-12-10, with the search form still filled in (Tanggal Pemesanan and Tanggal Selesai 10/12/2026, Waktu Mulai 09.00, Waktu Selesai 12.00, Jumlah Peserta 30) and a Cari Ruangan button, followed by room cards with a photo, name, capacity and a Tersedia button: Generato Lt. 4 for 40 people, Turbine Lt. 4 for 40 people and Transformator for 35 people (demo data, client branding removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The result of one search: 30 people on 10 December, 09:00 to 12:00. Every room listed holds at least 30 people and has no active booking in that slot. Rooms that are too small or already taken are simply not in the list. The search form stays at the top, so the employee can change the slot or the headcount and search again.</span>
+              <span data-lang="id">Hasil satu kali pencarian: 30 orang pada 10 Desember, pukul 09.00 sampai 12.00. Setiap ruangan yang tampil muat minimal 30 orang dan belum punya pemesanan aktif di slot itu. Ruangan yang terlalu kecil atau sudah terpakai tidak ikut ditampilkan. Form pencarian tetap ada di atas, jadi karyawan bisa mengganti slot atau jumlah peserta lalu mencari lagi.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            The general services team of a power generation unit looks after the office's meeting rooms, meals and vehicles.
+            Employees request all three through one portal, which they sign in to with their employee number. This case study
+            covers the meeting room part. Under <strong>Pemesanan Ruangan</strong> (room booking) the employee does not pick a
+            room first. They enter the dates, the start and end time and the number of participants, and the portal lists
+            <strong>only rooms with enough capacity that are not already booked in that slot</strong>. Choosing a room opens a
+            booking form with a generated request number, the slot carried over, a <strong>seating layout</strong> to choose and a
+            required <strong>attachment</strong> such as the meeting invitation. The request lands in the admin panel as
+            <em>Pending</em>, a notification appears for the room admins, and an admin approves or rejects it.
+          </p>
+          <p data-lang="id">
+            Tim layanan umum di sebuah unit pembangkitan mengurus ruang rapat, konsumsi, dan kendaraan kantor. Karyawan mengajukan
+            ketiganya lewat satu portal yang dimasuki dengan nomor induk pegawai. Studi kasus ini membahas bagian ruang rapat. Di
+            menu <strong>Pemesanan Ruangan</strong>, karyawan tidak memilih ruangan lebih dulu. Mereka mengisi tanggal, jam mulai
+            dan selesai, serta jumlah peserta, lalu portal hanya menampilkan <strong>ruangan yang kapasitasnya cukup dan belum
+            dipesan pada slot itu</strong>. Memilih salah satu ruangan membuka form pemesanan dengan nomor permohonan otomatis,
+            slot yang sudah terbawa, pilihan <strong>layout tempat duduk</strong>, dan <strong>lampiran</strong> wajib seperti
+            undangan rapat. Permohonan masuk ke panel admin dengan status <em>Pending</em>, notifikasi muncul untuk admin ruangan,
+            lalu admin menyetujui atau menolaknya.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Availability lived with one person:</strong> to know whether a room was free, an employee had to ask the general services team, who checked their own notes. Nobody else could see the schedule.</li>
+            <li><strong>Rooms picked by name, not by size:</strong> people asked for the room they knew, then found out it was too small for the guest list, or a larger room sat empty while a small one was crowded.</li>
+            <li><strong>Double bookings found on the day:</strong> two teams could be promised the same room for the same morning, and the clash only showed when both arrived.</li>
+            <li><strong>Details arrived in pieces:</strong> the event name, the headcount, the seating arrangement and the invitation came through separate messages, so preparing the room meant chasing the requester.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Ketersediaan hanya diketahui satu orang:</strong> untuk tahu apakah ruangan kosong, karyawan harus bertanya ke tim layanan umum, yang lalu mengecek catatannya sendiri. Orang lain tidak bisa melihat jadwalnya.</li>
+            <li><strong>Ruangan dipilih dari nama, bukan dari kapasitas:</strong> orang meminta ruangan yang biasa mereka pakai, lalu baru sadar ruangannya terlalu kecil untuk jumlah undangan, atau ruangan besar kosong sementara ruangan kecil penuh sesak.</li>
+            <li><strong>Bentrok jadwal baru ketahuan di hari-H:</strong> dua tim bisa dijanjikan ruangan yang sama di pagi yang sama, dan bentroknya baru terlihat saat keduanya datang.</li>
+            <li><strong>Informasi datang sepotong-sepotong:</strong> nama acara, jumlah peserta, susunan tempat duduk, dan undangan dikirim lewat pesan yang terpisah, sehingga menyiapkan ruangan berarti terus mengejar pemohon.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Ask for the Need, Not the Room:</strong> the booking starts with when and how many. The portal answers with the rooms that work, so the employee never has to know every room's size or schedule.</li>
+            <li><strong>Hide What Cannot Be Booked:</strong> rooms that are too small or already booked in the slot are left out of the result instead of being shown with a warning. What is on screen can be booked.</li>
+            <li><strong>A Pending Booking Already Holds the Room:</strong> any booking that has not been rejected counts against the slot. A request waiting for approval keeps the room out of other people's searches, so two requests for the same slot do not pile up for the admin.</li>
+            <li><strong>Carry the Search Into the Form:</strong> the dates, times and headcount from the search fill the booking form read-only, and the requester comes from the signed-in employee. The employee only adds what the system cannot know: event, contact name, layout, invitation and notes.</li>
+            <li><strong>One Queue for Admins:</strong> every booking becomes a row in the admin list and a notification in the admin bell. Approving or rejecting is a single click on that row.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tanyakan Kebutuhannya, Bukan Ruangannya:</strong> pemesanan dimulai dari kapan dan berapa orang. Portal menjawab dengan ruangan yang cocok, jadi karyawan tidak perlu hafal ukuran dan jadwal setiap ruangan.</li>
+            <li><strong>Sembunyikan yang Tidak Bisa Dipesan:</strong> ruangan yang terlalu kecil atau sudah dipesan pada slot itu tidak ditampilkan, bukan ditampilkan dengan peringatan. Apa yang muncul di layar memang bisa dipesan.</li>
+            <li><strong>Pemesanan Pending Sudah Mengunci Ruangan:</strong> setiap pemesanan yang tidak ditolak ikut dihitung pada slot tersebut. Permohonan yang masih menunggu persetujuan sudah membuat ruangan itu hilang dari pencarian orang lain, sehingga admin tidak menerima dua permohonan untuk slot yang sama.</li>
+            <li><strong>Bawa Hasil Pencarian ke Form:</strong> tanggal, jam, dan jumlah peserta dari pencarian langsung mengisi form pemesanan dan tidak bisa diubah, sedangkan nama pemohon diambil dari karyawan yang sedang login. Karyawan cukup menambahkan yang tidak diketahui sistem: nama acara, nama pemesan, layout, undangan, dan keterangan.</li>
+            <li><strong>Satu Antrean untuk Admin:</strong> setiap pemesanan menjadi satu baris di daftar admin dan satu notifikasi di ikon lonceng admin. Menyetujui atau menolak cukup satu klik di baris tersebut.</li>
+          </ul>
+
+          <!-- How the search filters rooms -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">How a room makes it into the result</span>
+              <span data-lang="id">Syarat ruangan masuk ke hasil pencarian</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">Big enough + not booked in the slot = </span><span data-lang="id">Cukup besar + belum dipesan di slot itu = </span><span class="text-emerald-700 dark:text-emerald-400"><span data-lang="en">Tersedia</span><span data-lang="id">Tersedia</span></span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Check</span><span data-lang="id">Pemeriksaan</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">What it compares</span><span data-lang="id">Yang dibandingkan</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Capacity</span><span data-lang="id">Kapasitas</span></td>
+                    <td class="py-2.5"><span data-lang="en">The room's capacity in the room master must be at least the Jumlah Peserta (number of participants) entered</span><span data-lang="id">Kapasitas ruangan di master ruang minimal sama dengan Jumlah Peserta yang diisi</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Existing bookings</span><span data-lang="id">Pemesanan yang ada</span></td>
+                    <td class="py-2.5"><span data-lang="en">Bookings of that room whose date and start time fall inside the requested dates and hours</span><span data-lang="id">Pemesanan ruangan itu yang tanggal dan jam mulainya jatuh di dalam tanggal dan jam yang diminta</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Booking status</span><span data-lang="id">Status pemesanan</span></td>
+                    <td class="py-2.5"><span data-lang="en">Pending and Approved bookings block the room; Rejected bookings are ignored</span><span data-lang="id">Pemesanan Pending dan Approved memblokir ruangan; pemesanan Rejected diabaikan</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Result</span><span data-lang="id">Hasil</span></td>
+                    <td class="py-2.5"><span data-lang="en">Each remaining room is a card with its photo, name, description, capacity and a Tersedia (available) button that opens the booking form</span><span data-lang="id">Setiap ruangan yang lolos tampil sebagai kartu berisi foto, nama, deskripsi, kapasitas, dan tombol Tersedia yang membuka form pemesanan</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="en">
+              Rooms, capacities and photos come from the room master that admins maintain, the same records shown in the <a class="text-emerald-700 dark:text-emerald-400 font-semibold" href="/case-study/room-layout-catalogue/">room and layout catalogue</a>.
+            </p>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="id">
+              Ruangan, kapasitas, dan fotonya berasal dari master ruang yang dikelola admin, data yang sama dengan yang tampil di <a class="text-emerald-700 dark:text-emerald-400 font-semibold" href="/case-study/room-layout-catalogue/">katalog ruangan dan layout</a>.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Step 1: Describe the Meeting</span>
+                <span data-lang="id">Langkah 1: Jelaskan Rapatnya</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Room Availability Search</span>
+                    <span data-lang="id">Web App · Cek Ketersediaan Ruangan</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/room-search-Cx8I0GwY.jpg" width="1440" height="900" loading="lazy" alt="Employee portal with the menu Beranda, Pemesanan Ruangan, Permohonan Konsumsi, Peminjaman Kendaraan and Layout Design &amp; Ruangan, signed in as Rina Kartika, showing a Ruangan tab and a Cek Ketersediaan Ruangan form over a photo background, filled with Tanggal Pemesanan and Tanggal Selesai 10/12/2026, Waktu Mulai 09.00, Waktu Selesai 12.00 and Jumlah Peserta 30, with a Cari Ruangan button (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">"Cek Ketersediaan Ruangan" means "check room availability". Five required fields: start and end date, start and end time, and the number of participants. There is no room picker here; the room comes after the search.</span>
+                <span data-lang="id">Lima isian wajib: tanggal mulai dan selesai, jam mulai dan selesai, serta jumlah peserta. Di sini belum ada pilihan ruangan; ruangan baru dipilih setelah pencarian.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Step 2: Complete the Booking</span>
+                <span data-lang="id">Langkah 2: Lengkapi Pemesanan</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Room Booking Form</span>
+                    <span data-lang="id">Web App · Formulir Pemesanan Ruangan</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/room-booking-form-DqWqmRMA.jpg" width="1440" height="925" loading="lazy" alt="Formulir Pemesanan Ruangan in the employee portal with No Pemesanan Ruangan PR-20261203-61 and Pemohon Rina Kartika read-only, Nama Acara Rapat Koordinasi Pemeliharaan Bulanan, Nama Pemesan Rina Kartika, read-only Tanggal Pemesanan and Tanggal Selesai 10/12/2026, Waktu Awal 09.00 and Waktu Akhir 12.00, an Attachment file chosen, Design Ruangan U - Shape, Tambah Konsumsi Ya, Jumlah Peserta 30, Keterangan Mohon disiapkan proyektor and a Kirim Permintaan button; a side card shows the room Generato Lt. 4 with its photo, Booking untuk 3.0 jam from 09:00 to 12:00 and Jumlah Peserta 30 (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The grey fields are filled by the system: the request number (PR, the date the request is made and a sequence number), the requester, the dates, the times and the headcount from the search. The employee adds the event name, a contact name, the invitation file, a seating layout from the layout master and notes. The side card repeats the room and shows the booking length in hours. With "Tambah Konsumsi" (add meals) set to Ya, submitting opens a <a class="text-emerald-700 dark:text-emerald-400 font-semibold" href="/case-study/meal-request-approval-fulfilment/">meal request</a> already filled from this booking.</span>
+                <span data-lang="id">Isian abu-abu diisi oleh sistem: nomor permohonan (PR, tanggal permohonan dibuat, dan nomor urut), pemohon, tanggal, jam, dan jumlah peserta dari pencarian. Karyawan menambahkan nama acara, nama pemesan, file undangan, layout tempat duduk dari master layout, dan keterangan. Kartu di samping menampilkan ulang ruangannya beserta lama pemakaian dalam jam. Jika "Tambah Konsumsi" diisi Ya, setelah dikirim langsung terbuka <a class="text-emerald-700 dark:text-emerald-400 font-semibold" href="/case-study/meal-request-approval-fulfilment/">permohonan konsumsi</a> yang sudah terisi dari pemesanan ini.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Same Search, After the Booking</span>
+                <span data-lang="id">Pencarian yang Sama, Setelah Dipesan</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Available Rooms</span>
+                    <span data-lang="id">Web App · Daftar Ruangan Tersedia</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/room-available-after-BUhG3GvA.jpg" width="1440" height="1170" loading="lazy" alt="Employee portal page Daftar Ruangan tersedia untuk 30 orang pada tanggal 2026-12-10 with the same search (10/12/2026, 09.00 to 12.00, 30 participants); the room cards now start with Turbine Lt. 4 for 40 people, then Transformator for 35 people and Boiler Lt. 4 for 35 people, each with a Tersedia button, and Generato Lt. 4 is no longer listed (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Run the same search again after the booking is sent and Generato Lt. 4 is gone, even though the request is still waiting for approval. The next employee looking for that morning only sees rooms that are still free.</span>
+                <span data-lang="id">Jalankan pencarian yang sama setelah pemesanan dikirim, dan Generato Lt. 4 sudah tidak muncul, padahal permohonannya masih menunggu persetujuan. Karyawan berikutnya yang mencari ruangan untuk pagi itu hanya melihat ruangan yang masih kosong.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Employee's Own Bookings</span>
+                <span data-lang="id">Daftar Pemesanan Milik Karyawan</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · My Room Bookings</span>
+                    <span data-lang="id">Web App · List Peminjaman Ruangan</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/room-booking-list-DDekBGtK.jpg" width="1440" height="900" loading="lazy" alt="Employee portal page List Peminjaman Ruangan with a profile sidebar for Rina Kartika, Officer, and menu items Dashboard, Pengaturan, Pemesanan Ruangan (active), Permohonan Konsumsi, Permohonan Kendaraan and Surat Perintah Jalan; the table shows one row: No 1, Kode PR-20261203-61, Tanggal and Tanggal Selesai 2026-12-10, Acara Rapat Koordinasi Pemeliharaan Bulanan, Nama Pemesan Rina Kartika, Mulai 09:00, Selesai 12:00, Peserta 30, with further columns cut off at the right edge (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Each employee sees only their own requests, newest first. The table continues to the right with the room, the request status (Pending, Approved or Rejected), a link to the attachment and the notes, so the employee can follow a booking without asking the admins.</span>
+                <span data-lang="id">Setiap karyawan hanya melihat permohonannya sendiri, yang terbaru di atas. Tabelnya berlanjut ke kanan dengan kolom ruangan, status permohonan (Pending, Approved, atau Rejected), tautan lampiran, dan keterangan, sehingga karyawan bisa memantau pemesanannya tanpa bertanya ke admin.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Admin Queue</span>
+                <span data-lang="id">Antrean di Sisi Admin</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Admin Panel · Room Bookings</span>
+                    <span data-lang="id">Web App · Panel Admin · Pemesanan Ruangan</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-room-list-w-kXaIwO.jpg" width="1440" height="900" loading="lazy" alt="Admin panel titled Aplikasi Pemesanan Ruang dan Konsumsi, signed in as Tester Admin, with a notification bell showing 5 and a sidebar with Permohonan Konsumsi, Pemesanan Ruangan (active), Surat Perintah Jalan, Permohonan Pemakaian Kendaraan and Data Master; the List Pemesanan Ruangan table has a Create button and a search box, and rows coloured by status: PR-20261203-61 Rapat Koordinasi Pemeliharaan Bulanan by Rina Kartika in Generato Lt. 4, Approved, in green; PR-20261202-60 Rapat Persiapan Overhaul in Transformator, Rejected, in pink; PR-20261201-59 Pelatihan Operator Baru for 120 people in ALL LT. 4, Pending, in white; and two more Approved bookings in H2 Plant Lt. 2 and Generator - Turbine (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">All bookings from all employees in one searchable list, coloured by the admin decision: green for Approved, pink for Rejected, white for Pending. Pending rows carry Approve and Reject buttons in the action column, and the attachment is one click away.</span>
+                <span data-lang="id">Semua pemesanan dari semua karyawan ada dalam satu daftar yang bisa dicari, diberi warna sesuai keputusan admin: hijau untuk Approved, merah muda untuk Rejected, putih untuk Pending. Baris yang masih Pending punya tombol Approve dan Reject di kolom aksi, dan lampirannya bisa dibuka dengan satu klik.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">One Booking in Full</span>
+                <span data-lang="id">Detail Satu Pemesanan</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Admin Panel · Booking Detail</span>
+                    <span data-lang="id">Web App · Panel Admin · Detail Pemesanan</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-room-detail-Bo1CuFtP.jpg" width="1440" height="900" loading="lazy" alt="Admin panel page Detail Pemesanan Ruangan with Back to list and Approve buttons and the fields No Pemesanan Ruangan PR-20261203-61, Tanggal 2026-12-10, Nama Acara Rapat Koordinasi Pemeliharaan Bulanan, Nama Pemohon Rina Kartika, Waktu Awal 09:00, Waktu Akhir 12:00, Jumlah Peserta 30, Ruangan Generato Lt. 4, Design Ruangan U - Shape, Attachment Click Here, Status Approved and Keterangan Mohon disiapkan proyektor (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The page an admin lands on from the notification bell. Everything needed to prepare the room is on one screen: the slot, the headcount, the chosen layout, the notes and the invitation. Opening it marks the notification as read.</span>
+                <span data-lang="id">Halaman yang dibuka admin dari ikon lonceng notifikasi. Semua yang dibutuhkan untuk menyiapkan ruangan ada di satu layar: slot waktu, jumlah peserta, layout yang dipilih, keterangan, dan undangan. Membuka halaman ini sekaligus menandai notifikasinya sudah dibaca.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Availability Search:</strong> "Cek Ketersediaan Ruangan" takes start and end date, start and end time and headcount, and returns only rooms whose capacity is large enough and that have no Pending or Approved booking already in that slot.</li>
+            <li><strong>Room Cards:</strong> each available room shows its photo, name, description and capacity, with a Tersedia button that carries the search values into the booking form.</li>
+            <li><strong>Numbered Booking Form:</strong> a PR request number is generated when the form opens; requester, dates, times and headcount are read-only. Event name and contact name are required, and so is an attachment such as the invitation.</li>
+            <li><strong>Seating Layout Choice:</strong> the Design Ruangan select lists the layouts admins keep in the layout master, so the request says how the room should be set up. See the <a href="/case-study/room-layout-catalogue/">room and layout catalogue</a>.</li>
+            <li><strong>Booking Duration Card:</strong> a side card shows the chosen room's photo and name, the booking length in hours, the start and end time and the headcount.</li>
+            <li><strong>Approval Trail on Every Request:</strong> each booking is saved as Pending and records the employee's supervisor and manager from the employee record, alongside the admin status.</li>
+            <li><strong>Hand-off to Meals:</strong> choosing Ya for Tambah Konsumsi opens a <a href="/case-study/meal-request-approval-fulfilment/">meal request</a> straight after submitting, prefilled from the booking.</li>
+            <li><strong>Admin Notifications and Decisions:</strong> each new booking creates a notification in the admin bell for superadmins and room admins. Admins approve or reject Pending rows in the booking list; approving marks the notification as handled.</li>
+            <li><strong>Employee Booking List:</strong> employees see their own bookings with status, attachment and notes, newest first.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 with Blade views and jQuery on the employee portal and the admin panel, and MySQL. Employees sign in with their employee number; admins sign in by email with a superadmin, room admin or vehicle admin role.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Pencarian Ketersediaan:</strong> "Cek Ketersediaan Ruangan" menerima tanggal mulai dan selesai, jam mulai dan selesai, serta jumlah peserta, lalu hanya mengembalikan ruangan yang kapasitasnya cukup dan belum punya pemesanan Pending atau Approved pada slot itu.</li>
+            <li><strong>Kartu Ruangan:</strong> setiap ruangan yang tersedia menampilkan foto, nama, deskripsi, dan kapasitas, dengan tombol Tersedia yang membawa isian pencarian ke form pemesanan.</li>
+            <li><strong>Form Pemesanan Bernomor:</strong> nomor permohonan PR dibuat otomatis saat form dibuka; pemohon, tanggal, jam, dan jumlah peserta tidak bisa diubah. Nama acara dan nama pemesan wajib diisi, begitu juga lampiran seperti undangan.</li>
+            <li><strong>Pilihan Layout Tempat Duduk:</strong> pilihan Design Ruangan berisi layout yang dikelola admin di master layout, jadi permohonan sudah menyebutkan bagaimana ruangan harus disusun. Lihat <a href="/case-study/room-layout-catalogue/">katalog ruangan dan layout</a>.</li>
+            <li><strong>Kartu Durasi Pemesanan:</strong> kartu di samping form menampilkan foto dan nama ruangan, lama pemesanan dalam jam, jam mulai dan selesai, serta jumlah peserta.</li>
+            <li><strong>Jejak Persetujuan di Setiap Permohonan:</strong> setiap pemesanan disimpan dengan status Pending dan mencatat supervisor serta manajer karyawan dari data pegawai, di samping status dari admin.</li>
+            <li><strong>Lanjut ke Konsumsi:</strong> memilih Ya pada Tambah Konsumsi langsung membuka <a href="/case-study/meal-request-approval-fulfilment/">permohonan konsumsi</a> setelah form dikirim, sudah terisi dari data pemesanan.</li>
+            <li><strong>Notifikasi dan Keputusan Admin:</strong> setiap pemesanan baru membuat notifikasi di ikon lonceng untuk superadmin dan admin ruangan. Admin menyetujui atau menolak baris yang masih Pending di daftar pemesanan; persetujuan sekaligus menandai notifikasinya selesai.</li>
+            <li><strong>Daftar Pemesanan Karyawan:</strong> karyawan melihat pemesanannya sendiri lengkap dengan status, lampiran, dan keterangan, yang terbaru di atas.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 dengan view Blade dan jQuery untuk portal karyawan dan panel admin, serta MySQL. Karyawan login dengan nomor induk pegawai; admin login dengan email dan peran superadmin, admin ruangan, atau admin kendaraan.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Employees find a free room themselves</span>
+                <span data-lang="id">Karyawan menemukan ruangan kosong sendiri</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The question "is a room free on Thursday morning for thirty people?" is answered by the portal, not by a phone call. The answer already accounts for room size and for bookings other teams have made.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Pertanyaan "ada ruangan kosong Kamis pagi untuk tiga puluh orang?" dijawab oleh portal, bukan lewat telepon. Jawabannya sudah memperhitungkan ukuran ruangan dan pemesanan yang dibuat tim lain.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Fewer clashes reach the admin</span>
+                <span data-lang="id">Bentrok jadwal jarang sampai ke admin</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because a pending booking already removes the room from other searches, rooms already booked in that slot are not offered again. Admins decide on requests instead of untangling two teams who were promised the same room.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena pemesanan yang masih pending sudah mengeluarkan ruangan dari pencarian orang lain, ruangan yang sudah dipesan pada slot itu tidak ditawarkan lagi. Admin cukup memutuskan permohonan, bukan menengahi dua tim yang dijanjikan ruangan yang sama.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Requests arrive ready to act on</span>
+                <span data-lang="id">Permohonan datang dalam keadaan siap diproses</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Every booking carries the event, the headcount, the seating layout, notes and the invitation file, and the employee can follow its status in their own list. The general services team prepares the room from one detail page instead of collecting the information piece by piece.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Setiap pemesanan membawa nama acara, jumlah peserta, layout tempat duduk, keterangan, dan file undangan, dan karyawan bisa memantau statusnya di daftarnya sendiri. Tim layanan umum menyiapkan ruangan dari satu halaman detail, bukan mengumpulkan informasinya sepotong demi sepotong.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="meeting-room-booking-availability-check"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

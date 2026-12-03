@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline-First Field Patrol App with QR Check-In — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: an Android patrol app for power plant operators that downloads every log sheet form to the device, opens the right form from a QR label on the equipment, highlights out-of-limit readings while typing and queues them on the phone until there is a connection." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/offline-qr-field-patrol-app/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Offline-First Field Patrol App with QR Check-In — Case Study" />
+    <meta property="og:description" content="Operators scan the machine, fill the right log sheet on the phone, and send it when the signal comes back." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/offline-qr-field-patrol-app/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Offline-First Field Patrol App with QR Check-In — Case Study" />
+    <meta name="twitter:description" content="Operators scan the machine, fill the right log sheet on the phone, and send it when the signal comes back." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Offline-First Field Patrol App with QR Check-In",
+        "url": "https://www.pakarby.com/case-study/offline-qr-field-patrol-app/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Combined-Cycle Power Plant Operator (Energy / Power Generation)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-G7pr6oY-.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-4GF8ozMF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-DDfPJZ-i.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-2a_WfHHg.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy filled with fictional demo data
+      (30 days of generated readings, November to December 2026, fictional operator names
+      such as "Andi Pratama", fictional work-order and equipment numbers). The client's logo,
+      company name, site name and grid dispatcher organisation are hidden or replaced, and
+      the API URL points to a placeholder host.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #53</span>
+                <span data-lang="id">Studi Kasus #53</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Offline-First Field Patrol App with QR Check-In</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Operators Scan the Machine, Fill the Right Log Sheet on the Phone, and Send It When the Signal Comes Back</span>
+              <span data-lang="id">Operator Memindai Mesin, Mengisi Log Sheet yang Tepat di HP, dan Mengirimnya Saat Sinyal Kembali</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Combined-Cycle Power Plant Operator (Energy / Power Generation)</span>
+                <span data-lang="id">Operator Pembangkit Listrik Tenaga Gas-Uap (Energi / Pembangkitan)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer &amp; System Architect</span>
+                <span data-lang="id">Fullstack Engineer &amp; System Architect</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Field Data Capture, Right-Form Accuracy &amp; Offline Resilience</span>
+                <span data-lang="id">Pencatatan Data Lapangan, Ketepatan Form &amp; Tahan Tanpa Sinyal</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Android patrol app, form sync from the API, QR labels printed from the web admin, and an on-device reading queue</span>
+                <span data-lang="id">Aplikasi patroli Android, sinkronisasi form dari API, label QR yang dicetak dari web admin, dan antrean pembacaan di perangkat</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main visual: three-step patrol flow (composite, no browser frame) -->
+          <figure class="mt-10">
+            <div class="rounded-2xl overflow-hidden shadow-2xl bg-slate-900">
+              <img
+                src="/assets/patrol-flow-bF5SpguY.jpg"
+                width="2400"
+                height="1250"
+                alt="Three phone screens of the patrol app side by side on a dark background, labelled 1 Sync forms to the device (setup screen with Koneksi API sukses, an API URL field, CONNECTED! and SETUP buttons), 2 Scan QR, fill the readings (LOGSHEET GTG 1.1 [1] form at 08:00 with OPERATION DATA fields showing min, max and trip limits, and the Maximum Vibration field in red at 13.4) and 3 Queue, send when online (a list of three readings dated 2026-12-03 with status Belum Terkirim and a Delete button) (fictional demo data, client brand removed)"
+                class="w-full h-auto block"
+              />
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The whole patrol round on one phone: download the forms once, scan the label on the equipment to open the right log sheet, and keep the readings in a queue until there is a connection to send them.</span>
+              <span data-lang="id">Seluruh ronde patroli dalam satu HP: unduh form sekali, pindai label pada peralatan untuk membuka log sheet yang tepat, lalu simpan pembacaan di antrean sampai ada koneksi untuk mengirimnya.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            Operators at a combined-cycle power plant walk patrol rounds through the gas turbines, the heat recovery steam
+            generators, the steam turbine and the auxiliary plants, writing equipment readings on paper log sheets. Many of those
+            places have weak or no mobile signal. We built an <strong>Android field app</strong> (Cordova + Vue) that
+            <strong>downloads every log sheet form to the phone</strong>, opens the <strong>right form from a QR label</strong>
+            on the equipment, <strong>colours out-of-limit values while they are typed</strong>, and keeps finished readings in an
+            <strong>on-device queue</strong> until the operator sends them to the plant's server.
+          </p>
+          <p data-lang="id">
+            Operator di sebuah pembangkit listrik tenaga gas-uap berkeliling dalam ronde patroli melewati turbin gas, HRSG, turbin
+            uap, dan berbagai unit pendukung sambil mencatat pembacaan peralatan di log sheet kertas. Banyak lokasi itu sinyalnya
+            lemah atau tidak ada sama sekali. Kami membangun <strong>aplikasi lapangan Android</strong> (Cordova + Vue) yang
+            <strong>mengunduh semua form log sheet ke HP</strong>, membuka <strong>form yang tepat dari label QR</strong> pada
+            peralatan, <strong>mewarnai nilai di luar batas saat diketik</strong>, dan menyimpan pembacaan yang sudah selesai di
+            <strong>antrean di perangkat</strong> sampai operator mengirimnya ke server pembangkit.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Rounds cover a large site:</strong> a patrol goes from turbine floors to mezzanines, the demin plant, the hydrogen plant and other outbuildings. Signal inside steel structures and enclosed plant buildings can be patchy, so an app that needs a live connection would fail exactly where the readings are taken.</li>
+            <li><strong>Readings are written twice:</strong> values noted on paper during the round were typed into Excel later. Every copy is a chance for a slipped digit, and the data only exists digitally hours after it was read.</li>
+            <li><strong>Wrong sheet, wrong machine:</strong> similar equipment sits side by side (three gas turbines with near-identical forms). Picking a form from a long list on a small screen makes it easy to record GTG 1.2 values on the GTG 1.1 sheet.</li>
+            <li><strong>Limits are on a different page:</strong> alarm and trip limits live in manuals and on the paper form's margin. An operator writing a high value has no prompt that it deserves a second look before moving on.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Ronde patroli mencakup area yang luas:</strong> patroli bergerak dari lantai turbin ke mezzanine, demin plant, hydrogen plant, dan gedung pendukung lainnya. Sinyal di dalam struktur baja dan gedung peralatan yang tertutup bisa putus-putus, sehingga aplikasi yang butuh koneksi terus-menerus akan gagal tepat di tempat pembacaan dilakukan.</li>
+            <li><strong>Pembacaan ditulis dua kali:</strong> nilai yang dicatat di kertas selama ronde baru diketik ke Excel belakangan. Setiap salinan membuka peluang salah angka, dan data baru tersedia secara digital berjam-jam setelah dibaca.</li>
+            <li><strong>Salah lembar, salah mesin:</strong> peralatan yang mirip berdiri berdampingan (tiga turbin gas dengan form yang hampir sama). Memilih form dari daftar panjang di layar kecil membuat nilai GTG 1.2 mudah tercatat di lembar GTG 1.1.</li>
+            <li><strong>Batas nilai ada di tempat lain:</strong> batas alarm dan trip tercantum di manual dan di pinggir form kertas. Operator yang menulis nilai tinggi tidak mendapat tanda bahwa angka itu perlu dicek ulang sebelum lanjut.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Forms Live on the Phone:</strong> on first run the app pulls every log sheet definition from the same API the web admin uses and stores it on the device. Opening and filling a form never waits for the network.</li>
+            <li><strong>The Equipment Chooses the Form:</strong> each log sheet and each logbook has a printed QR label. Scanning it looks the code up in the forms already on the phone, so the operator lands on the sheet that belongs to the machine in front of them.</li>
+            <li><strong>Limits Travel with the Form:</strong> every field label carries the parameter's min, max and trip values, and the field changes colour the moment a value falls outside them.</li>
+            <li><strong>Send Is a Deliberate Step:</strong> saving a form only adds it to a local queue. The operator sends each entry when there is signal, and an entry leaves the queue only after the server accepts it.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Form Disimpan di HP:</strong> saat pertama dijalankan, aplikasi mengambil semua definisi log sheet dari API yang sama dengan web admin lalu menyimpannya di perangkat. Membuka dan mengisi form tidak pernah menunggu jaringan.</li>
+            <li><strong>Peralatan yang Menentukan Form:</strong> setiap log sheet dan logbook memiliki label QR tercetak. Saat dipindai, kodenya dicari di form yang sudah ada di HP, sehingga operator langsung masuk ke lembar milik mesin yang ada di depannya.</li>
+            <li><strong>Batas Nilai Ikut Bersama Form:</strong> label setiap kolom memuat nilai min, max, dan trip parameter tersebut, dan warna kolom berubah begitu nilai keluar dari batasnya.</li>
+            <li><strong>Mengirim Adalah Langkah yang Disengaja:</strong> menyimpan form hanya menambahkannya ke antrean lokal. Operator mengirim setiap entri saat ada sinyal, dan entri baru keluar dari antrean setelah diterima server.</li>
+          </ul>
+
+          <!-- Patrol round, step by step -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">Patrol round, step by step</span>
+              <span data-lang="id">Ronde patroli, langkah demi langkah</span>
+            </div>
+            <ol class="mt-3 space-y-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed list-decimal pl-5" data-lang="en">
+              <li><strong class="text-slate-900 dark:text-white">Set up once.</strong> Enter the server's API URL, tap Test Connection, then Setup. The app downloads all log sheet forms and the user list to the phone. A SYNC button on the home screen refreshes the forms after an engineer changes one.</li>
+              <li><strong class="text-slate-900 dark:text-white">Start the round.</strong> The operator identifies themselves with their employee number (NIK) and picks SCAN LOGSHEET from the home menu.</li>
+              <li><strong class="text-slate-900 dark:text-white">Scan the label.</strong> The camera reads the QR code on the equipment and opens the matching form. If a label is damaged, the code can be typed into a field and fetched with Get Data.</li>
+              <li><strong class="text-slate-900 dark:text-white">Fill the readings.</strong> Pick the 30-minute time slot and enter each parameter. A value below min turns the field <span class="font-semibold text-amber-600 dark:text-amber-400">yellow</span>, above max turns it <span class="font-semibold text-rose-600 dark:text-rose-400">red</span>, and at or above the trip value turns it yellow.</li>
+              <li><strong class="text-slate-900 dark:text-white">Save to the queue.</strong> The reading set is stored on the phone with status <em>Belum Terkirim</em> (not sent). The operator moves on to the next machine, signal or not.</li>
+              <li><strong class="text-slate-900 dark:text-white">Send when online.</strong> CHECK LOGSHEET lists the queue with machine, date, time and status. Send posts an entry to the API and removes it once the server accepts it; Delete discards a mistaken one.</li>
+            </ol>
+            <ol class="mt-3 space-y-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed list-decimal pl-5" data-lang="id">
+              <li><strong class="text-slate-900 dark:text-white">Setup sekali saja.</strong> Masukkan API URL server, ketuk Test Connection, lalu Setup. Aplikasi mengunduh semua form log sheet dan daftar pengguna ke HP. Tombol SYNC di layar utama memperbarui form setelah engineer mengubahnya.</li>
+              <li><strong class="text-slate-900 dark:text-white">Mulai ronde.</strong> Operator mengidentifikasi diri dengan nomor induk karyawan (NIK) lalu memilih SCAN LOGSHEET dari menu utama.</li>
+              <li><strong class="text-slate-900 dark:text-white">Pindai label.</strong> Kamera membaca kode QR pada peralatan dan membuka form yang sesuai. Jika label rusak, kode bisa diketik di kolom isian lalu diambil dengan Get Data.</li>
+              <li><strong class="text-slate-900 dark:text-white">Isi pembacaan.</strong> Pilih slot waktu 30 menit lalu isi setiap parameter. Nilai di bawah min membuat kolom berwarna <span class="font-semibold text-amber-600 dark:text-amber-400">kuning</span>, di atas max menjadi <span class="font-semibold text-rose-600 dark:text-rose-400">merah</span>, dan nilai yang mencapai atau melewati batas trip menjadi kuning.</li>
+              <li><strong class="text-slate-900 dark:text-white">Simpan ke antrean.</strong> Set pembacaan disimpan di HP dengan status <em>Belum Terkirim</em>. Operator lanjut ke mesin berikutnya, ada sinyal atau tidak.</li>
+              <li><strong class="text-slate-900 dark:text-white">Kirim saat online.</strong> CHECK LOGSHEET menampilkan antrean berisi nama mesin, tanggal, jam, dan status. Send mengirim entri ke API dan menghapusnya dari antrean setelah diterima server; Delete membuang entri yang keliru.</li>
+            </ol>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">One-Time Setup and Form Sync</span>
+                <span data-lang="id">Setup Awal dan Sinkronisasi Form</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/setup-sync-DIvYkfov.jpg" width="740" height="765" loading="lazy" alt="E-Logsheet setup screen on the phone with a green Koneksi API sukses (API connection successful) notice, the prompt Harap Masukkan API URL Server, an API URL field holding a placeholder server address, a green CONNECTED! button and a blue SETUP button (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The phone is pointed at the plant's server once. Test Connection confirms the API answers, and Setup copies every log sheet form onto the device.</span>
+                <span data-lang="id">HP cukup diarahkan ke server pembangkit sekali. Test Connection memastikan API merespons, dan Setup menyalin semua form log sheet ke perangkat.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">QR Label on the Equipment</span>
+                <span data-lang="id">Label QR pada Peralatan</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/qr-label-CCyLVf1c.jpg" width="1000" height="418" loading="lazy" alt="Printed QR label with a QR code next to the text LOGSHEET GTG 1.1 [1], GTG dan HRSG 1.1 and GTG 1.1, naming the log sheet, its plant area and its unit (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The web admin generates the label: the QR code plus the log sheet title, area and unit, rendered to an image ready to print and stick on the machine.</span>
+                <span data-lang="id">Web admin membuat labelnya: kode QR beserta judul log sheet, area, dan unit, dirender menjadi gambar yang siap dicetak dan ditempel di mesin.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Limits Checked While Typing</span>
+                <span data-lang="id">Batas Nilai Dicek Saat Mengetik</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/form-alarm-coDexU8H.jpg" width="1155" height="1540" loading="lazy" alt="LOGSHEET GTG 1.1 [1] form on the phone with Pilih Jam (time slot) set to 08:00 and the OPERATION DATA group: Load Generator 98.4 with Min -4 and Max 107, Generator Vars 41.2, Turbin Speed 3001, Average Exhaust Temp. 561.3, Spread Temperature 28.6, and Maximum Vibration 13.4 shown in a red field because it exceeds Max 12,7 (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Each label shows the parameter's limits. Here a vibration reading of 13.4 against a 12,7 mm/s limit turns red before the operator even leaves the field.</span>
+                <span data-lang="id">Setiap label menampilkan batas parameternya. Di sini pembacaan vibrasi 13,4 terhadap batas 12,7 mm/s langsung berubah merah sebelum operator berpindah kolom.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Unsent Queue</span>
+                <span data-lang="id">Antrean yang Belum Terkirim</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/offline-queue-D1Lo_jYk.jpg" width="1045" height="1140" loading="lazy" alt="Queue table on the phone with columns ID, Nama Mesin, Tanggal, Jam, Status and Action listing three readings dated 2026-12-03: LOGSHEET GTG 1.1 [1] at 08:00, KONDENSOR, SISTEM PENDINGIN, AIR KONDENSAT, DAN POMPA VAKUM (Ground Floor) at 08:00 and GENERATOR (RELIABILITY RUN) at 08:30, each with status Belum Terkirim and a Delete button (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Readings from three machines wait on the phone, marked not sent, until the operator reaches signal and sends them one by one.</span>
+                <span data-lang="id">Pembacaan dari tiga mesin menunggu di HP dengan tanda belum terkirim, sampai operator mendapat sinyal dan mengirimnya satu per satu.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Configurable Server Connection:</strong> the API URL is entered on the device and verified with a connection test, so the app is not tied to a fixed server address.</li>
+            <li><strong>Form Download and Re-Sync:</strong> Setup stores every log sheet definition (groups, parameters, units, limits, alarm notes) and the user list on the phone; SYNC refreshes them when a form changes in the web admin.</li>
+            <li><strong>QR Check-In:</strong> a QR scanner plugin reads the label through the camera and resolves the code against the forms on the device, with a manual code field as a fallback for damaged labels.</li>
+            <li><strong>Server-Generated Labels:</strong> the web admin renders each log sheet's and logbook's QR code with its title, area and unit, and turns it into a printable image.</li>
+            <li><strong>Forms Built from the Definition:</strong> the phone draws the same parameter groups the engineers configured, with the alarm note and trip value in each label and a 30-minute time slot picker.</li>
+            <li><strong>Live Limit Colouring:</strong> each field is checked against its own min, max and trip values as it is typed: yellow below min, red above max, yellow at or above trip.</li>
+            <li><strong>On-Device Queue:</strong> saved readings sit in local storage as <em>Belum Terkirim</em>; CHECK LOGSHEET lists them with Send and Delete, and an entry is removed only after the API accepts it.</li>
+            <li><strong>Logbooks from the Field:</strong> SCAN LOGBOOK and CHECK LOGBOOK give control-room logbooks the same scan, fill and queue flow as log sheets.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Koneksi Server yang Bisa Diatur:</strong> API URL dimasukkan di perangkat dan diverifikasi dengan uji koneksi, sehingga aplikasi tidak terikat pada satu alamat server tertentu.</li>
+            <li><strong>Unduh dan Sinkron Ulang Form:</strong> Setup menyimpan semua definisi log sheet (grup, parameter, satuan, batas nilai, catatan alarm) dan daftar pengguna di HP; SYNC memperbaruinya saat form diubah di web admin.</li>
+            <li><strong>Check-In dengan QR:</strong> plugin pemindai QR membaca label lewat kamera lalu mencocokkan kodenya dengan form di perangkat, dengan kolom kode manual sebagai cadangan untuk label yang rusak.</li>
+            <li><strong>Label Dibuat oleh Server:</strong> web admin merender kode QR setiap log sheet dan logbook beserta judul, area, dan unitnya, lalu mengubahnya menjadi gambar yang siap dicetak.</li>
+            <li><strong>Form Dibangun dari Definisi:</strong> HP menampilkan grup parameter yang sama dengan yang dikonfigurasi engineer, dengan catatan alarm dan nilai trip di setiap label serta pilihan slot waktu 30 menit.</li>
+            <li><strong>Pewarnaan Batas Secara Langsung:</strong> setiap kolom dicek terhadap nilai min, max, dan trip-nya sendiri saat diketik: kuning di bawah min, merah di atas max, kuning saat mencapai atau melewati trip.</li>
+            <li><strong>Antrean di Perangkat:</strong> pembacaan yang disimpan menunggu di penyimpanan lokal dengan status <em>Belum Terkirim</em>; CHECK LOGSHEET menampilkannya dengan tombol Send dan Delete, dan entri baru dihapus setelah API menerimanya.</li>
+            <li><strong>Logbook dari Lapangan:</strong> SCAN LOGBOOK dan CHECK LOGBOOK memberi logbook ruang kontrol alur pindai, isi, dan antre yang sama dengan log sheet.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Readings are entered once, at the machine</span>
+                <span data-lang="id">Pembacaan dimasukkan sekali, di depan mesin</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Operators no longer copy values from paper into Excel at the end of the shift. What is typed on the phone during the round is what reaches the server, reports and printouts.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Operator tidak lagi menyalin nilai dari kertas ke Excel di akhir shift. Apa yang diketik di HP selama ronde itulah yang sampai ke server, laporan, dan cetakan.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The right sheet for the right machine</span>
+                <span data-lang="id">Lembar yang tepat untuk mesin yang tepat</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because the form is opened from the label on the equipment rather than picked from a list, readings from neighbouring units with look-alike forms stay on their own log sheets.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena form dibuka dari label pada peralatan, bukan dipilih dari daftar, pembacaan dari unit bersebelahan dengan form yang mirip tetap masuk ke log sheet masing-masing.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Abnormal values get a second look on the spot</span>
+                <span data-lang="id">Nilai tidak normal langsung dicek ulang di tempat</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">A red or yellow field tells the operator, while still standing at the machine, that a value is outside its limit, so it can be re-read or reported then instead of noticed later in a spreadsheet.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Kolom merah atau kuning memberi tahu operator, selagi masih berdiri di depan mesin, bahwa nilainya di luar batas, sehingga bisa dibaca ulang atau dilaporkan saat itu juga, bukan baru ketahuan belakangan di spreadsheet.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Dead zones no longer stop the round</span>
+                <span data-lang="id">Area tanpa sinyal tidak lagi menghentikan ronde</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Forms open and readings save without a connection. The queue shows exactly what has not been sent yet, so nothing is lost between the plant floor and the control room.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Form tetap terbuka dan pembacaan tetap tersimpan tanpa koneksi. Antrean menunjukkan dengan jelas apa saja yang belum terkirim, sehingga tidak ada data yang hilang antara lantai pembangkit dan ruang kontrol.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="offline-qr-field-patrol-app"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

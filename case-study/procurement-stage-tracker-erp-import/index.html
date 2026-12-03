@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Procurement Stage Tracker with ERP Data Import — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a tracker that imports four ERP extracts (PR not yet PO, PO not yet BA, BA not yet paid, payments) and links every line to its investment programme, so each programme shows how much money sits at each procurement stage." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/procurement-stage-tracker-erp-import/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Procurement Stage Tracker with ERP Data Import — Case Study" />
+    <meta property="og:description" content="Four ERP extracts uploaded as Excel and linked to each investment programme, so every programme shows the rupiah waiting at PR, PO, BA and payment, with the ERP lines one click away." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/procurement-stage-tracker-erp-import/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Procurement Stage Tracker with ERP Data Import — Case Study" />
+    <meta name="twitter:description" content="Four ERP extracts uploaded as Excel and linked to each investment programme, so every programme shows the rupiah waiting at PR, PO, BA and payment, with the ERP lines one click away." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Procurement Stage Tracker with ERP Data Import",
+        "url": "https://www.pakarby.com/case-study/procurement-stage-tracker-erp-import/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Power Generation Business Unit (Energy / Power Generation)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-G7pr6oY-.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-4GF8ozMF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-DDfPJZ-i.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-2a_WfHHg.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy filled with fictional demo data:
+      budget year 2026, 14 fictional investment programmes such as "Penggantian Boiler Feed
+      Pump Cartridge Unit 2", fictional project numbers (26-UPB-…), fictional vendors and
+      PIC names, and example.com email addresses. The client's logo, company name and unit
+      name are hidden or replaced. All rupiah amounts shown are fictional.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #57</span>
+                <span data-lang="id">Studi Kasus #57</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Procurement Stage Tracker with ERP Data Import</span>
+              <span data-lang="id">Procurement Stage Tracker with ERP Data Import</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Four ERP Extracts, One View of Where Each Investment Programme's Money Is Waiting</span>
+              <span data-lang="id">Empat Ekstrak ERP, Satu Tampilan untuk Melihat di Tahap Mana Dana Setiap Program Investasi Tertahan</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Power Generation Business Unit (Energy / Power Generation)</span>
+                <span data-lang="id">Unit Bisnis Pembangkitan Listrik (Energi / Pembangkitan)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer &amp; System Architect</span>
+                <span data-lang="id">Fullstack Engineer &amp; System Architect</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">ERP Data Consolidation &amp; Procurement Visibility per Programme</span>
+                <span data-lang="id">Konsolidasi Data ERP &amp; Visibilitas Pengadaan per Program</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Programme master import, four ERP stage tables with Excel import and export, and per-programme stage totals with drill-down</span>
+                <span data-lang="id">Impor master program, empat tabel tahap ERP dengan impor dan ekspor Excel, serta total per tahap untuk setiap program lengkap dengan drill-down</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: programme list with stage totals -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web App · Investment Progress</span>
+                  <span data-lang="id">Web App · Progress Investasi</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/program-stage-totals-BQpMSHqV.jpg"
+                  width="1600"
+                  height="1195"
+                  alt="Investment progress list with an Export Excel button and a search box, showing eight programmes from 26-UPB-EFI-01 to 26-UPB-KEA-06, each with its procost number, description such as Penggantian Air Heater Basket Unit 1, group MURNI or LUNCURAN, BIC, budget, four blue clickable stage totals in rupiah (PR Belum PO, PO Belum BA, BA Belum Bayar, Bayar), then disbursement, disbursement year, target disbursement date and target contract date (fictional demo data, client brand removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">Each programme row carries four stage totals next to its budget and target dates. The blue figures are links: each one opens the ERP lines it adds up. Monthly plan columns hidden for readability.</span>
+              <span data-lang="id">Setiap baris program memuat empat total per tahap di samping anggaran dan tanggal targetnya. Angka biru adalah tautan: masing-masing membuka baris-baris ERP yang dijumlahkannya. Kolom rencana bulanan disembunyikan agar mudah dibaca.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            A power generation business unit runs a yearly portfolio of investment programmes: equipment replacement,
+            rehabilitation, efficiency, environment and safety, and supporting facilities. Each programme's money moves through
+            the ERP procurement stages <strong>PR → PO → BA → payment</strong>, but the status of those stages lived in separate
+            ERP extracts and spreadsheets. We built a Laravel web app that holds the <strong>yearly programme plan</strong>,
+            imports the <strong>four ERP stage extracts</strong> as Excel files, and links every ERP line to its programme by
+            project number. The programme list then shows, for every programme, <strong>how many rupiah sit at each stage</strong>,
+            and one click on any figure opens the ERP lines behind it. In the system's data snapshot this covers
+            <strong>73 investment programmes</strong> and <strong>about 6,100 ERP lines</strong> across the four stages.
+          </p>
+          <p data-lang="id">
+            Sebuah unit bisnis pembangkitan menjalankan portofolio program investasi setiap tahun: penggantian peralatan,
+            rehabilitasi, efisiensi, lingkungan dan K3, serta sarana pendukung. Dana setiap program bergerak melalui tahap
+            pengadaan di ERP, yaitu <strong>PR → PO → BA → pembayaran</strong>, tetapi status tahap-tahap itu tersebar di beberapa
+            ekstrak ERP dan spreadsheet terpisah. Kami membangun aplikasi web Laravel yang menyimpan <strong>rencana program
+            tahunan</strong>, mengimpor <strong>empat ekstrak tahap ERP</strong> dari file Excel, dan menghubungkan setiap baris ERP
+            ke programnya lewat nomor proyek. Daftar program kemudian menampilkan <strong>berapa rupiah yang tertahan di setiap
+            tahap</strong> untuk tiap program, dan satu klik pada angka mana pun membuka baris ERP di baliknya. Pada snapshot data
+            sistem, cakupannya <strong>73 program investasi</strong> dan <strong>sekitar 6.100 baris ERP</strong> di keempat tahap.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Four extracts, no shared view:</strong> requisitions without a PO, POs without a BA, accepted work not yet paid, and payments each came out of the ERP as a separate extract. None of them showed the programme plan next to it.</li>
+            <li><strong>"Where is this programme's money stuck?" was a manual lookup:</strong> answering it meant searching each extract for the programme's project number and adding up the lines by hand.</li>
+            <li><strong>The plan lived somewhere else:</strong> budgets, the monthly disbursement plan and the contract and disbursement target dates were kept in a spreadsheet, apart from the ERP data that showed actual progress.</li>
+            <li><strong>Two budget groups to keep apart:</strong> each programme is either <em>luncuran</em> (budget carried over from a previous year) or <em>murni</em> (new budget for this year), and reviews need to see them separately.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Empat ekstrak, tanpa satu tampilan bersama:</strong> PR yang belum PO, PO yang belum BA, pekerjaan yang sudah diterima tetapi belum dibayar, dan pembayaran masing-masing keluar dari ERP sebagai ekstrak terpisah. Tidak satu pun yang menampilkan rencana programnya di sebelahnya.</li>
+            <li><strong>"Dana program ini tertahan di mana?" harus dicari manual:</strong> untuk menjawabnya, nomor proyek program harus dicari di setiap ekstrak, lalu baris-barisnya dijumlahkan sendiri.</li>
+            <li><strong>Rencananya tersimpan di tempat lain:</strong> anggaran, rencana penyerapan bulanan, serta tanggal target kontrak dan disburse disimpan di spreadsheet, terpisah dari data ERP yang menunjukkan progres sebenarnya.</li>
+            <li><strong>Dua kelompok anggaran yang harus dibedakan:</strong> setiap program termasuk <em>luncuran</em> (anggaran lanjutan dari tahun sebelumnya) atau <em>murni</em> (anggaran baru tahun berjalan), dan keduanya perlu dilihat terpisah saat review.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Start from the Programme Master:</strong> the yearly plan is imported from Excel, one row per programme: procost number, description, group, programme, sub-programme, BIC, budget, the January to December plan, year, disbursement total and the two target dates. Programmes can also be added or edited by hand.</li>
+            <li><strong>Keep the ERP's Own Shape:</strong> each procurement stage gets its own table that mirrors the ERP extract, so loading data means uploading the file the ERP already produces, not reformatting it.</li>
+            <li><strong>Link by Project Number:</strong> every ERP line carries a project number, and that number is the programme's procost number. The join needs no extra mapping table, and each line also stores the programme id and the name of the person who uploaded it.</li>
+            <li><strong>Totals First, Detail on Demand:</strong> the programme list shows one rupiah total per stage. Clicking a total opens a dialog with the ERP lines that make it up, so the summary can always be checked against its source.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Mulai dari Master Program:</strong> rencana tahunan diimpor dari Excel, satu baris untuk setiap program: nomor procost, uraian, kelompok, program, sub-program, BIC, anggaran, rencana Januari sampai Desember, tahun, total disburse, dan dua tanggal target. Program juga bisa ditambah atau diubah secara manual.</li>
+            <li><strong>Pertahankan Bentuk Data dari ERP:</strong> setiap tahap pengadaan punya tabel sendiri yang mengikuti ekstrak ERP-nya, sehingga memuat data cukup dengan mengunggah file yang memang sudah dihasilkan ERP, tanpa diformat ulang.</li>
+            <li><strong>Hubungkan lewat Nomor Proyek:</strong> setiap baris ERP membawa nomor proyek, dan nomor itu sama dengan nomor procost program. Tidak perlu tabel pemetaan tambahan, dan setiap baris juga menyimpan id program serta nama pengunggahnya.</li>
+            <li><strong>Total di Depan, Rincian Saat Dibutuhkan:</strong> daftar program menampilkan satu total rupiah per tahap. Klik pada total membuka dialog berisi baris-baris ERP penyusunnya, sehingga ringkasan selalu bisa dicocokkan dengan sumbernya.</li>
+          </ul>
+
+          <!-- The four stages -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">The four stages</span>
+              <span data-lang="id">Empat tahap</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              PR → PO → BA → <span class="text-emerald-700 dark:text-emerald-400"><span data-lang="en">payment</span><span data-lang="id">pembayaran</span></span>
+            </p>
+            <ol class="mt-4 space-y-2.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed list-decimal pl-5" data-lang="en">
+              <li><strong>PR belum PO:</strong> purchase requisitions that have no purchase order yet. Each line holds the PR number, line, amount and commitment amount.</li>
+              <li><strong>PO belum BA:</strong> purchase orders whose goods or work have not been accepted yet, with the PO number, line amount and commitment amount.</li>
+              <li><strong>BA belum bayar:</strong> work accepted but not yet paid. A BA (<em>berita acara</em>) is the signed acceptance and handover report that unlocks payment. Each line holds the document number and actual amount.</li>
+              <li><strong>Bayar:</strong> payments, with invoice number, actual amount, paid status, invoice date and payment date.</li>
+            </ol>
+            <ol class="mt-4 space-y-2.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed list-decimal pl-5" data-lang="id">
+              <li><strong>PR belum PO:</strong> permintaan pembelian (purchase requisition) yang belum memiliki purchase order. Setiap baris berisi nomor PR, line, amount, dan commitment amount.</li>
+              <li><strong>PO belum BA:</strong> purchase order yang barang atau pekerjaannya belum diterima, dengan nomor PO, line amount, dan commitment amount.</li>
+              <li><strong>BA belum bayar:</strong> pekerjaan yang sudah diterima tetapi belum dibayar. BA (<em>berita acara</em>) adalah dokumen serah terima dan penerimaan pekerjaan yang ditandatangani dan menjadi syarat pembayaran. Setiap baris berisi nomor dokumen dan nilai aktual.</li>
+              <li><strong>Bayar:</strong> pembayaran, dengan nomor invoice, nilai aktual, status lunas, tanggal invoice, dan tanggal bayar.</li>
+            </ol>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="en">Every line in all four tables also carries the same ERP columns: project number, unit, task number and name, expenditure type, description, status, line number, currency and rate.</p>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="id">Setiap baris di keempat tabel juga membawa kolom ERP yang sama: nomor proyek, unit, nomor dan nama task, expenditure type, deskripsi, status, nomor line, mata uang, dan kurs.</p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Lines Behind a Stage Total</span>
+                <span data-lang="id">Baris di Balik Total per Tahap</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/programme-pr-lines-CIr6zULz.jpg" width="1600" height="563" loading="lazy" alt="PR Belum PO table on the detail page of programme 26-UPB-EFI-02 with Tambah Data, Import Excel and Export Excel buttons, listing three ERP lines: unit UP-B, task SKI/A/08/UPB/2026, expenditure type Peralatan Mekanikal, PR numbers 260804001 to 260804003 for main material, installation services and spare parts of the air heater replacement, status IN PROCESS, line numbers 1 to 3, amounts and commitment amounts in IDR (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">On the programme's detail page, the PR Belum PO total of 26-UPB-EFI-02 breaks down into three requisition lines: material, installation services and spare parts, all still in process. The three amounts add up to the figure shown in the programme list, where the same lines also open from the total with one click.</span>
+                <span data-lang="id">Di halaman detail program, total PR Belum PO milik 26-UPB-EFI-02 terurai menjadi tiga baris PR: material utama, jasa pemasangan, dan suku cadang, semuanya masih dalam proses. Jumlah ketiganya sama dengan angka di daftar program, tempat baris yang sama juga bisa dibuka dengan satu klik dari totalnya.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">ERP Stage Table, Ready for a Fresh Extract</span>
+                <span data-lang="id">Tabel Tahap ERP, Siap untuk Ekstrak Baru</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/erp-stage-tables-DfwnT3BA.jpg" width="1600" height="944" loading="lazy" alt="Master PR PO BA Bayar page showing the PR Belum PO table with Truncate Table, Tambah Data, Import Excel and Export Excel buttons, a search box, and columns Project Number, Unit, Task Number, Task Name, Expenditure Type, PR Number, Description, Status, Line Num, Amount, Currency, Rate, Commitment Amount (IDR) and Action with edit and delete buttons, listing lines for several programmes with statuses IN PROCESS and APPROVED (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Each stage has its own table in the ERP's column layout. From here a user can clear the table before loading a new extract, add a line by hand, import an Excel file or export the table back to Excel.</span>
+                <span data-lang="id">Setiap tahap punya tabel sendiri dengan susunan kolom seperti di ERP. Dari sini pengguna bisa mengosongkan tabel sebelum memuat ekstrak baru, menambah baris secara manual, mengimpor file Excel, atau mengekspor tabel kembali ke Excel.</span>
+              </figcaption>
+            </figure>
+            <figure class="max-w-2xl">
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Importing an ERP Extract</span>
+                <span data-lang="id">Mengimpor Ekstrak ERP</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/import-modal-DpNLj6qM.jpg" width="1190" height="560" loading="lazy" alt="Import Excel dialog over the PR Belum PO table, with a Pilih Nomor Procost dropdown set to 26-UPB-KEA-01, a Pilih file excel file chooser showing No file chosen, and Close and Save changes buttons (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The import dialog asks two things: which programme (procost number) the extract belongs to, and the Excel file itself.</span>
+                <span data-lang="id">Dialog impor hanya menanyakan dua hal: program (nomor procost) pemilik ekstrak tersebut, dan file Excel-nya.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Programme Master Import:</strong> the yearly plan loads from Excel through Laravel Excel (maatwebsite/excel, PhpSpreadsheet). Excel date cells are converted to real dates on import, so target dates sort and filter correctly.</li>
+            <li><strong>Four ERP Stage Tables:</strong> PR belum PO, PO belum BA, BA belum bayar and Bayar, each filled by uploading the matching ERP extract or by adding a row manually, and each editable line by line.</li>
+            <li><strong>Programme Linking:</strong> every ERP line is matched to its programme by project number, and stores the programme id and the uploader's name.</li>
+            <li><strong>Stage Totals with Drill-Down:</strong> the "Progress Investasi" list shows PR belum PO, PO belum BA, BA belum bayar and Bayar in rupiah next to budget, disbursement and target dates; each total opens a dialog with its ERP lines.</li>
+            <li><strong>Filters:</strong> the programme list filters by year, procost number, description, group and BIC, on top of DataTables search and sorting.</li>
+            <li><strong>Scoped Visibility:</strong> supervisors see only the programmes they created; admins see all of them.</li>
+            <li><strong>Excel Exports:</strong> the programme list and every stage table export to Excel, for a single programme or for all of them.</li>
+            <li><strong>Clean Reloads:</strong> a stage table can be cleared with "Truncate Table" before a fresh ERP extract is loaded, so old lines never mix with new ones.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Impor Master Program:</strong> rencana tahunan dimuat dari Excel lewat Laravel Excel (maatwebsite/excel, PhpSpreadsheet). Sel tanggal Excel dikonversi menjadi tanggal sungguhan saat impor, sehingga tanggal target bisa diurutkan dan difilter dengan benar.</li>
+            <li><strong>Empat Tabel Tahap ERP:</strong> PR belum PO, PO belum BA, BA belum bayar, dan Bayar, masing-masing diisi dengan mengunggah ekstrak ERP yang sesuai atau dengan menambah baris secara manual, dan setiap barisnya bisa diubah.</li>
+            <li><strong>Penautan ke Program:</strong> setiap baris ERP dicocokkan ke programnya lewat nomor proyek, lalu menyimpan id program dan nama pengunggahnya.</li>
+            <li><strong>Total per Tahap dengan Drill-Down:</strong> daftar "Progress Investasi" menampilkan PR belum PO, PO belum BA, BA belum bayar, dan Bayar dalam rupiah di samping anggaran, disburse, dan tanggal target; setiap total membuka dialog berisi baris ERP-nya.</li>
+            <li><strong>Filter:</strong> daftar program bisa difilter berdasarkan tahun, nomor procost, uraian, kelompok, dan BIC, selain pencarian dan pengurutan bawaan DataTables.</li>
+            <li><strong>Visibilitas Terbatas:</strong> supervisor hanya melihat program yang mereka buat; admin melihat semuanya.</li>
+            <li><strong>Ekspor Excel:</strong> daftar program dan setiap tabel tahap bisa diekspor ke Excel, untuk satu program atau semuanya.</li>
+            <li><strong>Muat Ulang yang Bersih:</strong> tabel tahap bisa dikosongkan dengan "Truncate Table" sebelum ekstrak ERP baru dimuat, sehingga baris lama tidak tercampur dengan yang baru.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">One row answers "where is the money waiting"</span>
+                <span data-lang="id">Satu baris menjawab "dananya tertahan di mana"</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The programme owner no longer has to search four ERP extracts for a project number. The programme's row shows the rupiah at each stage, so a requisition waiting for a PO or accepted work waiting for payment is visible at a glance.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Pemilik program tidak perlu lagi mencari nomor proyek di empat ekstrak ERP. Baris programnya langsung menampilkan nilai rupiah di setiap tahap, sehingga PR yang masih menunggu PO atau pekerjaan yang sudah diterima tetapi belum dibayar langsung terlihat.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Totals that can be checked against the ERP</span>
+                <span data-lang="id">Total yang bisa dicocokkan dengan ERP</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Every figure in the list opens the ERP lines it was built from, with PR, PO or document numbers intact, so a question in a review can be traced back to the source line instead of a hand-made subtotal.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Setiap angka di daftar bisa dibuka sampai ke baris ERP penyusunnya, lengkap dengan nomor PR, PO, atau dokumennya, sehingga pertanyaan saat review bisa ditelusuri ke baris sumber, bukan ke subtotal hasil hitungan manual.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Plan and actuals in the same place</span>
+                <span data-lang="id">Rencana dan realisasi di satu tempat</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Budget, group, target dates and procurement stage data now sit side by side, which is what the <a href="/case-study/investment-realisation-dashboard/" class="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">realisation dashboard</a> builds on. Refreshing the picture is a matter of uploading the latest extract, not rebuilding a spreadsheet.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Anggaran, kelompok, tanggal target, dan data tahap pengadaan kini berdampingan, dan inilah fondasi <a href="/case-study/investment-realisation-dashboard/" class="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">dashboard realisasi</a>. Memperbarui gambaran cukup dengan mengunggah ekstrak terbaru, bukan menyusun ulang spreadsheet.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="procurement-stage-tracker-erp-import"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

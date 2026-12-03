@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Threshold Alarms &amp; Parameter Trend Monitoring — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: alarm and trip limits defined on 481 and 76 power plant parameters, checked in the field as values are typed, filterable by condition across any date range and hour, and plotted as daily trends so slow equipment drift is visible before it reaches a trip." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/threshold-alarm-trend-monitoring/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Threshold Alarms &amp; Parameter Trend Monitoring — Case Study" />
+    <meta property="og:description" content="Every power plant reading checked against its own alarm and trip limits, filterable by condition, and plotted day by day so slow drift shows up before it becomes a trip." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/threshold-alarm-trend-monitoring/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Threshold Alarms &amp; Parameter Trend Monitoring — Case Study" />
+    <meta name="twitter:description" content="Every power plant reading checked against its own alarm and trip limits, filterable by condition, and plotted day by day so slow drift shows up before it becomes a trip." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Threshold Alarms & Parameter Trend Monitoring",
+        "url": "https://www.pakarby.com/case-study/threshold-alarm-trend-monitoring/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Combined-Cycle Power Plant Operator (Energy / Power Generation)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-G7pr6oY-.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-4GF8ozMF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-DDfPJZ-i.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-2a_WfHHg.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy filled with fictional demo data:
+      30 days of generated readings (November–December 2026), fictional operator names such
+      as "Andi Pratama", fictional work-order and equipment numbers. The Maximum Vibration
+      series was generated to show a slow drift. The client's logo, company name, site name
+      and grid dispatcher organisation are hidden or replaced.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #54</span>
+                <span data-lang="id">Studi Kasus #54</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Threshold Alarms &amp; Parameter Trend Monitoring</span>
+              <span data-lang="id">Threshold Alarms &amp; Parameter Trend Monitoring</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Every Reading Checked Against Its Own Limits, and Every Parameter Plotted Day by Day</span>
+              <span data-lang="id">Setiap Pembacaan Dicek terhadap Batasnya Sendiri, dan Setiap Parameter Dipetakan Hari demi Hari</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Combined-Cycle Power Plant Operator (Energy / Power Generation)</span>
+                <span data-lang="id">Operator Pembangkit Listrik Tenaga Gas-Uap (Energi / Pembangkitan)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer &amp; System Architect</span>
+                <span data-lang="id">Fullstack Engineer &amp; System Architect</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Equipment Condition Monitoring &amp; Early Warning of Drift</span>
+                <span data-lang="id">Pemantauan Kondisi Peralatan &amp; Peringatan Dini Penyimpangan</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Parameter limits, field alarm colouring, condition report and trend chart, across the web admin and the Android field app</span>
+                <span data-lang="id">Batas parameter, pewarnaan alarm di lapangan, laporan kondisi, dan grafik tren, di web admin dan aplikasi lapangan Android</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: trend chart of a drifting parameter -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web Admin · Report Trend</span>
+                  <span data-lang="id">Web Admin · Laporan Tren</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/trend-vibration-D1Il7-9M.jpg"
+                  width="1600"
+                  height="1171"
+                  alt="Report Trend page of the web admin with search filters start date 03/11/2026, end date 02/12/2026, parameter Maximum Vibration and time slot 08:00, above a line chart of the daily 08:00 Maximum Vibration reading from 2026-11-03 to 2026-12-02 climbing steadily from about 7 to about 13 mm/s (fictional demo data, client brand removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">One parameter, one time slot, thirty days: the 08:00 Maximum Vibration reading of a gas turbine creeps up day after day and only crosses its 12,7 mm/s alarm limit at the very end of the range. Each single reading looked acceptable; the line does not.</span>
+              <span data-lang="id">Satu parameter, satu jam pencatatan, tiga puluh hari: pembacaan Maximum Vibration turbin gas pukul 08:00 naik sedikit demi sedikit setiap hari dan baru melewati batas alarm 12,7 mm/s di ujung rentang. Setiap pembacaan terlihat wajar jika dilihat sendiri-sendiri; garisnya tidak.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            Operators at a combined-cycle power plant write down hundreds of instrument values on every patrol round: turbine
+            vibration, exhaust temperature, lube oil pressure, cooling water and battery levels. On paper, a value outside its
+            limit is only caught if the operator remembers the limit, and a slow drift across weeks is almost never caught,
+            because nobody lays a month of log sheets side by side. We made the limits part of each parameter's definition
+            (<strong>min, max, trip and an alarm note</strong>, set on <strong>481</strong> and <strong>76</strong> parameters),
+            <strong>checked them on the phone as the value is typed</strong>, let supervisors <strong>filter readings by
+            condition</strong> across any date range and hour, and added a <strong>trend chart</strong> that plots any parameter
+            day by day.
+          </p>
+          <p data-lang="id">
+            Operator di sebuah pembangkit listrik tenaga gas-uap mencatat ratusan nilai instrumen di setiap ronde patroli: vibrasi
+            turbin, temperatur gas buang, tekanan oli pelumas, air pendingin, hingga level baterai. Di kertas, nilai yang keluar
+            dari batas hanya ketahuan jika operator ingat batasnya, sementara penyimpangan perlahan selama berminggu-minggu nyaris
+            tidak pernah terlihat, karena tidak ada yang menjajarkan log sheet sebulan penuh. Kami menjadikan batas sebagai bagian
+            dari definisi setiap parameter (<strong>min, max, trip, dan catatan alarm</strong>, terpasang di <strong>481</strong>
+            dan <strong>76</strong> parameter), <strong>mengeceknya di HP saat nilai diketik</strong>, memungkinkan supervisor
+            <strong>memfilter pembacaan berdasarkan kondisi</strong> untuk rentang tanggal dan jam mana pun, serta menambahkan
+            <strong>grafik tren</strong> yang memetakan parameter apa pun hari demi hari.
+          </p>
+
+          <!-- The operational friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Operational Friction</h2>
+          <h2 data-lang="id">Tantangan Operasional (The Operational Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Limits lived in people's heads:</strong> the paper form listed the limits in a side column, but comparing each value against them was mental arithmetic, done standing next to a running turbine in the middle of a night shift.</li>
+            <li><strong>Not every reading is a number:</strong> many rows record a state, such as which of two redundant pumps is running or whether an oil level looks normal. Those need their own vocabulary, or they cannot be searched later.</li>
+            <li><strong>Finding exceptions meant paging through paper:</strong> a supervisor who wanted every abnormal reading from last week had to read every sheet of every area, hour by hour.</li>
+            <li><strong>Drift hides inside the limits:</strong> a bearing whose vibration rises a little each day stays "within limits" on every single sheet, right up to the day it does not. A daily form can never show that slope.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Batas tersimpan di kepala orang:</strong> form kertas memang mencantumkan batas di kolom samping, tetapi membandingkan setiap nilai dengan batasnya adalah hitungan di kepala, dilakukan sambil berdiri di samping turbin yang beroperasi di tengah shift malam.</li>
+            <li><strong>Tidak semua pembacaan berupa angka:</strong> banyak baris mencatat keadaan, misalnya pompa mana dari dua pompa cadangan yang sedang jalan, atau apakah level oli terlihat normal. Keadaan seperti ini perlu kosakata sendiri, kalau tidak mustahil dicari belakangan.</li>
+            <li><strong>Mencari anomali berarti membolak-balik kertas:</strong> supervisor yang ingin melihat semua pembacaan tidak normal minggu lalu harus membaca setiap lembar dari setiap area, jam demi jam.</li>
+            <li><strong>Penyimpangan bersembunyi di dalam batas:</strong> bearing yang vibrasinya naik sedikit setiap hari tetap tercatat "dalam batas" di setiap lembar, sampai hari ketika tidak lagi. Form harian tidak akan pernah memperlihatkan kemiringan itu.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Limits as Data, Not Memory:</strong> min, max and trip values sit on the parameter definition in the log sheet editor, next to a free-text alarm note. The same definition drives the web entry form, the phone form and the printout, so a limit is written once and shown everywhere a value is recorded. Conditions that do not reduce to one number, such as a compressor discharge pressure alarm that only applies above 85 MW load, stay as a note the operator reads.</li>
+            <li><strong>Check at the Point of Entry:</strong> the Android app compares each value with its limits while the operator types and colours the field, so a suspicious reading is questioned while the operator is still standing at the gauge.</li>
+            <li><strong>Query by Condition, Not by Sheet:</strong> a condition report answers "show me every reading that was out of limits, tripped, or not operating" for a date range and hour, across all log sheets at once.</li>
+            <li><strong>One Parameter, Many Days:</strong> a trend chart turns a column of daily values into a line, which is the only view in which slow drift becomes obvious.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Batas sebagai Data, Bukan Ingatan:</strong> nilai min, max, dan trip disimpan di definisi parameter pada editor log sheet, berdampingan dengan catatan alarm berupa teks bebas. Definisi yang sama dipakai oleh form input web, form di HP, dan hasil cetak, sehingga batas cukup ditulis sekali dan tampil di setiap tempat nilai dicatat. Kondisi yang tidak bisa diringkas menjadi satu angka, seperti alarm tekanan buang kompresor yang hanya berlaku saat beban di atas 85 MW, tetap disimpan sebagai catatan yang dibaca operator.</li>
+            <li><strong>Dicek Saat Nilai Dimasukkan:</strong> aplikasi Android membandingkan setiap nilai dengan batasnya saat operator mengetik dan mewarnai kolom isian, sehingga pembacaan yang janggal langsung dipertanyakan selagi operator masih berdiri di depan alat ukurnya.</li>
+            <li><strong>Cari Berdasarkan Kondisi, Bukan per Lembar:</strong> laporan kondisi menjawab pertanyaan "tampilkan semua pembacaan yang di luar batas, trip, atau tidak beroperasi" untuk rentang tanggal dan jam tertentu, di semua log sheet sekaligus.</li>
+            <li><strong>Satu Parameter, Banyak Hari:</strong> grafik tren mengubah deretan nilai harian menjadi sebuah garis, satu-satunya tampilan yang membuat penyimpangan perlahan langsung terlihat.</li>
+          </ul>
+
+          <!-- Colour rules + condition codes -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">How a reading is judged</span>
+              <span data-lang="id">Cara sebuah pembacaan dinilai</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">Numbers are compared with their limits. States are recorded as codes.</span>
+              <span data-lang="id">Angka dibandingkan dengan batasnya. Keadaan dicatat sebagai kode.</span>
+            </p>
+
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60">
+                <div class="font-display font-bold text-slate-900 dark:text-white">
+                  <span data-lang="en">Below min</span>
+                  <span data-lang="id">Di bawah min</span>
+                </div>
+                <p class="mt-1 text-sm text-slate-700 dark:text-slate-300">
+                  <span data-lang="en">Field turns yellow.</span>
+                  <span data-lang="id">Kolom berubah kuning.</span>
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60">
+                <div class="font-display font-bold text-slate-900 dark:text-white">
+                  <span data-lang="en">Above max</span>
+                  <span data-lang="id">Di atas max</span>
+                </div>
+                <p class="mt-1 text-sm text-slate-700 dark:text-slate-300">
+                  <span data-lang="en">Field turns red.</span>
+                  <span data-lang="id">Kolom berubah merah.</span>
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60">
+                <div class="font-display font-bold text-slate-900 dark:text-white">
+                  <span data-lang="en">At or above trip</span>
+                  <span data-lang="id">Mencapai atau melewati trip</span>
+                </div>
+                <p class="mt-1 text-sm text-slate-700 dark:text-slate-300">
+                  <span data-lang="en">Field turns yellow.</span>
+                  <span data-lang="id">Kolom berubah kuning.</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-5 overflow-x-auto">
+              <table class="w-full text-sm text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">
+                    <th class="py-2 pr-4 font-semibold"><span data-lang="en">Code</span><span data-lang="id">Kode</span></th>
+                    <th class="py-2 pr-4 font-semibold"><span data-lang="en">Meaning</span><span data-lang="id">Arti</span></th>
+                    <th class="py-2 font-semibold"><span data-lang="en">Typical use</span><span data-lang="id">Contoh penggunaan</span></th>
+                  </tr>
+                </thead>
+                <tbody class="text-slate-700 dark:text-slate-300">
+                  <tr class="border-b border-slate-100 dark:border-slate-800">
+                    <td class="py-2 pr-4 font-mono font-semibold text-slate-900 dark:text-white">O / TO</td>
+                    <td class="py-2 pr-4"><span data-lang="en">Operating / not operating</span><span data-lang="id">Operasi / tidak operasi</span></td>
+                    <td class="py-2"><span data-lang="en">Whether a pump, fan or compressor is running</span><span data-lang="id">Apakah pompa, kipas, atau kompresor sedang jalan</span></td>
+                  </tr>
+                  <tr class="border-b border-slate-100 dark:border-slate-800">
+                    <td class="py-2 pr-4 font-mono font-semibold text-slate-900 dark:text-white">A / B</td>
+                    <td class="py-2 pr-4"><span data-lang="en">Which unit of a redundant pair is in service</span><span data-lang="id">Unit mana dari pasangan cadangan yang sedang dipakai</span></td>
+                    <td class="py-2"><span data-lang="en">Duty pump or heat exchanger A or B</span><span data-lang="id">Pompa atau heat exchanger A atau B yang bertugas</span></td>
+                  </tr>
+                  <tr class="border-b border-slate-100 dark:border-slate-800">
+                    <td class="py-2 pr-4 font-mono font-semibold text-slate-900 dark:text-white">N / TN</td>
+                    <td class="py-2 pr-4"><span data-lang="en">Normal / not normal</span><span data-lang="id">Normal / tidak normal</span></td>
+                    <td class="py-2"><span data-lang="en">Visual checks such as a bearing oil level</span><span data-lang="id">Pengecekan visual, misalnya level oli bearing</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-4 font-mono font-semibold text-slate-900 dark:text-white">L / N / H</td>
+                    <td class="py-2 pr-4"><span data-lang="en">Low / normal / high</span><span data-lang="id">Rendah / normal / tinggi</span></td>
+                    <td class="py-2"><span data-lang="en">Levels such as battery liquid level</span><span data-lang="id">Level, misalnya level cairan baterai</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Field Check While Typing</span>
+                <span data-lang="id">Pengecekan di Lapangan Saat Mengetik</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/form-alarm-coDexU8H.jpg" width="1155" height="1540" loading="lazy" alt="Android field app form for LOGSHEET GTG 1.1 [1] at the 08:00 time slot, with OPERATION DATA fields labelled with their limits such as Load Generator [Min -4 | Max 107][Trip : ] and Turbin Speed [Min 2910 | Max 3100][Trip : ], and the Maximum Vibration field [Max: 12,7] filled with 13.4 and highlighted red (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Each label carries its own limits. A Maximum Vibration of 13.4 against a 12,7 mm/s maximum turns the field red before the operator moves on.</span>
+                <span data-lang="id">Setiap label membawa batasnya sendiri. Maximum Vibration 13,4 terhadap batas maksimal 12,7 mm/s langsung membuat kolom berubah merah sebelum operator lanjut ke isian berikutnya.</span>
+              </figcaption>
+            </figure>
+            <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                <span data-lang="en">Report Status</span>
+                <span data-lang="id">Report Status</span>
+              </div>
+              <div class="mt-2 font-display font-bold text-lg text-slate-900 dark:text-white">
+                <span data-lang="en">Exceptions on demand, across every log sheet</span>
+                <span data-lang="id">Daftar anomali kapan saja, dari semua log sheet</span>
+              </div>
+              <p class="mt-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">
+                In the web admin, a supervisor picks a date range, one 30-minute time slot or all slots, and a condition. Code
+                conditions (L, N, H, Operasi, Tidak Operasi) match the codes operators recorded. Normal and Tidak Normal compare
+                each numeric reading with the min and max of its parameter, and Trip compares it with the trip value.
+              </p>
+              <p class="mt-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">
+                Di web admin, supervisor memilih rentang tanggal, satu slot waktu 30 menit atau semua slot, lalu sebuah kondisi.
+                Kondisi berbasis kode (L, N, H, Operasi, Tidak Operasi) dicocokkan dengan kode yang dicatat operator. Normal dan
+                Tidak Normal membandingkan setiap pembacaan angka dengan batas min dan max parameternya, sedangkan Trip
+                membandingkannya dengan nilai trip.
+              </p>
+              <p class="mt-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">
+                The result is one table listing the log sheet, group, parameter, date, time and value of each match, so the
+                question "what was out of limits on the night shifts this week" no longer starts with a stack of paper.
+              </p>
+              <p class="mt-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">
+                Hasilnya satu tabel berisi log sheet, grup, parameter, tanggal, jam, dan nilai dari setiap pembacaan yang cocok,
+                sehingga pertanyaan "apa saja yang di luar batas pada shift malam minggu ini" tidak lagi dimulai dari tumpukan
+                kertas.
+              </p>
+            </div>
+          </div>
+
+          <figure class="not-prose my-8">
+            <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+              <span data-lang="en">Limits Printed Next to the Readings</span>
+              <span data-lang="id">Batas Tercetak di Samping Pembacaan</span>
+            </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web Admin · Print Log Sheet</span>
+                  <span data-lang="id">Web Admin · Cetak Log Sheet</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img src="/assets/print-alarm-column-Diu-TpfO.jpg" width="1600" height="761" loading="lazy" alt="Top of the printed LOGSHEET GTG 1.1 [1] for 2026-11-28 with an Export to Excel button, OPERATION DATA parameter rows, a unit column, hourly columns from 00:00 to 23:00 with readings filled at 00:00, 08:00 and 16:00, and a right-hand Alarm column with limits such as Min -4 | Max 107, Max: 12,7 and Trip = 510 C (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The printed log sheet keeps the Alarm column of the paper form, filled from the same parameter definition, so whoever signs the sheet sees each value beside its limit.</span>
+              <span data-lang="id">Log sheet yang dicetak tetap memiliki kolom Alarm seperti form kertasnya, diisi dari definisi parameter yang sama, sehingga siapa pun yang menandatangani lembar itu melihat setiap nilai berdampingan dengan batasnya.</span>
+            </figcaption>
+          </figure>
+
+          <!-- Reading the trend -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">Reading the trend in the screenshot</span>
+              <span data-lang="id">Membaca tren pada tangkapan layar</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">Within limits every day, </span><span data-lang="id">Dalam batas setiap hari, </span><span class="text-emerald-700 dark:text-emerald-400"><span data-lang="en">heading out of them every week</span><span data-lang="id">menuju keluar batas setiap minggu</span></span>
+            </p>
+            <p class="mt-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">
+              The demo series was generated to show a slow drift. The 08:00 Maximum Vibration starts near 7 mm/s on 3 November
+              and gains a fraction most days. Every reading stays under the 12,7 mm/s alarm limit until the last days of the
+              range, so the field check has nothing to flag for almost a month. On the chart, the climb is plain within the
+              first two weeks. That gap between "visible on the trend" and "red on the phone" is the window the tool opens:
+              time for engineers to plan an inspection or a balancing job during a scheduled stop, instead of meeting the
+              problem as a trip.
+            </p>
+            <p class="mt-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">
+              Data demo ini sengaja dibuat untuk memperlihatkan penyimpangan perlahan. Maximum Vibration pukul 08:00 berawal di
+              sekitar 7 mm/s pada 3 November dan bertambah sedikit hampir setiap hari. Setiap pembacaan tetap di bawah batas
+              alarm 12,7 mm/s sampai hari-hari terakhir rentang tersebut, sehingga pengecekan di lapangan tidak punya alasan
+              untuk menandainya selama hampir sebulan. Di grafik, kenaikannya sudah jelas dalam dua minggu pertama. Jarak antara
+              "terlihat di tren" dan "merah di HP" itulah ruang yang dibuka oleh fitur ini: waktu bagi engineer untuk
+              merencanakan inspeksi atau balancing saat jadwal henti, alih-alih baru berhadapan dengan masalahnya ketika unit
+              trip.
+            </p>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Per-Parameter Limits:</strong> min, max, trip value and a free-text alarm note on every parameter row of the log sheet editor. Across the plant's 812 parameters, 481 carry min/max limits and 76 carry trip limits.</li>
+            <li><strong>Limits Shown Where Values Are Written:</strong> phone labels read like "[Min -4 | Max 107][Trip : ]", the web entry form shows the alarm note beside each input, and printed log sheets keep an Alarm column.</li>
+            <li><strong>Live Field Colouring:</strong> the Android app (Cordova + Vue) checks each value against its limits as it is typed: yellow below min, red above max, yellow at or above trip.</li>
+            <li><strong>Condition Codes for States:</strong> O/TO, A/B, N/TN and L/N/H give non-numeric readings a fixed vocabulary that can be filtered later.</li>
+            <li><strong>Report Status (Condition Filter):</strong> filter readings by L, N, H, Normal, Tidak Normal, Operasi, Tidak Operasi or Trip over a date range, for one 30-minute slot or all slots, listing log sheet, group, parameter, date, time and value.</li>
+            <li><strong>Limits Read from the Recorded Version:</strong> each reading stores the form version it was taken against, and the condition filter compares it with that version's limits, so revising a limit later does not reclassify old readings.</li>
+            <li><strong>Report Trend:</strong> pick a date range, a parameter and a time slot, and a Chart.js line chart plots that parameter's value for each day.</li>
+            <li><strong>One Backend for Web and Phone:</strong> a Laravel REST API (JWT authentication for the web admin) serves both the Vue admin and the field app from the same parameter definitions in MySQL.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Batas per Parameter:</strong> min, max, nilai trip, dan catatan alarm berupa teks bebas di setiap baris parameter pada editor log sheet. Dari 812 parameter di pembangkit, 481 memiliki batas min/max dan 76 memiliki batas trip.</li>
+            <li><strong>Batas Tampil di Tempat Nilai Ditulis:</strong> label di HP berbunyi seperti "[Min -4 | Max 107][Trip : ]", form input web menampilkan catatan alarm di samping setiap isian, dan log sheet cetak tetap memiliki kolom Alarm.</li>
+            <li><strong>Pewarnaan Langsung di Lapangan:</strong> aplikasi Android (Cordova + Vue) mengecek setiap nilai terhadap batasnya saat diketik: kuning di bawah min, merah di atas max, kuning saat mencapai atau melewati trip.</li>
+            <li><strong>Kode Kondisi untuk Keadaan:</strong> O/TO, A/B, N/TN, dan L/N/H memberi pembacaan non-angka kosakata baku yang bisa difilter belakangan.</li>
+            <li><strong>Report Status (Filter Kondisi):</strong> memfilter pembacaan berdasarkan L, N, H, Normal, Tidak Normal, Operasi, Tidak Operasi, atau Trip dalam rentang tanggal, untuk satu slot 30 menit atau semua slot, lengkap dengan log sheet, grup, parameter, tanggal, jam, dan nilai.</li>
+            <li><strong>Batas Diambil dari Versi Saat Dicatat:</strong> setiap pembacaan menyimpan versi form yang dipakai saat dicatat, dan filter kondisi membandingkannya dengan batas pada versi tersebut, sehingga merevisi batas di kemudian hari tidak mengubah klasifikasi pembacaan lama.</li>
+            <li><strong>Report Trend:</strong> pilih rentang tanggal, parameter, dan slot waktu, lalu grafik garis Chart.js memetakan nilai parameter tersebut untuk setiap hari.</li>
+            <li><strong>Satu Backend untuk Web dan HP:</strong> REST API Laravel (autentikasi JWT untuk web admin) melayani admin Vue maupun aplikasi lapangan dari definisi parameter yang sama di MySQL.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Out-of-limit values questioned at the machine</span>
+                <span data-lang="id">Nilai di luar batas dipertanyakan di depan mesinnya</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">A red or yellow field tells the operator to look again while still standing at the gauge, instead of a supervisor spotting the number hours later on a signed sheet.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Kolom merah atau kuning meminta operator memeriksa ulang selagi masih berdiri di depan alat ukur, bukan supervisor yang baru menemukan angkanya berjam-jam kemudian di lembar yang sudah ditandatangani.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Exceptions found by query, not by reading every page</span>
+                <span data-lang="id">Anomali ditemukan lewat pencarian, bukan dengan membaca setiap halaman</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Supervisors pull every out-of-limit, tripped or non-operating reading for a period in one table, across all units and areas, and can take it straight into a shift review.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Supervisor menarik semua pembacaan yang di luar batas, trip, atau tidak beroperasi untuk satu periode dalam satu tabel, dari semua unit dan area, dan bisa langsung membawanya ke evaluasi shift.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Slow drift becomes a planning signal</span>
+                <span data-lang="id">Penyimpangan perlahan menjadi sinyal perencanaan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because any parameter can be plotted day by day, engineers can see a rising trend while the equipment is still within limits and raise it for maintenance before it becomes an alarm, or a trip.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena parameter apa pun bisa dipetakan hari demi hari, engineer dapat melihat tren yang naik selagi peralatan masih dalam batas dan mengajukannya ke tim pemeliharaan sebelum menjadi alarm, apalagi trip.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="threshold-alarm-trend-monitoring"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

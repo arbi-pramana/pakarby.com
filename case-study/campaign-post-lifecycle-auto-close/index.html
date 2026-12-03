@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campaign Post Lifecycle: Review, Go-Live and Automatic Close — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: campaign posts grouped by format, each moving from preview to review, approval or rejection with a reason, go-live with the published URL and period, and automatic close when the period ends." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/campaign-post-lifecycle-auto-close/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Campaign Post Lifecycle: Review, Go-Live and Automatic Close — Case Study" />
+    <meta property="og:description" content="Each campaign post moves from preview to review, approval or rejection with a reason, go-live with its published URL and period, and an automatic close when the period ends." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/campaign-post-lifecycle-auto-close/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Campaign Post Lifecycle: Review, Go-Live and Automatic Close — Case Study" />
+    <meta name="twitter:description" content="Each campaign post moves from preview to review, approval or rejection with a reason, go-live with its published URL and period, and an automatic close when the period ends." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Campaign Post Lifecycle: Review, Go-Live and Automatic Close",
+        "url": "https://www.pakarby.com/case-study/campaign-post-lifecycle-auto-close/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Influencer Marketing Agency (Digital Advertising / Influencer Marketing)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-G7pr6oY-.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-4GF8ozMF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-DDfPJZ-i.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-2a_WfHHg.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy of the admin panel. Three influencer
+      profiles elsewhere in this series
+      are real public creators shown only with public profile data (name, avatar, categories,
+      public follower counts as last crawled in 2018), with contact details and rates removed.
+      None of them appears on this page. Every other influencer, advertiser, brand, brief,
+      campaign, post, rate and statistic is fictional demo data (handles end in ".demo",
+      brands are marked "(demo)"). The product's name and logo and the agency's name are hidden.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-700 dark:hover:text-indigo-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-indigo-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #68</span>
+                <span data-lang="id">Studi Kasus #68</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Campaign Post Lifecycle: Review, Go-Live and Automatic Close</span>
+              <span data-lang="id">Campaign Post Lifecycle: Review, Go-Live and Automatic Close</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Every Post Has a Status, and the System Closes It When Its Period Ends</span>
+              <span data-lang="id">Setiap Posting Punya Status, dan Sistem Menutupnya Saat Periodenya Berakhir</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Influencer Marketing Agency (Digital Advertising)</span>
+                <span data-lang="id">Agensi Influencer Marketing (Periklanan Digital)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer (contributor in a team)</span>
+                <span data-lang="id">Fullstack Engineer (kontributor dalam tim)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">One Status per Post, Advertiser Approval with a Reason &amp; Hands-Off Closing</span>
+                <span data-lang="id">Satu Status per Posting, Persetujuan Advertiser dengan Alasan &amp; Penutupan Otomatis</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Campaign posts grouped by post format, add, edit, delete and Run Post in the admin panel, approve and reject with a reason in the advertiser portal, scheduled statistics crawlers and an hourly close job</span>
+                <span data-lang="id">Posting campaign yang dikelompokkan per format, tambah, ubah, hapus, dan Run Post di panel admin, setuju dan tolak dengan alasan di portal advertiser, crawler statistik terjadwal, dan job penutup per jam</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web App · Campaign Detail</span>
+                  <span data-lang="id">Web App · Detail Campaign</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/campaign-detail-Yy_jklvq.jpg"
+                  width="1440"
+                  height="2203"
+                  alt="Campaign Detail page for the started campaign Kopi Rasa Morning Ritual with its period, age range, SES, budget, advertiser contact and a Create Quotation button, followed by Campaign Posts grouped as IG Story, IG Photo, IG Video, Twitter Caption and Youtube Video; each post card shows an influencer avatar, a preview image and a status badge (approved, running, rejected, reviewed), and every group ends with an empty plus slot for a new post (demo data, product branding removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">One campaign, every post. Posts sit under their post format, and the badge on each card is its place in the lifecycle. The grey plus card at the end of each group adds a new post to that format.</span>
+              <span data-lang="id">Satu campaign, semua postingnya. Posting dikelompokkan per format, dan badge di setiap kartu menunjukkan posisinya dalam siklus hidup posting. Kartu abu-abu bertanda plus di ujung tiap kelompok menambah posting baru untuk format itu.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-indigo-700 dark:prose-a:text-indigo-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            An influencer marketing agency runs campaigns for advertisers. Once an advertiser's brief becomes a campaign, the real
+            work is the <strong>posts</strong>: a story, a photo, a video or a tweet from each chosen creator. A post must be
+            shown to the advertiser, approved, published, measured while it is live and then closed. This part of the platform
+            gives every post one <strong>status</strong> and moves it through that path. Admins upload a preview and caption,
+            the advertiser approves or rejects it in their own portal (a rejection needs a <strong>reason</strong>), admins
+            put an approved post live with its published <strong>URL and period</strong> using <strong>Run Post</strong>, scheduled
+            crawlers record daily statistics for running posts, and an <strong>hourly job</strong> marks a post
+            <em>finished</em> once its end date has passed.
+          </p>
+          <p data-lang="id">
+            Sebuah agensi influencer marketing menjalankan campaign untuk advertiser. Begitu brief advertiser menjadi campaign,
+            pekerjaan utamanya adalah <strong>posting</strong>: story, foto, video, atau tweet dari tiap kreator terpilih.
+            Posting harus diperlihatkan ke advertiser, disetujui, dipublikasikan, diukur selama tayang, lalu ditutup. Bagian
+            platform ini memberi setiap posting satu <strong>status</strong> dan menggerakkannya sepanjang jalur itu. Admin
+            mengunggah pratinjau dan caption, advertiser menyetujui atau menolaknya di portalnya sendiri (penolakan wajib
+            disertai <strong>alasan</strong>), admin menayangkan posting yang disetujui dengan <strong>URL dan periode</strong>
+            publikasinya lewat <strong>Run Post</strong>, crawler terjadwal mencatat statistik harian posting yang sedang
+            tayang, dan <strong>job per jam</strong> menandai posting sebagai <em>finished</em> setelah tanggal berakhirnya lewat.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Approval lived outside the system:</strong> a draft image and caption had to reach the advertiser, and the answer had to come back, through whatever channel was at hand. The campaign record could not say which posts were still waiting.</li>
+            <li><strong>A "no" without a reason:</strong> when an advertiser turned a post down, the creator and the admin still needed to know why before preparing the next version.</li>
+            <li><strong>Live posts tracked by hand:</strong> after a post went live, someone had to keep the link, the dates and the numbers somewhere else, for every creator and every format.</li>
+            <li><strong>Nobody closes a finished post:</strong> posts whose period had ended stayed marked as live unless an admin remembered to change them, which makes the campaign view hard to trust.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Persetujuan terjadi di luar sistem:</strong> gambar draf dan caption harus sampai ke advertiser, dan jawabannya kembali, lewat kanal apa pun yang tersedia. Catatan campaign tidak bisa menunjukkan posting mana yang masih menunggu.</li>
+            <li><strong>Penolakan tanpa alasan:</strong> ketika advertiser menolak sebuah posting, kreator dan admin tetap perlu tahu sebabnya sebelum menyiapkan versi berikutnya.</li>
+            <li><strong>Posting yang tayang dicatat manual:</strong> setelah posting tayang, seseorang harus menyimpan tautan, tanggal, dan angkanya di tempat lain, untuk setiap kreator dan setiap format.</li>
+            <li><strong>Tidak ada yang menutup posting yang sudah selesai:</strong> posting yang periodenya berakhir tetap bertanda tayang kecuali admin ingat mengubahnya, sehingga tampilan campaign sulit dipercaya.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>The Status Is the Workflow:</strong> a post is <em>reviewed</em>, <em>approved</em>, <em>rejected</em>, <em>running</em> or <em>finished</em>. Each screen and each button reads that one value, so the card shows what is allowed next.</li>
+            <li><strong>The Advertiser Decides:</strong> approval and rejection are actions in the advertiser portal, not admin actions. The admin panel only shows the result. This keeps the decision with the person who pays for the post.</li>
+            <li><strong>A Rejection Carries Its Reason:</strong> the advertiser portal does not accept a rejection without a reason, and the reason is shown on the card to admins, sales and the advertiser.</li>
+            <li><strong>Go-Live Is a Deliberate Step:</strong> an admin presses Run Post and enters the published URL and the start and end dates. Those dates default to the campaign's own period, so the common case needs only the link.</li>
+            <li><strong>Only Running Posts Are Measured:</strong> the statistics crawlers read posts with status running and store one row per post per day. A post that is not live is never requested.</li>
+            <li><strong>Let a Schedule Close Posts:</strong> a command runs every hour, finds posts and campaigns whose end date is before today and marks them finished, so closing does not depend on anyone remembering.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Status adalah Alur Kerjanya:</strong> sebuah posting berstatus <em>reviewed</em>, <em>approved</em>, <em>rejected</em>, <em>running</em>, atau <em>finished</em>. Setiap layar dan tombol membaca satu nilai itu, sehingga kartu menunjukkan apa yang boleh dilakukan berikutnya.</li>
+            <li><strong>Advertiser yang Memutuskan:</strong> menyetujui dan menolak adalah aksi di portal advertiser, bukan aksi admin. Panel admin hanya menampilkan hasilnya. Keputusan tetap di tangan pihak yang membayar posting itu.</li>
+            <li><strong>Penolakan Membawa Alasannya:</strong> portal advertiser tidak menerima penolakan tanpa alasan, dan alasan itu tampil di kartu untuk admin, sales, dan advertiser.</li>
+            <li><strong>Tayang adalah Langkah yang Disengaja:</strong> admin menekan Run Post lalu mengisi URL publikasi serta tanggal mulai dan berakhir. Tanggal itu terisi awal dengan periode campaign, jadi kasus umum cukup mengisi tautan.</li>
+            <li><strong>Hanya Posting yang Tayang yang Diukur:</strong> crawler statistik membaca posting berstatus running dan menyimpan satu baris per posting per hari. Posting yang belum tayang tidak pernah diminta datanya.</li>
+            <li><strong>Jadwal yang Menutup Posting:</strong> sebuah command berjalan setiap jam, mencari posting dan campaign yang tanggal berakhirnya sebelum hari ini, lalu menandainya finished, sehingga penutupan tidak bergantung pada ingatan siapa pun.</li>
+          </ul>
+
+          <!-- Lifecycle table -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
+              <span data-lang="en">The life of one post</span>
+              <span data-lang="id">Perjalanan satu posting</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">reviewed → approved → running → </span><span data-lang="id">reviewed → approved → running → </span><span class="text-indigo-700 dark:text-indigo-400">finished</span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold">Status</th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">How a post gets there</span><span data-lang="id">Cara posting sampai di sini</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">What happens next</span><span data-lang="id">Langkah berikutnya</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">reviewed</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">An admin adds the post with its preview and caption, or the advertiser withdraws an approval or a rejection</span><span data-lang="id">Admin menambah posting beserta pratinjau dan caption, atau advertiser menarik kembali persetujuan atau penolakan</span></td>
+                    <td class="py-2.5"><span data-lang="en">Waits for the advertiser. Run Post is not offered yet</span><span data-lang="id">Menunggu advertiser. Tombol Run Post belum muncul</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">approved</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">The advertiser approves it in their portal</span><span data-lang="id">Advertiser menyetujuinya di portalnya</span></td>
+                    <td class="py-2.5"><span data-lang="en">An admin runs it with the URL and period</span><span data-lang="id">Admin menayangkannya dengan URL dan periode</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">rejected</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">The advertiser rejects it and must type a reason</span><span data-lang="id">Advertiser menolaknya dan wajib menulis alasan</span></td>
+                    <td class="py-2.5"><span data-lang="en">The reason is shown on the card. The advertiser can also undo the rejection, which sends the post back to reviewed</span><span data-lang="id">Alasan tampil di kartu. Advertiser juga bisa membatalkan penolakan, yang mengembalikan posting ke reviewed</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">running</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">An admin saves the post URL and the start and end dates with Run Post</span><span data-lang="id">Admin menyimpan URL posting serta tanggal mulai dan berakhir lewat Run Post</span></td>
+                    <td class="py-2.5"><span data-lang="en">The crawlers record daily statistics until the end date passes</span><span data-lang="id">Crawler mencatat statistik harian sampai tanggal berakhir lewat</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">finished</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">The hourly job finds an end date before today</span><span data-lang="id">Job per jam menemukan tanggal berakhir sebelum hari ini</span></td>
+                    <td class="py-2.5"><span data-lang="en">Crawlers stop reading it. Statistics already stored stay</span><span data-lang="id">Crawler berhenti membacanya. Statistik yang sudah tersimpan tetap ada</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Go-Live: the Run Post Dialog</span>
+                <span data-lang="id">Tayang: Dialog Run Post</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Run Post</span>
+                    <span data-lang="id">Web App · Run Post</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/campaign-run-post-Caxov5Or.jpg" width="1440" height="900" loading="lazy" alt="Run Post dialog opened over the Campaign Detail page for an approved IG Story, with a Post URL field filled with an Instagram story link, a Periods field with a start date of 20/11/2026 and an end date of 20/12/2026, and Cancel and Save and Run buttons (demo data, product branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Run Post for an approved IG Story. The admin pastes the published URL and confirms the period, which starts out as the campaign's own dates. Saving sets the status to running. The button is offered only on posts that are not already running, rejected or still waiting for review.</span>
+                <span data-lang="id">Run Post untuk IG Story yang sudah disetujui. Admin menempelkan URL publikasi dan memastikan periodenya, yang awalnya berisi tanggal campaign. Menyimpan mengubah status menjadi running. Tombolnya hanya muncul pada posting yang belum running, belum ditolak, dan tidak lagi menunggu review.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Campaign Detail:</strong> the admin page shows the campaign's period, target age range and SES, budget, the advertiser's contact, a count of submitted posts and a description, with a Create Quotation button in the header.</li>
+            <li><strong>Posts Grouped by Format:</strong> posts sit under the formats the campaign uses, such as IG Story, IG Photo, IG Video, Twitter Caption and YouTube Video. Each card shows the influencer's avatar, the preview and a status badge, and opens a larger preview.</li>
+            <li><strong>Add, Edit and Delete:</strong> the plus card of each format opens an Add New Post dialog: influencer (chosen from the campaign's influencers), service type, a preview file (image, or mp4 or mkv video) and a caption. A new post starts as reviewed. A Twitter caption post needs no file. Deleting a post also removes its preview file.</li>
+            <li><strong>Advertiser Approval:</strong> in the advertiser portal, a reviewed post can be approved or rejected, an approval can be cancelled, and a rejection needs a reason that is stored with the post.</li>
+            <li><strong>Run Post:</strong> a dialog with the post URL and the period. The URL must be a valid URL and both dates are required.</li>
+            <li><strong>Scheduled Statistics:</strong> the Instagram crawler runs twice a day (01:00 and 06:00), YouTube twice a day (02:00 and 07:00) and Twitter twice a day (03:00 and 08:00), all on Jakarta time. Each reads the posts with status running, refreshes the caption and writes one statistics row per post per day: likes, comments and views for Instagram, views, likes, dislikes and comments for YouTube, favorites and retweets for Twitter.</li>
+            <li><strong>Automatic Close:</strong> <code>Crawler:expiredpost</code> runs hourly. It sets campaigns whose end date is before today to completed and posts whose end date is before today to finished.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 with a modular structure (Admin, Advertiser, Sales and other modules), a Vue.js single-page app per role with JWT auth, MySQL, the Laravel scheduler with artisan crawler commands, and the Twitter and YouTube API clients.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Detail Campaign:</strong> halaman admin menampilkan periode campaign, rentang usia target dan SES, budget, kontak advertiser, jumlah posting yang sudah diajukan, dan deskripsi, dengan tombol Create Quotation di header.</li>
+            <li><strong>Posting Dikelompokkan per Format:</strong> posting berada di bawah format yang dipakai campaign, misalnya IG Story, IG Photo, IG Video, Twitter Caption, dan YouTube Video. Setiap kartu menampilkan avatar influencer, pratinjau, dan badge status, serta bisa dibuka untuk pratinjau lebih besar.</li>
+            <li><strong>Tambah, Ubah, dan Hapus:</strong> kartu plus di setiap format membuka dialog Add New Post: influencer (dipilih dari influencer campaign), jenis layanan, file pratinjau (gambar, atau video mp4 atau mkv), dan caption. Posting baru berstatus reviewed. Posting Twitter Caption tidak perlu file. Menghapus posting juga menghapus file pratinjaunya.</li>
+            <li><strong>Persetujuan Advertiser:</strong> di portal advertiser, posting reviewed bisa disetujui atau ditolak, persetujuan bisa dibatalkan, dan penolakan wajib disertai alasan yang disimpan bersama posting.</li>
+            <li><strong>Run Post:</strong> dialog berisi URL posting dan periode. URL harus berupa URL yang valid dan kedua tanggal wajib diisi.</li>
+            <li><strong>Statistik Terjadwal:</strong> crawler Instagram berjalan dua kali sehari (01:00 dan 06:00), YouTube dua kali sehari (02:00 dan 07:00), dan Twitter dua kali sehari (03:00 dan 08:00), semuanya dalam waktu Jakarta. Masing-masing membaca posting berstatus running, memperbarui caption, dan menulis satu baris statistik per posting per hari: like, komentar, dan views untuk Instagram, views, like, dislike, dan komentar untuk YouTube, favorite dan retweet untuk Twitter.</li>
+            <li><strong>Penutupan Otomatis:</strong> <code>Crawler:expiredpost</code> berjalan setiap jam. Command ini mengubah campaign yang tanggal berakhirnya sebelum hari ini menjadi completed dan posting yang tanggal berakhirnya sebelum hari ini menjadi finished.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 dengan struktur modular (modul Admin, Advertiser, Sales, dan lainnya), satu aplikasi Vue.js single-page per peran dengan autentikasi JWT, MySQL, Laravel scheduler dengan command artisan untuk crawler, serta klien API Twitter dan YouTube.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Approval is recorded where the campaign is</span>
+                <span data-lang="id">Persetujuan tercatat di tempat campaign berada</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">An admin opening a campaign sees at once which posts are waiting for the advertiser, which are approved and ready to go live, and which were rejected and why. Nobody has to ask around to rebuild that picture.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Admin yang membuka campaign langsung melihat posting mana yang menunggu advertiser, mana yang sudah disetujui dan siap tayang, dan mana yang ditolak beserta alasannya. Tidak perlu bertanya ke sana kemari untuk menyusun gambaran itu.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A rejection tells the team what to fix</span>
+                <span data-lang="id">Penolakan memberi tahu tim apa yang harus diperbaiki</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because a reason is required, a rejected card always says what the advertiser did not like. The next version of the post starts from that note instead of from a guess.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena alasan wajib diisi, kartu yang ditolak selalu menyebut apa yang tidak disukai advertiser. Versi posting berikutnya dimulai dari catatan itu, bukan dari tebakan.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Measuring and closing need no one to remember</span>
+                <span data-lang="id">Mengukur dan menutup tidak bergantung pada ingatan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Putting a post live is the only manual step after approval. From then on the crawlers collect its numbers every day, and when the period ends the post is closed on its own. What the campaign shows as live is what is actually live by date.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Menayangkan posting adalah satu-satunya langkah manual setelah persetujuan. Sesudah itu crawler mengumpulkan angkanya setiap hari, dan saat periode berakhir posting ditutup sendiri. Yang tampil sebagai tayang di campaign adalah yang memang masih tayang menurut tanggal.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="campaign-post-lifecycle-auto-close"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

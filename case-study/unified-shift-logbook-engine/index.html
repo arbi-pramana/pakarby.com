@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unified Shift Logbook Engine for Plant Operations — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: eight paper logbooks of a power plant control room, from gas turbine shift notes to downtime, work requests and logic forcing, rebuilt on one key-value storage engine with three entry patterns, QR access from the mobile app and printable registers." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/unified-shift-logbook-engine/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Unified Shift Logbook Engine for Plant Operations — Case Study" />
+    <meta property="og:description" content="Eight control-room logbooks, each with its own columns, running on one storage engine: new fields without database migrations, QR access from the field and printouts that match the paper books." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/unified-shift-logbook-engine/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Unified Shift Logbook Engine for Plant Operations — Case Study" />
+    <meta name="twitter:description" content="Eight control-room logbooks, each with its own columns, running on one storage engine: new fields without database migrations, QR access from the field and printouts that match the paper books." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Unified Shift Logbook Engine for Plant Operations",
+        "url": "https://www.pakarby.com/case-study/unified-shift-logbook-engine/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Combined-Cycle Power Plant Operator (Energy / Power Generation)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-G7pr6oY-.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-4GF8ozMF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-DDfPJZ-i.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-2a_WfHHg.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy filled with fictional demo data
+      (30 days of generated readings, Nov–Dec 2026; fictional operator names such as
+      "Andi Pratama"; fictional work-order, document and equipment numbers such as
+      WO-26-1187, DT-2026-11 and EQ-1102). The client's logo, company name, site name and
+      grid dispatcher organisation are hidden or replaced.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #55</span>
+                <span data-lang="id">Studi Kasus #55</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Unified Shift Logbook Engine for Plant Operations</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Eight Control-Room Logbooks, Each with Its Own Columns, Running on One Storage Engine</span>
+              <span data-lang="id">Delapan Logbook Ruang Kontrol, Masing-Masing dengan Kolomnya Sendiri, Berjalan di Satu Mesin Penyimpanan</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Combined-Cycle Power Plant Operator (Energy / Power Generation)</span>
+                <span data-lang="id">Operator Pembangkit Listrik Tenaga Gas-Uap (Energi / Pembangkitan)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer &amp; System Architect</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Schema Flexibility, Shift Records &amp; Signed Registers</span>
+                <span data-lang="id">Skema Fleksibel, Catatan Shift &amp; Register Bertanda Tangan</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Eight logbooks in the web admin and the Android field app, on one key-value store with QR access and print layouts</span>
+                <span data-lang="id">Delapan logbook di web admin dan aplikasi lapangan Android, di atas satu penyimpanan key-value dengan akses QR dan format cetak</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: downtime register -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web Admin · Downtime Logbook</span>
+                  <span data-lang="id">Web Admin · Log Book Downtime</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/downtime-register-C3mXlHGX.jpg"
+                  width="1600"
+                  height="890"
+                  alt="Daftar Detail Log Book DOWNTIME page in the web admin: five entries under document number DT-2026-11 dated 18 to 30 November 2026, with equipment numbers EQ-1102, EQ-2210, EQ-1315, EQ-1101 and EQ-3402, equipment names Pompa CCCW B, Compressor Service Air A, Hydrogen Generator B, Filter Hydraulic GTG 1.1 and Pompa Kondensat A, and work order numbers WO-26-1187 to WO-26-1219 (fictional demo data, client brand removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The downtime register: one document number holds many entries, each with equipment, work order and stop and start times. Behind the table there is no downtime table at all, only key-value rows.</span>
+              <span data-lang="id">Register downtime: satu nomor dokumen menampung banyak entri, masing-masing dengan peralatan, work order, serta waktu stop dan start. Di balik tabel ini tidak ada tabel downtime khusus, hanya baris-baris key-value.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            Besides equipment log sheets, the control room of a combined-cycle power plant kept <strong>eight paper logbooks</strong>:
+            gas turbine and HRSG shift notes, natural gas fuel and load requests from the grid dispatcher, the DCIS logbook,
+            downtime, the production supervisor's book, work requests, the logic forcing and jumper register, and the communication
+            log with the grid dispatcher. Each book had its own columns and its own way of numbering pages. Instead of eight tables,
+            we built <strong>one key-value storage engine</strong> with <strong>three entry patterns</strong> on top of it, exposed the
+            logbooks through a <strong>Laravel REST API</strong> to a <strong>Vue.js web admin</strong> and the <strong>Android field
+            app</strong>, and kept each logbook printable in its paper layout.
+          </p>
+          <p data-lang="id">
+            Selain log sheet peralatan, ruang kontrol pembangkit listrik tenaga gas-uap ini menyimpan <strong>delapan logbook
+            kertas</strong>: catatan shift gas turbine dan HRSG, permintaan bahan bakar gas alam dan beban dari dispatcher jaringan,
+            logbook DCIS, downtime, buku supervisor produksi, work request, register forcing logic dan jumper, serta catatan
+            komunikasi dengan dispatcher jaringan. Setiap buku punya kolom dan cara penomoran halamannya sendiri. Alih-alih membuat
+            delapan tabel, kami membangun <strong>satu mesin penyimpanan key-value</strong> dengan <strong>tiga pola entri</strong>
+            di atasnya, menyajikan logbook lewat <strong>REST API Laravel</strong> ke <strong>web admin Vue.js</strong> dan
+            <strong>aplikasi lapangan Android</strong>, dan menjaga setiap logbook tetap bisa dicetak sesuai format kertasnya.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Eight books, eight shapes:</strong> a daily turbine sheet, a downtime register and a work request share almost no columns. Some are one page per day, some are numbered documents with many rows, some are single requests.</li>
+            <li><strong>Columns keep changing:</strong> a new field on a paper form is a pen stroke. In a classic design it is a schema change, and with eight tables that means a database migration and a release every time one book changes.</li>
+            <li><strong>Records that must be signed:</strong> gas and load requests, forcing and jumper installations, and dispatcher calls are confirmed with initials on paper. A digital version that drops the signature boxes would not be accepted by the shift.</li>
+            <li><strong>Events happen away from the desk:</strong> a damaged pump is found on a patrol round, not at the control-room computer, so the entry needs to start where the operator is.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Delapan buku, delapan bentuk:</strong> lembar harian turbin, register downtime, dan work request hampir tidak punya kolom yang sama. Ada yang satu halaman per hari, ada dokumen bernomor dengan banyak baris, ada pula permintaan satuan.</li>
+            <li><strong>Kolom terus berubah:</strong> menambah field di formulir kertas cukup dengan pulpen. Pada desain biasa itu berarti perubahan skema, dan dengan delapan tabel berarti migrasi database dan rilis baru setiap kali satu buku berubah.</li>
+            <li><strong>Catatan yang harus diparaf:</strong> permintaan gas dan beban, pemasangan forcing dan jumper, serta komunikasi dengan dispatcher dikonfirmasi dengan paraf di kertas. Versi digital yang menghilangkan kolom paraf tidak akan diterima oleh regu shift.</li>
+            <li><strong>Kejadian terjadi jauh dari meja:</strong> pompa yang rusak ditemukan saat patroli, bukan di depan komputer ruang kontrol, sehingga pencatatan perlu bisa dimulai di tempat operator berada.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>One Table, Any Columns:</strong> every logbook writes to the same table. Each field is its own row with a key and a value, so a logbook's columns are defined by its form in the Vue admin, not by the database.</li>
+            <li><strong>Three Entry Patterns, Not Eight Designs:</strong> <em>daily shift sheets</em> grouped by date (Gas Turbine &amp; HRSG, DCIS, SPV Produksi); <em>numbered registers</em> grouped by document number with many entries each (gas and load requests, downtime, forcing, communication); and <em>indexed requests</em> with a photo or video attachment (work request).</li>
+            <li><strong>Paper Conventions Built In:</strong> where the paper book has signature columns, the backend inserts empty signature fields at the right positions on every save, so the printed register always has its initial boxes.</li>
+            <li><strong>Same Engine from the Field:</strong> each logbook has a QR code, so the mobile app can open it with SCAN LOGBOOK and queue an entry like any log sheet reading.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satu Tabel, Kolom Apa Pun:</strong> semua logbook menulis ke tabel yang sama. Setiap field menjadi baris tersendiri berisi key dan value, sehingga kolom sebuah logbook ditentukan oleh formulirnya di admin Vue, bukan oleh database.</li>
+            <li><strong>Tiga Pola Entri, Bukan Delapan Desain:</strong> <em>lembar shift harian</em> yang dikelompokkan per tanggal (Gas Turbine &amp; HRSG, DCIS, SPV Produksi); <em>register bernomor</em> yang dikelompokkan per nomor dokumen dengan banyak entri (permintaan gas dan beban, downtime, forcing, komunikasi); dan <em>permintaan berindeks</em> dengan lampiran foto atau video (work request).</li>
+            <li><strong>Kebiasaan Kertas Ikut Dibawa:</strong> pada buku yang punya kolom paraf, backend menyisipkan field paraf kosong di posisi yang tepat setiap kali data disimpan, sehingga register yang dicetak selalu punya kotak paraf.</li>
+            <li><strong>Mesin yang Sama dari Lapangan:</strong> setiap logbook punya kode QR, sehingga aplikasi mobile bisa membukanya lewat SCAN LOGBOOK dan mengantrekan entri seperti pembacaan log sheet biasa.</li>
+          </ul>
+
+          <!-- How a logbook entry is stored -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">How one downtime entry is stored</span>
+              <span data-lang="id">Cara satu entri downtime disimpan</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white"><span data-lang="en">One entry = </span><span data-lang="id">Satu entri = </span><span class="text-emerald-700 dark:text-emerald-400"><span data-lang="en">one row per field</span><span data-lang="id">satu baris per field</span></span></p>
+            <p class="mt-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">
+              Every row carries four locators: the <strong>logbook id</strong>, <strong>meta_data</strong> (the document it belongs to:
+              a date, a document number or an index), <strong>meta_array</strong> (the entry's position inside that document) and the
+              field itself as <strong>meta_key</strong> and <strong>meta_value</strong>. The first entry of the downtime register
+              above, document DT-2026-11, is stored like this:
+            </p>
+            <p class="mt-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">
+              Setiap baris membawa empat penunjuk: <strong>id logbook</strong>, <strong>meta_data</strong> (dokumen induknya: tanggal,
+              nomor dokumen, atau indeks), <strong>meta_array</strong> (urutan entri di dalam dokumen itu), dan field-nya sendiri
+              sebagai <strong>meta_key</strong> dan <strong>meta_value</strong>. Entri pertama register downtime di atas, dokumen
+              DT-2026-11, disimpan seperti ini:
+            </p>
+            <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-slate-50 dark:bg-slate-950 text-slate-500 dark:text-slate-400">
+                  <tr>
+                    <th class="px-3 py-2 font-semibold">meta_data</th>
+                    <th class="px-3 py-2 font-semibold">meta_array</th>
+                    <th class="px-3 py-2 font-semibold">meta_key</th>
+                    <th class="px-3 py-2 font-semibold">meta_value</th>
+                  </tr>
+                </thead>
+                <tbody class="font-mono text-slate-700 dark:text-slate-300 divide-y divide-slate-200 dark:divide-slate-800">
+                  <tr><td class="px-3 py-1.5">DT-2026-11</td><td class="px-3 py-1.5">1</td><td class="px-3 py-1.5">nomor</td><td class="px-3 py-1.5">DT-2026-11</td></tr>
+                  <tr><td class="px-3 py-1.5">DT-2026-11</td><td class="px-3 py-1.5">1</td><td class="px-3 py-1.5">tanggal_terbit</td><td class="px-3 py-1.5">2026-11-18</td></tr>
+                  <tr><td class="px-3 py-1.5">DT-2026-11</td><td class="px-3 py-1.5">1</td><td class="px-3 py-1.5">eq_number</td><td class="px-3 py-1.5">EQ-1102</td></tr>
+                  <tr><td class="px-3 py-1.5">DT-2026-11</td><td class="px-3 py-1.5">1</td><td class="px-3 py-1.5">nama_peralatan</td><td class="px-3 py-1.5">Pompa CCCW B</td></tr>
+                  <tr><td class="px-3 py-1.5">DT-2026-11</td><td class="px-3 py-1.5">1</td><td class="px-3 py-1.5">work_order</td><td class="px-3 py-1.5">WO-26-1187</td></tr>
+                  <tr>
+                    <td class="px-3 py-1.5">DT-2026-11</td><td class="px-3 py-1.5">1</td><td class="px-3 py-1.5">stop_*, start_*, keterangan</td>
+                    <td class="px-3 py-1.5 font-sans"><span data-lang="en">one row each</span><span data-lang="id">masing-masing satu baris</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">
+              Reading a document back is a group-by: rows by meta_data give the document, rows by meta_array give its entries. Adding
+              a column to a logbook only adds a new meta_key; existing entries simply do not have it.
+            </p>
+            <p class="mt-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">
+              Membaca dokumen kembali cukup dengan pengelompokan: baris per meta_data membentuk dokumen, baris per meta_array membentuk
+              entrinya. Menambah kolom pada logbook hanya menambah meta_key baru; entri lama cukup tidak memilikinya.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Every Logbook Has a QR Code</span>
+                <span data-lang="id">Setiap Logbook Punya Kode QR</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/logbook-index-qr-rZA8HVJM.jpg" width="1600" height="1054" loading="lazy" alt="Input Log Book page in the web admin listing the logbooks Log Book Gas Turbine &amp; HRSG, Bahan Bakar Gas Alam, Logbook DCIS, Logbook Downtime and Logbook SPV Produksi, each with its own QR code and a view button (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">All eight logbooks sit in one list. The QR code next to each one is what the field app scans to open the right book.</span>
+                <span data-lang="id">Kedelapan logbook ada dalam satu daftar. Kode QR di samping masing-masing logbook dipindai aplikasi lapangan untuk membuka buku yang tepat.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Work Request with Photo or Video</span>
+                <span data-lang="id">Work Request dengan Foto atau Video</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/work-request-form-Dr7An6bo.jpg" width="1600" height="1288" loading="lazy" alt="Tambah Log Book WORK REQUEST form with fields Tanggal, Regu, Nama Operator, No. Peralatan, Nama Peralatan, Uraian Kerusakan, a Foto / Video file upload, Tanggal Pelaksanaan to be filled for first-line maintenance, and an Open status field (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">A request records who found the damage, on which equipment, with a photo or video, plus an execution date when first-line maintenance handles it.</span>
+                <span data-lang="id">Sebuah permintaan mencatat siapa yang menemukan kerusakan, di peralatan mana, lengkap dengan foto atau video, ditambah tanggal pelaksanaan bila ditangani first-line maintenance.</span>
+              </figcaption>
+            </figure>
+            <figure class="sm:col-span-2">
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Forcing and Jumper Register, Printed with Signature Columns</span>
+                <span data-lang="id">Register Forcing dan Jumper, Dicetak dengan Kolom Paraf</span>
+              </div>
+              <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/forcing-register-print-B1XZ-CRS.jpg" width="1600" height="321" loading="lazy" alt="Printed Pencatatan Pemasangan / Pelepasan Forcing / Jumper register for document FRC-2026-11 with three entries: GTG 1.1 vibration high alarm bearing 2 forced off, GTG 1.2 low lube oil level permissive forced on, and AUX auto start of the standby CCCW pump forced off, each with reason, follow-up, installation and removal time and date, operator and maintenance officer names and empty signature columns (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Every forced logic is traceable from installation to removal: unit, logic name, reason, follow-up, and who put it on and took it off. The signature columns come from fields the backend inserts automatically.</span>
+                <span data-lang="id">Setiap logic yang di-forcing bisa ditelusuri dari pemasangan hingga pelepasan: unit, nama logic, alasan, tindak lanjut, serta siapa yang memasang dan melepasnya. Kolom paraf berasal dari field yang disisipkan backend secara otomatis.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Eight Logbooks on One Engine:</strong> Gas Turbine &amp; HRSG, natural gas fuel and load requests, DCIS, downtime, production supervisor, work request, forcing and jumper, and communication with the grid dispatcher, all stored as key-value rows in one table.</li>
+            <li><strong>Daily Shift Sheets:</strong> one document per date with team, shift, per-unit load, exhaust temperature, spread, vibration, kWh and fired hours, chemistry readings, hydrogen and CO2 stock and free notes, all grouped under that date.</li>
+            <li><strong>Numbered Registers:</strong> a document number with as many entries as the shift needs, each entry editable or deletable on its own. Downtime entries track equipment, work order and stop and start operator, date and time.</li>
+            <li><strong>Automatic Signature Fields:</strong> for gas and load requests, forcing and communication, empty initial fields are placed in the right column positions on every save, including separate operator and maintenance initials for forcing installation and removal.</li>
+            <li><strong>Work Requests with Attachments:</strong> each request gets its own index and an optional photo or video; uploaded files get random names and are deleted from disk when the entry is replaced or removed.</li>
+            <li><strong>QR Access from the Field App:</strong> each logbook shows a QR code in the web list; scanning it in the Android app opens that logbook's form and queues the entry on the phone until it is sent to the API.</li>
+            <li><strong>Print-Ready Output:</strong> each logbook prints to its own paper layout, so the shift still signs and files the same pages.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Delapan Logbook di Satu Mesin:</strong> Gas Turbine &amp; HRSG, permintaan bahan bakar gas alam dan beban, DCIS, downtime, supervisor produksi, work request, forcing dan jumper, serta komunikasi dengan dispatcher jaringan, semuanya disimpan sebagai baris key-value di satu tabel.</li>
+            <li><strong>Lembar Shift Harian:</strong> satu dokumen per tanggal berisi regu, dinas, beban per unit, temperatur exhaust, spread, vibrasi, kWh dan jam operasi, data kimia, stok hidrogen dan CO2, serta catatan bebas, semuanya dikelompokkan di bawah tanggal tersebut.</li>
+            <li><strong>Register Bernomor:</strong> satu nomor dokumen dengan entri sebanyak yang dibutuhkan regu, dan setiap entri bisa diubah atau dihapus sendiri. Entri downtime mencatat peralatan, work order, serta operator, tanggal, dan jam saat stop dan start.</li>
+            <li><strong>Field Paraf Otomatis:</strong> untuk permintaan gas dan beban, forcing, dan komunikasi, field paraf kosong ditempatkan di posisi kolom yang tepat setiap kali disimpan, termasuk paraf operator dan petugas pemeliharaan yang terpisah untuk pemasangan dan pelepasan forcing.</li>
+            <li><strong>Work Request dengan Lampiran:</strong> setiap permintaan mendapat indeks sendiri dan bisa dilampiri foto atau video; file yang diunggah diberi nama acak dan dihapus dari disk ketika entri diganti atau dihapus.</li>
+            <li><strong>Akses QR dari Aplikasi Lapangan:</strong> setiap logbook menampilkan kode QR di daftar web; memindainya di aplikasi Android membuka formulir logbook tersebut dan menyimpan entri di antrean ponsel sampai dikirim ke API.</li>
+            <li><strong>Hasil Cetak Siap Pakai:</strong> setiap logbook dicetak ke format kertasnya sendiri, sehingga regu shift tetap memaraf dan mengarsipkan halaman yang sama.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A new column is a form change, not a migration</span>
+                <span data-lang="id">Kolom baru cukup mengubah formulir, bukan migrasi</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">When the plant adds a field to one of its books, the change stays in that logbook's form. The database and the other seven logbooks are untouched, and old entries remain readable.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Saat pembangkit menambah field di salah satu bukunya, perubahan cukup dilakukan di formulir logbook tersebut. Database dan tujuh logbook lainnya tidak tersentuh, dan entri lama tetap bisa dibaca.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Control-room events in one searchable place</span>
+                <span data-lang="id">Kejadian ruang kontrol tersimpan di satu tempat</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Downtime, forced logic, work requests and dispatcher instructions no longer sit in separate paper books on different shelves. A supervisor can open any of them from the web admin and see each entry with its document number and date.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Downtime, logic yang di-forcing, work request, dan instruksi dispatcher tidak lagi tersebar di buku kertas yang berbeda di rak yang berbeda. Supervisor bisa membuka semuanya dari web admin dan melihat setiap entri beserta nomor dokumen dan tanggalnya.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Digital entry without breaking the sign-off habit</span>
+                <span data-lang="id">Pencatatan digital tanpa mengubah kebiasaan paraf</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because signed registers print with their initial boxes in place, operators and maintenance staff keep confirming forcing and dispatcher records on paper, while the content itself is typed once and no longer copied by hand.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena register yang perlu diparaf dicetak lengkap dengan kotak parafnya, operator dan petugas pemeliharaan tetap mengonfirmasi catatan forcing dan dispatcher di kertas, sementara isinya cukup diketik sekali dan tidak lagi disalin dengan tangan.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="unified-shift-logbook-engine"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

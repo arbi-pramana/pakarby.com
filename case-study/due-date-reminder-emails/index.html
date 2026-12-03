@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Due-Date Reminders for Contracts, BA and Payments — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: deadline reminders for an investment programme tracker. Each reminder type has its own lead time and recipient group, emails are built from stored templates with placeholders, and every email sent is logged." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/due-date-reminder-emails/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Due-Date Reminders for Contracts, BA and Payments — Case Study" />
+    <meta property="og:description" content="Programmes nearing a contract, BA or payment deadline surface on the dashboard and reach the right PIC group by email, built from stored templates and logged." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/due-date-reminder-emails/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Due-Date Reminders for Contracts, BA and Payments — Case Study" />
+    <meta name="twitter:description" content="Programmes nearing a contract, BA or payment deadline surface on the dashboard and reach the right PIC group by email, built from stored templates and logged." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Due-Date Reminders for Contracts, BA and Payments",
+        "url": "https://www.pakarby.com/case-study/due-date-reminder-emails/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Power Generation Business Unit (Energy / Power Generation)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-G7pr6oY-.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-4GF8ozMF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-DDfPJZ-i.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-2a_WfHHg.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy filled with fictional demo data:
+      budget year 2026, 14 fictional investment programmes such as "Penggantian Boiler Feed
+      Pump Cartridge Unit 2", fictional project numbers (26-UPB-…), fictional vendors and
+      PIC names, and example.com email addresses. Rupiah amounts are fictional. The client's
+      logo, company name and unit name are hidden or replaced.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #59</span>
+                <span data-lang="id">Studi Kasus #59</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Due-Date Reminders for Contracts, BA and Payments</span>
+              <span data-lang="id">Due-Date Reminders for Contracts, BA and Payments</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Deadlines Surface on the Dashboard and Reach the Right PIC by Email Before They Slip</span>
+              <span data-lang="id">Tenggat Muncul di Dashboard dan Sampai ke PIC yang Tepat Lewat Email Sebelum Terlewat</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Power Generation Business Unit (Energy / Power Generation)</span>
+                <span data-lang="id">Unit Bisnis Pembangkitan Listrik (Energi / Pembangkitan)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer &amp; System Architect</span>
+                <span data-lang="id">Fullstack Engineer &amp; System Architect</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Deadline Visibility, Timely Follow-Up &amp; Clear Ownership</span>
+                <span data-lang="id">Visibilitas Tenggat, Tindak Lanjut Tepat Waktu &amp; Kejelasan Penanggung Jawab</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">3 reminder types with their own lead time and recipient group, dashboard due-date tabs, stored email templates, a send log and a bulk-send console command</span>
+                <span data-lang="id">3 jenis pengingat dengan jumlah hari dan grup penerima masing-masing, tab jatuh tempo di dashboard, template email tersimpan, log pengiriman, dan perintah konsol untuk kirim massal</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: due-date panel, BA tab -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web App · Dashboard</span>
+                  <span data-lang="id">Web App · Dashboard</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/due-ba-tab-Cuy_EbuA.jpg"
+                  width="1190"
+                  height="430"
+                  alt="Dashboard panel titled Program Mendekati / Jatuh Tempo with a Kirim Semua Notifikasi button at the top right and three tabs, Due Date Kontrak, Due Date BA and Due Date Bayar, with Due Date BA active; the table lists project costing 26-UPB-KEA-03, Penggantian Generator Transformer Bushing Unit 3, and 26-UPB-SAR-02, Renovasi Gedung Workshop Mekanik, each with a green Kirim button in the Kirim Notifikasi column (fictional demo data, client brand removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The due-date panel on the dashboard, BA tab: two programmes whose work due date falls inside the BA lead time while their BA is still open. One click on Kirim emails that programme's reminder to the recipient group.</span>
+              <span data-lang="id">Panel jatuh tempo di dashboard, tab BA: dua program yang tanggal jatuh tempo pekerjaannya sudah masuk rentang pengingat BA, sementara BA-nya belum terbit. Sekali klik Kirim, pengingat program itu terkirim lewat email ke grup penerimanya.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            A power generation business unit runs a yearly portfolio of investment programmes, and each one has dates it must hit:
+            a <strong>contract target date</strong>, a <strong>work due date</strong> once the contract is signed, and a
+            <strong>disbursement target date</strong> for the payment. The monitoring system already tracked each programme through
+            the ERP procurement stages. This part of it makes sure nobody learns about a deadline after it has passed. Three
+            reminder types each watch one date, with their own <strong>lead time in days</strong> and their own
+            <strong>recipient group</strong>. Programmes that fall inside the window appear in a <strong>dashboard panel</strong>
+            with a <strong>Kirim</strong> (send) button, the email is filled from a <strong>stored template</strong>, and every
+            email sent is <strong>logged</strong>.
+          </p>
+          <p data-lang="id">
+            Sebuah unit bisnis pembangkitan menjalankan portofolio program investasi setiap tahun, dan setiap program punya tanggal
+            yang harus dikejar: <strong>target kontrak</strong>, <strong>tanggal jatuh tempo pekerjaan</strong> setelah kontrak
+            ditandatangani, dan <strong>target disburse</strong> untuk pembayarannya. Sistem monitoring sudah melacak setiap program
+            melewati tahapan pengadaan di ERP. Bagian ini memastikan tidak ada yang baru tahu soal tenggat setelah tenggat itu lewat.
+            Tiga jenis pengingat masing-masing memantau satu tanggal, dengan <strong>jumlah hari pengingat</strong> dan
+            <strong>grup penerima</strong> sendiri. Program yang masuk rentang itu muncul di <strong>panel dashboard</strong>
+            dengan tombol <strong>Kirim</strong>, isi email diambil dari <strong>template tersimpan</strong>, dan setiap email
+            yang terkirim <strong>dicatat</strong>.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Dates lived in spreadsheets:</strong> contract targets, work due dates and disbursement targets were columns in a plan and in ERP extracts. Nobody was told when one came close; someone had to go and look.</li>
+            <li><strong>Each deadline depends on a different stage:</strong> a work due date only matters while the BA is still open, and a disbursement target only matters while an invoice is unpaid. A plain "upcoming dates" list would mix live risks with steps that were already done.</li>
+            <li><strong>Different deadlines need different warning:</strong> getting a BA issued takes a different amount of time than signing a contract, so one fixed lead time would be too early for some and too late for others.</li>
+            <li><strong>No record of follow-up:</strong> there was no shared place to see who had been reminded about which programme, or when.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tanggal tersimpan di spreadsheet:</strong> target kontrak, jatuh tempo pekerjaan, dan target disburse hanyalah kolom di rencana dan di ekstrak ERP. Tidak ada yang diberi tahu saat tanggal itu mendekat; harus ada yang sengaja mengecek.</li>
+            <li><strong>Setiap tenggat bergantung pada tahap yang berbeda:</strong> jatuh tempo pekerjaan hanya relevan selama BA belum terbit, dan target disburse hanya relevan selama masih ada tagihan yang belum dibayar. Daftar "tanggal terdekat" biasa akan mencampur risiko yang masih hidup dengan langkah yang sebenarnya sudah selesai.</li>
+            <li><strong>Tenggat berbeda butuh peringatan berbeda:</strong> menerbitkan BA tidak secepat atau selambat menandatangani kontrak, sehingga satu jumlah hari yang sama untuk semua akan terlalu awal bagi sebagian dan terlambat bagi yang lain.</li>
+            <li><strong>Tindak lanjut tidak tercatat:</strong> tidak ada tempat bersama untuk melihat siapa yang sudah diingatkan, untuk program mana, dan kapan.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>One Reminder Type per Deadline:</strong> contract, BA and payment each became a row in a settings table ("Master Notifikasi"), so each has its own lead time, recipient group and email text instead of sharing one global rule.</li>
+            <li><strong>Watch the Date Only While It Still Matters:</strong> the BA and payment reminders pair their date with a condition from the ERP stage data the system already holds, so a programme drops off those lists once its BA is issued or its invoice is paid.</li>
+            <li><strong>Show First, Then Send:</strong> due programmes appear in a panel on the dashboard, the system's front page, and sending is a deliberate click per programme. Bulk sending exists as well, for when the team wants every due item out at once.</li>
+            <li><strong>Send to Groups, Resolve People at Send Time:</strong> reminders go to a named group of employee IDs, and the email addresses are looked up in the corporate employee directory when the email is sent, so the list does not go stale when someone's address changes.</li>
+            <li><strong>Templates as Data:</strong> the email body is an HTML template stored in the database with placeholders filled per programme, so the wording sits in one place and not in the code.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satu Jenis Pengingat untuk Satu Tenggat:</strong> kontrak, BA, dan pembayaran masing-masing menjadi satu baris di tabel pengaturan ("Master Notifikasi"), sehingga setiap jenis punya jumlah hari, grup penerima, dan teks email sendiri, bukan satu aturan untuk semua.</li>
+            <li><strong>Pantau Tanggal Hanya Selama Masih Relevan:</strong> pengingat BA dan pembayaran memasangkan tanggalnya dengan kondisi dari data tahapan ERP yang sudah ada di sistem, sehingga program otomatis hilang dari daftar itu begitu BA-nya terbit atau tagihannya dibayar.</li>
+            <li><strong>Tampilkan Dulu, Baru Kirim:</strong> program yang mendekati tenggat muncul di panel dashboard, halaman depan sistem, dan pengiriman adalah klik yang disengaja per program. Kirim massal tetap tersedia bila tim ingin semua pengingat keluar sekaligus.</li>
+            <li><strong>Kirim ke Grup, Cari Alamatnya Saat Mengirim:</strong> pengingat dikirim ke grup berisi daftar ID pegawai, dan alamat email dicari di direktori pegawai perusahaan pada saat email dikirim, sehingga daftar penerima tidak basi ketika alamat seseorang berubah.</li>
+            <li><strong>Template sebagai Data:</strong> isi email adalah template HTML yang disimpan di database dengan placeholder yang diisi per program, sehingga redaksinya ada di satu tempat, bukan di dalam kode.</li>
+          </ul>
+
+          <!-- The three reminder types -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">The three reminder types</span>
+              <span data-lang="id">Tiga jenis pengingat</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">A date + a stage condition + a lead time = </span><span data-lang="id">Satu tanggal + kondisi tahapan + jumlah hari = </span><span class="text-emerald-700 dark:text-emerald-400"><span data-lang="en">a reminder</span><span data-lang="id">satu pengingat</span></span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Type</span><span data-lang="id">Jenis</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Date it watches</span><span data-lang="id">Tanggal yang dipantau</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Applies while</span><span data-lang="id">Berlaku selama</span></th>
+                    <th class="py-2 font-bold whitespace-nowrap"><span data-lang="en">Demo lead time</span><span data-lang="id">Hari (demo)</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Due Date Kontrak</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Contract target date</span><span data-lang="id">Target kontrak</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">The programme has a contract target date</span><span data-lang="id">Program memiliki target kontrak</span></td>
+                    <td class="py-2.5"><span data-lang="en">14 days</span><span data-lang="id">14 hari</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Due Date BA</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Work due date of the contract</span><span data-lang="id">Jatuh tempo pekerjaan di kontrak</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">The contract's BA is still open</span><span data-lang="id">BA kontrak tersebut belum terbit</span></td>
+                    <td class="py-2.5"><span data-lang="en">22 days</span><span data-lang="id">22 hari</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Due Date Bayar</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Disbursement target date</span><span data-lang="id">Target disburse</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">The programme has an unpaid invoice</span><span data-lang="id">Program masih punya tagihan yang belum dibayar</span></td>
+                    <td class="py-2.5"><span data-lang="en">14 days</span><span data-lang="id">14 hari</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="en">
+              <strong>BA</strong> (berita acara) is the work acceptance report signed when the vendor hands over the work. It is the document that unlocks payment, so an open BA close to its due date is a direct risk to the year's disbursement.
+            </p>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="id">
+              <strong>BA</strong> (berita acara) adalah dokumen serah terima pekerjaan yang ditandatangani saat vendor menyerahkan hasil kerjanya. Dokumen inilah yang membuka jalan ke pembayaran, sehingga BA yang belum terbit menjelang jatuh tempo langsung mengancam penyerapan anggaran tahun itu.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Contract Deadlines Tab</span>
+                <span data-lang="id">Tab Tenggat Kontrak</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/due-kontrak-tab-BkcsULiV.jpg" width="1190" height="440" loading="lazy" alt="Program Mendekati / Jatuh Tempo panel with the Due Date Kontrak tab active, listing 26-UPB-EFI-01, Pemasangan Variable Speed Drive Pompa Sirkulasi, with target contract 2026-12-14 and target disbursement 2026-12-15, and 26-UPB-KEA-05, Overhaul Coal Mill 2C dan 2D, with target contract 2026-12-09 and target disbursement 2026-12-15, each with a Kirim button (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The contract tab adds the target contract and target disbursement dates, so the reader sees how close the signing deadline is and how little room is left before the money is due to go out.</span>
+                <span data-lang="id">Tab kontrak menampilkan tanggal target kontrak dan target disburse, sehingga pembaca langsung melihat seberapa dekat tenggat penandatanganan dan seberapa sempit sisa waktu sebelum dana harus dicairkan.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Payment Deadlines Tab</span>
+                <span data-lang="id">Tab Tenggat Pembayaran</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/due-bayar-tab-D83ia4cr.jpg" width="1190" height="430" loading="lazy" alt="Program Mendekati / Jatuh Tempo panel with the Due Date Bayar tab active and columns Project Costing, Unit, Task Name, Deskripsi and Kirim Notifikasi, listing 26-UPB-KEA-04, Rehabilitasi Cooling Tower Cell 4-6, and 26-UPB-KEA-06, Pengadaan Spare Rotor Induced Draft Fan, each with a Kirim button (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The payment tab lists programmes whose disbursement target is near while an invoice is still unpaid. The project costing number (procost) is the key that ties each row back to the programme and its ERP lines.</span>
+                <span data-lang="id">Tab pembayaran berisi program yang target disburse-nya sudah dekat sementara masih ada tagihan yang belum dibayar. Nomor project costing (procost) menjadi kunci yang menghubungkan setiap baris ke programnya dan ke baris-baris ERP-nya.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Reminder Settings and Email Templates</span>
+                <span data-lang="id">Pengaturan Pengingat dan Template Email</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/reminder-templates-Czg64fu9.jpg" width="1190" height="1079" loading="lazy" alt="Master Notifikasi page with tabs Tabel Notifikasi and Log History; the table has columns No, Deskripsi, Reminder, Notes, Target BIC and Edit, and three rows, Due Date Kontrak with reminder 14, Due Date BA with reminder 22 and Due Date Bayar with reminder 14, each showing an email template that opens with Dengan Hormat, contains a table with the placeholders %%no_procost%%, %%uraian%% and %%target_kontrak%%, and closes with By Sistem Monitoring Investasi, plus a yellow edit button (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Master Notifikasi holds one row per reminder type: its lead time, its HTML template with placeholders for the procost number, the programme description and the target date, and the recipient group. The Log History tab next to it records every email sent.</span>
+                <span data-lang="id">Master Notifikasi berisi satu baris untuk setiap jenis pengingat: jumlah harinya, template HTML dengan placeholder untuk nomor procost, uraian program, dan tanggal target, serta grup penerimanya. Tab Log History di sebelahnya mencatat setiap email yang terkirim.</span>
+              </figcaption>
+            </figure>
+            <figure class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+              <div class="max-w-md">
+                <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                  <img src="/assets/reminder-settings-DSj1jgoJ.jpg" width="500" height="312" loading="lazy" alt="Edit dialog for a reminder type with the fields Deskripsi set to Due Date BA, Reminder set to 22 and a Target BIC dropdown set to PIC Investasi, and Close and Save changes buttons (fictional demo data, client brand removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <div class="mb-2 font-display font-bold text-base text-slate-900 dark:text-white">
+                  <span data-lang="en">Lead Time and Recipients per Type</span>
+                  <span data-lang="id">Jumlah Hari dan Penerima per Jenis</span>
+                </div>
+                <span data-lang="en">An admin changes how many days ahead a reminder starts and which person group receives it. Here the BA reminder opens 22 days before the work due date and goes to the "PIC Investasi" group.</span>
+                <span data-lang="id">Admin mengatur berapa hari sebelumnya sebuah pengingat mulai muncul dan grup mana yang menerimanya. Di sini pengingat BA muncul 22 hari sebelum jatuh tempo pekerjaan dan dikirim ke grup "PIC Investasi".</span>
+              </figcaption>
+            </figure>
+            <figure class="max-w-3xl">
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Email the PIC Receives</span>
+                <span data-lang="id">Email yang Diterima PIC</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Email · Rendered reminder</span>
+                    <span data-lang="id">Email · Contoh pengingat</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/reminder-email-C93uLfnR.jpg" width="900" height="300" loading="lazy" alt="Rendered reminder email body opening with Dengan Hormat, a sentence about the contract target for an investment, a table with Nomor Procost 26-UPB-KEA-05, Uraian Investasi Overhaul Coal Mill 2C dan 2D and Target Kontrak 2026-12-09, and the closing line asking for the contract to be executed promptly, signed By Sistem Monitoring Investasi (fictional demo data, client brand removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The contract template after the placeholders are filled for one programme: procost number, description and target contract date, in a short formal message with the subject "Monitoring Investasi".</span>
+                <span data-lang="id">Template kontrak setelah placeholder-nya diisi untuk satu program: nomor procost, uraian, dan target kontrak, dalam pesan resmi yang singkat dengan subjek "Monitoring Investasi".</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Three Reminder Types:</strong> Due Date Kontrak, Due Date BA and Due Date Bayar, each with its own date, stage condition, lead time in days, recipient group and email template.</li>
+            <li><strong>Due-Date Panel on the Dashboard:</strong> "Program mendekati / jatuh tempo" with one tab per reminder type, built on jQuery DataTables with search and paging, listing every programme whose date falls within the lead time.</li>
+            <li><strong>Send per Programme:</strong> a Kirim button on each row emails that programme's reminder to the type's recipient group.</li>
+            <li><strong>Bulk Sending:</strong> one endpoint per reminder type sends every due item, and an artisan console command (<code>email:send</code>) runs all three in one go, ready to be placed on the Laravel scheduler or a cron job.</li>
+            <li><strong>Stored HTML Templates:</strong> each type's email body is kept in the database with the placeholders <code>%%no_procost%%</code>, <code>%%uraian%%</code> and <code>%%target_kontrak%%</code>, replaced per programme before sending through Laravel Mail.</li>
+            <li><strong>Person Groups from the Employee Directory:</strong> named lists of employee IDs; the recipients' email addresses are fetched from the corporate employee directory API at send time. The same directory powers <a href="/case-study/employee-directory-login-role-mapping/">sign-in and role mapping</a>.</li>
+            <li><strong>Admin Settings Dialog:</strong> admins change a type's lead time and recipient group without touching code.</li>
+            <li><strong>Send Log:</strong> every email sent writes a history row with the date, the message and the recipient, shown in the Log History tab of Master Notifikasi.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tiga Jenis Pengingat:</strong> Due Date Kontrak, Due Date BA, dan Due Date Bayar, masing-masing dengan tanggal, kondisi tahapan, jumlah hari, grup penerima, dan template email sendiri.</li>
+            <li><strong>Panel Jatuh Tempo di Dashboard:</strong> "Program mendekati / jatuh tempo" dengan satu tab untuk setiap jenis pengingat, dibangun dengan jQuery DataTables lengkap dengan pencarian dan paging, berisi setiap program yang tanggalnya sudah masuk rentang pengingat.</li>
+            <li><strong>Kirim per Program:</strong> tombol Kirim di setiap baris mengirim pengingat program itu lewat email ke grup penerima jenis tersebut.</li>
+            <li><strong>Kirim Massal:</strong> satu endpoint per jenis pengingat mengirim semua item yang jatuh tempo, dan perintah konsol artisan (<code>email:send</code>) menjalankan ketiganya sekaligus, siap dipasang di scheduler Laravel atau cron job.</li>
+            <li><strong>Template HTML Tersimpan:</strong> isi email setiap jenis disimpan di database dengan placeholder <code>%%no_procost%%</code>, <code>%%uraian%%</code>, dan <code>%%target_kontrak%%</code>, yang diganti per program sebelum dikirim lewat Laravel Mail.</li>
+            <li><strong>Grup Penerima dari Direktori Pegawai:</strong> daftar ID pegawai yang diberi nama; alamat email penerima diambil dari API direktori pegawai perusahaan saat email dikirim. Direktori yang sama dipakai untuk <a href="/case-study/employee-directory-login-role-mapping/">login dan pemetaan role</a>.</li>
+            <li><strong>Dialog Pengaturan untuk Admin:</strong> admin bisa mengubah jumlah hari dan grup penerima setiap jenis tanpa menyentuh kode.</li>
+            <li><strong>Log Pengiriman:</strong> setiap email yang terkirim menulis satu baris riwayat berisi tanggal, isi pesan, dan penerimanya, yang tampil di tab Log History pada Master Notifikasi.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Deadline reminders you can see at a glance</span>
+                <span data-lang="id">Pengingat tenggat yang langsung kelihatan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Programmes whose contract deadline is close, that need a BA, or that are nearing their payment schedule appear automatically in their own tab on the dashboard. The team no longer has to dig through work plans or comb through ERP extracts one by one just to find what is running out of time.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Program yang hampir habis masa kontraknya, butuh BA, atau mendekati jadwal bayar otomatis muncul di tab masing-masing di dashboard. Tim tidak perlu buka-buka rencana kerja atau memelototi berbagai ekspor ERP satu per satu cuma buat nyari mana yang sudah mepet.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Focus on what still needs chasing</span>
+                <span data-lang="id">Fokus ke yang memang masih perlu dikejar</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The BA and payment reminders also check the process status, not just the date. Once a BA is issued or an invoice is paid, the item drops off the list on its own. The reminder lead time is also matched to how long each stage takes, so alerts come neither so early that they cause panic nor so late that the team falls behind.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Pengingat BA dan pembayaran ikut ngecek status prosesnya, bukan cuma lihat tanggal. Kalau BA sudah terbit atau tagihan sudah dibayar, item itu otomatis hilang dari daftar. Jeda hari pengingatnya juga disesuaikan sama lama proses tiap tahapannya—jadi tidak terlalu cepat bikin panik, dan tidak terlalu mepet sampai keteteran.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Tidy messages, and a clear record of who has been followed up</span>
+                <span data-lang="id">Pesan rapi, jelas siapa yang sudah di-follow up</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Every reminder goes out in the same format, complete with the programme's number, description and date, to the designated PIC group. Every send is recorded in the log, so follow-up no longer depends on someone's memory or on whoever happens to notice first.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Tiap pengingat dikirim pakai format yang sama, lengkap dengan nomor, uraian, dan tanggal programnya ke grup PIC yang sudah ditentukan. Semua pengiriman tercatat di log, jadi tindak lanjut tidak lagi bergantung pada ingatan orang atau siapa yang kebetulan hoki ngeh duluan.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="due-date-reminder-emails"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

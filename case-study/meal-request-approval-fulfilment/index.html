@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meal Request Approval and Fulfilment Tracking — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: meal requests for meetings and overtime, created from a room booking or on their own, with funding source and meal package, approved by admins and marked as served." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/meal-request-approval-fulfilment/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Meal Request Approval and Fulfilment Tracking — Case Study" />
+    <meta property="og:description" content="Meal requests that start from a room booking or stand on their own, carry a funding source and meal package, and move from Pending to Approved to Terlaksana in the admin panel." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/meal-request-approval-fulfilment/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Meal Request Approval and Fulfilment Tracking — Case Study" />
+    <meta name="twitter:description" content="Meal requests that start from a room booking or stand on their own, carry a funding source and meal package, and move from Pending to Approved to Terlaksana in the admin panel." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Meal Request Approval and Fulfilment Tracking",
+        "url": "https://www.pakarby.com/case-study/meal-request-approval-fulfilment/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Power Generation Business Unit (Energy / Power Generation)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-G7pr6oY-.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-4GF8ozMF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-DDfPJZ-i.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-2a_WfHHg.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy with an anonymised database.
+      Employees, managers, drivers, plate numbers ("B nnnn DMO"), funding-source names,
+      bookings, meal and vehicle requests and travel orders are fictional demo data.
+      The client's name, logo and footer branding, and the vendor's name, are hidden.
+      The seating-layout diagrams are demo images; the room photos come from the app's
+      own room records. The route distance on the travel-order form was entered by hand,
+      because the maps key only works on the client's domain.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #71</span>
+                <span data-lang="id">Studi Kasus #71</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Meal Request Approval and Fulfilment Tracking</span>
+              <span data-lang="id">Meal Request Approval and Fulfilment Tracking</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Meals for Meetings and Overtime, Requested in One Form, Approved and Marked as Served</span>
+              <span data-lang="id">Konsumsi untuk Rapat dan Lembur, Diajukan Lewat Satu Formulir, Disetujui, lalu Ditandai Terlaksana</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Power Generation Business Unit (Energy / Power Generation)</span>
+                <span data-lang="id">Unit Bisnis Pembangkitan Listrik (Energi / Pembangkitan)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer (contributor in a team)</span>
+                <span data-lang="id">Fullstack Engineer (kontributor dalam tim)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Meal Requests Tied to Room Bookings, Admin Approval &amp; a Separate "Served" Status</span>
+                <span data-lang="id">Permohonan Konsumsi Terhubung ke Pemesanan Ruangan, Persetujuan Admin &amp; Status "Terlaksana" Tersendiri</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">An employee meal form that opens prefilled after a room booking or works on its own, an employee request list, an admin notification bell, and an admin list with approve, reject and "Selesai" (done) actions</span>
+                <span data-lang="id">Formulir permohonan konsumsi untuk karyawan yang terbuka sudah terisi setelah pemesanan ruangan atau bisa dipakai sendiri, daftar permohonan karyawan, lonceng notifikasi admin, dan daftar admin dengan aksi approve, reject, dan "Selesai"</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: meal form chained from a room booking -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web App · Meal Request Form</span>
+                  <span data-lang="id">Web App · Formulir Permohonan Konsumsi</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/meal-form-chained-DNONuYNP.jpg"
+                  width="1440"
+                  height="925"
+                  alt="Formulir Permohonan Konsumsi in the employee portal, opened right after a room booking: No Pemesanan Ruangan shows PK-20261203-61 read-only, Tanggal and Tanggal Selesai are both 10/12/2026, Nama Acara reads Rapat Koordinasi Pemeliharaan Bulanan, Jumlah Peserta is 30, Ruang shows Generato Lt. 4 read-only and Pemohon shows Rina Kartika read-only, while Jumlah Konsumsi, Sumber Dana and Keterangan are still empty, Jenis Konsumsi shows the first meal package and a Kirim Permintaan button sits at the bottom right (demo data, client branding removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The meal form as it appears straight after an employee books a room and answers "Ya" (yes) to adding meals. The booking reference, dates, event name, headcount, room and requester are already filled in from the booking. The employee only adds the number of portions, the funding source, the meal package and any notes.</span>
+              <span data-lang="id">Formulir konsumsi seperti yang muncul tepat setelah karyawan memesan ruangan dan memilih "Ya" untuk menambah konsumsi. Nomor pemesanan, tanggal, nama acara, jumlah peserta, ruangan, dan pemohon sudah terisi dari data pemesanan. Karyawan tinggal mengisi jumlah konsumsi, sumber dana, jenis konsumsi, dan keterangan bila perlu.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            The general services team of a power generation unit provides meals for meetings, training sessions and overtime work.
+            In the unit's general services portal, these are requested as <strong>Permohonan Konsumsi</strong> (meal requests).
+            A request can start from a <a href="/case-study/meeting-room-booking-availability-check/">meeting room booking</a>, which
+            carries over the event, dates, headcount and room, or stand on its own as <strong>"Tanpa Ruangan"</strong> (without a
+            room) for work such as overtime. The employee picks a <strong>meal package</strong> and states the <strong>funding
+            source</strong>. Admins see the new request in their notification bell, <strong>approve or reject</strong> it, and once the
+            meals are delivered press <strong>"Selesai"</strong> (done), which marks the request <strong>"Terlaksana"</strong>
+            (carried out). Approval and delivery are two separate statuses, so the list shows what is still waiting and what has
+            already been served.
+          </p>
+          <p data-lang="id">
+            Tim layanan umum di sebuah unit pembangkitan menyediakan konsumsi untuk rapat, pelatihan, dan kerja lembur. Di portal
+            layanan umum unit, kebutuhan ini diajukan sebagai <strong>Permohonan Konsumsi</strong>. Permohonan bisa berawal dari
+            <a href="/case-study/meeting-room-booking-availability-check/">pemesanan ruang rapat</a>, yang membawa nama acara,
+            tanggal, jumlah peserta, dan ruangan, atau berdiri sendiri sebagai <strong>"Tanpa Ruangan"</strong> untuk kebutuhan seperti
+            lembur. Karyawan memilih <strong>jenis konsumsi</strong> dan mengisi <strong>sumber dana</strong>. Admin melihat
+            permohonan baru di lonceng notifikasi, <strong>menyetujui atau menolaknya</strong>, lalu setelah konsumsi diantar menekan
+            <strong>"Selesai"</strong> sehingga permohonan berstatus <strong>"Terlaksana"</strong>. Persetujuan dan pelaksanaan adalah
+            dua status yang terpisah, sehingga daftar menunjukkan mana yang masih menunggu dan mana yang sudah dilayani.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>The same meeting described twice:</strong> an employee who booked a room for a meeting then had to describe the same event, date, room and headcount again to order meals for it.</li>
+            <li><strong>Not every meal belongs to a meeting:</strong> overtime crews and work outside the meeting rooms also need meals, so a meal request cannot simply be an add-on to a room booking.</li>
+            <li><strong>Approved is not the same as served:</strong> knowing that a request was approved says nothing about whether the meals actually arrived. Without a second status, the team had no record of which approved orders were still open.</li>
+            <li><strong>Requests arriving through many channels:</strong> admins had no single place that showed which new requests were waiting for them.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Rapat yang sama dijelaskan dua kali:</strong> karyawan yang sudah memesan ruangan untuk rapat masih harus menjelaskan lagi acara, tanggal, ruangan, dan jumlah peserta yang sama untuk memesan konsumsinya.</li>
+            <li><strong>Tidak semua konsumsi untuk rapat:</strong> tim lembur dan pekerjaan di luar ruang rapat juga butuh konsumsi, jadi permohonan konsumsi tidak bisa sekadar menjadi tambahan dari pemesanan ruangan.</li>
+            <li><strong>Disetujui belum tentu sudah diantar:</strong> mengetahui bahwa permohonan disetujui tidak menjawab apakah konsumsinya benar-benar sudah datang. Tanpa status kedua, tim tidak punya catatan pesanan mana yang masih terbuka.</li>
+            <li><strong>Permohonan datang dari banyak jalur:</strong> admin tidak punya satu tempat yang menunjukkan permohonan baru mana yang sedang menunggu mereka.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Chain the Meal Form to the Room Booking:</strong> the room booking form asks "Tambah Konsumsi" (add meals). Answering "Ya" saves the booking and opens the meal form already filled from it, so the event details are not typed again.</li>
+            <li><strong>Link, Don't Copy, the Booking:</strong> a meal request stores a reference to its room booking. Lists show the booking number in the request number column, or "Tanpa Ruangan" when there is no booking.</li>
+            <li><strong>Keep a Path Without a Room:</strong> the stand-alone form has a booking dropdown with a "Tanpa Ruangan" option. Picking a booking fills the form by AJAX; picking "Tanpa Ruangan" leaves it open for overtime and other needs.</li>
+            <li><strong>Portions Separate From Headcount:</strong> "Jumlah Konsumsi" (number of portions) is its own field next to "Jumlah Peserta" (participants), so an order does not have to match the attendee count.</li>
+            <li><strong>Two Statuses, Two Questions:</strong> "Status" answers whether the request was approved; "Status Pelaksana" answers whether the meals were served. Each moves on its own button.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Formulir Konsumsi Menyambung dari Pemesanan Ruangan:</strong> formulir pemesanan ruangan menanyakan "Tambah Konsumsi". Jika dijawab "Ya", pemesanan disimpan dan formulir konsumsi langsung terbuka dengan isian dari pemesanan itu, sehingga data acara tidak perlu diketik ulang.</li>
+            <li><strong>Mengacu ke Pemesanan, Bukan Menyalinnya:</strong> permohonan konsumsi menyimpan rujukan ke pemesanan ruangannya. Daftar menampilkan nomor pemesanan di kolom nomor permohonan, atau "Tanpa Ruangan" bila tidak ada pemesanan.</li>
+            <li><strong>Tetap Ada Jalur Tanpa Ruangan:</strong> formulir mandiri punya dropdown pemesanan dengan pilihan "Tanpa Ruangan". Memilih pemesanan mengisi formulir lewat AJAX; memilih "Tanpa Ruangan" membiarkannya kosong untuk lembur dan kebutuhan lain.</li>
+            <li><strong>Jumlah Konsumsi Terpisah dari Jumlah Peserta:</strong> "Jumlah Konsumsi" adalah isian tersendiri di samping "Jumlah Peserta", sehingga pesanan tidak harus sama dengan jumlah hadirin.</li>
+            <li><strong>Dua Status untuk Dua Pertanyaan:</strong> "Status" menjawab apakah permohonan disetujui; "Status Pelaksana" menjawab apakah konsumsi sudah dilayani. Masing-masing berubah lewat tombolnya sendiri.</li>
+          </ul>
+
+          <!-- Status lifecycle -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">How a meal request moves</span>
+              <span data-lang="id">Perjalanan sebuah permohonan konsumsi</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              Pending → Approved → <span class="text-emerald-700 dark:text-emerald-400">Terlaksana</span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Step</span><span data-lang="id">Langkah</span></th>
+                    <th class="py-2 pr-4 font-bold">Status / Status Pelaksana</th>
+                    <th class="py-2 font-bold"><span data-lang="en">Row in the admin list</span><span data-lang="id">Baris di daftar admin</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Employee sends the form</span><span data-lang="id">Karyawan mengirim formulir</span></td>
+                    <td class="py-2.5 pr-4 whitespace-nowrap">Pending / Belum Terlaksana</td>
+                    <td class="py-2.5"><span data-lang="en">Plain, with Approve and Reject buttons; a new notification for admins</span><span data-lang="id">Polos, dengan tombol Approve dan Reject; notifikasi baru untuk admin</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Admin approves</span><span data-lang="id">Admin menyetujui</span></td>
+                    <td class="py-2.5 pr-4 whitespace-nowrap">Approved / Belum Terlaksana</td>
+                    <td class="py-2.5"><span data-lang="en">Green, with a "Selesai" button; the notification is marked as read</span><span data-lang="id">Hijau, dengan tombol "Selesai"; notifikasinya ditandai sudah dibaca</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Meals delivered, admin presses "Selesai"</span><span data-lang="id">Konsumsi diantar, admin menekan "Selesai"</span></td>
+                    <td class="py-2.5 pr-4 whitespace-nowrap">Approved / Terlaksana</td>
+                    <td class="py-2.5"><span data-lang="en">Yellow, no further status buttons</span><span data-lang="id">Kuning, tanpa tombol status lagi</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Admin rejects</span><span data-lang="id">Admin menolak</span></td>
+                    <td class="py-2.5 pr-4 whitespace-nowrap">Rejected / Belum Terlaksana</td>
+                    <td class="py-2.5"><span data-lang="en">Pink; its room booking can be picked again in a new meal request</span><span data-lang="id">Merah muda; pemesanan ruangannya bisa dipilih lagi di permohonan konsumsi baru</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="en">
+              <strong>Selesai</strong> means "done" and <strong>Terlaksana</strong> means "carried out". New requests start as <strong>Belum Terlaksana</strong> (not yet carried out).
+            </p>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="id">
+              Setiap permohonan baru dimulai dengan status pelaksana <strong>Belum Terlaksana</strong>, dan tombol <strong>Selesai</strong> hanya muncul untuk permohonan yang sudah disetujui.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Stand-Alone Meal Form</span>
+                <span data-lang="id">Formulir Konsumsi Mandiri</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Meal Request Form</span>
+                    <span data-lang="id">Web App · Formulir Permohonan Konsumsi</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/meal-form-Dudz3vj0.jpg" width="1440" height="900" loading="lazy" alt="Formulir Permohonan Konsumsi opened from the Permohonan Konsumsi menu of the employee portal: the No Pemesanan Ruangan dropdown has PR-20261203-61 selected, dates 10/12/2026 to 10/12/2026, Jumlah Konsumsi 30, Sumber Dana Anggaran Operasional Unit, Nama Acara Rapat Koordinasi Pemeliharaan Bulanan, Jumlah Peserta 30, Ruang Generato Lt. 4, Pemohon Rina Kartika read-only, Jenis Konsumsi Snack Pagi + Makan Siang and Keterangan 2 peserta vegetarian, with a Kirim Permintaan button (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Opened from the menu, the form starts with a dropdown of room bookings plus "Tanpa Ruangan". Choosing a booking fetches it by AJAX and fills the event name, dates, participants and room. The meal package is chosen from a fixed list, from a single morning snack up to morning snack, lunch, afternoon snack and dinner.</span>
+                <span data-lang="id">Bila dibuka dari menu, formulir diawali dropdown pemesanan ruangan ditambah pilihan "Tanpa Ruangan". Memilih pemesanan akan mengambil datanya lewat AJAX lalu mengisi nama acara, tanggal, jumlah peserta, dan ruangan. Jenis konsumsi dipilih dari daftar tetap, mulai dari Snack Pagi saja sampai Snack Pagi + Makan Siang + Snack Sore + Makan Malam.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Employee's Own Requests</span>
+                <span data-lang="id">Permohonan Milik Karyawan Sendiri</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · My Meal Requests</span>
+                    <span data-lang="id">Web App · List Permohonan Konsumsi</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/meal-request-list-BUCbanMj.jpg" width="1440" height="900" loading="lazy" alt="List Permohonan Konsumsi page in the employee portal with a profile sidebar for Rina Kartika, Officer, and menu items Dashboard, Pengaturan, Pemesanan Ruangan, Permohonan Konsumsi (active), Permohonan Kendaraan and Surat Perintah Jalan; the table shows one row: PR-20261203-61, 2026-12-10 to 2026-12-10, Jumlah 30, Sumber Dana Anggaran Operasional Unit, Nama Kegiatan Rapat Koordinasi Pemeliharaan Bulanan (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">After sending, the employee lands on their own list. It shows only requests they made, under the number of the room booking they belong to. The table scrolls sideways to the meal package, the request status and the notes.</span>
+                <span data-lang="id">Setelah mengirim, karyawan diarahkan ke daftarnya sendiri. Daftar ini hanya memuat permohonan yang ia ajukan, dengan nomor pemesanan ruangan yang menjadi induknya. Tabel bisa digeser ke samping untuk melihat jenis konsumsi, status permohonan, dan keterangan.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">New Requests in the Admin Bell</span>
+                <span data-lang="id">Permohonan Baru di Lonceng Admin</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Admin Notifications</span>
+                    <span data-lang="id">Web App · Notifikasi Admin</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-notifications-ByVzXio5.jpg" width="1440" height="900" loading="lazy" alt="Admin panel titled Aplikasi Pemesanan Ruang dan Konsumsi with the NOTIFICATIONS dropdown open over the room booking list; entries read Rina Kartika - Kantor Pusat, Jl. Demo Raya No. 1, Jakarta Selatan (Permohonan Pemakaian Kendaraan), Rina Kartika - Rapat Koordinasi Pemeliharaan Bulanan (Permohonan Konsumsi), PR-20261203-61 (Pemesanan Ruangan), Indra Hidayat - Balai Diklat, Bogor (Permohonan Pemakaian Kendaraan) and Indra Hidayat - Pelatihan Operator Baru, each with its own icon (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Every new request creates a notification. The bell lists the unread ones; a meal request shows as "requester - event name" with a meal icon. Clicking it opens the request's detail page and marks it as read. The room admin's bell covers room bookings and meal requests; the superadmin, shown here, sees vehicle requests too.</span>
+                <span data-lang="id">Setiap permohonan baru membuat satu notifikasi. Lonceng menampilkan yang belum dibaca; permohonan konsumsi tampil sebagai "pemohon - nama acara" dengan ikon makanan. Mengekliknya membuka halaman detail permohonan dan menandainya sudah dibaca. Lonceng admin ruang mencakup pemesanan ruangan dan permohonan konsumsi; superadmin, seperti di sini, juga melihat permohonan kendaraan.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Admin Meal Request List</span>
+                <span data-lang="id">Daftar Permohonan Konsumsi di Panel Admin</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Admin Meal Requests</span>
+                    <span data-lang="id">Web App · Admin Permohonan Konsumsi</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-meal-list-nFclj0jN.jpg" width="1440" height="900" loading="lazy" alt="List Permohonan Konsumsi in the admin panel with columns No Permohonan Konsumsi, Tanggal, Tanggal Selesai, Jumlah, Sumber Dana, Kegiatan, Jenis Konsumsi, Jumlah, Pemohon, Status, Status Pelaksana and Keterangan; two green rows are Approved and Belum Terlaksana (PR-20261203-61 Rapat Koordinasi Pemeliharaan Bulanan by Rina Kartika, and Tanpa Ruangan Lembur Perbaikan Feedwater Pump by Sari Hidayat, note Diantar ke workshop), one plain row is Pending (Pelatihan Operator Baru by Indra Hidayat) and two yellow rows are Approved and Terlaksana (Review Anggaran Triwulan IV by Citra Rahayu, Sosialisasi K3 Kontraktor by Fajar Santoso) (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Row colour follows the two statuses: green for approved but not yet served, yellow for served, pink for rejected, plain for pending. The overtime request in row two has no booking and shows "Tanpa Ruangan". The action column, beyond the right edge here, holds Approve and Reject for pending rows and "Selesai" for approved rows that are not yet served.</span>
+                <span data-lang="id">Warna baris mengikuti dua status: hijau untuk yang disetujui tetapi belum dilayani, kuning untuk yang sudah terlaksana, merah muda untuk yang ditolak, dan polos untuk yang masih pending. Permohonan lembur di baris kedua tidak punya pemesanan ruangan sehingga tertulis "Tanpa Ruangan". Kolom aksi, di luar tepi kanan gambar ini, berisi Approve dan Reject untuk baris pending, serta "Selesai" untuk baris yang sudah disetujui tetapi belum terlaksana.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">One Request in Detail</span>
+                <span data-lang="id">Detail Satu Permohonan</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Meal Request Detail</span>
+                    <span data-lang="id">Web App · Detail Permohonan Konsumsi</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-meal-detail-BEXDHiQy.jpg" width="1440" height="900" loading="lazy" alt="Detail Permohonan Konsumsi page in the admin panel with Back to list and Approve buttons above a table: No Permohonan Konsumsi PR-20261203-61, Tanggal 2026-12-10, Jumlah 30, Sumber Dana Anggaran Operasional Unit, Kegiatan Rapat Koordinasi Pemeliharaan Bulanan, Jenis Konsumsi Snack Pagi + Makan Siang, Pemohon Rina Kartika, Status Approved, Status Terlaksana Belum Terlaksana and Keterangan 2 peserta vegetarian (demo data, client branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The page a notification opens. It shows the whole request, both statuses and the requester's notes, here a dietary note for the caterer, with an Approve button and a way back to the list.</span>
+                <span data-lang="id">Halaman yang dibuka dari notifikasi. Isinya seluruh data permohonan, kedua status, dan keterangan dari pemohon, di sini catatan menu untuk penyedia konsumsi, dengan tombol Approve dan tombol kembali ke daftar.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Hand-Off From Room Booking:</strong> when "Tambah Konsumsi" is "Ya" on the <a href="/case-study/meeting-room-booking-availability-check/">room booking form</a>, saving the booking renders the meal form prefilled with the booking reference, dates, event, participants, room and requester.</li>
+            <li><strong>Stand-Alone Form With Booking Lookup:</strong> the "Permohonan Konsumsi" menu opens the same form with a dropdown of room bookings that have no active meal request, plus "Tanpa Ruangan". Choosing a booking calls <code>api/permohonankonsumsi</code> and fills the fields with jQuery.</li>
+            <li><strong>Request Fields:</strong> dates from and to, number of portions, funding source, event name, participants, meal package from a fixed list of seven combinations, and notes. The requester comes from the logged-in employee and cannot be edited.</li>
+            <li><strong>Supervisor and Manager on Record:</strong> on submit, the request is saved as Pending with the requester's supervisor and manager taken from the employee record.</li>
+            <li><strong>Own Requests Only:</strong> the employee's list shows only requests made by that employee.</li>
+            <li><strong>Admin Notification Bell:</strong> each new request writes a notification row. Unread ones appear in the bell by role, and opening or approving the request marks it as read.</li>
+            <li><strong>Approve, Reject, Selesai:</strong> Approve sets Status to Approved, Reject sets it to Rejected, and "Selesai" sets Status Pelaksana to Terlaksana. Buttons appear only where the next step makes sense, and rows are coloured by status.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 with Blade views, jQuery/AJAX on the employee form, MySQL, and a notifications table behind the admin bell. Employees log in to the portal with their employee number; admins log in to the admin panel by email, and meal requests are handled by the superadmin and room admin roles.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Sambungan dari Pemesanan Ruangan:</strong> bila "Tambah Konsumsi" bernilai "Ya" di <a href="/case-study/meeting-room-booking-availability-check/">formulir pemesanan ruangan</a>, penyimpanan pemesanan langsung menampilkan formulir konsumsi yang sudah terisi nomor pemesanan, tanggal, nama acara, jumlah peserta, ruangan, dan pemohon.</li>
+            <li><strong>Formulir Mandiri dengan Pencarian Pemesanan:</strong> menu "Permohonan Konsumsi" membuka formulir yang sama dengan dropdown pemesanan ruangan yang belum punya permohonan konsumsi aktif, ditambah "Tanpa Ruangan". Memilih pemesanan memanggil <code>api/permohonankonsumsi</code> lalu mengisi isian dengan jQuery.</li>
+            <li><strong>Isian Permohonan:</strong> tanggal mulai dan selesai, jumlah konsumsi, sumber dana, nama acara, jumlah peserta, jenis konsumsi dari daftar tetap berisi tujuh kombinasi, dan keterangan. Pemohon diambil dari karyawan yang sedang login dan tidak bisa diubah.</li>
+            <li><strong>Atasan dan Manajer Tercatat:</strong> saat dikirim, permohonan disimpan berstatus Pending beserta supervisor dan manajer pemohon yang diambil dari data karyawan.</li>
+            <li><strong>Hanya Permohonan Sendiri:</strong> daftar milik karyawan hanya menampilkan permohonan yang diajukan karyawan tersebut.</li>
+            <li><strong>Lonceng Notifikasi Admin:</strong> setiap permohonan baru menulis satu baris notifikasi. Yang belum dibaca muncul di lonceng sesuai peran, dan membuka atau menyetujui permohonan menandainya sudah dibaca.</li>
+            <li><strong>Approve, Reject, Selesai:</strong> Approve mengubah Status menjadi Approved, Reject menjadi Rejected, dan "Selesai" mengubah Status Pelaksana menjadi Terlaksana. Tombol hanya muncul bila langkah berikutnya memang relevan, dan warna baris mengikuti status.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 dengan view Blade, jQuery/AJAX di formulir karyawan, MySQL, dan tabel notifikasi di balik lonceng admin. Karyawan masuk ke portal dengan nomor induk pegawai; admin masuk ke panel admin dengan email, dan permohonan konsumsi ditangani oleh peran superadmin dan admin ruang.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Meeting details come from the room booking</span>
+                <span data-lang="id">Data rapat terisi otomatis dari pemesanan ruangan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The meal form takes the event, dates, headcount and room from the booking. The employee fills in only what is about the meals, and the admin sees a meal request that matches the room booking it belongs to.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Formulir konsumsi mengambil nama acara, tanggal, jumlah peserta, dan ruangan dari pemesanan. Karyawan cukup mengisi hal yang menyangkut konsumsi, dan admin melihat permohonan konsumsi yang sesuai dengan pemesanan ruangan induknya.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Open orders are visible at a glance</span>
+                <span data-lang="id">Pesanan yang masih terbuka terlihat sekilas</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because approval and delivery are separate statuses with their own colours, the admin list separates what still needs a decision, what is approved but not yet served, and what is done.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena persetujuan dan pelaksanaan adalah dua status dengan warnanya masing-masing, daftar admin memisahkan mana yang masih menunggu keputusan, mana yang sudah disetujui tetapi belum dilayani, dan mana yang sudah selesai.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Overtime meals use the same flow as meeting meals</span>
+                <span data-lang="id">Konsumsi lembur lewat alur yang sama dengan konsumsi rapat</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">With the "Tanpa Ruangan" option, meals for overtime and other work outside the meeting rooms go through the same form, the same bell and the same approval as meals for meetings, instead of a separate channel.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Dengan pilihan "Tanpa Ruangan", konsumsi untuk lembur dan pekerjaan lain di luar ruang rapat melewati formulir, lonceng, dan persetujuan yang sama dengan konsumsi rapat, bukan lewat jalur terpisah.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="meal-request-approval-fulfilment"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

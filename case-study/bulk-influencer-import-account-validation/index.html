@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bulk Influencer Import with Per-Row Account Validation — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: an Excel import that previews every influencer row in the browser, checks birth data and each Instagram, YouTube and Twitter account one row at a time, and imports only the rows that pass." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/bulk-influencer-import-account-validation/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Bulk Influencer Import with Per-Row Account Validation — Case Study" />
+    <meta property="og:description" content="Admins upload an Excel file, preview every row, validate birth data and social accounts one row at a time, and import only the rows that pass, updating influencers that already exist." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/bulk-influencer-import-account-validation/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bulk Influencer Import with Per-Row Account Validation — Case Study" />
+    <meta name="twitter:description" content="Admins upload an Excel file, preview every row, validate birth data and social accounts one row at a time, and import only the rows that pass, updating influencers that already exist." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Bulk Influencer Import with Per-Row Account Validation",
+        "url": "https://www.pakarby.com/case-study/bulk-influencer-import-account-validation/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Influencer Marketing Agency (Digital Advertising / Influencer Marketing)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-G7pr6oY-.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-4GF8ozMF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-DDfPJZ-i.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-2a_WfHHg.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy of the admin panel. Three influencer
+      profiles are real public creators
+      shown only with public profile data (name, avatar, categories, public follower counts as
+      last crawled in 2018); their contact details and rates were removed. Every other
+      influencer, advertiser, brand, brief, campaign, post, rate and statistic is fictional demo
+      data (handles end in ".demo", brands marked "(demo)"). The product's name and logo and
+      the agency's name are hidden. The screenshots on this page show only fictional import rows
+      from a demo .xlsx file. The account checks in the screenshots were answered by a local
+      stub, so no real profiles were requested.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-700 dark:hover:text-indigo-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-indigo-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #66</span>
+                <span data-lang="id">Studi Kasus #66</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Bulk Influencer Import with Per-Row Account Validation</span>
+              <span data-lang="id">Bulk Influencer Import with Per-Row Account Validation</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Every Row Is Checked Before It Reaches the Database, and Only the Good Rows Go In</span>
+              <span data-lang="id">Setiap Baris Dicek Sebelum Masuk Database, dan Hanya Baris yang Lolos yang Diimpor</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Influencer Marketing Agency (Digital Advertising)</span>
+                <span data-lang="id">Agensi Influencer Marketing (Periklanan Digital)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer (contributor in a team)</span>
+                <span data-lang="id">Fullstack Engineer (kontributor dalam tim)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Clean Data at the Door, Row-by-Row Feedback &amp; No Duplicate Influencers</span>
+                <span data-lang="id">Data Bersih Sejak Masuk, Umpan Balik per Baris &amp; Tanpa Influencer Ganda</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Excel upload parsed in the browser, a preview table, a stoppable per-row validation queue, selective submit and an import that updates existing influencers instead of duplicating them</span>
+                <span data-lang="id">Unggah Excel yang dibaca di browser, tabel pratinjau, antrean validasi per baris yang bisa dihentikan, submit selektif, dan import yang memperbarui influencer yang sudah ada alih-alih menggandakannya</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: validated import -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web App · Import Influencers</span>
+                  <span data-lang="id">Web App · Import Influencer</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/import-validated-CuFZFgKe.jpg"
+                  width="1440"
+                  height="1098"
+                  alt="Import Influencers page of the admin panel after validation, with the file influencer-import-demo.xlsx chosen and six fictional rows in a preview table. Rows 1, 2, 4 and 6 have green check marks and ticked boxes. Row 3, Mira Kusuma, is highlighted and unticked because its birth date, Jakarta, 14-02-1996, uses a dash format the importer does not accept and shows a red cross. Row 5, Putri Anjani, is highlighted and unticked because the Instagram account putrianjani.demo.notfound shows a red cross. A blue Validates button and a green Submit 4 Influencers button sit under the table (demo data, product branding removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The import page after validation. Four rows passed and were ticked on their own. Row 3 fails on its birth date, and row 5 fails because its Instagram account was not found. Both are highlighted and left unticked. The submit button counts only the ticked rows.</span>
+              <span data-lang="id">Halaman import setelah validasi. Empat baris lolos dan tercentang otomatis. Baris 3 gagal pada tanggal lahirnya, dan baris 5 gagal karena akun Instagram-nya tidak ditemukan. Keduanya ditandai dan dibiarkan tanpa centang. Tombol submit hanya menghitung baris yang tercentang.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-indigo-700 dark:prose-a:text-indigo-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            An influencer marketing agency keeps a database of creators on Instagram, YouTube and Twitter, and admins maintain it
+            (see the <a href="/case-study/influencer-database-scheduled-social-sync/">influencer database</a>). Adding creators one
+            form at a time is slow when a talent list arrives as a spreadsheet. The admin panel therefore has an
+            <strong>Import</strong> page. The admin picks an <strong>.xlsx</strong> file, the browser reads it and shows every
+            influencer row in a preview table, and a <strong>Validates</strong> button checks the rows <strong>one at a time</strong>:
+            place and date of birth, plus whether each Instagram, YouTube and Twitter account exists. Rows that pass are ticked
+            automatically, rows that fail are highlighted and left unticked, and <strong>Submit</strong> imports the ticked rows in
+            one database transaction. An influencer who already exists is <strong>updated, not duplicated</strong>.
+          </p>
+          <p data-lang="id">
+            Agensi influencer marketing menyimpan database kreator di Instagram, YouTube, dan Twitter, dan admin yang
+            merawatnya (lihat <a href="/case-study/influencer-database-scheduled-social-sync/">database influencer</a>). Menambah
+            kreator lewat form satu per satu terasa lambat ketika daftar talent datang sebagai spreadsheet. Karena itu panel admin
+            punya halaman <strong>Import</strong>. Admin memilih file <strong>.xlsx</strong>, browser membacanya dan menampilkan
+            setiap baris influencer di tabel pratinjau, lalu tombol <strong>Validates</strong> memeriksa baris <strong>satu per
+            satu</strong>: tempat dan tanggal lahir, serta apakah akun Instagram, YouTube, dan Twitter-nya ada. Baris yang lolos
+            dicentang otomatis, baris yang gagal ditandai dan dibiarkan tanpa centang, dan <strong>Submit</strong> mengimpor baris
+            yang tercentang dalam satu transaksi database. Influencer yang sudah ada
+            <strong>diperbarui, bukan digandakan</strong>.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Talent lists arrive as spreadsheets:</strong> managers and creators send rows of names, accounts and rates. Typing them into the form one by one is repetitive work.</li>
+            <li><strong>Typos hide in the data:</strong> a mistyped handle or a malformed birth date only shows up later, when a crawler finds nothing or a profile looks wrong.</li>
+            <li><strong>Dates are written in many ways:</strong> "12 Maret 1997", "3 July 1994" or "21/10/1991" all appear in the same list, in Indonesian and English.</li>
+            <li><strong>The same creator comes twice:</strong> a creator may already be in the database from an earlier list. Importing blindly would create a second profile with split history.</li>
+            <li><strong>One bad row should not block the rest:</strong> an all-or-nothing import means fixing every mistake before anything goes in.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Daftar talent datang sebagai spreadsheet:</strong> manajer dan kreator mengirim baris berisi nama, akun, dan tarif. Mengetiknya ke form satu per satu adalah pekerjaan berulang.</li>
+            <li><strong>Salah ketik bersembunyi di data:</strong> handle yang keliru atau tanggal lahir yang salah format baru ketahuan belakangan, saat crawler tidak menemukan apa-apa atau profil tampak janggal.</li>
+            <li><strong>Tanggal ditulis dengan banyak cara:</strong> "12 Maret 1997", "3 July 1994", atau "21/10/1991" bisa muncul dalam satu daftar, dalam bahasa Indonesia maupun Inggris.</li>
+            <li><strong>Kreator yang sama datang dua kali:</strong> seorang kreator mungkin sudah ada di database dari daftar sebelumnya. Mengimpor tanpa pengecekan akan membuat profil kedua dengan riwayat yang terpecah.</li>
+            <li><strong>Satu baris buruk tidak boleh menahan yang lain:</strong> import serba-atau-tidak-sama-sekali memaksa semua kesalahan diperbaiki sebelum ada yang masuk.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Read the File in the Browser:</strong> the .xlsx is parsed on the admin's machine with js-xlsx. Nothing is uploaded until the admin submits, so a wrong file costs nothing.</li>
+            <li><strong>Preview Before Anything Is Saved:</strong> every row appears in a table that mirrors the template columns, so the admin sees exactly what will be imported.</li>
+            <li><strong>Validate Row by Row, Not All at Once:</strong> each row is sent to the server on its own and the next row starts when the previous one answers. Account checks call outside services, so a queue keeps the load gentle, shows progress row by row and can be stopped with one button.</li>
+            <li><strong>Failure Is Information, Not a Wall:</strong> a failed row is highlighted with a red cross on the field that failed, and the admin can still tick it by hand if they know better.</li>
+            <li><strong>Match on Accounts, Not on Names:</strong> names repeat and change, while an Instagram username, Twitter username or YouTube channel identifies one creator. The import uses those to find an existing profile.</li>
+            <li><strong>All or Nothing for What Is Submitted:</strong> the ticked rows are saved in one transaction, so a failure halfway leaves the database as it was.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Baca File di Browser:</strong> file .xlsx di-parse di komputer admin dengan js-xlsx. Tidak ada yang diunggah sampai admin menekan submit, jadi salah memilih file tidak berakibat apa-apa.</li>
+            <li><strong>Pratinjau Sebelum Apa Pun Disimpan:</strong> setiap baris tampil di tabel yang mengikuti kolom template, sehingga admin melihat persis apa yang akan diimpor.</li>
+            <li><strong>Validasi Baris demi Baris, Bukan Sekaligus:</strong> setiap baris dikirim ke server sendiri-sendiri, dan baris berikutnya baru mulai setelah baris sebelumnya dijawab. Pengecekan akun memanggil layanan luar, jadi antrean menjaga beban tetap ringan, menampilkan kemajuan per baris, dan bisa dihentikan dengan satu tombol.</li>
+            <li><strong>Kegagalan adalah Informasi, Bukan Tembok:</strong> baris yang gagal ditandai dengan tanda silang merah pada kolom yang bermasalah, dan admin tetap bisa mencentangnya manual bila lebih tahu.</li>
+            <li><strong>Cocokkan lewat Akun, Bukan Nama:</strong> nama bisa sama dan bisa berubah, sedangkan username Instagram, username Twitter, atau channel YouTube menunjuk satu kreator. Import memakainya untuk menemukan profil yang sudah ada.</li>
+            <li><strong>Semua atau Tidak Sama Sekali untuk yang Di-submit:</strong> baris yang tercentang disimpan dalam satu transaksi, sehingga kegagalan di tengah jalan membiarkan database tetap seperti semula.</li>
+          </ul>
+
+          <!-- What each check does -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
+              <span data-lang="en">What validation checks for each row</span>
+              <span data-lang="id">Yang dicek validasi pada setiap baris</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">One row in, one answer per field = </span><span data-lang="id">Satu baris masuk, satu jawaban per kolom = </span><span class="text-indigo-700 dark:text-indigo-400"><span data-lang="en">ticked or left for review</span><span data-lang="id">tercentang atau menunggu ditinjau</span></span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Field</span><span data-lang="id">Kolom</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">How it is checked</span><span data-lang="id">Cara pengecekan</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">PoB, DoB</td>
+                    <td class="py-2.5"><span data-lang="en">Split at the comma into place and date. Indonesian month names are translated, then the date is tried against d F Y, d M Y, F d Y, d/m/Y and Y-m-d. A date that fits none of them fails.</span><span data-lang="id">Dipisah di koma menjadi tempat dan tanggal. Nama bulan Indonesia diterjemahkan, lalu tanggal dicocokkan dengan format d F Y, d M Y, F d Y, d/m/Y, dan Y-m-d. Tanggal yang tidak cocok dengan semuanya dinyatakan gagal.</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Instagram</td>
+                    <td class="py-2.5"><span data-lang="en">The server requests the profile URL. Any answer other than "not found" (404) passes.</span><span data-lang="id">Server meminta URL profil. Jawaban apa pun selain "tidak ditemukan" (404) dianggap lolos.</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Twitter</td>
+                    <td class="py-2.5"><span data-lang="en">Same rule: the profile URL is requested and a 404 fails.</span><span data-lang="id">Aturan yang sama: URL profil diminta dan 404 berarti gagal.</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">YouTube</td>
+                    <td class="py-2.5"><span data-lang="en">The cell is first tried as a channel ID. If that is not found, the YouTube Data API looks the value up by channel name, and the channel ID it finds replaces the cell in the preview table.</span><span data-lang="id">Isi sel dicoba dulu sebagai ID channel. Bila tidak ditemukan, YouTube Data API mencarinya berdasarkan nama channel, dan ID channel yang ditemukan menggantikan isi sel di tabel pratinjau.</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Empty cells</span><span data-lang="id">Sel kosong</span></td>
+                    <td class="py-2.5"><span data-lang="en">A field that is left empty is not checked, so an influencer without Twitter is not penalised.</span><span data-lang="id">Kolom yang dikosongkan tidak dicek, sehingga influencer tanpa Twitter tidak dirugikan.</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="en">
+              <strong>PoB, DoB</strong> stands for place of birth and date of birth, kept in one spreadsheet column such as "Bogor, 12 Maret 1997".
+            </p>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang="id">
+              <strong>PoB, DoB</strong> adalah singkatan dari tempat lahir dan tanggal lahir, yang ditulis dalam satu kolom spreadsheet, misalnya "Bogor, 12 Maret 1997".
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Same File Right After Upload</span>
+                <span data-lang="id">File yang Sama Tepat Setelah Diunggah</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Import Influencers</span>
+                    <span data-lang="id">Web App · Import Influencer</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/import-loaded-BxLHfAcg.jpg" width="1440" height="900" loading="lazy" alt="Import Influencers page right after choosing influencer-import-demo.xlsx. The preview table lists six fictional influencers with name, place and date of birth, Instagram, YouTube channel and Twitter accounts, category, tier and keep-posting period columns. All boxes are unticked, no row is highlighted and no check marks or crosses are shown yet (demo data, product branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The preview before validation. Every row from the file is shown as typed, including the birth date in row 3 that will fail and the misspelt account in row 5. Nothing is ticked and nothing has been sent to the server yet. The table is wide because it carries every template column: seven keep-posting periods, eight prices, contact, notes and testimony.</span>
+                <span data-lang="id">Pratinjau sebelum validasi. Setiap baris dari file tampil apa adanya, termasuk tanggal lahir di baris 3 yang akan gagal dan akun yang salah eja di baris 5. Belum ada yang dicentang dan belum ada yang dikirim ke server. Tabelnya lebar karena memuat semua kolom template: tujuh periode keep posting, delapan harga, kontak, catatan, dan testimoni.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Browser-Side Excel Parsing:</strong> js-xlsx reads the first sheet of the .xlsx. Only rows whose first column is a number are taken as influencers, so the template's title and header rows are skipped.</li>
+            <li><strong>Template Column Mapping:</strong> columns map to name, place and date of birth, Instagram, YouTube channel, Twitter, category, tier, seven keep-posting periods (Y or N), eight prices, contact name and phone, updated price, notes and testimony.</li>
+            <li><strong>Stoppable Validation Queue:</strong> "Validates" walks the rows in order, shows "..." in place of the checkbox for the row being checked, and offers a Stop button. If a request itself fails, that row is marked as an error and the queue carries on.</li>
+            <li><strong>Per-Field Results:</strong> a green check or red cross appears above the birth data, Instagram, YouTube and Twitter values. Valid rows are ticked automatically, rows with a failed field are highlighted and left unticked, and admins can change any tick, or tick all.</li>
+            <li><strong>YouTube Name Resolution:</strong> a channel name in the sheet is resolved through the YouTube Data API, and the channel ID replaces the cell, so the database stores the ID the crawler needs.</li>
+            <li><strong>Selective Submit in One Transaction:</strong> "Submit N Influencers" counts the ticked rows and sends only those. The server saves them in a single database transaction and rolls back if any row throws an error. Imported rows then leave the table, so what remains is what still needs attention.</li>
+            <li><strong>Update Instead of Duplicate:</strong> an existing influencer is looked up by Instagram username, then Twitter username, then YouTube channel. A match is updated, otherwise a new influencer is created. Platform accounts are saved with the profile.</li>
+            <li><strong>Clean Values on the Way In:</strong> categories are matched to the existing category list by name, prices are stripped to digits (so "Rp 1.500.000" becomes a plain number), keep-posting periods are stored as a list, and a missing tier defaults to 3.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 with the Admin module, a Vue.js single-page app with JWT authentication, js-xlsx, Guzzle for the profile requests and a YouTube Data API client, on MySQL.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Pembacaan Excel di Sisi Browser:</strong> js-xlsx membaca sheet pertama dari file .xlsx. Hanya baris yang kolom pertamanya berupa angka yang diambil sebagai influencer, sehingga judul dan baris header template dilewati.</li>
+            <li><strong>Pemetaan Kolom Template:</strong> kolom dipetakan ke nama, tempat dan tanggal lahir, Instagram, channel YouTube, Twitter, kategori, tier, tujuh periode keep posting (Y atau N), delapan harga, nama dan telepon kontak, updated price, catatan, dan testimoni.</li>
+            <li><strong>Antrean Validasi yang Bisa Dihentikan:</strong> "Validates" menelusuri baris secara berurutan, menampilkan "..." di tempat checkbox untuk baris yang sedang dicek, dan menyediakan tombol Stop. Jika permintaannya sendiri gagal, baris itu ditandai error dan antrean lanjut.</li>
+            <li><strong>Hasil per Kolom:</strong> tanda centang hijau atau silang merah muncul di atas data lahir, Instagram, YouTube, dan Twitter. Baris valid dicentang otomatis, baris dengan kolom gagal ditandai dan tidak dicentang, dan admin bisa mengubah centang apa pun, atau mencentang semua.</li>
+            <li><strong>Penelusuran Nama YouTube:</strong> nama channel di sheet dicari lewat YouTube Data API, dan ID channel menggantikan isi sel, sehingga database menyimpan ID yang dibutuhkan crawler.</li>
+            <li><strong>Submit Selektif dalam Satu Transaksi:</strong> "Submit N Influencers" menghitung baris yang tercentang dan hanya mengirim itu. Server menyimpannya dalam satu transaksi database dan membatalkan semuanya jika ada baris yang error. Baris yang sudah diimpor lalu keluar dari tabel, sehingga yang tersisa adalah yang masih perlu perhatian.</li>
+            <li><strong>Perbarui, Bukan Gandakan:</strong> influencer yang sudah ada dicari lewat username Instagram, lalu username Twitter, lalu channel YouTube. Bila cocok maka diperbarui, bila tidak maka dibuat influencer baru. Akun platform disimpan bersama profilnya.</li>
+            <li><strong>Nilai Dibersihkan saat Masuk:</strong> kategori dicocokkan dengan daftar kategori yang ada berdasarkan nama, harga dibersihkan menjadi angka saja (sehingga "Rp 1.500.000" menjadi angka polos), periode keep posting disimpan sebagai daftar, dan tier yang kosong menjadi 3.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 dengan modul Admin, aplikasi Vue.js single-page dengan autentikasi JWT, js-xlsx, Guzzle untuk permintaan profil, dan klien YouTube Data API, di atas MySQL.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A spreadsheet becomes a reviewed batch</span>
+                <span data-lang="id">Spreadsheet menjadi batch yang sudah ditinjau</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Admins load a whole talent list at once and see each row's result before anything is saved. Retyping creators into a form is no longer the way to grow the database.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Admin memuat satu daftar talent sekaligus dan melihat hasil setiap baris sebelum ada yang disimpan. Mengetik ulang kreator ke form tidak lagi menjadi cara menambah isi database.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Mistakes are caught at the door</span>
+                <span data-lang="id">Kesalahan tertangkap di pintu masuk</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Unreadable birth dates and accounts that do not exist are flagged on the row, while the admin still has the source file open. Bad rows stay out of the database instead of surfacing weeks later as profiles the crawlers cannot read.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Tanggal lahir yang tidak terbaca dan akun yang tidak ada ditandai di barisnya, selagi admin masih membuka file sumbernya. Baris yang buruk tidak masuk database, alih-alih muncul berminggu-minggu kemudian sebagai profil yang tidak bisa dibaca crawler.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Re-importing a list refreshes it instead of doubling it</span>
+                <span data-lang="id">Mengimpor ulang daftar memperbarui, bukan menggandakan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because creators are matched by their accounts, an updated list from a manager changes the existing profiles. One creator stays one profile, with one history of campaigns and statistics.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena kreator dicocokkan lewat akunnya, daftar terbaru dari manajer mengubah profil yang sudah ada. Satu kreator tetap satu profil, dengan satu riwayat kampanye dan statistik.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="bulk-influencer-import-account-validation"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

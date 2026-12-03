@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Discovery &amp; Structured Course Catalog — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a product discovery architecture for an EdTech marketplace with 50+ courses and 14,716+ students: instant keyword search, category filtering, a Grid/List switcher, high-signal product cards and related-course recommendations." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/product-discovery-catalog/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Product Discovery &amp; Structured Course Catalog — Case Study" />
+    <meta property="og:description" content="Three connected ways to find a course among 50+: curated categories and favourites on the homepage, search and filters on the catalogue, and related courses on every product page." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/product-discovery-catalog/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Product Discovery &amp; Structured Course Catalog — Case Study" />
+    <meta name="twitter:description" content="Three connected ways to find a course among 50+: curated categories and favourites on the homepage, search and filters on the catalogue, and related courses on every product page." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Product Discovery & Structured Course Catalog",
+        "url": "https://www.pakarby.com/case-study/product-discovery-catalog/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "EdTech & Digital Skill Marketplace (B2C / Creator Economy)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Images: put files in ./images/ next to this file and use <img src="./images/name.png">.
+      All screenshots here are anonymised: the catalogue has the top-bar contacts, brand logo and
+      the client domain on the Pre-Sale cover blurred and the footer cropped off; the homepage crop
+      has the brand name in the favourites heading and on the Pre-Sale cover blurred; the course
+      detail crop covers only the recommendation sections (no header, sidebar contact or footer).
+    • Supporting visuals are stacked (one per row), not side by side.
+    • Article text inside class="prose" is styled automatically: just write <h2>, <p>, <ul>, <img>.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #31</span>
+                <span data-lang="id">Studi Kasus #31</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Product Discovery &amp; Structured Course Catalog</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">A Product Discovery &amp; Structured Catalog Architecture: Faster Purchase Conversion Across 50+ Digital Courses</span>
+              <span data-lang="id">Arsitektur Penemuan Produk &amp; Katalog Terstruktur: Mempercepat Konversi Pembelian pada 50+ Katalog Kursus Digital</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Confidential EdTech Client — EdTech &amp; Digital Skill Marketplace (B2C / Creator Economy)</span>
+                <span data-lang="id">Klien EdTech (Rahasia) — EdTech &amp; Digital Skill Marketplace (B2C / Creator Economy)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer &amp; System Architect</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Product Discovery, Faceted Search &amp; Filtering, Catalog UX Optimization</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scale</span><span data-lang="id">Skala Penggunaan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">50+ active courses serving 14,716+ registered students</span>
+                <span data-lang="id">50+ katalog kursus aktif melayani 14.716+ siswa terdaftar</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: course catalogue -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Scroll to see the full page ↓</span>
+                  <span data-lang="id">Gulir untuk melihat halaman penuh ↓</span>
+                </span>
+              </div>
+              <div class="max-h-[75vh] overflow-y-auto overscroll-contain bg-white" tabindex="0" aria-label="Course catalogue screenshot (scrollable)">
+                <img
+                  src="/assets/catalog-search-filter-grid-C4XeDcjy.jpg"
+                  width="1440"
+                  height="2080"
+                  alt="All Courses catalogue page with a 50-course count, a Grid/List view toggle, a 'Showing 6 results' label, a keyword search box and a Filter button above a grid of course cards with discount badges, star ratings, category, normal versus promo price and a Learn More link, followed by pagination from 1 to 9 (brand logo, contacts and client domain blurred)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The main catalogue combines instant keyword search, category filtering, a Grid/List layout switch and structured pagination for 50+ digital courses.</span>
+              <span data-lang="id">Antarmuka katalog utama yang memadukan pencarian kata kunci instan, penyaringan kategori (Filter), pergantian tata letak Grid/List, dan paginasi terstruktur untuk 50+ produk kelas digital.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            As the inventory grew to <strong>50+ digital courses</strong> across topics, from data analysis (Pivot Table) and content
+            creation (CapCut) to food businesses (Fried Chicken, Risoles, Salad Buah), we designed a <strong>Product Discovery</strong>
+            architecture built on faceted search and layered curation. Buyers find the course that fits their needs in seconds, and the
+            design encourages browsing across categories (<em>cross-discovery</em>).
+          </p>
+          <p data-lang="id">
+            Seiring bertambahnya inventaris produk hingga <strong>50+ kelas digital</strong> lintas topik—mulai dari analisis data (Pivot
+            Table), kreasi konten (CapCut), hingga bisnis kuliner (Fried Chicken, Risoles, Salad Buah)—kami merancang arsitektur penemuan
+            produk (<strong>Product Discovery</strong>) berbasis faceted search dan kurasi bertingkat. Desain ini memastikan calon pembeli
+            dapat menemukan kelas yang paling sesuai dengan kebutuhan mereka dalam hitungan detik, sekaligus mendorong penjelajahan lintas
+            kategori (<em>cross-discovery</em>).
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Choice overload:</strong> once the catalogue grew from a handful of courses to dozens of titles across industries, a static list left visitors unsure what to pick.</li>
+            <li><strong>Visitors leave when comparing is hard:</strong> traffic from organic search and affiliate links is at risk of bouncing if people can't easily compare prices, see ratings, or filter courses by the skill they're looking for.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Choice overload:</strong> ketika katalog produk berkembang dari segelintir kelas menjadi puluhan judul lintas industri, daftar katalog statis menimbulkan kebingungan memilih.</li>
+            <li><strong>Pengunjung pergi jika sulit membandingkan:</strong> pengunjung yang datang dari trafik organik maupun tautan afiliasi berisiko meninggalkan situs jika kesulitan membandingkan harga, melihat peringkat ulasan (rating), atau menyaring kelas sesuai bidang keahlian yang dicari.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Dual-Mode Catalog Rendering (Grid &amp; List View):</strong> users can switch between a visual Grid (to scan thumbnails and promos) and a List (to read curriculum summaries quickly).</li>
+            <li><strong>Multi-Entry Discovery Funnel:</strong> three connected ways to discover products: curated favourite classes on the homepage, unified search and filters on the All Courses page, and Related Courses recommendations on every course detail page.</li>
+            <li><strong>High-Signal Product Cards:</strong> every catalogue card packs the essentials (discount badge, star rating, category, normal vs. promo price and a Learn More link) so buyers can judge a product's value at a glance.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Dual-Mode Catalog Rendering (Grid &amp; List View):</strong> memberikan kebebasan kepada pengguna untuk beralih antara tampilan visual Grid (untuk memindai thumbnail dan promo) maupun List (untuk membaca ringkasan kurikulum secara cepat).</li>
+            <li><strong>Multi-Entry Discovery Funnel:</strong> menyediakan tiga jalur penemuan produk yang saling terhubung: kurasi Kelas Favorit di beranda, pencarian &amp; filter terpadu di halaman Semua Kursus, serta rekomendasi Related Courses di setiap halaman detail kelas.</li>
+            <li><strong>High-Signal Product Cards:</strong> memadatkan informasi krusial pada setiap kartu katalog—meliputi lencana diskon, rating bintang, kategori, harga normal vs harga promo, serta tautan Pelajari Selengkapnya—agar calon pembeli dapat mengevaluasi nilai produk secara instan.</li>
+          </ul>
+
+          <!-- Discovery funnel -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">Three connected entry points</span>
+              <span data-lang="id">Tiga pintu masuk yang saling terhubung</span>
+            </div>
+            <ol class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+              <li class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                <div class="font-bold text-slate-900 dark:text-white">1 · <span data-lang="en">Homepage</span><span data-lang="id">Beranda</span></div>
+                <div class="mt-1 text-slate-600 dark:text-slate-300"><span data-lang="en">Category grid (Development 12, Bisnis 22, Design 2, Lainnya 14) and Favourite Classes</span><span data-lang="id">Grid kategori (Development 12, Bisnis 22, Design 2, Lainnya 14) dan Kelas Favorit</span></div>
+              </li>
+              <li class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                <div class="font-bold text-slate-900 dark:text-white">2 · <span data-lang="en">All Courses</span><span data-lang="id">Semua Kursus</span></div>
+                <div class="mt-1 text-slate-600 dark:text-slate-300"><span data-lang="en">Keyword search, Filter, Grid/List and pagination across 50 courses</span><span data-lang="id">Pencarian kata kunci, Filter, Grid/List, dan paginasi untuk 50 kursus</span></div>
+              </li>
+              <li class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40">
+                <div class="font-bold text-slate-900 dark:text-white">3 · <span data-lang="en">Course detail</span><span data-lang="id">Detail kursus</span></div>
+                <div class="mt-1 text-slate-600 dark:text-slate-300"><span data-lang="en">More Course By instructor and Related Courses keep the visitor exploring</span><span data-lang="id">More Course By instruktur dan Related Courses menjaga pengunjung tetap menjelajah</span></div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Supporting visuals (stacked) -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 xl:-mx-24 space-y-12">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Homepage: Class Categories &amp; Favourite Classes</span>
+                <span data-lang="id">Beranda: Kategori Kelas &amp; Kelas Favorit</span>
+              </div>
+              <div class="max-h-[40rem] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white" tabindex="0" aria-label="Homepage categories and favourite classes screenshot (scrollable)">
+                <img src="/assets/homepage-categories-favorites-TNOrR_Bf.jpg" width="1200" height="2120" alt="Homepage section with four category cards (Development 12 courses, Bisnis 22, Design 2, Lainnya 14) above a Favourite Classes grid of six course cards with ratings, category and prices, and a 'See All Courses (50)' button (brand name and client domain blurred)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Interest-based curated entry points (Category Grid &amp; Favourite Classes) send new visitors straight to the most relevant product segment.</span>
+                <span data-lang="id">Pintu masuk kurasi berbasis minat (Category Grid &amp; Kelas Favorit) yang mengarahkan pengunjung baru langsung ke segmen produk paling relevan.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Course Detail: Related Courses &amp; Instructor</span>
+                <span data-lang="id">Detail Kursus: Rekomendasi Kelas Terkait &amp; Instruktur</span>
+              </div>
+              <div class="max-h-[40rem] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white" tabindex="0" aria-label="Course detail recommendations screenshot (scrollable)">
+                <img src="/assets/course-detail-related-courses-D3Y2u5YU.jpg" width="1440" height="1690" alt="Bottom of a course detail page: a 'More Course By Admin' section with two course cards and a View All Course button, then a 'Related Courses' section with three course cards, each with a discount badge, rating, category and normal versus promo price" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Related Courses recommendations at the bottom of each product page keep exploration going and encourage repeat purchases.</span>
+                <span data-lang="id">Mesin rekomendasi kelas terkait (Related Courses) di bagian bawah halaman produk untuk menjaga kedalaman eksplorasi dan meningkatkan pembelian berulang.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Instant Keyword Search &amp; Faceted Category Filtering</strong> across a catalogue of 50+ courses.</li>
+            <li><strong>Adaptive Grid/List View Switcher</strong> with optimised pagination.</li>
+            <li><strong>Contextual Cross-Selling Engine:</strong> More Course By Instructor and Related Courses.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Instant Keyword Search &amp; Faceted Category Filtering</strong> pada katalog 50+ kursus.</li>
+            <li><strong>Adaptive Grid/List View Switcher</strong> dengan paginasi teroptimasi.</li>
+            <li><strong>Contextual Cross-Selling Engine:</strong> More Course By Instructor dan Related Courses.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Scannable at 50 courses</span>
+                <span data-lang="id">Tetap mudah dipindai di 50 kursus</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The catalogue stays easy to scan and navigate even as it grew to 50 active courses.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Menjaga tingkat keterbacaan (scannability) dan kemudahan navigasi inventaris meskipun jumlah kelas bertambah hingga 50 katalog aktif.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Deeper exploration per session</span>
+                <span data-lang="id">Eksplorasi lebih dalam per sesi</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">More product pages viewed per session, thanks to direct links between categories and recommendations of similar courses.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Meningkatkan eksplorasi halaman produk per sesi melalui keterkaitan langsung antar-kategori dan rekomendasi kelas sejenis.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="product-discovery-catalog"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

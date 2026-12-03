@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bulk Disbursement with Pre-Flight Validation — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: Excel-driven bulk payouts for B2B merchants, with per-recipient fee and tax pricing, DTTOT watchlist screening, a balance check and PIN before submission, owner approval, scheduled remittance and an idempotent payout gateway integration." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/bulk-disbursement-preflight-validation/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Bulk Disbursement with Pre-Flight Validation — Case Study" />
+    <meta property="og:description" content="Pay hundreds of recipients from one spreadsheet, with every fee, watchlist hit and balance gap caught before a single rupiah leaves the wallet." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/bulk-disbursement-preflight-validation/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bulk Disbursement with Pre-Flight Validation — Case Study" />
+    <meta name="twitter:description" content="Pay hundreds of recipients from one spreadsheet, with every fee, watchlist hit and balance gap caught before a single rupiah leaves the wallet." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Bulk Disbursement with Pre-Flight Validation",
+        "url": "https://www.pakarby.com/case-study/bulk-disbursement-preflight-validation/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "B2B Payment & Disbursement Platform (Fintech / Payment Services)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy filled with fictional demo data
+      (merchant "PT Sinar Logistik", fictional recipients, *.test emails, fictional account
+      numbers and "DUMMY TERDUGA" watchlist names). The client's logo, name, domain and
+      collection account are hidden or replaced with "Disbursement Portal"; the payout
+      gateway is mocked, so no real transfer was made.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #46</span>
+                <span data-lang="id">Studi Kasus #46</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Bulk Disbursement with Pre-Flight Validation</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Paying Many Recipients from One Spreadsheet, with Every Fee, Watchlist Hit and Balance Gap Caught Before Money Moves</span>
+              <span data-lang="id">Membayar Banyak Penerima dari Satu Spreadsheet, dengan Biaya, Kecocokan Daftar Terduga, dan Kekurangan Saldo Terdeteksi Sebelum Dana Bergerak</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Confidential Client — B2B Payment &amp; Disbursement Platform (Fintech / Payment Services)</span>
+                <span data-lang="id">Klien (Rahasia) — Platform Pembayaran &amp; Disbursement B2B (Fintech / Jasa Pembayaran)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer &amp; System Architect</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Payout Accuracy, AML-CFT Screening &amp; Ledger Integrity</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Merchant portal, approval flow and payout gateway integration, in sandbox and production modes</span>
+                <span data-lang="id">Portal merchant, alur persetujuan, dan integrasi payout gateway, dalam mode sandbox dan produksi</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: imported batch with per-row cost -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Merchant Portal · Create Bulk Transfer</span>
+                  <span data-lang="id">Portal Merchant · Buat Transfer Dana</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/import-preview-SwnpNyUh.jpg"
+                  width="1440"
+                  height="1400"
+                  alt="Buat Transfer Dana (create bulk transfer) page after importing an Excel file: campaign name Payroll Driver &amp; Gudang, fund transfer schedule After Approved, an editable table of five recipients with bank, account number, a read-only cost column (Rp49,500 for a Rp4,500,000 transfer) and amount, an Add New Row button, and a summary of 5 recipients, total cost Rp247,500, subtotal Rp22,500,000 and grand total Rp22,747,500 next to a Validate button (fictional demo data, platform brand replaced)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">An imported spreadsheet becomes an editable batch: each row is priced on the spot, and the merchant sees recipients, total cost and grand total before anything is validated.</span>
+              <span data-lang="id">Spreadsheet yang diimpor langsung menjadi batch yang bisa diedit: setiap baris dihitung biayanya saat itu juga, dan merchant melihat jumlah penerima, total biaya, serta grand total sebelum apa pun divalidasi.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            Businesses on the platform pay drivers, couriers, farmers and suppliers in batches. Typing each transfer by hand is
+            slow and error-prone, and a payment platform cannot simply forward a spreadsheet to the bank. We built a
+            <strong>bulk disbursement flow</strong> that turns an <strong>Excel file into an editable batch</strong>, prices every
+            row with the configured <strong>fees and tax</strong>, screens recipient names against the <strong>DTTOT watchlist</strong>,
+            checks the <strong>wallet balance</strong> and the merchant's <strong>PIN</strong>, waits for the <strong>owner's
+            approval</strong> or a <strong>scheduled remittance time</strong>, and only debits the wallet when the payout gateway
+            confirms each transfer.
+          </p>
+          <p data-lang="id">
+            Bisnis di platform ini membayar driver, kurir, petani, dan pemasok secara massal. Mengetik setiap transfer satu per
+            satu lambat dan rawan salah, sementara platform pembayaran tidak bisa sekadar meneruskan spreadsheet ke bank. Kami
+            membangun <strong>alur bulk disbursement</strong> yang mengubah <strong>file Excel menjadi batch yang bisa diedit</strong>,
+            menghitung setiap baris dengan <strong>biaya dan pajak</strong> sesuai konfigurasi, mencocokkan nama penerima dengan
+            <strong>daftar DTTOT</strong>, memeriksa <strong>saldo dompet</strong> dan <strong>PIN</strong> merchant, menunggu
+            <strong>persetujuan pemilik</strong> atau <strong>jadwal pengiriman</strong>, dan baru memotong saldo ketika payout
+            gateway mengonfirmasi setiap transfer.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Payroll lives in spreadsheets:</strong> finance teams already keep recipient lists in Excel. Re-entering them transfer by transfer wastes hours and invites typos in account numbers and amounts.</li>
+            <li><strong>Hidden costs surprise the payer:</strong> each transfer carries a gateway fee, a platform fee and tax. If those only appear after submission, the merchant discovers the batch costs more than the balance can cover.</li>
+            <li><strong>Regulatory exposure:</strong> a payment service provider must not send money to names on Indonesia's terrorism-financing watchlist (DTTOT), no matter how the batch was prepared.</li>
+            <li><strong>One wrong click, many transfers:</strong> a batch can move a whole month of wages at once, so it needs a deliberate approval step and a ledger that never shows money leaving before the bank confirms it.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Data gaji ada di spreadsheet:</strong> tim keuangan sudah menyimpan daftar penerima di Excel. Memasukkannya ulang satu per satu membuang waktu berjam-jam dan rawan salah ketik nomor rekening maupun nominal.</li>
+            <li><strong>Biaya tersembunyi mengejutkan pembayar:</strong> setiap transfer membawa biaya gateway, biaya platform, dan pajak. Jika baru terlihat setelah dikirim, merchant baru sadar total batch melebihi saldo yang tersedia.</li>
+            <li><strong>Risiko regulasi:</strong> penyelenggara jasa pembayaran tidak boleh mengirim dana ke nama yang tercantum dalam Daftar Terduga Teroris dan Organisasi Teroris (DTTOT), bagaimana pun batch itu disiapkan.</li>
+            <li><strong>Satu klik keliru, banyak transfer:</strong> satu batch bisa memindahkan gaji sebulan sekaligus, sehingga butuh langkah persetujuan yang disengaja dan ledger yang tidak pernah mencatat dana keluar sebelum bank mengonfirmasinya.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Spreadsheet In, Editable Batch Out:</strong> merchants download a template, upload it, and get a table they can still correct, extend or trim before anything is checked.</li>
+            <li><strong>Pre-Flight, Not Post-Mortem:</strong> pricing, watchlist screening, balance sufficiency and PIN are all checked <em>before</em> the batch is stored, so problems surface while they are still cheap to fix.</li>
+            <li><strong>Debit on Confirmation:</strong> a stored batch only reserves intent. The wallet is debited per recipient when the payout gateway reports the transfer as done; a cancelled transfer is marked failed without touching the balance.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Masuk sebagai Spreadsheet, Keluar sebagai Batch yang Bisa Diedit:</strong> merchant mengunduh template, mengunggahnya, lalu mendapat tabel yang masih bisa dikoreksi, ditambah, atau dikurangi sebelum dicek.</li>
+            <li><strong>Dicek Sebelum, Bukan Setelah:</strong> perhitungan biaya, pencocokan daftar terduga, kecukupan saldo, dan PIN semuanya diperiksa <em>sebelum</em> batch disimpan, sehingga masalah muncul saat masih mudah diperbaiki.</li>
+            <li><strong>Saldo Dipotong Saat Terkonfirmasi:</strong> batch yang tersimpan hanya mencatat niat. Saldo dompet dipotong per penerima ketika payout gateway melaporkan transfer selesai; transfer yang dibatalkan ditandai gagal tanpa menyentuh saldo.</li>
+          </ul>
+
+          <!-- How a row is priced -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">How a recipient row is priced</span>
+              <span data-lang="id">Cara biaya per penerima dihitung</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white"><span data-lang="en">Cost = fixed fee + platform fee + </span><span data-lang="id">Biaya = biaya tetap + biaya platform + </span><span class="text-emerald-700 dark:text-emerald-400"><span data-lang="en">amount × tax rate</span><span data-lang="id">nominal × tarif pajak</span></span></p>
+            <p class="mt-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">
+              Example from the demo batch: a Rp4,500,000 transfer costs Rp4,000 fixed fee + Rp500 platform fee + Rp45,000 tax (1%)
+              = <strong>Rp49,500</strong>. Five recipients totalling Rp22,500,000 come to a <strong>Rp22,747,500</strong> grand total,
+              and that grand total, not the subtotal, is what the balance check compares against. Fee and tax values are read from
+              the platform's fee and tax settings rather than hard-coded.
+            </p>
+            <p class="mt-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">
+              Contoh dari batch demo: transfer Rp4.500.000 dikenai biaya tetap Rp4.000 + biaya platform Rp500 + pajak Rp45.000 (1%)
+              = <strong>Rp49.500</strong>. Lima penerima dengan total Rp22.500.000 menghasilkan grand total
+              <strong>Rp22.747.500</strong>, dan grand total inilah, bukan subtotal, yang dibandingkan dengan saldo. Nilai biaya dan
+              pajak dibaca dari pengaturan biaya dan pajak platform, bukan ditulis langsung di kode.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Watchlist Hit Blocks the Batch</span>
+                <span data-lang="id">Nama Terduga Menghentikan Batch</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/dttot-blocked-DeUNuQrF.jpg" width="1440" height="1100" alt="Warning dialog on the create transfer page reading that the account bank name Dummy Terduga Satu is indicated on the list of terrorism suspects, after validating an imported batch; the batch was not stored (fictional watchlist entry, platform brand replaced)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Every account name is matched against the DTTOT list during validation; any hit stops the whole batch and names the flagged recipient.</span>
+                <span data-lang="id">Setiap nama rekening dicocokkan dengan daftar DTTOT saat validasi; satu kecocokan saja menghentikan seluruh batch dan menyebutkan nama penerima yang terindikasi.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Balance Check Before Submit</span>
+                <span data-lang="id">Cek Saldo Sebelum Submit</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/validated-balance-ok-Buz9JD8u.jpg" width="1440" height="1353" alt="Success dialog reading that the balance is sufficient for the transaction, over a now read-only batch of five recipients whose Validate button has turned into Submit (fictional demo data, platform brand replaced)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Once the grand total fits the wallet, the rows lock and Validate turns into Submit, which then asks for the transaction PIN.</span>
+                <span data-lang="id">Setelah grand total dipastikan cukup, baris-baris dikunci dan tombol Validate berubah menjadi Submit, yang kemudian meminta PIN transaksi.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Campaign List with Owner Approval</span>
+                <span data-lang="id">Daftar Kampanye dengan Persetujuan Pemilik</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/batch-list-DTKn48WW.jpg" width="1440" height="900" alt="Bulk Disbursement campaign list with six campaigns such as driver payroll periods, weekly courier incentives, customer refunds and warehouse reimbursements, each with a view button and one scheduled payroll campaign showing an Approve button (fictional demo data, platform brand replaced)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Batches prepared by staff accounts wait in the list; the Approve action is offered only to the business owner's account.</span>
+                <span data-lang="id">Batch yang disiapkan akun staf menunggu di daftar; tombol Approve hanya ditampilkan untuk akun pemilik bisnis.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Scheduled Remittance</span>
+                <span data-lang="id">Jadwal Pengiriman Dana</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/scheduled-batch-C9JCyZiZ.jpg" width="1440" height="900" alt="Show Bulk Disbursement page for a driver payroll campaign with fund transfer schedule set to Set Remmitance Date, a date and a 09.00 time, followed by the disbursement detail table of recipients, banks, account numbers and amounts (fictional demo data, fictional account numbers)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">A batch can go out right after approval or at a chosen date and time, so payroll lands on payday instead of whenever the form was filled in.</span>
+                <span data-lang="id">Batch bisa dikirim langsung setelah disetujui atau pada tanggal dan jam tertentu, sehingga gaji masuk tepat di hari gajian, bukan saat form selesai diisi.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Excel Import with a Template:</strong> a downloadable template with nine columns (recipient, bank, account name and number, email, amount, phone, note, internal note), parsed into an editable table with add-row and delete-row controls.</li>
+            <li><strong>Live Per-Row Pricing:</strong> cost per recipient and batch totals (recipients, total cost, subtotal, grand total) recalculated on the server as amounts are typed or rows are deleted.</li>
+            <li><strong>DTTOT Watchlist Screening:</strong> each account name is matched against the terrorism-suspect list maintained by the compliance team in the admin back office; a hit blocks the batch.</li>
+            <li><strong>Balance and PIN Gates:</strong> the grand total must fit the wallet (shared between the owner and staff accounts), a transaction PIN must exist and match, and three wrong PINs suspend the account and log it out.</li>
+            <li><strong>Atomic Batch Recording:</strong> the campaign, one detail row per recipient and one ledger entry per recipient (with fee, platform revenue and tax split out) are written in a single database transaction, each recipient tagged with its own UUID.</li>
+            <li><strong>Owner Approval and Scheduling:</strong> approval dispatches a queued payout job, either immediately or delayed until the chosen remittance date and time.</li>
+            <li><strong>Idempotent Gateway Payouts:</strong> each recipient is sent to the payout gateway with its UUID as the idempotency key, and the create and detail pages show a live Server Online/Offline indicator from the gateway's maintenance status.</li>
+            <li><strong>Token-Verified Callbacks:</strong> the gateway callback is accepted only with the shared token; <em>DONE</em> debits the wallet and stores the balance before and after, <em>CANCELLED</em> marks the transfer failed without a debit.</li>
+            <li><strong>Sandbox and Production Modes:</strong> the same flow writes to a separate sandbox database for merchants in demo mode, so integrations can be rehearsed without touching real balances.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Impor Excel dengan Template:</strong> template yang bisa diunduh dengan sembilan kolom (penerima, bank, nama dan nomor rekening, email, nominal, telepon, catatan, catatan internal), diubah menjadi tabel yang bisa diedit dengan tombol tambah dan hapus baris.</li>
+            <li><strong>Perhitungan Biaya per Baris Secara Langsung:</strong> biaya per penerima dan total batch (jumlah penerima, total biaya, subtotal, grand total) dihitung ulang di server saat nominal diketik atau baris dihapus.</li>
+            <li><strong>Pencocokan Daftar DTTOT:</strong> setiap nama rekening dicocokkan dengan daftar terduga teroris yang dikelola tim kepatuhan di back office admin; satu kecocokan menghentikan batch.</li>
+            <li><strong>Gerbang Saldo dan PIN:</strong> grand total harus tercukupi oleh saldo dompet (dipakai bersama oleh akun pemilik dan akun staf), PIN transaksi harus ada dan cocok, dan tiga kali salah PIN membuat akun ditangguhkan serta otomatis logout.</li>
+            <li><strong>Pencatatan Batch Secara Atomik:</strong> kampanye, satu baris detail per penerima, dan satu entri ledger per penerima (dengan biaya, pendapatan platform, dan pajak dipisah) ditulis dalam satu transaksi database, dan setiap penerima diberi UUID sendiri.</li>
+            <li><strong>Persetujuan Pemilik dan Penjadwalan:</strong> persetujuan mengirim job payout ke antrean, langsung atau ditunda sampai tanggal dan jam pengiriman yang dipilih.</li>
+            <li><strong>Payout ke Gateway yang Idempoten:</strong> setiap penerima dikirim ke payout gateway dengan UUID-nya sebagai idempotency key, dan halaman pembuatan serta detail batch menampilkan indikator Server Online/Offline dari status maintenance gateway.</li>
+            <li><strong>Callback yang Diverifikasi Token:</strong> callback dari gateway hanya diterima dengan token bersama; status <em>DONE</em> memotong saldo dan menyimpan saldo sebelum dan sesudah, status <em>CANCELLED</em> menandai transfer gagal tanpa pemotongan.</li>
+            <li><strong>Mode Sandbox dan Produksi:</strong> alur yang sama menulis ke database sandbox terpisah untuk merchant dalam mode demo, sehingga integrasi bisa diuji tanpa menyentuh saldo sungguhan.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">From spreadsheet to approved batch in one sitting</span>
+                <span data-lang="id">Dari spreadsheet ke batch yang disetujui dalam sekali duduk</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Finance staff reuse the lists they already keep in Excel, see the full cost before validating, and hand the batch to the owner for a single approval instead of entering transfers one by one.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Staf keuangan memakai ulang daftar yang sudah mereka simpan di Excel, melihat total biaya sebelum validasi, lalu menyerahkan batch ke pemilik untuk sekali persetujuan, alih-alih memasukkan transfer satu per satu.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Compliance enforced in the flow, not after it</span>
+                <span data-lang="id">Kepatuhan ditegakkan di dalam alur, bukan sesudahnya</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Watchlist screening runs on every batch before it can be stored, so a flagged name cannot slip through because someone forgot to check a list by hand.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Pencocokan daftar terduga berjalan di setiap batch sebelum bisa disimpan, sehingga nama yang terindikasi tidak bisa lolos hanya karena seseorang lupa mengecek daftar secara manual.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A ledger that matches what the bank actually did</span>
+                <span data-lang="id">Ledger yang sesuai dengan apa yang benar-benar terjadi di bank</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because the wallet is debited only on a confirmed transfer and every entry stores its balance before and after, a failed recipient never leaves the merchant short, and each movement can be traced back to its batch.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena saldo hanya dipotong saat transfer terkonfirmasi dan setiap entri menyimpan saldo sebelum dan sesudahnya, penerima yang gagal tidak pernah membuat saldo merchant berkurang, dan setiap pergerakan dana bisa ditelusuri kembali ke batch-nya.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="bulk-disbursement-preflight-validation"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

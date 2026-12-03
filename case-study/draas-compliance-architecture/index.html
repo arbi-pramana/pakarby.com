@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Productized Infrastructure &amp; Compliance Architecture (DRaaS) — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: packaging Disaster Recovery as a Service into a productized solution narrative, with comparative architecture diagrams, compliance-first messaging (OJK, Bank Indonesia, ISO 27001) and a self-serve regulatory FAQ for enterprise buyers." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/draas-compliance-architecture/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Productized Infrastructure &amp; Compliance Architecture (DRaaS) — Case Study" />
+    <meta property="og:description" content="Turning a highly technical Disaster Recovery as a Service offering into a product C-level and risk teams can evaluate: side-by-side architecture diagrams, a compliance matrix and a structured RTO/RPO and regulatory FAQ." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/draas-compliance-architecture/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Productized Infrastructure &amp; Compliance Architecture (DRaaS) — Case Study" />
+    <meta name="twitter:description" content="Turning a highly technical Disaster Recovery as a Service offering into a product C-level and risk teams can evaluate: side-by-side architecture diagrams, a compliance matrix and a structured RTO/RPO and regulatory FAQ." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Productized Infrastructure & Compliance Architecture (DRaaS)",
+        "url": "https://www.pakarby.com/case-study/draas-compliance-architecture/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "National Managed Cloud & Disaster Recovery Provider (IT Infrastructure & Enterprise Security)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+  </head>
+
+  <!-- HAND-WRITTEN CASE STUDY PAGE (see geospatial-disaster-recovery/index.html for notes) -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #22</span>
+                <span data-lang="id">Studi Kasus #22</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Productized Infrastructure &amp; Compliance Architecture (DRaaS)</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Turning Disaster Recovery as a Service into a Product That Boards, Risk Committees and Compliance Teams Can Evaluate</span>
+              <span data-lang="id">Mengemas Disaster Recovery as a Service Menjadi Produk yang Dapat Dievaluasi Direksi, Komite Risiko, dan Tim Kepatuhan</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">National Managed Cloud &amp; Disaster Recovery Provider (IT Infrastructure &amp; Enterprise Security)</span>
+                <span data-lang="id">Perusahaan Penyedia Layanan Managed Cloud &amp; Disaster Recovery Nasional (Sektor Infrastruktur IT &amp; Enterprise Security)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer &amp; System Architect</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Productized Service Design, Technical Simplification &amp; Regulatory Compliance Framing</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scale</span><span data-lang="id">Skala Penggunaan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Enterprise solution for banking, securities, fintech and government institutions (100+ corporate clients, 2,000+ DR drills)</span>
+                <span data-lang="id">Solusi enterprise untuk sektor Perbankan, Sekuritas, Fintech, dan Institusi Pemerintah (100+ klien korporasi, 2000+ DR drill)</span>
+              </dd>
+            </div>
+          </dl>
+
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              </div>
+              <img
+                src="/assets/draas-architecture-comparison-CIrRAQin.jpg"
+                width="1500"
+                height="830"
+                alt="DRaaS solution section with an architecture diagram replicating data from Main DC over a WAN link to a Backup/DRC site, compared with a traditional public shared cloud backup model"
+                class="w-full h-auto block bg-white"
+              />
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The Disaster Recovery as a Service (DRaaS) architecture visualized: cross-data-center replication translated into a business value story that non-technical decision makers can follow.</span>
+              <span data-lang="id">Visualisasi arsitektur Disaster Recovery as a Service (DRaaS) yang menerjemahkan mekanisme replikasi data lintas data center menjadi narasi nilai bisnis yang mudah dipahami pengambil keputusan non-teknis.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            Complex infrastructure services like <strong>Disaster Recovery as a Service (DRaaS)</strong> often stall in B2B sales
+            cycles because C-level and risk-management buyers struggle to connect technical parameters (RTO, RPO, multi-source
+            replication) with business continuity and regulatory mandates.
+          </p>
+          <p data-lang="id">
+            Layanan infrastruktur yang kompleks seperti <strong>Disaster Recovery as a Service (DRaaS)</strong> sering tertahan dalam
+            siklus penjualan B2B karena pembeli di level C dan manajemen risiko kesulitan menghubungkan parameter teknis (RTO, RPO,
+            replikasi multi-sumber) dengan kelangsungan bisnis dan mandat regulasi.
+          </p>
+          <p data-lang="en">
+            As Fullstack Engineer &amp; System Architect, I structured the solution experience as a <strong>productized service
+            narrative</strong>—combining comparative architecture diagrams, compliance-first messaging (OJK, Bank Indonesia,
+            ISO 27001), and self-serve objection handling via structured FAQs.
+          </p>
+          <p data-lang="id">
+            Sebagai Fullstack Engineer &amp; System Architect, saya menyusun pengalaman solusi ini sebagai <strong>narasi layanan yang
+            terproduktisasi</strong>—memadukan diagram komparasi arsitektur, pesan yang mengutamakan kepatuhan (OJK, Bank Indonesia,
+            ISO 27001), serta penanganan keberatan secara mandiri melalui FAQ terstruktur.
+          </p>
+
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Technical vs. business understanding gap:</strong> non-technical decision makers (Board of Directors, Risk Committee and Compliance) struggled to see the strategic difference between traditional backup and DRaaS built on low RTO/RPO.</li>
+            <li><strong>Heavy education load on the pre-sales team:</strong> Solutions Architects had to re-explain the basics of the Main DC to Backup/DRC architecture and enterprise database support (MySQL, MS SQL, SAP) in every first meeting.</li>
+            <li><strong>Strict regulatory compliance requirements:</strong> prospects from banking, fintech and capital markets needed explicit assurance that the service met OJK, Bank Indonesia and ISO 27001 requirements before agreeing to explore further.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Kesenjangan Pemahaman Teknis vs. Bisnis:</strong> Pengambil keputusan non-teknis (Direksi, Komite Risiko, dan Divisi Kepatuhan) kesulitan memahami perbedaan nilai strategis antara backup tradisional dan DRaaS berbasis RTO/RPO rendah.</li>
+            <li><strong>Tingginya Beban Edukasi Tim Pre-Sales:</strong> Solutions Architect harus berulang kali menjelaskan konsep dasar arsitektur Main DC ke Backup/DRC serta dukungan database enterprise (MySQL, MS SQL, SAP) di setiap pertemuan awal.</li>
+            <li><strong>Ketatnya Persyaratan Kepatuhan Regulasi:</strong> Calon klien dari sektor perbankan, fintech, dan pasar modal membutuhkan jaminan eksplisit terkait kesesuaian layanan dengan regulasi OJK, Bank Indonesia, dan standar keamanan ISO 27001 sebelum menyetujui eksplorasi lebih lanjut.</li>
+          </ul>
+
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Productization of complex infrastructure:</strong> packaging a highly technical infrastructure service as a single product with a clear value proposition, a visual workflow and measurable service standards.</li>
+            <li><strong>Comparative architecture diagrams as a communication bridge:</strong> a side-by-side view of the modern DRaaS architecture (Main DC — WAN Link — Backup/DRC) and the traditional Backup/DRC approach, so buyers grasp the Total Cost of Ownership (TCO) advantage faster.</li>
+            <li><strong>Compliance-led objection handling:</strong> placing regulatory compliance (OJK, Bank Indonesia, ISO 27001, AES 256-bit encryption) and operational track record (2,000+ DR drills) at strategic points of the solution page to reduce resistance from the first evaluation phase.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Productization of Complex Infrastructure:</strong> Mengemas layanan infrastruktur yang sangat teknis menjadi satu entitas produk dengan proposisi nilai yang jelas, alur kerja visual, dan standar layanan terukur.</li>
+            <li><strong>Diagram Komparasi Arsitektur sebagai Jembatan Komunikasi:</strong> Menyajikan perbandingan visual berdampingan antara arsitektur DRaaS modern (Main DC — WAN Link — Backup/DRC) dan pendekatan Backup/DRC tradisional untuk mempercepat pemahaman nilai efisiensi Total Cost of Ownership (TCO).</li>
+            <li><strong>Compliance-Led Objection Handling:</strong> Menempatkan kepatuhan regulasi (OJK, Bank Indonesia, ISO 27001, enkripsi AES 256-bit) serta bukti rekam jejak operasional (2000+ DR drill) di titik strategis halaman solusi untuk mereduksi resistensi sejak fase evaluasi awal.</li>
+          </ul>
+
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <figure class="not-prose my-8">
+            <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+              <span data-lang="en">Enterprise Value &amp; Compliance Matrix</span>
+              <span data-lang="id">Matriks Nilai Enterprise &amp; Kepatuhan</span>
+            </div>
+            <img src="/assets/enterprise-value-compliance-matrix-BBgeRa3L.jpg" width="1500" height="620" alt="Features and benefits block with five pillars: Compliance, Enterprise-Grade Security (ISO 27001 and AES 256-bit encryption), Experienced Engineers (2,000+ DR drills), Multiple Source (MySQL, Microsoft SQL and enterprise applications) and Cost Effective (lower TCO)" class="w-full h-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white" />
+            <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">Technical capabilities and security certifications mapped into five core business-benefit pillars for enterprise organizations.</span>
+              <span data-lang="id">Pemetaan kapabilitas teknis dan standar sertifikasi keamanan ke dalam lima pilar manfaat bisnis utama bagi organisasi enterprise.</span>
+            </figcaption>
+          </figure>
+          <figure class="not-prose my-8">
+            <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+              <span data-lang="en">Structured Regulatory &amp; Technical FAQ</span>
+              <span data-lang="id">FAQ Regulasi &amp; Teknis Terstruktur</span>
+            </div>
+            <img src="/assets/regulatory-technical-faq-j48ruFvc.jpg" width="1420" height="600" alt="FAQ accordion covering what DRaaS is, how it differs from regular backup, RTO and RPO, compliance with OJK and Bank Indonesia regulations, disaster recovery test frequency, and how to get started" class="w-full h-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white" />
+            <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">Self-serve education through a structured FAQ that answers the doubts of Compliance, Audit and risk-management teams before the technical consultation.</span>
+              <span data-lang="id">Mekanisme edukasi mandiri berbasis FAQ terstruktur untuk menjawab keraguan tim Compliance, Audit, dan manajemen risiko sebelum sesi konsultasi teknis.</span>
+            </figcaption>
+          </figure>
+
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Comparative Architecture Blueprint section:</strong> a visual block that maps data replication and system recovery flows intuitively against the conventional disaster recovery model.</li>
+            <li><strong>Enterprise Value &amp; Compliance Matrix:</strong> structured benefit cards highlighting regulatory compliance, in-transit and at-rest data security, multi-source enterprise workload support and operational cost efficiency.</li>
+            <li><strong>Structured Regulatory &amp; Technical FAQ engine:</strong> an interactive accordion that answers the critical questions—what DRaaS is, RTO/RPO parameters, OJK/BI compliance, the DR drill schedule and the service onboarding flow.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Comparative Architecture Blueprint Section:</strong> Blok visual yang memetakan alur replikasi data dan pemulihan sistem secara intuitif dibandingkan model pemulihan bencana konvensional.</li>
+            <li><strong>Enterprise Value &amp; Compliance Matrix:</strong> Susunan kartu manfaat terstruktur yang menyoroti kepatuhan regulasi, keamanan data in-transit dan at-rest, dukungan multi-sumber workload enterprise, serta efisiensi biaya operasional.</li>
+            <li><strong>Structured Regulatory &amp; Technical FAQ Engine:</strong> Komponen akordeon interaktif yang merangkum jawaban atas pertanyaan kritis seputar definisi DRaaS, parameter RTO/RPO, kesesuaian regulasi OJK/BI, jadwal DR drill, hingga alur onboarding layanan.</li>
+          </ul>
+
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Faster pre-sales education</span>
+                <span data-lang="id">Akselerasi Edukasi Pra-Penjualan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Corporate prospects arrive at technical discussions with a far more mature understanding of the DRaaS architecture, RTO/RPO parameters and the workloads supported.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Prospek korporasi masuk ke sesi diskusi teknis dengan pemahaman awal yang jauh lebih matang mengenai arsitektur DRaaS, parameter RTO/RPO, dan cakupan workload yang didukung.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Stronger credibility in regulated sectors</span>
+                <span data-lang="id">Peningkatan Kredibilitas di Sektor Teregulasi</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Presenting certification standards and OJK/BI compliance transparently strengthens the product's position in vendor evaluations by financial institutions and state-owned enterprises.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Menyajikan standar sertifikasi dan kesesuaian regulasi OJK/BI secara transparan memperkuat posisi produk dalam proses evaluasi vendor oleh institusi keuangan dan BUMN.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">One product narrative across teams</span>
+                <span data-lang="id">Konsistensi Narasi Produk Lintas Tim</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">A single communication reference aligns marketing, Account Executives and Solutions Architects when presenting the disaster recovery solution to business and technical stakeholders.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Memberikan acuan komunikasi tunggal yang selaras antara tim pemasaran, Account Executive, dan Solutions Architect saat mempresentasikan solusi pemulihan bencana kepada pemangku kepentingan bisnis maupun teknis.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="draas-compliance-architecture"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

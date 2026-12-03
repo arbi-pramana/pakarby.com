@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DTTOT Watchlist Screening with Maker-Checker Control — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: an AML-CFT watchlist (DTTOT) maintained in a payment platform's back office, where additions take effect immediately while edits and removals wait for a second admin's approval, and every bulk payout is screened against it before it can be stored." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/dttot-watchlist-screening-maker-checker/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="DTTOT Watchlist Screening with Maker-Checker Control — Case Study" />
+    <meta property="og:description" content="A terrorism-financing watchlist that can only get stricter on one person's say-so: additions apply at once, while edits and removals need a second admin's approval before they weaken screening." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/dttot-watchlist-screening-maker-checker/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DTTOT Watchlist Screening with Maker-Checker Control — Case Study" />
+    <meta name="twitter:description" content="A terrorism-financing watchlist that can only get stricter on one person's say-so: additions apply at once, while edits and removals need a second admin's approval before they weaken screening." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "DTTOT Watchlist Screening with Maker-Checker Control",
+        "url": "https://www.pakarby.com/case-study/dttot-watchlist-screening-maker-checker/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "B2B Payment & Disbursement Platform (Fintech / Payment Services)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy filled with fictional demo data.
+      Every watchlist entry is a placeholder ("DUMMY TERDUGA …", "DEMO-DTTOT-…", "Kota Contoh"),
+      not a real DTTOT record. Admin accounts are fictional roles (Verifikator KYB, Manajer
+      Kepatuhan); the merchant and recipients are fictional. The client's logo, name and domain
+      are hidden or replaced with "Disbursement Portal".
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #47</span>
+                <span data-lang="id">Studi Kasus #47</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">DTTOT Watchlist Screening with Maker-Checker Control</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">A Terrorism-Financing Watchlist That One Admin Can Tighten Instantly, but Never Loosen Alone</span>
+              <span data-lang="id">Daftar Terduga Pendanaan Terorisme yang Bisa Diperketat Seketika oleh Satu Admin, tetapi Tidak Bisa Dilonggarkan Sendirian</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Confidential Client — B2B Payment &amp; Disbursement Platform (Fintech / Payment Services)</span>
+                <span data-lang="id">Klien (Rahasia) — Platform Pembayaran &amp; Disbursement B2B (Fintech / Jasa Pembayaran)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer &amp; System Architect</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">AML-CFT Compliance, Four-Eyes Control &amp; Payout Screening</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Admin back office watchlist, role permissions, approval queue and merchant payout screening</span>
+                <span data-lang="id">Daftar terduga di back office admin, hak akses per peran, antrean persetujuan, dan screening payout merchant</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: approval modal for a pending edit -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin Back Office · AML-CFT Monitoring · Approve Data</span>
+                  <span data-lang="id">Back Office Admin · AML-CFT Monitoring · Approve Data</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/approval-update-C4bJnTlP.jpg"
+                  width="1440"
+                  height="900"
+                  alt="Approve Data dialog opened by the Manajer Kepatuhan (compliance manager) role over the AML-CFT list, showing change type update and the proposed values for a placeholder entry: name, suspected type, an updated Densus code, citizenship, an updated birth place, birthday, description and address, with Close, Reject and Approve buttons (fictional placeholder watchlist data, platform brand replaced)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">An edit proposed by one admin is held as a pending change. The checker sees the change type and the proposed values, and the live record stays as it was until they press Approve.</span>
+              <span data-lang="id">Perubahan yang diajukan satu admin disimpan sebagai perubahan tertunda. Pemeriksa melihat jenis perubahan dan nilai yang diusulkan, sementara data aktif tidak berubah sampai ia menekan Approve.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            A payment platform that moves money for businesses has to make sure none of it reaches people or organisations on
+            Indonesia's <strong>DTTOT</strong> list (Daftar Terduga Teroris dan Organisasi Teroris). We built an
+            <strong>AML-CFT watchlist</strong> in the admin back office and wired it into the merchant payout flow. The key design
+            choice is <strong>asymmetric control</strong>: adding a name makes screening stricter and applies immediately, while
+            <strong>editing or removing</strong> a name could weaken screening, so it waits for a <strong>second admin with approval
+            rights</strong>. Every bulk payout is checked against the list before it can be stored.
+          </p>
+          <p data-lang="id">
+            Platform pembayaran yang memindahkan dana untuk banyak bisnis harus memastikan tidak ada dana yang sampai ke orang atau
+            organisasi yang tercantum dalam <strong>DTTOT</strong> (Daftar Terduga Teroris dan Organisasi Teroris). Kami membangun
+            <strong>daftar AML-CFT</strong> di back office admin dan menghubungkannya ke alur payout merchant. Keputusan desain
+            utamanya adalah <strong>kontrol yang asimetris</strong>: menambah nama membuat screening lebih ketat dan langsung
+            berlaku, sedangkan <strong>mengubah atau menghapus</strong> nama berpotensi melemahkan screening, sehingga harus menunggu
+            <strong>admin kedua yang punya hak persetujuan</strong>. Setiap bulk payout dicek terhadap daftar ini sebelum bisa disimpan.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>A list that changes, and must be trusted:</strong> the compliance team receives updated DTTOT lists and has to keep the platform's copy current, sometimes adding many names at once.</li>
+            <li><strong>One person should not be able to unblock a name:</strong> if any admin could rename or delete an entry on their own, a single mistake or a single bad actor could quietly let money through to a listed party.</li>
+            <li><strong>Waiting for approval should not leave a gap:</strong> a name that has just been reported cannot stay unscreened while it waits in someone's approval queue.</li>
+            <li><strong>Screening must happen where the money moves:</strong> a list that lives only in a back-office table does nothing unless the payout flow consults it every time.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Daftar yang berubah, dan harus bisa dipercaya:</strong> tim kepatuhan menerima pembaruan daftar DTTOT dan harus menjaga salinan di platform tetap mutakhir, kadang menambah banyak nama sekaligus.</li>
+            <li><strong>Satu orang tidak boleh bisa membuka blokir sebuah nama:</strong> jika setiap admin bisa mengganti nama atau menghapus entri sendirian, satu kesalahan atau satu orang yang berniat buruk bisa diam-diam meloloskan dana ke pihak yang terdaftar.</li>
+            <li><strong>Menunggu persetujuan tidak boleh menimbulkan celah:</strong> nama yang baru dilaporkan tidak boleh lolos screening hanya karena masih menunggu di antrean persetujuan.</li>
+            <li><strong>Screening harus terjadi di titik dana bergerak:</strong> daftar yang hanya tersimpan di tabel back office tidak ada gunanya jika alur payout tidak memeriksanya setiap kali.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Fail Strict, Not Open:</strong> a new entry is screened from the moment it is saved, even while it waits for review. A pending removal keeps the entry active until a checker approves it.</li>
+            <li><strong>Pending Changes, Not Direct Writes:</strong> an edit is stored as a proposal next to the record, together with readable labels for the checker, so the live values cannot change until it is approved.</li>
+            <li><strong>Separate Maker and Checker Roles:</strong> view, create, edit, delete, import and approve are six separate permissions, assigned to different admin roles.</li>
+            <li><strong>Screen at Validation Time:</strong> the payout flow checks recipient names against the list before the balance check and before anything is stored.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Gagal ke Arah Ketat, Bukan Longgar:</strong> entri baru langsung dipakai untuk screening sejak disimpan, meskipun masih menunggu review. Penghapusan yang tertunda tetap membiarkan entri aktif sampai disetujui pemeriksa.</li>
+            <li><strong>Perubahan Tertunda, Bukan Langsung Ditulis:</strong> perubahan disimpan sebagai usulan di samping data aslinya, lengkap dengan label yang mudah dibaca pemeriksa, sehingga nilai aktif tidak bisa berubah sebelum disetujui.</li>
+            <li><strong>Peran Pembuat dan Pemeriksa Dipisah:</strong> lihat, tambah, ubah, hapus, impor, dan setujui adalah enam hak akses terpisah yang diberikan ke peran admin yang berbeda.</li>
+            <li><strong>Screening Saat Validasi:</strong> alur payout mencocokkan nama penerima dengan daftar sebelum cek saldo dan sebelum apa pun disimpan.</li>
+          </ul>
+
+          <!-- What each change does -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">What each change does to screening</span>
+              <span data-lang="id">Dampak setiap perubahan terhadap screening</span>
+            </div>
+            <div class="mt-3 overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="text-slate-500 dark:text-slate-400">
+                  <tr>
+                    <th class="py-2 pr-4 font-semibold"><span data-lang="en">Maker action</span><span data-lang="id">Aksi pembuat</span></th>
+                    <th class="py-2 pr-4 font-semibold"><span data-lang="en">Before approval</span><span data-lang="id">Sebelum disetujui</span></th>
+                    <th class="py-2 font-semibold"><span data-lang="en">After approval</span><span data-lang="id">Setelah disetujui</span></th>
+                  </tr>
+                </thead>
+                <tbody class="text-slate-700 dark:text-slate-300 align-top">
+                  <tr class="border-t border-slate-200 dark:border-slate-800">
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Add / import</span><span data-lang="id">Tambah / impor</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Already screened</span><span data-lang="id">Sudah ikut di-screening</span></td>
+                    <td class="py-2.5"><span data-lang="en">Pending flag cleared</span><span data-lang="id">Tanda tertunda dihapus</span></td>
+                  </tr>
+                  <tr class="border-t border-slate-200 dark:border-slate-800">
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Edit</span><span data-lang="id">Ubah</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Old values still screened</span><span data-lang="id">Nilai lama tetap dipakai</span></td>
+                    <td class="py-2.5"><span data-lang="en">New values applied</span><span data-lang="id">Nilai baru diterapkan</span></td>
+                  </tr>
+                  <tr class="border-t border-slate-200 dark:border-slate-800">
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Delete</span><span data-lang="id">Hapus</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Entry still screened</span><span data-lang="id">Entri tetap dipakai</span></td>
+                    <td class="py-2.5"><span data-lang="en">Entry removed</span><span data-lang="id">Entri dihapus</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">
+              In short: a single admin can only make the platform <strong>more</strong> cautious. Anything that would make it less
+              cautious needs a second pair of eyes, and Reject simply discards the pending edit or removal.
+            </p>
+            <p class="mt-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">
+              Singkatnya: satu admin hanya bisa membuat platform <strong>lebih</strong> berhati-hati. Apa pun yang membuatnya kurang
+              berhati-hati membutuhkan orang kedua, dan Reject cukup membatalkan perubahan atau penghapusan yang tertunda.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Maker View: Add, Import, Edit, Delete</span>
+                <span data-lang="id">Tampilan Pembuat: Tambah, Impor, Ubah, Hapus</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/list-maker-D4KnqA8D.jpg" width="1440" height="1138" alt="AML-CFT List as the Verifikator KYB role, with Import and Add Data AML-CFT buttons and a table of ten placeholder entries showing name, Densus code, suspected type, birth place, birthday, description and address; the row action menu offers only Edit and Delete (fictional placeholder data, platform brand replaced)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The maker role maintains the list and can import updates from Excel, but has no Approve action.</span>
+                <span data-lang="id">Peran pembuat mengelola daftar dan bisa mengimpor pembaruan dari Excel, tetapi tidak punya aksi Approve.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Checker View: Approve Only</span>
+                <span data-lang="id">Tampilan Pemeriksa: Hanya Approve</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/list-checker-ERFtl_ra.jpg" width="1440" height="1138" alt="The same AML-CFT List as the Manajer Kepatuhan role, without Import or Add buttons; the row action menu of an entry with a pending change offers only Approve (fictional placeholder data, platform brand replaced)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The checker role cannot change entries; Approve appears only on rows that have a pending change.</span>
+                <span data-lang="id">Peran pemeriksa tidak bisa mengubah entri; Approve hanya muncul pada baris yang punya perubahan tertunda.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Adding a Listed Party</span>
+                <span data-lang="id">Menambahkan Pihak Terdaftar</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/add-entry-BlQBnGHS.jpg" width="1440" height="900" alt="Create Data AML-CFT form with fields for name, suspected type (individual or corporate), Densus code, citizenship, birth place, birthday, description and address, filled with placeholder values (fictional placeholder data, platform brand replaced)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Each entry keeps the identifying details from the official list, including the Densus code and whether it is a person or an organisation.</span>
+                <span data-lang="id">Setiap entri menyimpan detail identitas dari daftar resmi, termasuk kode Densus dan apakah itu perorangan atau korporasi.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Payout Blocked Before Review Finishes</span>
+                <span data-lang="id">Payout Diblokir Sebelum Review Selesai</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/merchant-block-sNsBITK0.jpg" width="1440" height="900" alt="Merchant create-transfer page with a warning dialog reading that the account bank name Dummy Terduga Enam is indicated on the list of terrorism suspects; that entry had been added minutes earlier and was still waiting for approval (fictional data, platform brand replaced)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">A name added minutes earlier, still waiting for approval, already stops a merchant's bulk payout at validation.</span>
+                <span data-lang="id">Nama yang baru ditambahkan beberapa menit sebelumnya dan masih menunggu persetujuan sudah menghentikan bulk payout merchant saat validasi.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>AML-CFT Watchlist Module:</strong> name, Densus code, individual or corporate, citizenship, birth place and date, description and address for each listed party.</li>
+            <li><strong>Excel Import:</strong> bulk-load an updated list in one upload; names already on the list are skipped, and the whole import is saved or rolled back as one transaction.</li>
+            <li><strong>Pending-Change Records:</strong> each entry carries an approval flag and a stored proposal (create, update or delete) with human-readable labels for the review dialog.</li>
+            <li><strong>Approve and Reject:</strong> approving applies the proposed edit or performs the deletion; rejecting clears the proposal and leaves the live entry untouched.</li>
+            <li><strong>Granular Permissions:</strong> six permissions (view, create, edit, delete, import, approve) enforced on the list, form, import and approval routes and used to show or hide each button, so roles such as KYB Verifier and Compliance Manager get different powers.</li>
+            <li><strong>Payout Screening:</strong> during bulk disbursement validation, every recipient account name is checked against the list; any hit blocks the batch and names the matching recipient.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Modul Daftar AML-CFT:</strong> nama, kode Densus, perorangan atau korporasi, kewarganegaraan, tempat dan tanggal lahir, deskripsi, serta alamat untuk setiap pihak yang terdaftar.</li>
+            <li><strong>Impor Excel:</strong> memuat daftar terbaru sekaligus dalam satu unggahan; nama yang sudah ada dilewati, dan seluruh impor disimpan atau dibatalkan sebagai satu transaksi.</li>
+            <li><strong>Catatan Perubahan Tertunda:</strong> setiap entri membawa tanda persetujuan dan usulan yang tersimpan (tambah, ubah, atau hapus) beserta label yang mudah dibaca untuk dialog review.</li>
+            <li><strong>Approve dan Reject:</strong> menyetujui akan menerapkan perubahan atau menjalankan penghapusan; menolak akan menghapus usulan dan membiarkan entri aktif apa adanya.</li>
+            <li><strong>Hak Akses Granular:</strong> enam hak akses (lihat, tambah, ubah, hapus, impor, setujui) diterapkan pada route daftar, form, impor, dan persetujuan serta dipakai untuk menampilkan atau menyembunyikan tombol, sehingga peran seperti Verifikator KYB dan Manajer Kepatuhan memiliki wewenang berbeda.</li>
+            <li><strong>Screening Payout:</strong> saat validasi bulk disbursement, setiap nama rekening penerima dicocokkan dengan daftar; satu kecocokan menghentikan batch dan menyebutkan nama penerima yang cocok.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">No single admin can unblock a listed name</span>
+                <span data-lang="id">Tidak ada satu admin pun yang bisa membuka blokir nama terdaftar sendirian</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Renaming or removing an entry always needs a second admin with approval rights, which gives the compliance team a clear four-eyes control to show auditors and regulators.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Mengganti nama atau menghapus entri selalu membutuhkan admin kedua yang punya hak persetujuan, sehingga tim kepatuhan punya kontrol empat mata yang jelas untuk ditunjukkan ke auditor dan regulator.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">New threats are blocked without waiting</span>
+                <span data-lang="id">Ancaman baru diblokir tanpa menunggu</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because additions are enforced the moment they are saved or imported, the approval queue never becomes a window in which a newly listed party can still be paid.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena penambahan langsung berlaku sejak disimpan atau diimpor, antrean persetujuan tidak pernah menjadi celah waktu di mana pihak yang baru terdaftar masih bisa menerima pembayaran.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Compliance built into the payout path</span>
+                <span data-lang="id">Kepatuhan menyatu dengan jalur payout</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Merchants do not have to remember to check anything: every bulk payout is screened automatically, and a flagged batch stops before it reaches the approval and transfer steps.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Merchant tidak perlu ingat untuk mengecek apa pun: setiap bulk payout di-screening otomatis, dan batch yang terindikasi berhenti sebelum sampai ke tahap persetujuan dan transfer.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="dttot-watchlist-screening-maker-checker"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

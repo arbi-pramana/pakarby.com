@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spatial Hierarchy &amp; Dual-QR Web Traceability System — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a three-tier Building → Floor → Room spatial master data model with browser-generated QR labels at room and asset-unit level, so every asset in a multi-building power plant is tied to a verified physical location." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/spatial-hierarchy-dual-qr-traceability/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Spatial Hierarchy &amp; Dual-QR Web Traceability System — Case Study" />
+    <meta property="og:description" content="Building, floor and room hierarchy plus dual-level QR labels (room door + asset unit) printed straight from the browser, cutting asset search and physical audits at a national power generation complex." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/spatial-hierarchy-dual-qr-traceability/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Spatial Hierarchy &amp; Dual-QR Web Traceability System — Case Study" />
+    <meta name="twitter:description" content="Building, floor and room hierarchy plus dual-level QR labels (room door + asset unit) printed straight from the browser, cutting asset search and physical audits at a national power generation complex." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Spatial Hierarchy & Dual-QR Web Traceability System",
+        "url": "https://www.pakarby.com/case-study/spatial-hierarchy-dual-qr-traceability/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "National State-Owned Power Generation Enterprise (Energy & Critical Infrastructure)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+  </head>
+
+  <!-- HAND-WRITTEN CASE STUDY PAGE (see geospatial-disaster-recovery/index.html for notes) -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #18</span>
+                <span data-lang="id">Studi Kasus #18</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Spatial Hierarchy &amp; Dual-QR Web Traceability System</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Multi-Building Spatial Mapping and Physical Tracking with Dual-Level QR Codes</span>
+              <span data-lang="id">Pemetaan Spasial Multi-Gedung &amp; Pelacakan Fisik Berbasis QR-Code Ganda</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">National State-Owned Power Generation Enterprise (Energy &amp; Critical Infrastructure)</span>
+                <span data-lang="id">BUMN Pembangkit Listrik Nasional (Sektor Energi &amp; Infrastruktur Kritis)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer &amp; System Architect</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Solution Architecture</span><span data-lang="id">Arsitektur Solusi</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Web-Based Spatial Master Data &amp; Direct Browser QR Label Generator</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scale</span><span data-lang="id">Skala Penggunaan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">A multi-building, multi-floor power generation complex with dozens of operational and technical rooms</span>
+                <span data-lang="id">Kompleks Fasilitas Pembangkitan Multi-Gedung, Multi-Lantai, &amp; Puluhan Ruangan Operasional/Teknis</span>
+              </dd>
+            </div>
+          </dl>
+
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              </div>
+              <img
+                src="/assets/room-hierarchy-qr-DARB1is5.jpg"
+                width="1898"
+                height="872"
+                alt="Room master data listing building, floor, room code and room name, from PABX room, electrical workshop and K3 storage to guard posts, each with its own QR code and Print QRCode button"
+                class="w-full h-auto block"
+              />
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">A digital twin of the physical site: every corner of the generation facility mapped down to room code level and given its own unique QR-Code identity.</span>
+              <span data-lang="id">Digital Twin Lokasi Fisik: memetakan setiap sudut fasilitas pembangkitan hingga tingkat kode ruangan dan membekalinya dengan identitas QR-Code unik.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            A national-scale power generation complex is typically made up of many facilities—the main administration building,
+            electrical maintenance workshops, occupational safety (K3) storage and security posts across several floors. In
+            conventional record-keeping, thousands of physical inventory units suffer from a <strong>physical blind spot</strong>:
+            asset locations are registered only under the general name of the generating entity, with no detail of where the asset
+            actually sits. That makes stock-takes, periodic maintenance and external audits extremely time-consuming.
+          </p>
+          <p data-lang="id">
+            Kompleks pembangkitan listrik skala nasional umumnya terdiri dari berbagai fasilitas bangunan mulai dari gedung administrasi
+            utama, workshop pemeliharaan listrik, gudang keselamatan kerja (K3), hingga pos pengawasan keamanan lintas lantai. Dalam
+            praktik pencatatan konvensional, pengelolaan ribuan unit inventaris fisik sering kali mengalami masalah <strong>physical
+            blind spot</strong> karena data lokasi aset hanya terdaftar secara umum di bawah nama entitas pembangkitan tanpa rincian
+            titik keberadaan yang spesifik. Hal ini memicu inefisiensi waktu yang sangat tinggi saat pelaksanaan stock opname,
+            pemeliharaan berkala, maupun audit eksternal.
+          </p>
+          <p data-lang="en">
+            To remove that bottleneck, I designed a <strong>web-based spatial traceability system</strong> that combines a three-tier
+            location hierarchy (Building, Floor and Room) with <strong>Dual-Level QR-Code</strong> printing straight from the web browser.
+            It gives a unique visual identity to both the spatial level (the room door) and the physical unit level (the individual
+            asset), significantly cutting the time it takes to find an item and guaranteeing every inventory item is bound to a
+            digitally verified physical location.
+          </p>
+          <p data-lang="id">
+            Untuk mengatasi hambatan operasional tersebut, dirancang sebuah <strong>sistem web-based spatial traceability</strong> yang
+            mengintegrasikan hierarki lokasi tiga tingkat (Gedung, Lantai, dan Ruangan) dengan kapabilitas pencetakan <strong>Dual-Level
+            QR-Code</strong> langsung dari peramban web. Solusi ini memberikan identitas visual unik pada ranah spasial (pintu ruangan)
+            dan ranah unit fisik (aset individual), sehingga memangkas waktu pencarian keberadaan barang secara signifikan serta
+            menjamin setiap inventaris terikat pada koordinat fisik yang terverifikasi secara digital.
+          </p>
+
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Location records that were too coarse:</strong> the old system only linked assets to the generating unit's general name, with no building, floor or room detail, so the facilities team struggled to find the exact location of a device when it was needed.</li>
+            <li><strong>Long physical stock-takes:</strong> without standard room codes and physical labels, inventory staff had to match serial numbers by hand, one by one, across dozens of technical and administrative rooms.</li>
+            <li><strong>Little physical evidence in the system:</strong> with no visual record of an asset's condition and placement in the database, inspectors found it hard to confirm that digital records matched the actual items in the field.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Pencatatan Lokasi yang Terlalu Makro:</strong> Sistem pencatatan lama hanya mengaitkan aset dengan nama unit pembangkit secara umum tanpa detail gedung, lantai, atau ruangan, membuat tim fasilitas kesulitan melacak lokasi presisi perangkat saat dibutuhkan.</li>
+            <li><strong>Waktu Stock Opname Fisik yang Panjang:</strong> Tanpa identitas kode ruang dan label fisik yang terstandar, petugas inventaris harus mencocokkan nomor seri secara manual satu per satu di puluhan ruangan teknis dan administrasi.</li>
+            <li><strong>Minimnya Verifikasi Bukti Fisik di Sistem:</strong> Ketiadaan dokumentasi visual kondisi dan penempatan aset di dalam basis data menyulitkan tim pemeriksa dalam memvalidasi kesesuaian antara catatan digital dan wujud barang di lapangan.</li>
+          </ul>
+
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>3-tier spatial hierarchy (Building → Floor → Room Code):</strong> relational spatial master data that requires every asset to be bound to a specific room (such as the PABX room, the electrical maintenance workshop, K3 storage or a meeting room).</li>
+            <li><strong>Dual-Level QR labelling:</strong> a web-based QR generator at two levels at once—a Room-level QR that maps every asset inside one room, and an Asset Unit-level QR for each device's individual identity.</li>
+            <li><strong>Mandatory physical photo in the registration flow:</strong> item photo upload built directly into the asset registration form, so every digital record carries an accurate visual reference.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Hierarki Spasial 3-Tingkat (Gedung → Lantai → Kode Ruang):</strong> Membangun master data spasial relasional yang mewajibkan setiap aset terikat pada koordinat ruangan spesifik (seperti Ruang PABX, Workshop Pemeliharaan Listrik, Gudang K3, maupun Ruang Rapat).</li>
+            <li><strong>Arsitektur Pelabelan QR-Code Ganda (Dual-Level QR):</strong> Menyediakan generator QR-Code berbasis web pada dua level sekaligus—QR pada tingkat Ruangan untuk memetakan daftar seluruh aset di dalam satu ruangan, dan QR pada tingkat Unit Aset untuk identitas individu perangkat.</li>
+            <li><strong>Dokumentasi Foto Fisik Wajib pada Alur Registrasi:</strong> Mengintegrasikan unggah foto barang secara langsung pada formulir pendaftaran aset agar catatan digital memiliki referensi visual yang akurat.</li>
+          </ul>
+
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <figure class="not-prose my-8">
+            <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+              <span data-lang="en">Multi-Building Macro Structure</span>
+              <span data-lang="id">Struktur Makro Multi-Gedung</span>
+            </div>
+            <img src="/assets/building-master-zones-4uGorLBb.jpg" width="1902" height="370" alt="Building master data with building code, name grouped into East, West and Administration areas, location and number of floors per building" class="w-full h-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg" />
+            <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The foundation of the spatial hierarchy: building codes, area zones (East / West / Administration) and floor counts that group the plant's administrative buildings and technical areas.</span>
+              <span data-lang="id">Fondasi hierarki spasial yang mengelompokkan bangunan administrasi dan area teknis pembangkit secara terstruktur: kode gedung, zonasi area (Timur / Barat / Administrasi), dan jumlah lantai.</span>
+            </figcaption>
+          </figure>
+          <figure class="not-prose my-8">
+            <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+              <span data-lang="en">Dual QR-Code Tracking (Room + Asset Unit)</span>
+              <span data-lang="id">Pelacakan QR-Code Ganda (Ruangan + Unit Aset)</span>
+            </div>
+            <img src="/assets/asset-location-unit-qr-Eci8wXqo.jpg" width="1713" height="200" alt="Asset Extracomptable row linking a computer asset to its building, floor and room, with its own unit QR code and Print QRCode button" class="w-full h-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg" />
+            <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The physical label on each device is linked to the room coordinates where the asset sits—building, floor and room in the same row as its unit QR.</span>
+              <span data-lang="id">Menghubungkan label fisik pada perangkat dengan titik koordinat ruangan tempat aset berada—gedung, lantai, dan ruang dalam satu baris bersama QR unitnya.</span>
+            </figcaption>
+          </figure>
+
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Building master data &amp; area zoning:</strong> building structure management with building codes, operational area zones and floor counts.</li>
+            <li><strong>Room directory &amp; room QR generator:</strong> systematic room code numbering with Print QRCode straight from the web interface, ready to stick on every room door.</li>
+            <li><strong>Asset location mapping &amp; unit label printing:</strong> asset search and filtering by building, floor or room, with QR label printing for each asset unit.</li>
+            <li><strong>Visual asset evidence repository:</strong> physical photo documentation for every fixed asset and inventory item to support remote visual validation.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Master Data Gedung &amp; Zonasi Area:</strong> Pengelolaan struktur bangunan lengkap dengan kode gedung, zonasi area operasional, dan kapasitas jumlah lantai.</li>
+            <li><strong>Direktori Ruangan &amp; Generator QR Ruangan:</strong> Penomoran kode ruang sistematis dengan fitur Print QRCode langsung dari antarmuka web untuk ditempel pada pintu setiap ruangan.</li>
+            <li><strong>Pemetaan Lokasi Aset &amp; Cetak Label Unit:</strong> Pencarian dan penyaringan aset berbasis gedung, lantai, maupun ruangan yang dilengkapi fitur cetak label QR per unit aset.</li>
+            <li><strong>Repositori Bukti Visual Aset:</strong> Penyimpanan dokumentasi foto fisik untuk setiap aset tetap maupun barang inventaris guna mendukung validasi visual jarak jauh.</li>
+          </ul>
+
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Less time spent searching &amp; on physical audits</span>
+                <span data-lang="id">Pemangkasan Waktu Pencarian &amp; Audit Fisik</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Operations teams and auditors see the building, floor and room number of any asset with a single search in the web portal.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Tim operasional dan auditor dapat langsung mengetahui gedung, lantai, dan nomor ruangan tempat suatu aset berada hanya dalam satu kali pencarian di portal web.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Inventory accountability per room</span>
+                <span data-lang="id">Akuntabilitas Inventaris per Ruangan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">A QR-Code on each room door lets the person responsible for that area regularly verify that every inventory item in it is accounted for.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Penempelan QR-Code ruangan memudahkan penanggung jawab area dalam memverifikasi kelengkapan seluruh inventaris di dalam ruangan tersebut secara berkala.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A foundation for integrated facility management</span>
+                <span data-lang="id">Fondasi Manajemen Fasilitas Terpadu</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The Building–Floor–Room structure becomes the single location reference, ready to be reused by the maintenance module and user access governance.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Struktur data spasial Gedung-Lantai-Ruang menciptakan standar referensi lokasi tunggal yang siap digunakan oleh modul pemeliharaan maupun tata kelola akses pengguna.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="spatial-hierarchy-dual-qr-traceability"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Two-Tier KYB Merchant Verification — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: Know-Your-Business onboarding for a payment platform, with separate document sets for individual and company merchants, a verifier review followed by a manager approval, and a payout feature that stays locked until the business is verified." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/two-tier-kyb-merchant-verification/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Two-Tier KYB Merchant Verification — Case Study" />
+    <meta property="og:description" content="No merchant can send money until two different people have checked who they are: a verifier reviews the documents, a manager gives the final approval, and payouts unlock only after both." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/two-tier-kyb-merchant-verification/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Two-Tier KYB Merchant Verification — Case Study" />
+    <meta name="twitter:description" content="No merchant can send money until two different people have checked who they are: a verifier reviews the documents, a manager gives the final approval, and payouts unlock only after both." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Two-Tier KYB Merchant Verification",
+        "url": "https://www.pakarby.com/case-study/two-tier-kyb-merchant-verification/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "B2B Payment & Disbursement Platform (Fintech / Payment Services)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local development copy filled with fictional demo data:
+      fictional merchants (CV Kopi Tani Makmur, Hendra Gunawan, …) with *.test emails,
+      placeholder identity and account numbers. Uploaded documents are placeholder images and
+      are only shown as Download buttons; no real KYC document appears. The client's logo,
+      name and domain are hidden or replaced with "Disbursement Portal".
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #48</span>
+                <span data-lang="id">Studi Kasus #48</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Two-Tier KYB Merchant Verification</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Two Different People Confirm Who a Business Is Before It Can Send a Single Payout</span>
+              <span data-lang="id">Dua Orang Berbeda Memastikan Identitas Sebuah Bisnis Sebelum Bisa Mengirim Satu Payout Pun</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Confidential Client — B2B Payment &amp; Disbursement Platform (Fintech / Payment Services)</span>
+                <span data-lang="id">Klien (Rahasia) — Platform Pembayaran &amp; Disbursement B2B (Fintech / Jasa Pembayaran)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer &amp; System Architect</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Merchant Onboarding, Know-Your-Business &amp; Feature Gating</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Merchant business profile, document upload, two-step admin review and payout access gate</span>
+                <span data-lang="id">Profil bisnis merchant, unggah dokumen, review admin dua tahap, dan gerbang akses payout</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: manager review -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin Back Office · Verify User · Manager Review</span>
+                  <span data-lang="id">Back Office Admin · Verify User · Review Manajer</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/manager-review-D3k0796R.jpg"
+                  width="1440"
+                  height="1278"
+                  alt="Detail User page opened by the Manajer Kepatuhan (compliance manager) role for a company merchant in status Waiting for approval manager: type Company, identity number, payout bank BNI with account name and number, company name, and download buttons for the selfie with ID, Ministry of Law decree, business identification number (NIB), company tax ID, director's ID card, PIC ID card, power of attorney and company deed, followed by Back, Approve and Reject buttons (fictional demo data, placeholder documents, platform brand replaced)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The manager only sees an Approve action once a verifier has already passed the profile. Every legal document and the payout account are on one page for the final decision.</span>
+              <span data-lang="id">Manajer baru melihat tombol Approve setelah verifikator meloloskan profil. Seluruh dokumen legal dan rekening pencairan tersedia dalam satu halaman untuk keputusan akhir.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            A platform that lets businesses send money to many recipients is only as trustworthy as its knowledge of who those
+            businesses are. We built a <strong>Know-Your-Business (KYB)</strong> flow where merchants submit a
+            <strong>document set that fits their legal form</strong> (individual or company) together with their payout account,
+            a <strong>KYB verifier</strong> reviews it first, and a <strong>compliance manager</strong> gives the final approval.
+            Bulk disbursement stays <strong>locked</strong> until both steps are done, and any later change to the profile sends it
+            back to review.
+          </p>
+          <p data-lang="id">
+            Platform yang memungkinkan bisnis mengirim dana ke banyak penerima hanya bisa dipercaya sejauh ia mengenal siapa
+            bisnis-bisnis itu. Kami membangun alur <strong>Know-Your-Business (KYB)</strong> di mana merchant mengirim
+            <strong>set dokumen sesuai bentuk hukumnya</strong> (perorangan atau badan usaha) beserta rekening pencairannya,
+            <strong>verifikator KYB</strong> memeriksanya lebih dulu, lalu <strong>manajer kepatuhan</strong> memberi persetujuan
+            akhir. Fitur bulk disbursement tetap <strong>terkunci</strong> sampai kedua tahap selesai, dan setiap perubahan profil
+            setelahnya akan mengembalikannya ke tahap review.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Payouts are a misuse magnet:</strong> a feature that moves money in bulk is exactly what a shell company or a borrowed identity would want to reach, so access has to follow a verified identity.</li>
+            <li><strong>Different legal forms, different evidence:</strong> a sole trader proves who they are with an ID card and tax number; a company needs its deed, Ministry of Law decree, business registration (NIB), and the identities of its director and contact person.</li>
+            <li><strong>One reviewer is a single point of failure:</strong> if the same person who checks the documents can also unlock payouts, one oversight or one compromised account is enough to let a bad merchant through.</li>
+            <li><strong>A verified profile can drift:</strong> if a merchant can swap documents or bank details after approval, yesterday's verification no longer describes today's business.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Fitur payout rawan disalahgunakan:</strong> fitur yang memindahkan dana secara massal adalah sasaran utama perusahaan cangkang atau identitas pinjaman, sehingga akses harus mengikuti identitas yang sudah terverifikasi.</li>
+            <li><strong>Bentuk hukum berbeda, bukti berbeda:</strong> usaha perorangan membuktikan identitasnya dengan KTP dan NPWP; badan usaha membutuhkan akta, SK Kemenkumham, NIB, serta identitas direktur dan PIC.</li>
+            <li><strong>Satu pemeriksa adalah titik rawan:</strong> jika orang yang memeriksa dokumen juga bisa membuka akses payout, satu kelalaian atau satu akun yang dibobol cukup untuk meloloskan merchant yang bermasalah.</li>
+            <li><strong>Profil yang sudah terverifikasi bisa berubah:</strong> jika merchant bisa mengganti dokumen atau data rekening setelah disetujui, verifikasi kemarin tidak lagi menggambarkan bisnis hari ini.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Documents Follow the Legal Form:</strong> the form switches between an individual set and a company set, each with its own required files, formats and size limits.</li>
+            <li><strong>Two Reviewers, Two Permissions:</strong> the first approval and the final approval are separate permissions given to separate roles, and the server enforces their order.</li>
+            <li><strong>Gate the Feature, Not the Login:</strong> merchants can sign in, set up their account and see their reports right away, but the payout routes stay closed until the business is verified.</li>
+            <li><strong>Any Change Restarts Review:</strong> saving the business profile again always returns it to <em>Not Verified</em>, so verification always describes the documents currently on file.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Dokumen Mengikuti Bentuk Hukum:</strong> form berganti antara set perorangan dan set badan usaha, masing-masing dengan berkas wajib, format, dan batas ukuran sendiri.</li>
+            <li><strong>Dua Pemeriksa, Dua Hak Akses:</strong> persetujuan pertama dan persetujuan akhir adalah dua hak akses terpisah untuk dua peran berbeda, dan urutannya ditegakkan di server.</li>
+            <li><strong>Kunci Fiturnya, Bukan Login-nya:</strong> merchant bisa langsung masuk, menyiapkan akun, dan melihat laporan, tetapi route payout tetap tertutup sampai bisnisnya terverifikasi.</li>
+            <li><strong>Setiap Perubahan Mengulang Review:</strong> menyimpan ulang profil bisnis selalu mengembalikan status ke <em>Not Verified</em>, sehingga verifikasi selalu sesuai dengan dokumen yang tersimpan saat ini.</li>
+          </ul>
+
+          <!-- Status lifecycle -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">Verification lifecycle</span>
+              <span data-lang="id">Siklus verifikasi</span>
+            </div>
+            <div class="mt-3 flex flex-wrap items-center gap-2 text-sm font-semibold">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300">Not Verified</span>
+              <span class="text-slate-400" aria-hidden="true">→</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400"><span data-lang="en">verifier approves</span><span data-lang="id">verifikator menyetujui</span></span>
+              <span class="text-slate-400" aria-hidden="true">→</span>
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 dark:bg-indigo-950/50 dark:text-indigo-300">Waiting for approval manager</span>
+              <span class="text-slate-400" aria-hidden="true">→</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400"><span data-lang="en">manager approves</span><span data-lang="id">manajer menyetujui</span></span>
+              <span class="text-slate-400" aria-hidden="true">→</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">Verified</span>
+            </div>
+            <p class="mt-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">
+              Either reviewer can send a profile to <strong>Rejected</strong> while it is under review. Re-submitting the profile,
+              after a rejection or after any edit, puts it back at <strong>Not Verified</strong>. Only <strong>Verified</strong>
+              opens bulk disbursement; each other status shows the merchant its own explanation.
+            </p>
+            <p class="mt-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">
+              Kedua pemeriksa bisa mengubah profil menjadi <strong>Rejected</strong> selama masih dalam review. Mengirim ulang
+              profil, baik setelah ditolak maupun setelah diubah, mengembalikannya ke <strong>Not Verified</strong>. Hanya status
+              <strong>Verified</strong> yang membuka bulk disbursement; status lainnya menampilkan penjelasan masing-masing ke merchant.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Verification Queue</span>
+                <span data-lang="id">Antrean Verifikasi</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/verify-queue-C_AUcioh.jpg" width="1440" height="900" alt="Verify User list as the Verifikator KYB role with five merchants, their email, type (Individual or Company) and a colour-coded status: Not Verified, Waiting for approval manager, Rejected and two Verified, each with a Detail button (fictional demo data, platform brand replaced)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">One list shows every merchant's KYB state, colour-coded, with the newest submissions first.</span>
+                <span data-lang="id">Satu daftar menampilkan status KYB setiap merchant dengan kode warna, diurutkan dari pengajuan terbaru.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">First Review by the Verifier</span>
+                <span data-lang="id">Review Pertama oleh Verifikator</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/first-review-BpgPxkhl.jpg" width="1440" height="960" alt="Detail User page as the Verifikator KYB role for an individual merchant in status Not Verified, with identity number, payout bank Mandiri with account name and number, download buttons for the selfie with ID, ID card and tax ID, and Back, Approve and Reject buttons (fictional demo data, placeholder documents, platform brand replaced)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">An individual merchant needs a selfie holding their ID, the ID card itself and a tax ID. The verifier's Approve moves it to the manager.</span>
+                <span data-lang="id">Merchant perorangan wajib melampirkan swafoto dengan KTP, KTP, dan NPWP. Approve dari verifikator meneruskannya ke manajer.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Merchant Business Profile</span>
+                <span data-lang="id">Profil Bisnis Merchant</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/merchant-profile-DkRuPWA1.jpg" width="1440" height="1500" alt="Merchant Business Profile page for a company in status Waiting for approval manager, with the payout bank account and upload fields for the selfie with ID, Ministry of Law decree, NIB, company tax ID, director's ID, PIC ID, power of attorney and company deed, each with its accepted format and 2 MB limit, plus a Save Changes button (fictional demo data, platform brand replaced)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Merchants see their own status and upload the company set, each field with its accepted format and a 2 MB limit.</span>
+                <span data-lang="id">Merchant melihat statusnya sendiri dan mengunggah set dokumen badan usaha, masing-masing dengan format yang diterima dan batas 2 MB.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Payouts Locked Until Verified</span>
+                <span data-lang="id">Payout Terkunci Sampai Terverifikasi</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/gate-blocked-Db8UWHGP.jpg" width="1440" height="900" alt="Merchant transaction report page with a warning dialog reading that the page cannot be opened because the business profile has not been verified, shown after a Not Verified merchant tried to open bulk disbursement (fictional demo data, platform brand replaced)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">A merchant who is not yet verified is sent back to their reports with a message that matches their exact status.</span>
+                <span data-lang="id">Merchant yang belum terverifikasi dikembalikan ke halaman laporan dengan pesan yang sesuai dengan statusnya.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Type-Aware KYB Form:</strong> an individual set (selfie with ID, 16-digit national ID number, ID card, tax ID) and a company set (selfie, Ministry of Law decree, NIB, company tax ID, director's ID, PIC ID, power of attorney, company deed), validated by file type and a 2 MB limit.</li>
+            <li><strong>Payout Account Captured with KYB:</strong> the bank account is saved together with the business profile, so reviewers check the identity and the destination of funds side by side.</li>
+            <li><strong>One Complete Set per Submission:</strong> every save clears the previously stored documents and requires the full set again, so a profile never mixes old and new evidence or files from two legal forms.</li>
+            <li><strong>Two-Step Approval:</strong> separate <em>verify approve</em>, <em>verify approve manager</em> and <em>verify reject</em> permissions, each checked on its own route, with buttons shown only for the matching status.</li>
+            <li><strong>Server-Side Order Guard:</strong> the first approval only accepts a Not Verified profile, the manager approval only accepts one that passed the first review, and rejection only applies while under review, even if a request bypasses the UI.</li>
+            <li><strong>Payout Access Gate:</strong> middleware on every bulk disbursement route checks the profile status, and staff accounts inherit their owner's status, so an employee cannot reach payouts for an unverified business.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Form KYB Sesuai Tipe:</strong> set perorangan (swafoto dengan KTP, NIK 16 digit, KTP, NPWP) dan set badan usaha (swafoto, SK Kemenkumham, NIB, NPWP perusahaan, KTP direktur, KTP PIC, surat kuasa, akta perusahaan), divalidasi berdasarkan tipe berkas dan batas 2 MB.</li>
+            <li><strong>Rekening Pencairan Tercatat Bersama KYB:</strong> rekening bank disimpan bersama profil bisnis, sehingga pemeriksa mengecek identitas dan tujuan dana secara berdampingan.</li>
+            <li><strong>Satu Set Lengkap per Pengajuan:</strong> setiap penyimpanan menghapus dokumen yang tersimpan sebelumnya dan mewajibkan set lengkap lagi, sehingga profil tidak pernah mencampur bukti lama dan baru atau berkas dari dua bentuk hukum.</li>
+            <li><strong>Persetujuan Dua Tahap:</strong> hak akses <em>verify approve</em>, <em>verify approve manager</em>, dan <em>verify reject</em> yang terpisah, masing-masing dicek di route-nya sendiri, dengan tombol yang hanya muncul pada status yang sesuai.</li>
+            <li><strong>Penjaga Urutan di Server:</strong> persetujuan pertama hanya menerima profil Not Verified, persetujuan manajer hanya menerima profil yang lolos review pertama, dan penolakan hanya berlaku selama masih direview, meskipun request dikirim tanpa melalui UI.</li>
+            <li><strong>Gerbang Akses Payout:</strong> middleware di setiap route bulk disbursement mengecek status profil, dan akun staf mengikuti status pemiliknya, sehingga karyawan tidak bisa mengakses payout untuk bisnis yang belum terverifikasi.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Every payout-enabled merchant was checked twice</span>
+                <span data-lang="id">Setiap merchant yang bisa payout sudah diperiksa dua kali</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">No single admin can take a merchant from submission to payout access, which gives the compliance team a clear four-eyes control over who may move money through the platform.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Tidak ada satu admin pun yang bisa membawa merchant dari pengajuan sampai mendapat akses payout, sehingga tim kepatuhan punya kontrol empat mata yang jelas atas siapa yang boleh memindahkan dana lewat platform.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Onboarding without a dead end</span>
+                <span data-lang="id">Onboarding tanpa jalan buntu</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Merchants can use the rest of the portal while they wait, always see where they stand, and can fix and resubmit a rejected profile themselves instead of opening a support ticket.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Merchant tetap bisa memakai bagian lain portal selama menunggu, selalu tahu posisi verifikasinya, dan bisa memperbaiki serta mengirim ulang profil yang ditolak sendiri tanpa membuka tiket support.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Verification that stays current</span>
+                <span data-lang="id">Verifikasi yang selalu mutakhir</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because any edit sends the profile back to review, a merchant cannot get verified and then quietly change their documents or payout account.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena setiap perubahan mengembalikan profil ke tahap review, merchant tidak bisa lolos verifikasi lalu diam-diam mengganti dokumen atau rekening pencairannya.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="two-tier-kyb-merchant-verification"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

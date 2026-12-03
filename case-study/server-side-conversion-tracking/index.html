@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Server-Side Conversion Tracking &amp; Creator Analytics — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: per-creator Meta Pixel and Google Analytics settings for every page and product, server-side Purchase events through the Meta Conversions API on each paid order, and a first-party funnel from page visit to payment." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/server-side-conversion-tracking/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Server-Side Conversion Tracking &amp; Creator Analytics — Case Study" />
+    <meta property="og:description" content="Giving every creator their own Meta Pixel and Conversions API feed, plus a first-party sales funnel built on daily page and product view counters." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/server-side-conversion-tracking/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Server-Side Conversion Tracking &amp; Creator Analytics — Case Study" />
+    <meta name="twitter:description" content="Giving every creator their own Meta Pixel and Conversions API feed, plus a first-party sales funnel built on daily page and product view counters." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Server-Side Conversion Tracking & Creator Analytics",
+        "url": "https://www.pakarby.com/case-study/server-side-conversion-tracking/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Creator Commerce & Link-in-Bio Platform (B2C SaaS / Creator Economy)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Images: put files in ./images/ next to this file and use <img src="./images/name.png">.
+      All screenshots come from a local development copy filled with fictional demo data
+      (creator "Studio Rani", fictional buyers on example.com). The platform brand, logo and
+      local URLs are replaced or hidden; pixel IDs and tokens shown are placeholders.
+    • Article text inside class="prose" is styled automatically: just write <h2>, <p>, <ul>, <img>.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #43</span>
+                <span data-lang="id">Studi Kasus #43</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Server-Side Conversion Tracking &amp; Creator Analytics</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Giving Every Creator Their Own Meta Pixel and Conversions API Feed, Plus a First-Party Sales Funnel</span>
+              <span data-lang="id">Memberi Setiap Kreator Meta Pixel dan Aliran Conversions API Miliknya Sendiri, Lengkap dengan Funnel Penjualan First-Party</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Confidential Client — Creator Commerce &amp; Link-in-Bio Platform (B2C SaaS / Creator Economy)</span>
+                <span data-lang="id">Klien (Rahasia) — Platform Creator Commerce &amp; Link-in-Bio (B2C SaaS / Creator Economy)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer &amp; System Architect</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Ad Attribution, Signal Resilience &amp; Creator Decision Support</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scale</span><span data-lang="id">Skala Penggunaan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">54,380 page views across 212 pages and 35,894 product views tracked</span>
+                <span data-lang="id">54.380 kunjungan halaman di 212 halaman dan 35.894 kunjungan produk tercatat</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: page tracking codes -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Creator Dashboard · Page Tracking Codes</span>
+                  <span data-lang="id">Dasbor Kreator · Kode Pelacakan Halaman</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/page-tracking-codes-OLekNQ_S.jpg"
+                  width="1440"
+                  height="900"
+                  alt="Page editor on the Kode Pelacakan (tracking codes) tab: a Facebook Pixel card with Pixel ID and Pixel Access Token fields, a Google Analytics card with a Tracking ID field, an option to apply the settings to all pages, page tabs Beranda, Freebies and Promo Akhir Tahun, and a live phone preview of a demo creator's storefront (fictional demo data, placeholder IDs, platform brand replaced)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">Each page carries its own Meta Pixel ID, Conversions API access token and Google Analytics ID, so ad data flows into the creator's own ad account, not the platform's.</span>
+              <span data-lang="id">Setiap halaman menyimpan Meta Pixel ID, access token Conversions API, dan Google Analytics ID-nya sendiri, sehingga data iklan mengalir ke akun iklan milik kreator, bukan milik platform.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            Creators on the platform bring their own traffic, often from paid ads, so the value of their storefront depends on
+            whether a sale is <strong>attributed back to the ad that produced it</strong>. We built tracking as a per-creator
+            capability: every page and every product carries its own <strong>Meta Pixel and Google Analytics</strong> settings,
+            every paid order is reported <strong>server-side through the Meta Conversions API</strong> with the creator's own
+            credentials, and a <strong>first-party funnel</strong> shows creators where visitors drop off without relying on any
+            third-party script.
+          </p>
+          <p data-lang="id">
+            Kreator di platform ini mendatangkan trafiknya sendiri, sering kali dari iklan berbayar, sehingga nilai etalase mereka
+            bergantung pada apakah sebuah penjualan <strong>tercatat kembali ke iklan yang menghasilkannya</strong>. Kami membangun
+            pelacakan sebagai kapabilitas per kreator: setiap halaman dan produk memiliki pengaturan <strong>Meta Pixel dan Google
+            Analytics</strong> sendiri, setiap pesanan lunas dilaporkan <strong>dari sisi server melalui Meta Conversions API</strong>
+            dengan kredensial milik kreator, dan <strong>funnel first-party</strong> menunjukkan titik pengunjung berhenti tanpa
+            bergantung pada skrip pihak ketiga.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Shared tracking is useless to sellers:</strong> on a multi-tenant storefront, one platform-wide pixel would mix every creator's audience and conversions, leaving each creator unable to optimise their own campaigns.</li>
+            <li><strong>Browser pixels miss sales:</strong> ad blockers, privacy settings and buyers who pay later on another device (manual transfer, Virtual Account) mean the browser-side Purchase event often never fires.</li>
+            <li><strong>No view of the funnel:</strong> creators could see orders but not how many people visited the page or opened a product before checking out, so they could not tell a traffic problem from a conversion problem.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Pelacakan bersama tidak berguna bagi penjual:</strong> di etalase multi-tenant, satu pixel untuk seluruh platform akan mencampur audiens dan konversi semua kreator, sehingga tidak ada kreator yang bisa mengoptimalkan kampanyenya sendiri.</li>
+            <li><strong>Pixel browser melewatkan penjualan:</strong> ad blocker, pengaturan privasi, dan pembeli yang membayar belakangan dari perangkat lain (transfer manual, Virtual Account) membuat event Purchase di browser sering tidak pernah terkirim.</li>
+            <li><strong>Funnel tidak terlihat:</strong> kreator bisa melihat pesanan, tetapi tidak tahu berapa orang yang mengunjungi halaman atau membuka produk sebelum checkout, sehingga sulit membedakan masalah trafik dari masalah konversi.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Tracking Owned by the Creator:</strong> pixel ID, access token and Google Analytics ID are stored per page, and each product has separate settings for its <strong>checkout page</strong> and <strong>thank-you page</strong>, each with its own pixel, token and selectable events.</li>
+            <li><strong>Server-Side Purchase as the Source of Truth:</strong> the moment an order is marked paid, the backend sends a <strong>Purchase</strong> event through the Meta Conversions API, so the conversion is recorded even when the browser pixel is blocked or the buyer has long closed the tab.</li>
+            <li><strong>First-Party Funnel Analytics:</strong> lightweight daily view counters per page and per product feed a statistics page that runs from page visit to payment, next to earnings, growth and a ROAS calculator.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Pelacakan Milik Kreator:</strong> pixel ID, access token, dan Google Analytics ID disimpan per halaman, dan setiap produk punya pengaturan terpisah untuk <strong>halaman checkout</strong> dan <strong>halaman terima kasih</strong>, masing-masing dengan pixel, token, dan pilihan event sendiri.</li>
+            <li><strong>Purchase dari Server sebagai Sumber Kebenaran:</strong> begitu pesanan ditandai lunas, backend mengirim event <strong>Purchase</strong> melalui Meta Conversions API, sehingga konversi tetap tercatat meski pixel browser diblokir atau pembeli sudah lama menutup tab.</li>
+            <li><strong>Analitik Funnel First-Party:</strong> penghitung kunjungan harian per halaman dan per produk yang ringan menjadi dasar halaman statistik dari kunjungan halaman hingga pembayaran, berdampingan dengan pendapatan, pertumbuhan, dan kalkulator ROAS.</li>
+          </ul>
+
+          <!-- How a paid order reaches Meta -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">How a paid order reaches the creator's ad account</span>
+              <span data-lang="id">Cara pesanan lunas sampai ke akun iklan kreator</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">OrderPaid → <span class="text-emerald-700 dark:text-emerald-400">Conversions API Purchase</span> → creator's pixel</p>
+            <p class="mt-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">
+              A listener on the <strong>OrderPaid</strong> event looks up the pixel ID and access token the creator saved for that
+              product, then sends a <strong>Purchase</strong> event through Meta's official PHP Business SDK with the order value and
+              the buyer's email and phone number <strong>hashed</strong> before they leave the server. Because it runs on payment
+              confirmation rather than on a page load, it also covers buyers who settle a manual transfer hours later.
+            </p>
+            <p class="mt-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">
+              Sebuah listener pada event <strong>OrderPaid</strong> mengambil pixel ID dan access token yang disimpan kreator untuk
+              produk tersebut, lalu mengirim event <strong>Purchase</strong> melalui PHP Business SDK resmi dari Meta berisi nilai
+              pesanan serta email dan nomor telepon pembeli yang sudah di-<strong>hash</strong> sebelum keluar dari server. Karena
+              berjalan saat pembayaran dikonfirmasi, bukan saat halaman dimuat, event ini juga mencakup pembeli yang baru melunasi
+              transfer manual beberapa jam kemudian.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Product Form: Checkout &amp; Thank-You Pixels</span>
+                <span data-lang="id">Form Produk: Pixel Checkout &amp; Thank You</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/product-pixel-settings-B7IauvRC.jpg" width="1440" height="1000" alt="Edit Blok modal for a product with purchase-button and layout settings and a Facebook Pixel section holding separate Pixel ID and Pixel Access Token fields for the checkout page and the thank-you page (fictional demo data, placeholder IDs and tokens)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Checkout and thank-you pages can report to different pixels, letting a creator separate intent signals from completed purchases.</span>
+                <span data-lang="id">Halaman checkout dan halaman terima kasih dapat melapor ke pixel berbeda, sehingga kreator bisa memisahkan sinyal minat dari pembelian yang selesai.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Statistics: First-Party Funnel</span>
+                <span data-lang="id">Statistik: Funnel First-Party</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/statistic-funnel-Cd-7Zwv9.jpg" width="1180" height="380" alt="Funnel panel on demo data: Page Visit 7,130, 76% to Product Visit 5,431, 1% to Isi Formulir (form submitted) 64, 77% to Membayar (paid) 49, followed by a Top 5 Afiliator list with one fictional affiliate (fictional demo data)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Each step shows the conversion rate to the next one, so a creator sees at a glance whether to fix traffic, product pages or payment follow-up.</span>
+                <span data-lang="id">Setiap tahap menampilkan rasio konversi ke tahap berikutnya, sehingga kreator langsung tahu apakah yang perlu dibenahi trafik, halaman produk, atau tindak lanjut pembayaran.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Per-Page &amp; Per-Product Tracking Settings:</strong> Meta Pixel ID, access token and Google Analytics ID stored as structured settings, with separate checkout and thank-you configurations per product.</li>
+            <li><strong>Browser Event Layer:</strong> a reusable pixel component fires <strong>ViewContent</strong>, <strong>AddPaymentInfo</strong>, <strong>Purchase</strong> and <strong>CompleteRegistration</strong>, triggered from Livewire through a dedicated <code>trigger-fbq</code> event.</li>
+            <li><strong>Server-Side Conversions API Listener:</strong> a Purchase event per paid order, sent with the creator's own pixel and token, hashed buyer identifiers and the order value.</li>
+            <li><strong>Daily First-Party View Counters:</strong> per-page and per-product daily counters, denormalised with the owner's user ID so per-creator totals are cheap to query.</li>
+            <li><strong>Creator Statistics Page:</strong> funnel (page visits → product visits → orders → paid), earnings split, week/month/quarter/year growth, conversion with vs. without follow-up, Top 5 affiliators, an orders-vs-payments chart and a <strong>ROAS calculator</strong> comparing earnings with ad spend.</li>
+            <li><strong>UTM Capture at Checkout:</strong> source, medium and campaign are stored with each order for campaign-level reporting.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Pengaturan Pelacakan per Halaman &amp; per Produk:</strong> Meta Pixel ID, access token, dan Google Analytics ID disimpan sebagai pengaturan terstruktur, dengan konfigurasi checkout dan thank-you terpisah untuk tiap produk.</li>
+            <li><strong>Lapisan Event Browser:</strong> komponen pixel yang dapat dipakai ulang mengirim <strong>ViewContent</strong>, <strong>AddPaymentInfo</strong>, <strong>Purchase</strong>, dan <strong>CompleteRegistration</strong>, dipicu dari Livewire melalui event khusus <code>trigger-fbq</code>.</li>
+            <li><strong>Listener Conversions API di Sisi Server:</strong> satu event Purchase untuk setiap pesanan lunas, dikirim dengan pixel dan token milik kreator, identitas pembeli yang di-hash, dan nilai pesanan.</li>
+            <li><strong>Penghitung Kunjungan Harian First-Party:</strong> penghitung harian per halaman dan per produk yang menyimpan ID pemilik secara denormalisasi, sehingga total per kreator murah untuk di-query.</li>
+            <li><strong>Halaman Statistik Kreator:</strong> funnel (kunjungan halaman → kunjungan produk → pesanan → lunas), pembagian pendapatan, pertumbuhan mingguan/bulanan/kuartalan/tahunan, konversi dengan vs. tanpa follow-up, Top 5 afiliator, grafik pesanan vs. pembayaran, serta <strong>kalkulator ROAS</strong> yang membandingkan pendapatan dengan biaya iklan.</li>
+            <li><strong>Penangkapan UTM saat Checkout:</strong> source, medium, dan campaign disimpan bersama setiap pesanan untuk pelaporan per kampanye.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Paid conversions that survive the browser</span>
+                <span data-lang="id">Konversi lunas yang tidak bergantung pada browser</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Every paid order can reach the creator's own Meta pixel from the server, including late manual transfers and buyers whose browser blocks tracking scripts.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Setiap pesanan lunas dapat sampai ke Meta pixel milik kreator langsung dari server, termasuk transfer manual yang terlambat dan pembeli yang browsernya memblokir skrip pelacakan.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A funnel creators can act on</span>
+                <span data-lang="id">Funnel yang bisa langsung ditindaklanjuti kreator</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The first-party counters recorded 54,380 page views across 212 pages and 35,894 product views, giving creators visit-to-payment numbers next to their earnings and ad spend.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Penghitung first-party mencatat 54.380 kunjungan halaman di 212 halaman dan 35.894 kunjungan produk, memberi kreator angka dari kunjungan hingga pembayaran berdampingan dengan pendapatan dan biaya iklan mereka.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="server-side-conversion-tracking"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

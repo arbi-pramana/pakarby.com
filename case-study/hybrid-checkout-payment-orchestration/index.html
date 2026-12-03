@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hybrid Checkout &amp; Multi-Channel Payment Orchestration — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a single-screen hybrid checkout for an Indonesian EdTech marketplace that orchestrates 6 payment channels (BCA, BNI, BRI and Mandiri Virtual Accounts, QRIS and manual bank transfer), reaching a 99.86%–100% Paid Ratio on its five best-selling courses." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/hybrid-checkout-payment-orchestration/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Hybrid Checkout &amp; Multi-Channel Payment Orchestration — Case Study" />
+    <meta property="og:description" content="One checkout screen, 6 payment channels: four bank Virtual Accounts, QRIS and a manual transfer fallback, with paid callbacks that unlock course access instantly. 99.86%–100% Paid Ratio across thousands of orders per course." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/hybrid-checkout-payment-orchestration/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hybrid Checkout &amp; Multi-Channel Payment Orchestration — Case Study" />
+    <meta name="twitter:description" content="One checkout screen, 6 payment channels: four bank Virtual Accounts, QRIS and a manual transfer fallback, with paid callbacks that unlock course access instantly. 99.86%–100% Paid Ratio across thousands of orders per course." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Hybrid Checkout & Multi-Channel Payment Orchestration",
+        "url": "https://www.pakarby.com/case-study/hybrid-checkout-payment-orchestration/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "EdTech & Digital Skill Marketplace (B2C / Creator Economy)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Images: put files in ./images/ next to this file and use <img src="./images/name.png">.
+      All screenshots here are anonymised: on the checkout page the top-bar contacts, brand logo,
+      test account name and the whole footer are blurred; the admin screenshots have the browser
+      chrome (local development URL) cropped out and the Orders Status order counts blurred.
+    • Article text inside class="prose" is styled automatically: just write <h2>, <p>, <ul>, <img>.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #28</span>
+                <span data-lang="id">Studi Kasus #28</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Hybrid Checkout &amp; Multi-Channel Payment Orchestration</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Multi-Channel Payment Orchestration: a Hybrid Checkout Architecture for Maximum Conversion in Indonesian Retail</span>
+              <span data-lang="id">Orkestrasi Pembayaran Multi-Kanal: Arsitektur Hybrid Checkout untuk Konversi Maksimal Pasar Ritel Indonesia</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Confidential EdTech Client — EdTech &amp; Digital Skill Marketplace (B2C / Creator Economy)</span>
+                <span data-lang="id">Klien EdTech (Rahasia) — EdTech &amp; Digital Skill Marketplace (B2C / Creator Economy)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer &amp; System Architect</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Conversion Rate Optimization (CRO), Payment Orchestration &amp; Frictionless Checkout</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scale</span><span data-lang="id">Skala Penggunaan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Thousands of transactions across 6 payment channels, with a 99.86% – 100% Paid Ratio</span>
+                <span data-lang="id">Memproses ribuan transaksi lintas 6 kanal pembayaran dengan Paid Ratio 99,86% – 100%</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: checkout page -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Scroll to see the full page ↓</span>
+                  <span data-lang="id">Gulir untuk melihat halaman penuh ↓</span>
+                </span>
+              </div>
+              <div class="max-h-[75vh] overflow-y-auto overscroll-contain bg-white" tabindex="0" aria-label="Checkout page screenshot (scrollable)">
+                <img
+                  src="/assets/checkout-hybrid-payment-methods-CKt3-Jo9.jpg"
+                  width="1440"
+                  height="2090"
+                  alt="Single-page checkout for an effective negotiation course: product card, price summary (Rp 700,000 struck through to Rp 99,000, discount Rp 0, total Rp 99,000), a coupon code field with an Apply Code button, and six payment methods (Bank Transfer, BNI, BRI, BCA and Mandiri Virtual Accounts, QRIS) above a Complete Checkout button (brand logo, contacts, test account name and footer blurred)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">A single-page checkout that puts automated payments (Virtual Account &amp; QRIS) and a manual bank-transfer option in one frictionless flow.</span>
+              <span data-lang="id">Antarmuka single-page checkout yang menggabungkan kemudahan pembayaran otomatis (Virtual Account &amp; QRIS) dengan opsi transfer bank manual dalam satu alur tanpa friksi.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            To serve the wide range of payment preferences among Indonesian retail buyers, we designed a <strong>Hybrid Checkout</strong>
+            architecture that orchestrates <strong>6 payment channels</strong> at once (BCA VA, BNI VA, BRIVA, Mandiri VA, QRIS and
+            manual bank transfer) on one compact page. The design reduced cart abandonment and delivered a <strong>Paid Ratio of
+            99.86% to 100%</strong> on the five best-selling courses, each with thousands of orders.
+          </p>
+          <p data-lang="id">
+            Untuk mengakomodasi keragaman preferensi pembayaran konsumen ritel di Indonesia, kami merancang arsitektur
+            <strong>Hybrid Checkout</strong> yang mengorkestrasi <strong>6 kanal pembayaran</strong> sekaligus (BCA VA, BNI VA, BRIVA,
+            Mandiri VA, QRIS, serta Transfer Bank Manual) dalam satu halaman ringkas. Desain ini berhasil menekan angka cart abandonment
+            dan menghasilkan tingkat pelunasan (<strong>Paid Ratio</strong>) antara <strong>99,86% hingga 100%</strong> pada lima kelas
+            terlaris dengan ribuan pesanan per kelas.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Two kinds of buyer:</strong> digitally fluent buyers who want instant course activation through e-wallet/QRIS or a Virtual Account, and conventional buyers who only feel comfortable with a regular bank-to-bank transfer.</li>
+            <li><strong>One gateway loses sales:</strong> relying on a single payment gateway risks losing a significant share of conversions.</li>
+            <li><strong>Multi-step checkout leaks buyers:</strong> long checkout flows spread over several steps often make buyers abandon the purchase halfway.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Dua tipe pembeli:</strong> segmen melek digital yang menginginkan aktivasi kelas instan via e-wallet/QRIS atau Virtual Account, serta segmen konvensional yang hanya nyaman bertransaksi melalui transfer antar-bank reguler.</li>
+            <li><strong>Satu gateway kehilangan penjualan:</strong> mengandalkan satu jenis gerbang pembayaran saja berisiko kehilangan potensi konversi secara signifikan.</li>
+            <li><strong>Checkout bertingkat membuat pembeli mundur:</strong> alur checkout multi-step sering membuat calon pembeli membatalkan niat beli di tengah jalan.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Single-Screen Checkout Architecture:</strong> product summary, price calculation, promo coupon input and the choice of 6 payment methods all on one screen, with no repeated page changes.</li>
+            <li><strong>Omnichannel Payment Coverage:</strong> Virtual Accounts from Indonesia's four largest banks (BCA, BNI, BRI, Mandiri) and QRIS for instant verification, while keeping regular Bank Transfer as a conversion safety net.</li>
+            <li><strong>Instant Provisioning Trigger:</strong> the automatic payment-settled callback is wired straight to course access activation in the student portal, with no waiting time.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Single-Screen Checkout Architecture:</strong> memadatkan ringkasan produk, kalkulasi harga, input kupon promosi, dan pemilihan 6 metode pembayaran dalam satu layar terpadu tanpa perpindahan halaman yang berulang.</li>
+            <li><strong>Omnichannel Payment Coverage:</strong> mengintegrasikan Virtual Account empat bank terbesar di Indonesia (BCA, BNI, BRI, Mandiri) dan QRIS untuk verifikasi instan, sambil tetap mempertahankan jalur Bank Transfer reguler sebagai jaring pengaman konversi.</li>
+            <li><strong>Instant Provisioning Trigger:</strong> menghubungkan callback pelunasan pembayaran otomatis langsung ke sistem aktivasi hak akses kursus di portal siswa tanpa jeda waktu tunggu.</li>
+          </ul>
+
+          <!-- Order state machine -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">Order state machine</span>
+              <span data-lang="id">State machine pesanan</span>
+            </div>
+            <div class="mt-3 flex flex-wrap items-center gap-2 text-sm font-semibold">
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Waiting for Payment</span>
+              <span class="text-slate-400" aria-hidden="true">→</span>
+              <span class="px-3 py-1.5 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">Pending</span>
+              <span class="text-slate-400" aria-hidden="true">→</span>
+              <span class="px-3 py-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">Success</span>
+              <span class="text-slate-400 mx-1" aria-hidden="true">/</span>
+              <span class="px-3 py-1.5 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300">Failed</span>
+            </div>
+            <p class="mt-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">
+              Every order moves through the same four states regardless of channel, and each transition is synced to the admin dashboard in real time.
+              A settled VA or QRIS payment moves the order to <strong>Success</strong> and unlocks the course in the same step.
+            </p>
+            <p class="mt-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">
+              Setiap pesanan melewati empat status yang sama apa pun kanalnya, dan setiap perpindahan status tersinkron ke dasbor admin secara real-time.
+              Pembayaran VA atau QRIS yang lunas memindahkan pesanan ke <strong>Success</strong> sekaligus membuka akses kursus.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <!-- Stacked (one visual per row); wider than the text column on xl so the table stays readable -->
+          <div class="not-prose my-8 xl:-mx-24 space-y-12">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Admin Panel: Orders Status Distribution</span>
+                <span data-lang="id">Panel Admin: Distribusi Status Pesanan</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white p-4 sm:p-6">
+                <img src="/assets/admin-orders-status-distribution-D1OnPiU0.jpg" width="508" height="448" alt="Orders Status bar chart: a long Success bar, a very short Pending bar, and no visible bars for Waiting For Payment or Failed (order counts on the axis blurred)" class="mx-auto w-full max-w-lg h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The order status distribution is dominated by successful (Success) transactions, with only a sliver still Pending.</span>
+                <span data-lang="id">Distribusi status pesanan yang menunjukkan dominasi absolut transaksi sukses (Success) dibandingkan pesanan tertunda (Pending).</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Admin Panel: Top 5 Courses &amp; Paid Ratio</span>
+                <span data-lang="id">Panel Admin: Top 5 Courses &amp; Paid Ratio</span>
+              </div>
+              <div class="overflow-x-auto overscroll-contain rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white" tabindex="0" aria-label="Top 5 Courses table screenshot (scroll sideways)">
+                <img src="/assets/admin-top-courses-paid-ratio-9Gy0jZiK.jpg" width="1603" height="368" alt="Top 5 Courses table with columns ID, Course, Total Order, Total Amount (Paid), Paid Ratio and Omset; five courses with 2,561 to 3,796 orders each and Paid Ratios of 99.89%, 100%, 100%, 99.86% and 100%" class="block max-w-none w-[56rem] xl:w-full h-auto" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Proof that the payment flow works: a 99.86% to 100% Paid Ratio on the highest-volume courses.</span>
+                <span data-lang="id">Bukti efektivitas alur pembayaran dengan Paid Ratio mencapai 99,86% hingga 100% pada kelas-kelas bervolume tinggi.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Unified Multi-Bank Virtual Account &amp; QRIS Gateway:</strong> BCA, BNI, BRI, Mandiri and QRIS behind one integration.</li>
+            <li><strong>Fallback Manual Bank Transfer Routing:</strong> regular transfers handled in the same, consistent checkout interface.</li>
+            <li><strong>Real-Time Order State Machine:</strong> Waiting for Payment, Pending, Success and Failed, synced with the admin dashboard.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Unified Multi-Bank Virtual Account &amp; QRIS Gateway:</strong> BCA, BNI, BRI, Mandiri, dan QRIS.</li>
+            <li><strong>Fallback Manual Bank Transfer Routing:</strong> dalam satu antarmuka checkout seragam.</li>
+            <li><strong>Real-Time Order State Machine:</strong> Waiting for Payment, Pending, Success, Failed yang tersinkronisasi dengan dasbor admin.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">99.86% – 100% Paid Ratio</span>
+                <span data-lang="id">Paid Ratio 99,86% – 100%</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Achieved across all of the Top 5 Courses, each recording between 2,561 and 3,796 orders.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Tercapai pada seluruh katalog Top 5 Courses, masing-masing mencatat 2.561 hingga 3.796 pesanan.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Instant course access</span>
+                <span data-lang="id">Akses belajar seketika</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Students get access to their course instantly for most transactions, which go through the VA and QRIS channels.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Memangkas waktu aktivasi akses belajar siswa menjadi seketika (instant access) untuk mayoritas transaksi melalui kanal VA dan QRIS.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="hybrid-checkout-payment-orchestration"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

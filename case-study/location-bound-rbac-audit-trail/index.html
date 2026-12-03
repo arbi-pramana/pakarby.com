@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Location-Bound RBAC &amp; Enterprise Audit Trail Architecture — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: two-dimensional access control that combines functional Privileges Roles with location-bound User Groups down to building and room, backed by an IP-stamped Log User Access audit trail for a national power generation enterprise." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/location-bound-rbac-audit-trail/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Location-Bound RBAC &amp; Enterprise Audit Trail Architecture — Case Study" />
+    <meta property="og:description" content="Functional roles plus building- and room-bound user groups enforce least privilege, while an IP-stamped activity log gives auditors a forensic trail of every login and data change." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/location-bound-rbac-audit-trail/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Location-Bound RBAC &amp; Enterprise Audit Trail Architecture — Case Study" />
+    <meta name="twitter:description" content="Functional roles plus building- and room-bound user groups enforce least privilege, while an IP-stamped activity log gives auditors a forensic trail of every login and data change." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Location-Bound RBAC & Enterprise Audit Trail Architecture",
+        "url": "https://www.pakarby.com/case-study/location-bound-rbac-audit-trail/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "National State-Owned Power Generation Enterprise (Energy & Critical Infrastructure)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+  </head>
+
+  <!-- HAND-WRITTEN CASE STUDY PAGE (see geospatial-disaster-recovery/index.html for notes) -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #20</span>
+                <span data-lang="id">Studi Kasus #20</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Location-Bound RBAC &amp; Enterprise Audit Trail Architecture</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Role- and Location-Based Access Control (Spatial RBAC), a Forensic Audit Trail and State-Owned Enterprise Security Governance</span>
+              <span data-lang="id">Kontrol Akses Berbasis Peran &amp; Wilayah Fisik (Spatial RBAC), Jejak Audit Forensik, &amp; Tata Kelola Keamanan BUMN</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">National State-Owned Power Generation Enterprise (Energy &amp; Critical Infrastructure)</span>
+                <span data-lang="id">BUMN Pembangkit Listrik Nasional (Sektor Energi &amp; Infrastruktur Kritis)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer &amp; System Architect</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Solution Architecture</span><span data-lang="id">Arsitektur Solusi</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Web-Based Multi-Layer Access Control, IP Activity Logging &amp; Integrated Support Desk</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scale</span><span data-lang="id">Skala Penggunaan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Access rights management across work units, buildings and hundreds of operational room points</span>
+                <span data-lang="id">Manajemen Hak Akses Lintas Unit Kerja, Gedung, &amp; Ratusan Titik Ruangan Operasional</span>
+              </dd>
+            </div>
+          </dl>
+
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              </div>
+              <img
+                src="/assets/audit-trail-log-C4LIputk.jpg"
+                width="1900"
+                height="880"
+                alt="Log User Access module listing time of access, IP address, user and a description of every login and master data change, in chronological order"
+                class="w-full h-auto block"
+              />
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">A forensic audit trail with no gaps: every login and data change recorded chronologically with its IP address, meeting IT audit compliance standards.</span>
+              <span data-lang="id">Jejak Audit Forensik Tanpa Celah: setiap sesi login dan perubahan data terekam secara kronologis lengkap dengan jejak alamat IP untuk memenuhi standar kepatuhan audit TI.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            In a national-scale power generation environment, conventional <strong>Role-Based Access Control (RBAC)</strong> is not
+            enough to protect data integrity and the security of critical infrastructure. Two administrators with the same functional
+            role (an Asset Operator, for example) often work in entirely different buildings, plant areas or operational zones. If
+            access is based only on job level or functional role, without spatial boundaries, the risk of cross-unit data
+            contamination, accidental changes and breaches of physical authority rises significantly.
+          </p>
+          <p data-lang="id">
+            Dalam lingkungan operasional pembangkit listrik skala nasional, penerapan <strong>Role-Based Access Control (RBAC)</strong>
+            konvensional terbukti tidak memadai untuk menjaga integritas data dan keamanan infrastruktur kritis. Dua administrator yang
+            memiliki peran fungsional identik (misalnya, Operator Aset) sering kali bertugas di gedung, area pembangkit, atau zona
+            operasional yang sepenuhnya berbeda. Jika kontrol akses hanya didasarkan pada tingkat jabatan atau peran fungsional tanpa
+            mempertimbangkan batasan spasial, risiko kontaminasi data lintas unit, modifikasi yang tidak disengaja, hingga pelanggaran
+            batas wewenang fisik akan meningkat secara signifikan.
+          </p>
+          <p data-lang="en">
+            This web-based security architecture solves that with a two-dimensional approach: functional <strong>Privileges
+            Roles</strong> combined with <strong>Location-Bound User Groups</strong> that restrict each user precisely down to specific
+            buildings and rooms. Every action in the system is backed by an immutable, IP-stamped <strong>Log User Access</strong> for
+            full forensic accountability, supported by an integrated <strong>Help Desk System</strong> so operational issues are
+            handled in line with the company's state-owned enterprise security governance.
+          </p>
+          <p data-lang="id">
+            Arsitektur keamanan berbasis web ini dirancang untuk menyelesaikan tantangan tersebut melalui pendekatan dua dimensi:
+            menggabungkan <strong>Privileges Roles</strong> berbasis fungsi dengan <strong>Location-Bound User Groups</strong> yang
+            membatasi hak akses pengguna secara presisi hingga ke tingkat gedung dan ruangan spesifik. Seluruh aktivitas dalam sistem
+            diperkuat oleh <strong>Log User Access</strong> immutabel berbasis pencatatan IP untuk menjamin akuntabilitas forensik
+            penuh, serta didukung oleh modul <strong>Help Desk System</strong> terintegrasi guna memastikan penanganan kendala
+            operasional berjalan selaras dengan tata kelola keamanan korporat BUMN.
+          </p>
+
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Cross-division data changes under conventional RBAC:</strong> access that only distinguishes roles (Admin vs. Staff) let an operator in one building change or delete asset data belonging to another building, by accident or without authorisation.</li>
+            <li><strong>Hard-to-trace accountability during audits:</strong> without an activity log recording who changed what, when, and from which IP address, the IT audit team struggled to investigate data anomalies.</li>
+            <li><strong>Technical support gap for users in the field:</strong> users across work units needed a support channel built into the asset management ecosystem, so operational issues get resolved quickly without leaking sensitive information.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Risiko Perubahan Data Lintas Divisi pada Model RBAC Konvensional:</strong> Hak akses yang hanya membedakan peran (Admin vs. Staf) memungkinkan operator dari satu gedung mengubah atau menghapus data aset milik gedung lain secara tidak sengaja maupun tidak sah.</li>
+            <li><strong>Sulitnya Menelusuri Akuntabilitas Perubahan Data Saat Audit:</strong> Tanpa pencatatan log aktivitas yang merekam siapa mengubah data apa, kapan waktunya, dan dari alamat IP mana akses dilakukan, tim audit TI kesulitan menginvestigasi anomali data.</li>
+            <li><strong>Kesenjangan Dukungan Teknis Pengguna di Lapangan:</strong> Pengguna dari berbagai unit kerja membutuhkan saluran bantuan teknis yang terintegrasi langsung dengan ekosistem manajemen aset agar kendala operasional cepat tertangani tanpa kebocoran informasi sensitif.</li>
+          </ul>
+
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Two-dimensional security (Functional Role + Spatial User Group):</strong> feature permissions (Privileges Roles) are configured separately from location permissions (User Groups mapped to rooms/buildings). Users can only see and process assets inside the rooms authorised for their group.</li>
+            <li><strong>Immutable audit trail with IP and action context:</strong> a system-level Log User Access that automatically records every login and every create, update and delete on master data and asset transactions.</li>
+            <li><strong>Integrated Help Desk System:</strong> a Help Desk module built into the application architecture, so operational issue escalations are recorded properly and handled according to the user authority matrix.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Arsitektur Keamanan Dua Dimensi (Functional Role + Spatial User Group):</strong> Memisahkan pengaturan izin fitur (Privileges Roles) dari izin wilayah (User Group berbasis pemetaan Ruang/Gedung). Pengguna hanya dapat melihat dan memproses aset yang berada di dalam daftar ruangan yang diotorisasi untuk grupnya.</li>
+            <li><strong>Immutable Audit Trail dengan Pencatatan IP &amp; Konteks Aksi:</strong> Membangun mekanisme Log User Access tingkat sistem yang secara otomatis merekam setiap peristiwa login serta operasi tambah, ubah, dan hapus pada data master maupun transaksi aset.</li>
+            <li><strong>Integrasi Help Desk System Terpadu:</strong> Menyematkan modul Help Desk langsung di dalam arsitektur aplikasi sehingga eskalasi kendala operasional tercatat rapi dan ditangani sesuai matriks otoritas pengguna.</li>
+          </ul>
+
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <figure class="not-prose my-8">
+            <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+              <span data-lang="en">Location-Based Access Control (Spatial RBAC)</span>
+              <span data-lang="id">Kontrol Akses Berbasis Wilayah Fisik (Spatial RBAC)</span>
+            </div>
+            <img src="/assets/spatial-user-group-x1Pq063y.jpg" width="1897" height="321" alt="User Group module mapping the All group to every floor, lobby and meeting room and the Umum group to the meeting room only" class="w-full h-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg" />
+            <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">Each user group carries its own list of accessible rooms—the "Umum" group only reaches a meeting room, while "All" spans every floor and building—so users can only manage assets in the spaces they are responsible for.</span>
+              <span data-lang="id">Setiap user group memiliki daftar akses ruangnya sendiri—grup "Umum" hanya menjangkau ruang pertemuan, sedangkan "All" mencakup seluruh lantai dan gedung—sehingga otoritas pengelolaan aset terbatas pada gedung dan ruangan yang menjadi tanggung jawab pengguna.</span>
+            </figcaption>
+          </figure>
+          <figure class="not-prose my-8">
+            <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+              <span data-lang="en">Centralized Authority Governance</span>
+              <span data-lang="id">Tata Kelola Otoritas Terpusat</span>
+            </div>
+            <img src="/assets/menu-privileges-superadmin-AvT6SDmu.jpg" width="1898" height="700" alt="Menu Management under the SUPERADMIN section, with every menu and sub-menu tagged with its privilege role and an Add Menu form that requires a Privileges value" class="w-full h-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg" />
+            <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The SUPERADMIN area brings together Privileges Roles, Users Management, Menu Management and Log User Access; every menu is bound to a privilege role, keeping functional authority separate from spatial authority under strict least privilege.</span>
+              <span data-lang="id">Area SUPERADMIN menyatukan Privileges Roles, Users Management, Menu Management, dan Log User Access; setiap menu terikat pada privilege role, memisahkan wewenang fungsional aplikasi dari wewenang spasial lokasi untuk menerapkan prinsip least-privilege secara ketat.</span>
+            </figcaption>
+          </figure>
+
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Granular Privileges Roles matrix:</strong> read, create, update and delete permissions set per module for every user level.</li>
+            <li><strong>Spatial User Group management:</strong> users grouped by their physical access rights to specific buildings, floors and rooms.</li>
+            <li><strong>Log User Access &amp; activity audit trail:</strong> a chronological record of all user activity with timestamp, IP address and a description of the object changed.</li>
+            <li><strong>Users Management &amp; integrated Help Desk:</strong> user account lifecycle management connected to a central technical support system.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Matriks Privileges Roles Granular:</strong> Pengaturan izin baca, tambah, ubah, dan hapus secara spesifik per modul untuk setiap tingkat jabatan pengguna.</li>
+            <li><strong>Spatial User Group Management:</strong> Pengelompokan pengguna berdasarkan hak akses fisik terhadap gedung, lantai, dan ruangan tertentu.</li>
+            <li><strong>Log User Access &amp; Jejak Audit Aktivitas:</strong> Rekaman kronologis seluruh aktivitas pengguna lengkap dengan stempel waktu (timestamp), alamat IP, dan deskripsi objek yang dimodifikasi.</li>
+            <li><strong>Users Management &amp; Integrated Help Desk:</strong> Pengelolaan siklus hidup akun pengguna yang terhubung dengan sistem dukungan teknis terpusat.</li>
+          </ul>
+
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Full compliance with state-owned enterprise IT security audit standards</span>
+                <span data-lang="id">Kepatuhan Penuh Terhadap Standar Audit Keamanan TI BUMN</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">A time- and IP-stamped audit trail provides accountable forensic evidence for corporate IT governance reviews.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Jejak audit berbasis waktu dan alamat IP memberikan bukti forensik yang dapat dipertanggungjawabkan dalam pemeriksaan tata kelola TI korporat.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Operational errors contained (blast radius containment)</span>
+                <span data-lang="id">Isolasi Risiko Kesalahan Operasional (Blast Radius Containment)</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Room-based access restrictions make sure an input mistake in one work unit never affects the integrity of asset data in another building or division.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Pembatasan akses berbasis ruangan memastikan bahwa kesalahan input oleh satu unit kerja tidak memengaruhi integritas data aset di gedung atau divisi lain.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Scalable user governance</span>
+                <span data-lang="id">Tata Kelola Pengguna yang Skalabel</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">A new work unit or room only needs to be mapped into a User Group—no need to restructure the application's roles.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Penambahan unit kerja atau ruangan baru cukup dipetakan ke dalam User Group tanpa perlu merombak struktur peran aplikasi.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="location-bound-rbac-audit-trail"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Composable Link-in-Bio Page Builder — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a block-based storefront engine for a creator commerce platform, with 13 polymorphic block types, list/grid layout grouping, a live-preview editor and plan-gated multi-page storefronts, used by 319 creators to build 461 pages." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/composable-link-in-bio-page-builder/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Composable Link-in-Bio Page Builder — Case Study" />
+    <meta property="og:description" content="A block-based storefront engine that lets creators ship sales pages without a developer: 13 block types, list/grid composition, a live phone preview and multi-page storefronts." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/composable-link-in-bio-page-builder/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Composable Link-in-Bio Page Builder — Case Study" />
+    <meta name="twitter:description" content="A block-based storefront engine that lets creators ship sales pages without a developer: 13 block types, list/grid composition, a live phone preview and multi-page storefronts." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Composable Link-in-Bio Page Builder",
+        "url": "https://www.pakarby.com/case-study/composable-link-in-bio-page-builder/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Creator Commerce & Link-in-Bio Platform (B2C SaaS / Creator Economy)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Images: put files in ./images/ next to this file and use <img src="./images/name.png">.
+      All screenshots come from a local development copy filled with fictional demo data
+      (demo creator "Studio Rani", fictional buyers on example.com). The platform brand, logo
+      and local development URLs are replaced or hidden.
+    • Article text inside class="prose" is styled automatically: just write <h2>, <p>, <ul>, <img>.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #36</span>
+                <span data-lang="id">Studi Kasus #36</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Composable Link-in-Bio Page Builder</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">A Block-Based Storefront Engine That Lets Creators Ship Sales Pages Without a Developer</span>
+              <span data-lang="id">Mesin Etalase Berbasis Blok yang Memungkinkan Kreator Meluncurkan Halaman Penjualan Tanpa Developer</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Confidential Client — Creator Commerce &amp; Link-in-Bio Platform (B2C SaaS / Creator Economy)</span>
+                <span data-lang="id">Klien (Rahasia) — Platform Creator Commerce &amp; Link-in-Bio (B2C SaaS / Creator Economy)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer &amp; System Architect</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Creator Self-Service, Modular Page Architecture &amp; Time-to-Publish</span>
+                <span data-lang="id">Swalayan Kreator, Arsitektur Halaman Modular &amp; Kecepatan Publikasi</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scale</span><span data-lang="id">Skala Penggunaan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">319 creators · 461 pages · 1,272 blocks</span>
+                <span data-lang="id">319 kreator · 461 halaman · 1.272 blok</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: mobile storefront, scrollable inside a phone-width frame -->
+          <figure class="mt-10">
+            <div class="max-w-sm mx-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Creator storefront · scroll ↓</span>
+                  <span data-lang="id">Etalase kreator · gulir ↓</span>
+                </span>
+              </div>
+              <div class="max-h-[40rem] overflow-y-auto overscroll-contain bg-white" tabindex="0" aria-label="Mobile creator storefront screenshot (scrollable)">
+                <img
+                  src="/assets/storefront-mobile-Cov2wtVd.jpg"
+                  width="430"
+                  height="2079"
+                  alt="Mobile link-in-bio storefront of a demo creator: gradient banner, profile initials, bio and social icons, a text greeting, a 'Promo Akhir Tahun' slider, a WhatsApp consultation link button, two product rows in list layout, three product cards in a grid (one tagged as an affiliate product), a divider, a numbered benefit list, a testimonial carousel and an FAQ (fictional demo data)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-2xl mx-auto text-center text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">One storefront built entirely from blocks: text, slider, link, list-style and grid-style product blocks, divider, list, testimonial and FAQ, all composed by the creator without writing code.</span>
+              <span data-lang="id">Satu etalase yang seluruhnya tersusun dari blok: teks, slider, tautan, blok produk bergaya list dan grid, pembatas, daftar, testimoni, dan FAQ—semuanya disusun sendiri oleh kreator tanpa menulis kode.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            Creators sell from a single link in their social bio, so that link has to work as a <strong>storefront</strong>, not just a list of URLs.
+            We built a <strong>block-based page engine</strong> in which every page is an ordered stack of typed blocks, from plain links and FAQs
+            to <strong>sellable product blocks</strong>, edited through drag-and-drop with a <strong>live phone preview</strong>. In production,
+            <strong>319 creators</strong> used it to build <strong>461 pages</strong> containing <strong>1,272 blocks</strong>, without a developer in the loop.
+          </p>
+          <p data-lang="id">
+            Kreator berjualan dari satu tautan di bio media sosial mereka, sehingga tautan itu harus berfungsi sebagai <strong>etalase</strong>, bukan sekadar daftar URL.
+            Kami membangun <strong>mesin halaman berbasis blok</strong>: setiap halaman adalah susunan blok bertipe, mulai dari tautan biasa dan FAQ
+            hingga <strong>blok produk yang bisa langsung dibeli</strong>, yang diedit lewat drag-and-drop dengan <strong>pratinjau ponsel langsung</strong>. Di produksi,
+            <strong>319 kreator</strong> memakainya untuk membangun <strong>461 halaman</strong> berisi <strong>1.272 blok</strong>, tanpa melibatkan developer.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>One bio link, many offers:</strong> social platforms give a creator a single link slot, yet a typical creator promotes e-books, templates, courses, a WhatsApp consultation and partner products at the same time.</li>
+            <li><strong>Link lists don't sell:</strong> a plain list of buttons sends buyers elsewhere to pay, while a proper sales page usually means hiring someone to build and maintain a website.</li>
+            <li><strong>Campaigns move faster than websites:</strong> creators need a freebies page this week and a year-end promo page next week, and each change has to go live in minutes, not after a development cycle.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satu tautan bio, banyak penawaran:</strong> platform sosial hanya memberi satu slot tautan, padahal seorang kreator biasanya mempromosikan e-book, template, kelas online, konsultasi WhatsApp, dan produk mitra sekaligus.</li>
+            <li><strong>Daftar tautan tidak menjual:</strong> deretan tombol hanya melempar pembeli ke tempat lain untuk membayar, sementara halaman penjualan yang layak biasanya berarti menyewa orang untuk membangun dan merawat website.</li>
+            <li><strong>Kampanye bergerak lebih cepat dari website:</strong> minggu ini kreator butuh halaman freebies, minggu depan halaman promo akhir tahun, dan setiap perubahan harus tayang dalam hitungan menit, bukan menunggu siklus pengembangan.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Polymorphic Block Model:</strong> each page owns an ordered set of <code>page_blocks</code> that point, by type and id, to one table per block type, enforced through a morph map. FAQ, slider, list and testimonial blocks keep their entries in child-item tables, so a new block type is a new table, not a change to the page schema.</li>
+            <li><strong>Commerce as a First-Class Block:</strong> digital products, online courses and affiliate products are blocks like any other, so a creator places a "buy" card exactly where the story on the page calls for it.</li>
+            <li><strong>Layout Grouping at Render Time:</strong> consecutive blocks that share a layout (list or grid) are grouped when the page renders, so one page can mix full-width rows with product grids without the creator managing columns.</li>
+            <li><strong>Many Pages per Creator, Gated by Plan:</strong> the home page lives at <code>/username</code> and campaign pages at <code>/username/slug</code>; the Free plan allows 10 pages and Pro is unlimited.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Model Blok Polimorfik:</strong> setiap halaman memiliki deretan <code>page_blocks</code> berurutan yang merujuk, lewat tipe dan id, ke satu tabel per tipe blok dan dijaga oleh morph map. Blok FAQ, slider, daftar, dan testimoni menyimpan isinya di tabel item turunan, sehingga tipe blok baru cukup berupa tabel baru tanpa mengubah skema halaman.</li>
+            <li><strong>Commerce sebagai Blok Kelas Satu:</strong> produk digital, kelas online, dan produk afiliasi diperlakukan sama seperti blok lain, sehingga kreator bisa menaruh kartu "beli" tepat di titik cerita yang paling tepat.</li>
+            <li><strong>Pengelompokan Layout saat Render:</strong> blok berurutan dengan layout yang sama (list atau grid) dikelompokkan saat halaman dirender, sehingga satu halaman bisa memadukan baris lebar penuh dengan grid produk tanpa kreator perlu mengatur kolom.</li>
+            <li><strong>Banyak Halaman per Kreator, Dibatasi Paket:</strong> halaman utama berada di <code>/username</code> dan halaman kampanye di <code>/username/slug</code>; paket Free dibatasi 10 halaman, paket Pro tanpa batas.</li>
+          </ul>
+
+          <!-- How a page renders -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">How a page renders</span>
+              <span data-lang="id">Cara halaman dirender</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">page → ordered <span class="text-emerald-700 dark:text-emerald-400">blocks</span> → layout groups</p>
+            <p class="mt-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">
+              In the storefront above, the e-book and the online course are set to <strong>list</strong> and sit next to each other, so they render as one stack of full-width rows.
+              The three blocks that follow (two digital products and an affiliate product) are set to <strong>grid</strong>, so they render together as a two-column card grid.
+              The divider after them breaks the run, and the next blocks start a new group.
+            </p>
+            <p class="mt-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">
+              Pada etalase di atas, e-book dan kelas online diatur sebagai <strong>list</strong> dan berdampingan, sehingga dirender sebagai satu tumpukan baris lebar penuh.
+              Tiga blok berikutnya (dua produk digital dan satu produk afiliasi) diatur sebagai <strong>grid</strong>, sehingga dirender bersama sebagai grid kartu dua kolom.
+              Blok pembatas sesudahnya memutus rangkaian itu, dan blok selanjutnya memulai kelompok baru.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <figure class="not-prose my-8">
+            <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+              <span data-lang="en">Page Editor with Live Preview</span>
+              <span data-lang="id">Editor Halaman dengan Pratinjau Langsung</span>
+            </div>
+            <img src="/assets/page-editor-preview-C5L8BwZJ.jpg" width="1440" height="900" alt="Creator dashboard 'Halamanku' page editor with page tabs Beranda, Freebies and Promo Akhir Tahun, the page URL and share button, Editor / SEO / Kode Pelacakan tabs, a draggable list of blocks (Teks, Slider, Link, Produk Digital, Produk Kursus, Produk Digital) and a phone-frame preview of the storefront on the right (fictional demo data, platform URL replaced)" class="w-full h-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white" />
+            <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">Blocks are reordered by dragging and edited in one modal form per block type; the phone preview refreshes after every save, and each page has its own SEO and tracking tabs.</span>
+              <span data-lang="id">Blok diurutkan ulang dengan drag dan diedit lewat satu form modal per tipe blok; pratinjau ponsel diperbarui setiap kali disimpan, dan setiap halaman punya tab SEO serta pelacakan sendiri.</span>
+            </figcaption>
+          </figure>
+          <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Block Picker: Basic &amp; Monetisation</span>
+                <span data-lang="id">Pemilih Blok: Dasar &amp; Monetisasi</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/add-block-picker-DXn7H1Nz.jpg" width="1440" height="900" alt="'Tambah Blok' modal over the page editor with a Basic group (Text, Link, Image, Video, Divider, HTML, FAQ, Slider, List, Testimonial) and a Monetisasi group (Produk Digital, Kursus Online, Produk Afiliasi), each with a one-line description (fictional demo data)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Content and commerce live in the same picker, so adding a product to a page takes the same step as adding a link.</span>
+                <span data-lang="id">Konten dan commerce berada di pemilih yang sama, sehingga menambahkan produk ke halaman semudah menambahkan tautan.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Appearance Settings</span>
+                <span data-lang="id">Pengaturan Tampilan</span>
+              </div>
+              <div class="max-h-[32rem] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white" tabindex="0" aria-label="Appearance settings screenshot (scrollable)">
+                <img src="/assets/appearance-editor-DjJiuikK.jpg" width="1440" height="2790" alt="'Tampilan' appearance settings: banner and profile image upload, bio text and text colour, four social links with drag handles and edit/delete buttons, background choice (Solid, Gradien Up, Gradien Down) with colour, button styles (fill and soft shadow), and a font picker from Helvetica to Pacifico, beside a live phone preview (fictional demo data, platform URL replaced)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Branding is separated from content: template, background, font, button style and social links are set once and apply to every page.</span>
+                <span data-lang="id">Branding dipisahkan dari konten: template, latar, font, gaya tombol, dan tautan sosial diatur sekali dan berlaku untuk semua halaman.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>13 Block Types:</strong> text, link, image, video, divider, custom HTML (placed in the page head or body), slider, FAQ, list and testimonial, plus digital product, online course and affiliate product blocks.</li>
+            <li><strong>Live-Preview Editor:</strong> drag-to-reorder, one modal form per block type and a phone-frame preview refreshed by an event after every save.</li>
+            <li><strong>Page Lifecycle Tools:</strong> duplicate a page, move a block to another page (with ownership checks on both sides) and export or import a page as JSON, with affiliate blocks excluded from the export.</li>
+            <li><strong>Per-Page SEO &amp; Tracking:</strong> title, description, keywords and tracking settings stored as JSON and cast to value objects, so each campaign page carries its own metadata.</li>
+            <li><strong>Appearance System:</strong> templates, solid, gradient or image backgrounds, a font picker, button styles, profile photo and banner, and 16 social-link types with drag reorder.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>13 Tipe Blok:</strong> teks, tautan, gambar, video, pembatas, HTML kustom (ditempatkan di head atau body halaman), slider, FAQ, daftar, dan testimoni, ditambah blok produk digital, kelas online, dan produk afiliasi.</li>
+            <li><strong>Editor dengan Pratinjau Langsung:</strong> urutkan ulang dengan drag, satu form modal per tipe blok, dan pratinjau berbingkai ponsel yang diperbarui lewat event setiap kali disimpan.</li>
+            <li><strong>Alat Siklus Hidup Halaman:</strong> duplikasi halaman, pindahkan blok ke halaman lain (dengan pengecekan kepemilikan di kedua sisi), serta ekspor atau impor halaman sebagai JSON, dengan blok afiliasi dikecualikan dari ekspor.</li>
+            <li><strong>SEO &amp; Pelacakan per Halaman:</strong> judul, deskripsi, kata kunci, dan pengaturan pelacakan disimpan sebagai JSON dan di-cast ke value object, sehingga setiap halaman kampanye membawa metadata sendiri.</li>
+            <li><strong>Sistem Tampilan:</strong> template, latar warna solid, gradien, atau gambar, pemilih font, gaya tombol, foto profil dan banner, serta 16 tipe tautan sosial yang bisa diurutkan dengan drag.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">1,272 blocks published by creators themselves</span>
+                <span data-lang="id">1.272 blok dipublikasikan sendiri oleh kreator</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">319 creators built 461 pages on their own, so storefront changes and new campaign pages never had to wait for a developer.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">319 kreator membangun 461 halaman secara mandiri, sehingga perubahan etalase dan halaman kampanye baru tidak pernah perlu menunggu developer.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Link-in-bio habits, with selling built in</span>
+                <span data-lang="id">Kebiasaan link-in-bio, dengan fitur jualan di dalamnya</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Links (603) and text (260) remain the most used blocks, but creators also placed 107 digital-product, 90 affiliate-product and 17 course blocks, plus 64 custom HTML blocks, turning familiar bio pages into storefronts.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Tautan (603) dan teks (260) tetap menjadi blok paling banyak dipakai, namun kreator juga memasang 107 blok produk digital, 90 blok produk afiliasi, dan 17 blok kelas, ditambah 64 blok HTML kustom, sehingga halaman bio yang sudah akrab berubah menjadi etalase.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A page model that grows without touching the page schema</span>
+                <span data-lang="id">Model halaman yang tumbuh tanpa mengubah skema halaman</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because blocks are polymorphic, a new block type is added as its own table and morph-map entry, and existing pages keep working unchanged.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena blok bersifat polimorfik, tipe blok baru cukup ditambahkan sebagai tabel dan entri morph map tersendiri, dan halaman yang sudah ada tetap berjalan tanpa perubahan.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="composable-link-in-bio-page-builder"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

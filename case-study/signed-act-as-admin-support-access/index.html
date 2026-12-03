@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signed Act-As-Admin Support Access — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: an encrypted, path-bound, one-hour support link that lets an admin open a creator's editor as that creator without a password, with six explicit rejection reasons and an audit context on every log line." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/signed-act-as-admin-support-access/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Signed Act-As-Admin Support Access — Case Study" />
+    <meta property="og:description" content="Letting support fix a creator's page in minutes without ever asking for a password: encrypted, path-bound, time-limited links with a full audit trail." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/signed-act-as-admin-support-access/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Signed Act-As-Admin Support Access — Case Study" />
+    <meta name="twitter:description" content="Letting support fix a creator's page in minutes without ever asking for a password: encrypted, path-bound, time-limited links with a full audit trail." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Signed Act-As-Admin Support Access",
+        "url": "https://www.pakarby.com/case-study/signed-act-as-admin-support-access/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Creator Commerce & Link-in-Bio Platform (B2C SaaS / Creator Economy)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Images: put files in ./images/ next to this file and use <img src="./images/name.png">.
+      All screenshots come from a local development copy filled with fictional demo data
+      (creator "Studio Rani", fictional buyers on example.com). The platform brand, logo and
+      local URLs are replaced or hidden. The hero is an inline HTML flow diagram, not an image.
+    • Article text inside class="prose" is styled automatically: just write <h2>, <p>, <ul>, <img>.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #45</span>
+                <span data-lang="id">Studi Kasus #45</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Signed Act-As-Admin Support Access</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Letting Support Fix a Creator's Page in Minutes Without Ever Asking for a Password</span>
+              <span data-lang="id">Memungkinkan Tim Support Memperbaiki Halaman Kreator dalam Hitungan Menit Tanpa Pernah Meminta Kata Sandi</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Confidential Client — Creator Commerce &amp; Link-in-Bio Platform (B2C SaaS / Creator Economy)</span>
+                <span data-lang="id">Klien (Rahasia) — Platform Creator Commerce &amp; Link-in-Bio (B2C SaaS / Creator Economy)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer &amp; System Architect</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Support Efficiency, Least-Privilege Access &amp; Auditability</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scale</span><span data-lang="id">Skala Penggunaan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Platform-wide support tool across 2,366 accounts</span>
+                <span data-lang="id">Alat support di seluruh platform untuk 2.366 akun</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main figure: access flow diagram (inline HTML, not an image) -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Support Access · Request Flow</span>
+                  <span data-lang="id">Akses Support · Alur Permintaan</span>
+                </span>
+              </div>
+              <ol class="p-4 sm:p-6 flex flex-col lg:flex-row lg:items-stretch gap-2 lg:gap-0" aria-label="Act-as-admin access flow in four steps">
+                <li class="flex-1 p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                  <div class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Step 1 · Admin app</span><span data-lang="id">Langkah 1 · Aplikasi admin</span></div>
+                  <div class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Issues a link</span><span data-lang="id">Menerbitkan tautan</span></div>
+                  <p class="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">Encrypted payload: <code>path</code>, <code>member_id</code>, <code>admin_id</code>, <code>expires_at</code> · TTL 1 hour</span><span data-lang="id">Payload terenkripsi: <code>path</code>, <code>member_id</code>, <code>admin_id</code>, <code>expires_at</code> · masa berlaku 1 jam</span></p>
+                </li>
+                <li class="flex items-center justify-center text-slate-400 dark:text-slate-500 lg:px-2" aria-hidden="true"><span class="lg:hidden">↓</span><span class="hidden lg:inline">→</span></li>
+                <li class="flex-1 p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                  <div class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Step 2 · Member app</span><span data-lang="id">Langkah 2 · Aplikasi member</span></div>
+                  <div class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Verifies the signature</span><span data-lang="id">Memverifikasi signature</span></div>
+                  <p class="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">Decrypt · path match · admin exists · not expired</span><span data-lang="id">Dekripsi · path cocok · admin terdaftar · belum kedaluwarsa</span></p>
+                </li>
+                <li class="flex items-center justify-center text-slate-400 dark:text-slate-500 lg:px-2" aria-hidden="true"><span class="lg:hidden">↓</span><span class="hidden lg:inline">→</span></li>
+                <li class="flex-1 p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                  <div class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Step 3 · Session</span><span data-lang="id">Langkah 3 · Sesi</span></div>
+                  <div class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Signed in as the member</span><span data-lang="id">Masuk sebagai member</span></div>
+                  <p class="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">Audit log context: <code>admin_id</code>, path, IP, user agent, request uid</span><span data-lang="id">Konteks log audit: <code>admin_id</code>, path, IP, user agent, uid permintaan</span></p>
+                </li>
+                <li class="flex items-center justify-center text-slate-400 dark:text-slate-500 lg:px-2" aria-hidden="true"><span class="lg:hidden">↓</span><span class="hidden lg:inline">→</span></li>
+                <li class="flex-1 p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+                  <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Step 4 · Target</span><span data-lang="id">Langkah 4 · Tujuan</span></div>
+                  <div class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Lands on the target page</span><span data-lang="id">Mendarat di halaman tujuan</span></div>
+                  <p class="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">Page editor or appearance settings, exactly as the creator sees them</span><span data-lang="id">Editor halaman atau pengaturan tampilan, persis seperti yang dilihat kreator</span></p>
+                </li>
+              </ol>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">One link, one member, one path, one hour: support reaches the exact screen a creator needs help with, and every action taken there is attributable to the admin who issued the link.</span>
+              <span data-lang="id">Satu tautan, satu member, satu path, satu jam: tim support langsung menuju layar yang dikeluhkan kreator, dan setiap tindakan di sana dapat ditelusuri ke admin yang menerbitkan tautan.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            Creators who build their own storefronts regularly get stuck on a block, a layout or an appearance setting, and the
+            fastest fix is for support to <strong>see and edit exactly what the creator sees</strong>. We built a
+            <strong>signed act-as-admin link</strong>: the admin application issues an encrypted, <strong>path-bound</strong>,
+            <strong>one-hour</strong> link for a specific member, the member application verifies it and opens that member's
+            session on that exact page, and every log line during the session carries the <strong>admin's identity</strong>. No
+            password is shared and nothing on the member's credentials is changed.
+          </p>
+          <p data-lang="id">
+            Kreator yang membangun etalasenya sendiri kerap tersendat di sebuah blok, tata letak, atau pengaturan tampilan, dan
+            cara tercepat untuk membantunya adalah tim support <strong>melihat dan mengubah persis apa yang dilihat kreator</strong>.
+            Kami membangun <strong>tautan act-as-admin bertanda tangan</strong>: aplikasi admin menerbitkan tautan terenkripsi yang
+            <strong>terikat pada satu path</strong> dan <strong>berlaku satu jam</strong> untuk member tertentu, aplikasi member
+            memverifikasinya lalu membuka sesi member tersebut tepat di halaman itu, dan setiap baris log selama sesi membawa
+            <strong>identitas admin</strong>. Tidak ada kata sandi yang dibagikan dan kredensial member tidak diubah sama sekali.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Screenshots are a slow support channel:</strong> walking a non-technical creator through a page builder over chat takes many back-and-forth messages for what is often a one-minute fix.</li>
+            <li><strong>Shared passwords are a liability:</strong> asking creators for their password, or resetting it to get in, exposes their account and leaves no record of who changed what.</li>
+            <li><strong>Two separate applications:</strong> the admin panel and the creator app run independently, so admin access cannot simply reuse a creator session.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tangkapan layar adalah jalur support yang lambat:</strong> memandu kreator non-teknis memakai page builder lewat chat butuh banyak pesan bolak-balik untuk perbaikan yang sering kali hanya satu menit.</li>
+            <li><strong>Berbagi kata sandi adalah risiko:</strong> meminta kata sandi kreator, atau mereset-nya agar bisa masuk, membuka celah pada akun mereka dan tidak meninggalkan catatan siapa mengubah apa.</li>
+            <li><strong>Dua aplikasi terpisah:</strong> panel admin dan aplikasi kreator berjalan sendiri-sendiri, sehingga akses admin tidak bisa sekadar memakai ulang sesi kreator.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Encrypted, Self-Describing Links:</strong> the payload is encrypted with the shared application key, so only the two applications can create or read it and any tampering fails decryption.</li>
+            <li><strong>Least Privilege by Path and Time:</strong> each link is bound to one member and one path (for example the page editor or the appearance settings) and expires after one hour by default.</li>
+            <li><strong>Accountability Built Into Logging:</strong> instead of a separate audit screen, a log context provider stamps every log line of the session with who acted and where.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tautan Terenkripsi yang Menjelaskan Dirinya Sendiri:</strong> payload dienkripsi dengan application key bersama, sehingga hanya kedua aplikasi yang bisa membuat atau membacanya, dan setiap upaya mengubahnya akan gagal saat didekripsi.</li>
+            <li><strong>Hak Akses Minimum per Path dan Waktu:</strong> setiap tautan terikat pada satu member dan satu path (misalnya editor halaman atau pengaturan tampilan) dan secara default kedaluwarsa setelah satu jam.</li>
+            <li><strong>Akuntabilitas Langsung di Logging:</strong> alih-alih layar audit terpisah, sebuah log context provider menandai setiap baris log selama sesi dengan siapa yang bertindak dan di mana.</li>
+          </ul>
+
+          <!-- How the signed link reads -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">How the signed link reads</span>
+              <span data-lang="id">Cara membaca tautan bertanda tangan</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white break-words">/act-as-admin/<span class="text-emerald-700 dark:text-emerald-400">{path}</span>?signature=<span class="text-emerald-700 dark:text-emerald-400">encrypt(payload)</span></p>
+            <p class="mt-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">
+              The signature decrypts to <code>{path, member_id, admin_id, expires_at}</code>. The member app accepts it only if the
+              <strong>path inside the payload equals the path in the URL</strong>, the admin still exists and the expiry time has not
+              passed. A link issued for the appearance settings therefore cannot be edited into a link to, say, the withdrawal page:
+              the URL would no longer match the encrypted path.
+            </p>
+            <p class="mt-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">
+              Signature didekripsi menjadi <code>{path, member_id, admin_id, expires_at}</code>. Aplikasi member hanya menerimanya
+              bila <strong>path di dalam payload sama dengan path di URL</strong>, admin masih terdaftar, dan waktu kedaluwarsa
+              belum lewat. Jadi tautan yang diterbitkan untuk pengaturan tampilan tidak bisa diubah menjadi tautan ke, misalnya,
+              halaman penarikan dana: URL-nya tidak akan lagi cocok dengan path yang terenkripsi.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Landing Target: The Creator's Page Editor</span>
+                <span data-lang="id">Tujuan Akhir: Editor Halaman Kreator</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/page-editor-preview-C5L8BwZJ.jpg" width="1440" height="900" alt="Creator page editor (Halamanku) on the Editor tab with page tabs Beranda, Freebies and Promo Akhir Tahun, a list of blocks (text, slider, link, digital products and an online course) with drag handles and settings icons, and a live phone preview of a demo creator's storefront (fictional demo data, platform brand replaced)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The admin lands directly on the screen the creator asked about, with the same blocks and live preview the creator sees.</span>
+                <span data-lang="id">Admin langsung tiba di layar yang ditanyakan kreator, dengan blok dan pratinjau langsung yang sama seperti yang dilihat kreator.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Rejection Taxonomy</span>
+                <span data-lang="id">Taksonomi Penolakan</span>
+              </div>
+              <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg">
+                <ol class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+                  <li class="flex gap-3"><span class="shrink-0 w-6 h-6 rounded-full bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 text-xs font-bold flex items-center justify-center">1</span><span><strong class="text-slate-900 dark:text-white"><span data-lang="en">Missing signature</span><span data-lang="id">Signature tidak ada</span></strong> <span data-lang="en">— the URL carries no token at all.</span><span data-lang="id">— URL sama sekali tidak membawa token.</span></span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-6 h-6 rounded-full bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 text-xs font-bold flex items-center justify-center">2</span><span><strong class="text-slate-900 dark:text-white"><span data-lang="en">Decryption failed</span><span data-lang="id">Dekripsi gagal</span></strong> <span data-lang="en">— the token was forged, truncated or altered.</span><span data-lang="id">— token dipalsukan, terpotong, atau diubah.</span></span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-6 h-6 rounded-full bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 text-xs font-bold flex items-center justify-center">3</span><span><strong class="text-slate-900 dark:text-white"><span data-lang="en">Invalid payload</span><span data-lang="id">Payload tidak valid</span></strong> <span data-lang="en">— required fields are missing.</span><span data-lang="id">— kolom wajib tidak lengkap.</span></span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-6 h-6 rounded-full bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 text-xs font-bold flex items-center justify-center">4</span><span><strong class="text-slate-900 dark:text-white"><span data-lang="en">Path mismatch</span><span data-lang="id">Path tidak cocok</span></strong> <span data-lang="en">— the link is used for a page it was not issued for.</span><span data-lang="id">— tautan dipakai untuk halaman yang bukan tujuannya.</span></span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-6 h-6 rounded-full bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 text-xs font-bold flex items-center justify-center">5</span><span><strong class="text-slate-900 dark:text-white"><span data-lang="en">Admin not found</span><span data-lang="id">Admin tidak ditemukan</span></strong> <span data-lang="en">— the issuing admin no longer exists.</span><span data-lang="id">— admin penerbit sudah tidak terdaftar.</span></span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-6 h-6 rounded-full bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 text-xs font-bold flex items-center justify-center">6</span><span><strong class="text-slate-900 dark:text-white"><span data-lang="en">Expired</span><span data-lang="id">Kedaluwarsa</span></strong> <span data-lang="en">— the one-hour window has passed.</span><span data-lang="id">— jendela satu jam sudah lewat.</span></span></li>
+                </ol>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Each failure has its own error, so support can tell a stale link from a tampered one without guessing.</span>
+                <span data-lang="id">Setiap kegagalan punya pesan error sendiri, sehingga tim support bisa membedakan tautan kedaluwarsa dari tautan yang dimanipulasi tanpa menebak.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Admin-Side Link Generator:</strong> issues a link for a chosen member and a chosen path, such as the page editor or the appearance settings, with a default one-hour lifetime.</li>
+            <li><strong>Encrypted Payload Contract:</strong> <code>{path, member_id, admin_id, expires_at}</code> encrypted with the application key (Laravel <code>encrypt()</code>) and passed as a single <code>signature</code> parameter.</li>
+            <li><strong>Verification Route With Explicit Failures:</strong> <code>act-as-admin/{path}</code> decrypts, validates and rejects with six distinct reasons before any session is created.</li>
+            <li><strong>Password-Free Session Hand-Off:</strong> on success the app signs in as that member and redirects to the requested path; the member's credentials are left untouched.</li>
+            <li><strong>Audit Log Context:</strong> every log line during the session includes <code>admin_id</code>, path, IP address, user agent and a request uid.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Generator Tautan di Sisi Admin:</strong> menerbitkan tautan untuk member dan path yang dipilih, misalnya editor halaman atau pengaturan tampilan, dengan masa berlaku default satu jam.</li>
+            <li><strong>Kontrak Payload Terenkripsi:</strong> <code>{path, member_id, admin_id, expires_at}</code> dienkripsi dengan application key (Laravel <code>encrypt()</code>) dan dikirim sebagai satu parameter <code>signature</code>.</li>
+            <li><strong>Route Verifikasi dengan Kegagalan yang Eksplisit:</strong> <code>act-as-admin/{path}</code> mendekripsi, memvalidasi, dan menolak dengan enam alasan berbeda sebelum sesi apa pun dibuat.</li>
+            <li><strong>Serah Terima Sesi Tanpa Kata Sandi:</strong> jika lolos, aplikasi masuk sebagai member tersebut dan mengarahkan ke path yang diminta; kredensial member tidak disentuh.</li>
+            <li><strong>Konteks Log Audit:</strong> setiap baris log selama sesi mencantumkan <code>admin_id</code>, path, alamat IP, user agent, dan uid permintaan.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Zero passwords exchanged</span>
+                <span data-lang="id">Tanpa pertukaran kata sandi</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Support can reach any of the platform's 2,366 accounts on the exact page in question without asking for, resetting or storing a creator's password.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Tim support dapat menjangkau akun mana pun dari 2.366 akun di platform, tepat di halaman yang dipermasalahkan, tanpa meminta, mereset, atau menyimpan kata sandi kreator.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Every support action is attributable</span>
+                <span data-lang="id">Setiap tindakan support dapat ditelusuri</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because the admin's ID, IP and request uid travel with every log line, changes made on a creator's behalf can be traced back to the person who made them.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena ID admin, IP, dan uid permintaan ikut tercatat di setiap baris log, perubahan yang dilakukan atas nama kreator dapat ditelusuri kembali ke orang yang melakukannya.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="signed-act-as-admin-support-access"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

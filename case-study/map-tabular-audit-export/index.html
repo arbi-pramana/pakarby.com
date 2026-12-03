@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Synchronized Map-to-Tabular Audit &amp; One-Click Data Export — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a synchronized map-to-tabular audit engine that ties every map filter to a regency-to-village detail table with volume and budget values, plus one-click export of the filtered dataset." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/map-tabular-audit-export/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Synchronized Map-to-Tabular Audit &amp; One-Click Data Export — Case Study" />
+    <meta property="og:description" content="Every map filter instantly mirrored in an audit-ready table of volume and budget values down to village level, with one-click export of the active dataset." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/map-tabular-audit-export/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Synchronized Map-to-Tabular Audit &amp; One-Click Data Export — Case Study" />
+    <meta name="twitter:description" content="Every map filter instantly mirrored in an audit-ready table of volume and budget values down to village level, with one-click export of the active dataset." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Synchronized Map-to-Tabular Audit & One-Click Data Export",
+        "url": "https://www.pakarby.com/case-study/map-tabular-audit-export/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "National Disaster Management Agency — Directorate of Rehabilitation and Reconstruction"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+  </head>
+
+  <!-- HAND-WRITTEN CASE STUDY PAGE (see geospatial-disaster-recovery/index.html for notes) -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #09</span>
+                <span data-lang="id">Studi Kasus #09</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Synchronized Map-to-Tabular Audit &amp; One-Click Data Export</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Connecting Spatial Map Visualisation with Financial Detail &amp; Audit-Ready Report Export</span>
+              <span data-lang="id">Menghubungkan Visualisasi Peta Spasial dengan Rincian Finansial &amp; Ekspor Laporan Siap Audit</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">National Disaster Management Agency — Directorate of Rehabilitation and Reconstruction (Public Sector &amp; Post-Disaster Infrastructure Governance)</span>
+                <span data-lang="id">Badan Nasional Penanggulangan Bencana — Direktorat Rehabilitasi dan Rekonstruksi (Sektor Publik &amp; Tata Kelola Infrastruktur Pascabencana)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer, System Architect &amp; Technology Strategist</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Spatial-Tabular Synchronization, Audit Readiness, &amp; Self-Service Executive Reporting</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scale</span><span data-lang="id">Skala Penggunaan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Recapitulation and export of asset detail data across provinces, regencies/cities, districts and villages</span>
+                <span data-lang="id">Rekapitulasi dan Ekspor Data Rincian Aset Lintas Provinsi, Kabupaten/Kota, Kecamatan, hingga Kelurahan</span>
+              </dd>
+            </div>
+          </dl>
+
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              </div>
+              <img
+                src="/assets/audit-map-split-CT_6iqsQ.jpg"
+                width="2000"
+                height="1136"
+                alt="Filter panel and clustered asset map of Central Java, with the Nilai / Volume / Jumlah table tabs and the green EXPORT button below"
+                class="w-full h-auto block"
+              />
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The Synchronized Map-to-Tabular Grid with instant export—every point filtered on the map breaks down straight into volume, budget value and administrative location data, ready to download for audits and leadership meetings.</span>
+              <span data-lang="id">Arsitektur sinkronisasi peta-ke-tabel (Synchronized Map-to-Tabular Grid) dengan fitur ekspor instan—memastikan setiap titik yang tersaring pada peta langsung terurai menjadi data volume, nilai anggaran, dan lokasi administratif yang siap diunduh untuk kebutuhan audit maupun rapat pimpinan.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            In state financial and infrastructure governance, an attractive map is not enough on its own; leaders, auditors and
+            budget planners need the precise numbers behind every location point. As Fullstack Engineer, System Architect &amp;
+            Technology Strategist, I designed a <strong>Synchronized Map-to-Tabular Audit Engine</strong>—automatically linking
+            every filter interaction on the map to a detail table down to village level, plus one-click EXPORT.
+          </p>
+          <p data-lang="id">
+            Dalam tata kelola keuangan dan infrastruktur negara, visualisasi peta yang menarik saja tidak cukup; pimpinan, auditor,
+            dan perencana anggaran membutuhkan rincian angka yang presisi di balik setiap titik lokasi. Saya merancang
+            <strong>Synchronized Map-to-Tabular Audit Engine</strong> sebagai Fullstack Engineer, System Architect &amp; Technology
+            Strategist—menghubungkan setiap interaksi penyaringan pada peta secara otomatis dengan tabel rincian data hingga
+            tingkat kelurahan serta fitur EXPORT satu klik.
+          </p>
+
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <p data-lang="en">
+            Before spatial exploration and tabular recapitulation were integrated, technical and management teams faced an
+            operational lag whenever they prepared meeting materials or accountability documents:
+          </p>
+          <p data-lang="id">
+            Sebelum adanya integrasi antara eksplorasi spasial dan rekapitulasi tabular, tim teknis dan manajemen menghadapi jeda
+            operasional saat menyusun bahan rapat maupun dokumen pertanggungjawaban:
+          </p>
+          <ul data-lang="en">
+            <li><strong>A disconnect between map and numbers:</strong> conventional GIS often separates the map view from the table report module. Users who had already filtered assets on the map had to repeat the search from scratch in the report menu just to see budget values and volumes.</li>
+            <li><strong>Slow manual recapitulation:</strong> whenever leadership asked for a list of rehabilitation projects in a given regency with their values and volumes, staff had to copy the data by hand into a spreadsheet before handing it over.</li>
+            <li><strong>Data mismatch risk:</strong> building reports manually risked differences between the number of points shown on the map and the detail list sent to reviewers or auditors.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Keterputusan Antara Peta dan Angka:</strong> Sistem informasi geografis konvensional sering kali memisahkan tampilan peta dengan modul laporan tabel. Pengguna yang sudah memfilter aset di peta harus mengulang pencarian dari awal di menu laporan hanya untuk melihat rincian nilai anggaran dan volumenya.</li>
+            <li><strong>Proses Rekapitulasi Manual yang Lambat:</strong> Ketika pimpinan meminta daftar proyek rehabilitasi di kabupaten tertentu beserta nilai dan volumenya, staf harus menyalin data secara manual ke lembar kerja (spreadsheet) sebelum diserahkan.</li>
+            <li><strong>Risiko Ketidaksinkronan Data (Data Mismatch):</strong> Pembuatan laporan secara manual berpotensi menimbulkan perbedaan antara jumlah titik yang tampil di peta dengan daftar rincian yang dikirimkan kepada tim pemeriksa atau auditor.</li>
+          </ul>
+
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <p data-lang="en">
+            I merged visual exploration and administrative precision into one <strong>Unified Spatial-Tabular Workflow</strong>:
+          </p>
+          <p data-lang="id">
+            Saya menggabungkan eksplorasi visual dan ketepatan administratif ke dalam satu aliran kerja terpadu (<strong>Unified Spatial-Tabular Workflow</strong>):
+          </p>
+          <ul data-lang="en">
+            <li><strong>Real-Time Map-to-Table Synchronization:</strong> centralised state management, so every filter change in the left panel (Province, Regency/City, Year Range or Asset Type) updates the points on the map above and the rows in the table below at the same time.</li>
+            <li><strong>Structured audit columns down to village level:</strong> the 7 core columns most needed in project evaluation and audits—including Asset Name, District, Village, Year, Volume and Value—so every construction unit can be verified both administratively and financially.</li>
+            <li><strong>Self-Service One-Click Export:</strong> an EXPORT action right above the detail table that instantly downloads the currently filtered results in a ready-to-process document format, without needing the IT team.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Real-Time Map-to-Table Synchronization:</strong> Merancang state management terpusat sehingga setiap perubahan filter pada panel kiri (Provinsi, Kab/Kota, Rentang Tahun, atau Tipe Aset) secara serentak memperbarui titik pada peta atas maupun daftar baris pada tabel bawah.</li>
+            <li><strong>Structured Audit Columns hingga Tingkat Kelurahan:</strong> Menyajikan 7 kolom informasi inti yang paling dibutuhkan dalam evaluasi proyek dan audit—meliputi Nama Aset, Kecamatan, Kelurahan, Tahun, Volume, dan Nilai—agar setiap unit pembangunan terverifikasi secara administratif maupun finansial.</li>
+            <li><strong>Self-Service One-Click Export:</strong> Menempatkan tombol aksi EXPORT tepat di atas tabel rincian untuk mengunduh hasil penyaringan yang sedang aktif secara instan ke format dokumen siap olah, tanpa memerlukan bantuan tim IT.</li>
+          </ul>
+
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <figure class="not-prose my-8">
+            <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+              <span data-lang="en">Audit Attribute Detail &amp; Export Button</span>
+              <span data-lang="id">Rincian Atribut Audit &amp; Tombol Ekspor</span>
+            </div>
+            <img
+              src="/assets/audit-table-export-Bm7TpRLX.jpg"
+              width="2000"
+              height="1136"
+              alt="Detail table of total value (Rp) per regency broken down by infrastructure type, with Nilai / Volume / Jumlah tabs and the EXPORT button"
+              class="w-full h-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg"
+            />
+            <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">Key project accountability parameters and a self-service, one-click report download in a single view.</span>
+              <span data-lang="id">Penyajian parameter kunci pertanggungjawaban proyek dan mekanisme unduh laporan mandiri (self-service export) dalam satu klik.</span>
+            </figcaption>
+          </figure>
+          <!--
+            SECOND VISUAL: uncomment once saved as ./images/audit-map-filtered.jpg
+            (map filtered to one regency + the first rows of the asset list below it)
+
+          <figure class="not-prose my-8">
+            <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+              <span data-lang="en">Map Filters Synchronized with the Asset List</span>
+              <span data-lang="id">Sinkronisasi Filter Peta dengan Daftar Aset</span>
+            </div>
+            <img src="./images/audit-map-filtered.jpg" alt="Map filtered to one regency with the matching asset rows below" class="w-full h-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg" />
+            <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">A direct link between the spatial filter result on the map and the structured project list in the detail table.</span>
+              <span data-lang="id">Keterkaitan langsung antara hasil penyaringan spasial di peta dan daftar proyek terstruktur di tabel rincian.</span>
+            </figcaption>
+          </figure>
+          -->
+
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Unified Query &amp; State Synchronization:</strong> a single backend query execution that serves both the map coordinate update and the paginated detail table, consistently.</li>
+            <li><strong>Granular Administrative &amp; Financial Grid:</strong> location detail down to village level, shown side by side with physical size (Volume) and funding amount (Value).</li>
+            <li><strong>Instant Filtered Dataset Export:</strong> structured data downloads that automatically follow the region, year and infrastructure category the user has selected.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Unified Query &amp; State Synchronization:</strong> Satu eksekusi kueri backend yang melayani pembaruan titik koordinat peta sekaligus paginasi/daftar tabel rincian secara konsisten.</li>
+            <li><strong>Granular Administrative &amp; Financial Grid:</strong> Penampilan detail lokasi hingga level kelurahan yang disandingkan langsung dengan ukuran fisik (Volume) dan besaran pendanaan (Nilai).</li>
+            <li><strong>Instant Filtered Dataset Export:</strong> Fitur pengunduhan data terstruktur yang secara otomatis mengikuti kriteria wilayah, tahun, dan kategori infrastruktur yang sedang dipilih pengguna.</li>
+          </ul>
+
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Faster leadership reporting</span>
+                <span data-lang="id">Akselerasi Penyusunan Laporan Pimpinan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Preparing a per-region project recap went from hours to seconds through a self-service filter-and-export flow.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Pemangkasan waktu penyiapan rekapitulasi proyek per daerah dari hitungan jam menjadi hitungan detik melalui mekanisme filter-and-export mandiri.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A single consistent dataset (zero discrepancy)</span>
+                <span data-lang="id">Konsistensi Data Tunggal (Zero Discrepancy)</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The count and detail of assets in a downloaded report are always 100% identical to the points shown on the map.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Menjamin bahwa jumlah dan rincian aset yang diunduh dalam laporan selalu 100% identik dengan sebaran titik yang ditampilkan pada peta.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Audit readiness</span>
+                <span data-lang="id">Kesiapan Pemeriksaan &amp; Audit</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Budget values and physical construction volumes per village can be traced quickly during monitoring, evaluation and internal or external audits.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Mempermudah penelusuran cepat atas sebaran nilai anggaran dan volume fisik pembangunan per kelurahan saat proses pemantauan, evaluasi, maupun audit internal/eksternal.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="map-tabular-audit-export"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

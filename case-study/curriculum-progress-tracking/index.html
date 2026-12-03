@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-Chapter Curriculum &amp; Progress Tracking Engine — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a hierarchical multi-chapter curriculum and learning progress tracker for an EdTech marketplace with 50+ structured courses, from pre-purchase syllabus and video preview to Enrolled, Active and Completed states in the student portal." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/curriculum-progress-tracking/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Multi-Chapter Curriculum &amp; Progress Tracking Engine — Case Study" />
+    <meta property="og:description" content="Overview, learning outcomes, a chaptered syllabus with per-chapter durations and a video preview before purchase; completion percentages and Active/Completed tabs after it." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/curriculum-progress-tracking/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Multi-Chapter Curriculum &amp; Progress Tracking Engine — Case Study" />
+    <meta name="twitter:description" content="Overview, learning outcomes, a chaptered syllabus with per-chapter durations and a video preview before purchase; completion percentages and Active/Completed tabs after it." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Multi-Chapter Curriculum & Progress Tracking Engine",
+        "url": "https://www.pakarby.com/case-study/curriculum-progress-tracking/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "EdTech & Digital Skill Marketplace (B2C / Creator Economy)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Images: put files in ./images/ next to this file and use <img src="./images/name.png">.
+      All screenshots here are anonymised: top-bar contacts and brand logo are blurred everywhere;
+      the course detail page also has the "Call Us" phone number blurred; the member portal pages
+      have the test account name blurred (header, profile banner, welcome label); footers are
+      cropped off; the admin Course Builder has its brand logo and avatars blurred.
+    • Supporting visuals are stacked (one per row), not side by side.
+    • Article text inside class="prose" is styled automatically: just write <h2>, <p>, <ul>, <img>.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #32</span>
+                <span data-lang="id">Studi Kasus #32</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Multi-Chapter Curriculum &amp; Progress Tracking Engine</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">A Structured Learning Delivery Architecture: hierarchical curriculum design and learning progress tracking for a scalable EdTech platform</span>
+              <span data-lang="id">Arsitektur Penyampaian Pembelajaran Terstruktur: desain kurikulum berhierarki dan sistem pelacakan kemajuan pembelajaran untuk skalabilitas platform EdTech</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Confidential EdTech Client — EdTech &amp; Digital Skill Marketplace (B2C / Creator Economy)</span>
+                <span data-lang="id">Klien EdTech (Rahasia) — EdTech &amp; Digital Skill Marketplace (B2C / Creator Economy)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer &amp; System Architect</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Core EdTech Delivery, Structured Curriculum Architecture &amp; Student Retention</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scale</span><span data-lang="id">Skala Penggunaan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">50+ structured courses serving 14,716+ students</span>
+                <span data-lang="id">50+ kursus terstruktur melayani 14.716+ siswa aktif</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: course detail / syllabus -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Scroll to see the full page ↓</span>
+                  <span data-lang="id">Gulir untuk melihat halaman penuh ↓</span>
+                </span>
+              </div>
+              <div class="max-h-[75vh] overflow-y-auto overscroll-contain bg-white" tabindex="0" aria-label="Course detail page screenshot (scrollable)">
+                <img
+                  src="/assets/course-detail-syllabus-preview-DyYw--ph.jpg"
+                  width="1440"
+                  height="5080"
+                  alt="Course detail page for an effective negotiation course: title, Bestseller badge and 5-star rating, instructor and category, a sidebar with a video 'Preview this course' player, price Rp 99,000 (Rp 700,000 struck through), Buy Now, duration and Basic skill level; below, Overview / Course Content / Details tabs, a 'What you'll learn' list, a Course Content syllabus from Chapter 0 Introduction to Chapter 4 with 1 hr 30 min per chapter and lesson lists, Description and Testimonials, then More Course By Admin and Related Courses (brand logo, contacts and phone number blurred)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">A hierarchically structured course detail and syllabus page combining a video preview, learning outcomes (What you'll learn) and the chapter-by-chapter breakdown (Course Content).</span>
+              <span data-lang="id">Halaman detail dan silabus kursus berstruktur hirarkis yang memadukan pratinjau video, poin capaian belajar (What you'll learn), dan rincian bab pembelajaran (Course Content).</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            To turn digital training material into a measurable, credible learning experience, we designed a learning delivery engine built on a
+            hierarchical curriculum (<strong>Multi-Chapter Learning Engine</strong>). The architecture splits every product into layers:
+            <em>Overview</em>, <em>Learning Outcomes</em> (What you'll learn), a <em>Chaptered Syllabus</em>, and completion-percentage tracking
+            (<em>Completion Progress</em>) in the student portal. It has proven able to sell up to <strong>3,796 orders</strong> for a single flagship course.
+          </p>
+          <p data-lang="id">
+            Untuk mengubah materi pelatihan digital menjadi pengalaman belajar yang terukur dan kredibel, kami merancang mesin penyampaian pembelajaran
+            berbasis kurikulum hierarkis (<strong>Multi-Chapter Learning Engine</strong>). Arsitektur ini memisahkan struktur produk ke dalam lapisan
+            <em>Overview</em>, <em>Learning Outcomes</em> (What you'll learn), <em>Chaptered Syllabus</em>, dan pelacakan persentase ketuntasan
+            (<em>Completion Progress</em>) di portal siswa—yang terbukti mampu menjual hingga <strong>3.796 unit pesanan</strong> pada satu judul kelas unggulan.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <p data-lang="en">An education product that only offers raw video links without a clear chapter structure has two fatal weaknesses:</p>
+          <p data-lang="id">Produk edukasi yang hanya menyajikan tautan video mentah tanpa struktur bab yang jelas memiliki dua kelemahan fatal:</p>
+          <ul data-lang="en">
+            <li><strong>Before purchase:</strong> buyers hesitate because they can't see a map of the skills they'll learn.</li>
+            <li><strong>After purchase:</strong> students lose their way and stop halfway through (<em>low completion rate</em>).</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Sebelum membeli:</strong> calon pembeli ragu untuk membeli karena tidak melihat peta kompetensi yang akan dipelajari.</li>
+            <li><strong>Setelah membeli:</strong> siswa sering kehilangan arah dan berhenti belajar di tengah jalan (<em>low completion rate</em>).</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Transparent Value Preview Before Purchase:</strong> the full chapter structure (Chapter 0 to Chapter 4 in the example shown), the duration of each session and a video preview player, right on the product offer page.</li>
+            <li><strong>Granular Progress State Tracking:</strong> per-course learning progress (0% to 100% Complete) wired to the Active Courses and Completed Courses filter tabs in the member area.</li>
+            <li><strong>Standardized Instructor &amp; Metadata Schema:</strong> a fixed standard of product information for every course (category, skill level such as Basic, number of enrolled students and reviews) to keep quality consistent across 50 courses.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Transparent Value Preview Before Purchase:</strong> menampilkan struktur bab secara lengkap (Chapter 0 hingga Chapter 4 pada contoh di atas) beserta durasi tiap sesi dan pemutar pratinjau (video preview) langsung di halaman penawaran produk.</li>
+            <li><strong>Granular Progress State Tracking:</strong> membangun pelacakan progres belajar per kursus (0% hingga 100% Complete) yang terhubung dengan tab filter Active Courses dan Completed Courses di ruang belajar anggota.</li>
+            <li><strong>Standardized Instructor &amp; Metadata Schema:</strong> mengunci standar informasi produk pada setiap kelas—mencakup kategori, tingkat kesulitan (Pemula/Basic), jumlah siswa terdaftar, serta ulasan—guna membangun konsistensi kualitas lintas 50 kursus.</li>
+          </ul>
+
+          <!-- Curriculum hierarchy + progress states -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">How a course is structured</span>
+              <span data-lang="id">Struktur sebuah kursus</span>
+            </div>
+            <div class="mt-4 flex flex-wrap items-center gap-2 text-sm font-semibold">
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100"><span data-lang="en">Course</span><span data-lang="id">Kursus</span></span>
+              <span class="text-slate-400" aria-hidden="true">→</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">Chapter <span class="font-normal text-slate-500 dark:text-slate-400">(+ <span data-lang="en">duration</span><span data-lang="id">durasi</span>)</span></span>
+              <span class="text-slate-400" aria-hidden="true">→</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">Lesson</span>
+            </div>
+            <div class="mt-5 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">Student progress states</span>
+              <span data-lang="id">Status progres siswa</span>
+            </div>
+            <div class="mt-3 flex flex-wrap items-center gap-2 text-sm font-semibold">
+              <span class="px-3 py-1.5 rounded-lg bg-indigo-100 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300">Enrolled</span>
+              <span class="text-slate-400" aria-hidden="true">→</span>
+              <span class="px-3 py-1.5 rounded-lg bg-fuchsia-100 dark:bg-fuchsia-950/60 text-fuchsia-800 dark:text-fuchsia-300">Active <span class="font-normal">0–99%</span></span>
+              <span class="text-slate-400" aria-hidden="true">→</span>
+              <span class="px-3 py-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">Completed <span class="font-normal">100%</span></span>
+            </div>
+          </div>
+
+          <!-- Supporting visuals (stacked) -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 xl:-mx-24 space-y-12">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Member Portal: My Courses &amp; Progress Indicator</span>
+                <span data-lang="id">Member Portal: Halaman Kursus Saya &amp; Indikator Progres Belajar</span>
+              </div>
+              <div class="max-h-[40rem] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white" tabindex="0" aria-label="My Courses page screenshot (scrollable)">
+                <img src="/assets/member-my-courses-tabs-BXm2Eh5u.jpg" width="1440" height="1350" alt="Student member area 'Kursus Saya' page with a profile banner showing 1 course enrolled, a sidebar menu, tabs for Kursus Saya, Active Courses and Completed Courses, and an enrolled course card with rating, 6 students and a COMPLETE progress bar at 0% (test account name, brand logo and contacts blurred)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The student's personal learning space separates active courses (Active Courses) from finished ones (Completed Courses), with a completion percentage on every course.</span>
+                <span data-lang="id">Antarmuka ruang belajar pribadi siswa yang memisahkan status kelas aktif (Active Courses) dan kelas selesai (Completed Courses) lengkap dengan indikator persentase ketuntasan.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Member Portal: Enrolled, Active &amp; Completed Counters</span>
+                <span data-lang="id">Member Portal: Penghitung Enrolled, Active &amp; Completed</span>
+              </div>
+              <div class="max-h-[40rem] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white" tabindex="0" aria-label="Member dashboard screenshot (scrollable)">
+                <img src="/assets/member-portal-session-boundary-D6agO_Dc.jpg" width="1440" height="1470" alt="Student member dashboard with a 'Need help? Contact admin' banner and three counters: 1 Enrolled Course, 1 Active Course and 0 Completed Courses (test account name, brand logo and contacts blurred)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The member dashboard summarises the same three progress states as counters, with a help banner for students who get stuck.</span>
+                <span data-lang="id">Dasbor anggota merangkum tiga status progres yang sama dalam bentuk penghitung, dilengkapi banner bantuan bagi siswa yang mengalami kendala.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Admin Panel: Course Builder (Courses Module)</span>
+                <span data-lang="id">Panel Admin: Course Builder (Modul Courses)</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/admin-course-builder-CUt_waz-.jpg" width="1847" height="970" alt="Admin Detail Courses page with the Courses menu expanded (Manage Courses, Course Categories, Course Enrollments) and a Course Builder listing Chapter 0 Introduction and Chapter 1 - Memahami Negosiasi; each chapter has Tambah Materi (add lesson) and Tambah TryOut (add quiz) buttons plus edit and delete actions, and each lesson row has its own edit and delete icons (brand logo and avatars blurred)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The curriculum management module on the admin side, for assembling chapters, learning materials and instructor metadata in a modular way.</span>
+                <span data-lang="id">Modul manajemen kurikulum di sisi pengelola untuk menyusun bab, materi pembelajaran, serta metadata instruktur secara modular.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Hierarchical Chapter &amp; Lesson Builder</strong> with per-chapter durations and a structured syllabus.</li>
+            <li><strong>Pre-Purchase Video Preview &amp; Outcome Matrix</strong> (Overview, Course Content, Testimonials).</li>
+            <li><strong>Automated Student Completion Tracker</strong> (Enrolled, Active and Completed states).</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Hierarchical Chapter &amp; Lesson Builder</strong> dengan rincian durasi dan silabus terstruktur.</li>
+            <li><strong>Pre-Purchase Video Preview &amp; Outcome Matrix</strong> (Overview, Course Content, Testimonials).</li>
+            <li><strong>Automated Student Completion Tracker</strong> (Enrolled, Active, Completed States).</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Commercial performance</span>
+                <span data-lang="id">Performa Komersial</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Structured courses reached thousands of orders per title, such as Kelas Guru Idaman with 3,796 orders and Kelas Interpersonal Skill with 3,359 orders.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Mendorong penjualan kelas-kelas terstruktur hingga menembus volume ribuan pesanan per judul (seperti Kelas Guru Idaman dengan 3.796 pesanan dan Kelas Interpersonal Skill dengan 3.359 pesanan).</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Operational efficiency</span>
+                <span data-lang="id">Efisiensi Operasional</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">A clear self-paced learning path for 14,716+ students, without manual hand-holding from the operations team.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Memberikan kejelasan alur belajar mandiri bagi 14.716+ siswa tanpa memerlukan pendampingan manual dari tim operasional.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="curriculum-progress-tracking"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

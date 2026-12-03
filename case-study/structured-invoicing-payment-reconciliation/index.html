@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Structured Invoicing &amp; Payment Reconciliation (FinOps) — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: automated, date-serialized invoices (#TRX-YYYYMMDD-XXXX) with multi-bank transfer instructions and a self-service Konfirmasi Pembayaran button that feeds a dedicated Payment Confirmations queue, speeding up manual bank-transfer verification for an EdTech marketplace." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/structured-invoicing-payment-reconciliation/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Structured Invoicing &amp; Payment Reconciliation (FinOps) — Case Study" />
+    <meta property="og:description" content="Every order gets an audit-ready, date-serialized invoice; payment proof comes back through one confirmation button into a dedicated admin queue instead of scattered private messages." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/structured-invoicing-payment-reconciliation/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Structured Invoicing &amp; Payment Reconciliation (FinOps) — Case Study" />
+    <meta name="twitter:description" content="Every order gets an audit-ready, date-serialized invoice; payment proof comes back through one confirmation button into a dedicated admin queue instead of scattered private messages." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Structured Invoicing & Payment Reconciliation (FinOps)",
+        "url": "https://www.pakarby.com/case-study/structured-invoicing-payment-reconciliation/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "EdTech & Digital Skill Marketplace (B2C / Creator Economy)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Images: put files in ./images/ next to this file and use <img src="./images/name.png">.
+      All screenshots here are anonymised: on the invoice the four bank account numbers, the
+      account holder name, the Billed To name and email, the top-bar contacts, brand logo and
+      header account name are blurred and the footer is cropped off; on the admin sidebar the
+      brand logo and avatar are blurred (the green outline is an added callout); the Orders Status
+      chart has its date range removed and order counts blurred.
+    • Supporting visuals are stacked (one per row), not side by side.
+    • Article text inside class="prose" is styled automatically: just write <h2>, <p>, <ul>, <img>.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #30</span>
+                <span data-lang="id">Studi Kasus #30</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Structured Invoicing &amp; Payment Reconciliation (FinOps)</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Financial Operations Automation (FinOps): a Structured Invoicing &amp; Unified Payment Reconciliation Flow</span>
+              <span data-lang="id">Otomatisasi Operasional Keuangan (FinOps): Alur Structured Invoicing &amp; Rekonsiliasi Pembayaran Terpadu</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Confidential EdTech Client — EdTech &amp; Digital Skill Marketplace (B2C / Creator Economy)</span>
+                <span data-lang="id">Klien EdTech (Rahasia) — EdTech &amp; Digital Skill Marketplace (B2C / Creator Economy)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer &amp; System Architect</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Financial Operations (FinOps), Auditability &amp; Manual Verification Acceleration</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scale</span><span data-lang="id">Skala Penggunaan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Thousands of invoices issued with unique serial numbers, reconciled across multiple bank accounts</span>
+                <span data-lang="id">Ribuan invoice terbit dengan nomor seri unik &amp; rekonsiliasi lintas rekening bank</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: invoice -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Scroll to see the full page ↓</span>
+                  <span data-lang="id">Gulir untuk melihat halaman penuh ↓</span>
+                </span>
+              </div>
+              <div class="max-h-[75vh] overflow-y-auto overscroll-contain bg-white" tabindex="0" aria-label="Invoice page screenshot (scrollable)">
+                <img
+                  src="/assets/invoice-order-summary-D5eLyrVJ.jpg"
+                  width="1440"
+                  height="1500"
+                  alt="Pending invoice page for order #TRX-20261128-1757: Billed To details, payment method Bank Transfer with transfer instructions for BCA, BNI, BRI and Mandiri accounts, a note that other methods (Virtual Account, Gopay, OVO, ShopeePay, Dana) are available via admin, order date 28/11/2026, a summary table for one course at Rp 99,000 and a Konfirmasi Pembayaran button (account numbers, account holder, customer name and email, brand logo and contacts blurred)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">A structured invoice page with date-based serial numbering (#TRX-YYYYMMDD-XXXX), multi-bank transfer instructions and a self-service confirmation button.</span>
+              <span data-lang="id">Halaman tagihan terstruktur dengan penomoran seri berbasis tanggal (#TRX-YYYYMMDD-XXXX), instruksi transfer multi-bank, dan tombol eskalasi konfirmasi mandiri.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            To keep manual bank transfer convenient for customers without slowing down the finance team, we designed an
+            <strong>Automated Invoicing &amp; Payment Reconciliation</strong> flow. Every order automatically generates an audit-ready
+            invoice (<code>#TRX-…</code>) that links straight to a self-service payment confirmation channel and to a central
+            verification queue (<strong>Payment Confirmations</strong>) on the administrator side.
+          </p>
+          <p data-lang="id">
+            Untuk menjembatani kenyamanan pelanggan yang memilih transfer bank manual tanpa mengorbankan kecepatan kerja tim keuangan,
+            kami merancang alur <strong>Automated Invoicing &amp; Payment Reconciliation</strong>. Setiap pesanan otomatis menghasilkan
+            dokumen tagihan berstandar audit (<code>#TRX-…</code>) yang terhubung langsung dengan kanal konfirmasi pembayaran mandiri dan
+            antrean verifikasi terpusat (<strong>Payment Confirmations</strong>) di sisi administrator.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <p data-lang="en">Manual bank transfers are often an operational bottleneck:</p>
+          <p data-lang="id">Transaksi transfer bank manual sering menjadi titik kemacetan (<em>bottleneck</em>) operasional:</p>
+          <ul data-lang="en">
+            <li><strong>Customers:</strong> can't easily find which account number to transfer to.</li>
+            <li><strong>Admin staff:</strong> are overwhelmed matching bank statements against transfer screenshots that arrive in no particular structure.</li>
+            <li><strong>Students:</strong> wait longer for course access because verification is slow.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Pelanggan:</strong> bingung mencari nomor rekening tujuan.</li>
+            <li><strong>Staf admin:</strong> kewalahan mencocokkan mutasi rekening dengan tangkapan layar transfer yang masuk secara tidak terstruktur.</li>
+            <li><strong>Siswa:</strong> mengalami keterlambatan akses kelas akibat proses verifikasi yang lambat.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Deterministic Invoice Serialization:</strong> a unique invoice number based on the transaction date (<code>#TRX-YYYYMMDD-XXXX</code>), so finance can trace and match bank statement entries chronologically and quickly.</li>
+            <li><strong>Self-Service Confirmation Bridge:</strong> a <em>Konfirmasi Pembayaran</em> button and a quick help path built into the invoice page, so a student's proof of payment lands in the admin's Payment Confirmations module in a structured way instead of getting lost in private messages.</li>
+            <li><strong>Decoupled FinOps Queue:</strong> the Payment Confirmations queue is separated from the main Orders list, so finance staff can focus on validating incoming payment proof in a single working view.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Deterministic Invoice Serialization:</strong> membangun format nomor invoice unik berbasis tanggal transaksi (<code>#TRX-YYYYMMDD-XXXX</code>) sehingga tim keuangan dapat melacak dan mencocokkan mutasi bank secara kronologis dengan cepat.</li>
+            <li><strong>Self-Service Confirmation Bridge:</strong> menyematkan tombol <em>Konfirmasi Pembayaran</em> serta jalur bantuan cepat langsung di dalam halaman invoice sehingga bukti bayar siswa masuk terstruktur ke modul Payment Confirmations admin, bukan tercecer di pesan pribadi.</li>
+            <li><strong>Decoupled FinOps Queue:</strong> memisahkan antrean Payment Confirmations dari daftar Orders utama agar staf keuangan dapat fokus memvalidasi bukti bayar masuk dalam satu tampilan kerja.</li>
+          </ul>
+
+          <!-- Invoice-to-access flow -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">From invoice to course access</span>
+              <span data-lang="id">Dari invoice hingga akses kelas</span>
+            </div>
+            <p class="mt-3 font-mono text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+              #<span class="text-slate-500 dark:text-slate-400">TRX</span>-<span class="text-emerald-700 dark:text-emerald-400">20261128</span>-<span class="text-indigo-700 dark:text-indigo-400">1757</span>
+            </p>
+            <p class="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              <span data-lang="en">prefix · transaction date (YYYYMMDD) · unique suffix</span>
+              <span data-lang="id">prefiks · tanggal transaksi (YYYYMMDD) · sufiks unik</span>
+            </p>
+            <ol class="mt-5 grid grid-cols-1 sm:grid-cols-4 gap-3 text-sm">
+              <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                <div class="font-bold text-slate-900 dark:text-white">1 · Invoice</div>
+                <div class="mt-1 text-slate-600 dark:text-slate-300"><span data-lang="en">Serial number + bank transfer instructions</span><span data-lang="id">Nomor seri + instruksi transfer bank</span></div>
+              </li>
+              <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                <div class="font-bold text-slate-900 dark:text-white">2 · <span data-lang="en">Confirm</span><span data-lang="id">Konfirmasi</span></div>
+                <div class="mt-1 text-slate-600 dark:text-slate-300"><span data-lang="en">Student uploads proof via Konfirmasi Pembayaran</span><span data-lang="id">Siswa kirim bukti via Konfirmasi Pembayaran</span></div>
+              </li>
+              <li class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40">
+                <div class="font-bold text-slate-900 dark:text-white">3 · <span data-lang="en">Verify</span><span data-lang="id">Verifikasi</span></div>
+                <div class="mt-1 text-slate-600 dark:text-slate-300"><span data-lang="en">Finance checks it in the Payment Confirmations queue</span><span data-lang="id">Tim keuangan memeriksa di antrean Payment Confirmations</span></div>
+              </li>
+              <li class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40">
+                <div class="font-bold text-slate-900 dark:text-white">4 · Success</div>
+                <div class="mt-1 text-slate-600 dark:text-slate-300"><span data-lang="en">Order settled, course access unlocked</span><span data-lang="id">Pesanan lunas, akses kelas terbuka</span></div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Supporting visuals (stacked) -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 xl:-mx-24 space-y-12">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Admin Sidebar: Payment Confirmations &amp; Orders as Separate Modules</span>
+                <span data-lang="id">Sidebar Admin: Pemisahan Modul Payment Confirmations &amp; Orders</span>
+              </div>
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-[#262b31] p-4 sm:p-6">
+                <img src="/assets/admin-sidebar-payment-confirmations-C20CWSr3.jpg" width="239" height="890" alt="Admin panel sidebar menu with Dashboard, Media, Students, Courses, Posts, Pages, Payment Confirmations, Orders, Affiliate, Frontend CMS, Subscriptions, Roles, Admins, Tools and Settings; Payment Confirmations and Orders are outlined in green (brand logo and avatar blurred)" class="mx-auto w-full max-w-[15rem] h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Payment Confirmations and Orders are separate modules in the admin panel, so manual transfer proof can be verified quickly without mixing it into order data.</span>
+                <span data-lang="id">Pemisahan modul Payment Confirmations dan Orders pada panel admin untuk mempercepat verifikasi bukti transfer manual tanpa mencampuradukkan data pesanan.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Admin Dashboard: Orders Status Distribution</span>
+                <span data-lang="id">Dasbor Admin: Distribusi Status Pesanan</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white p-4 sm:p-6">
+                <img src="/assets/admin-orders-status-queue-DkCFXTjA.jpg" width="508" height="448" alt="Orders Status bar chart with rows for Success, Pending, Waiting For Payment and Failed: a long Success bar, a very short Pending bar and no visible Waiting For Payment or Failed bars (order counts on the axis blurred)" class="mx-auto w-full max-w-lg h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Real-time visibility of the Waiting For Payment and Pending queues, so students' course activation is never left waiting.</span>
+                <span data-lang="id">Visibilitas antrean status Waiting For Payment dan Pending secara real-time untuk mencegah keterlambatan aktivasi kelas siswa.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Automated Serialized Invoice Generator:</strong> complete with billing details (Billed To), payment method and an item summary.</li>
+            <li><strong>Integrated Payment Confirmation Portal:</strong> links the student's action directly to the finance verification dashboard.</li>
+            <li><strong>Multi-State Order Tracking:</strong> Waiting for Payment, Pending, Success and Failed, for monitoring the access-activation SLA.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Automated Serialized Invoice Generator:</strong> lengkap dengan rincian penagihan (Billed To), metode bayar, dan ringkasan item.</li>
+            <li><strong>Integrated Payment Confirmation Portal:</strong> yang menghubungkan aksi siswa langsung ke dasbor verifikasi keuangan.</li>
+            <li><strong>Multi-State Order Tracking:</strong> Waiting for Payment, Pending, Success, Failed untuk monitoring SLA aktivasi akses.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Less manual reconciliation, faster approvals</span>
+                <span data-lang="id">Rekonsiliasi manual berkurang, approval lebih cepat</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Reduced the finance team's manual reconciliation workload and shortened the approval SLA for bank-transfer payments.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Mengurangi beban kerja rekonsiliasi manual tim keuangan dan mempercepat waktu persetujuan (approval SLA) pembayaran transfer bank.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A clear audit trail end to end</span>
+                <span data-lang="id">Jejak audit yang jelas dari awal hingga akhir</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Clearer transaction audits across the whole order lifecycle, from invoice creation to settlement.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Meningkatkan kejelasan audit transaksi pada seluruh siklus hidup pesanan dari pembuatan tagihan hingga pelunasan.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="structured-invoicing-payment-reconciliation"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Field Verification &amp; Google Maps 3D / Street View Navigation — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a field verification layer that lets leadership and inspection teams jump from a national post-disaster asset map to Google Maps 3D, Street View and turn-by-turn directions to every asset's exact coordinates." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/geospatial-field-verification/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Field Verification &amp; Google Maps 3D / Street View Navigation — Case Study" />
+    <meta property="og:description" content="One-click Google Maps 3D, Street View and Get Directions from every post-disaster asset point for remote verification and last-mile field navigation." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/geospatial-field-verification/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Field Verification &amp; Google Maps 3D / Street View Navigation — Case Study" />
+    <meta name="twitter:description" content="One-click Google Maps 3D, Street View and Get Directions from every post-disaster asset point for remote verification and last-mile field navigation." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Field Verification & Google Maps 3D / Street View Navigation",
+        "url": "https://www.pakarby.com/case-study/geospatial-field-verification/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "National Disaster Management Agency — Directorate of Rehabilitation and Reconstruction"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE (see geospatial-disaster-recovery/index.html for notes)
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #07</span>
+                <span data-lang="id">Studi Kasus #07</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Field Verification &amp; Google Maps 3D / Street View Navigation</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Bridging Digital Coordinates and Physical Field Conditions with Google Maps 3D &amp; Direct Route Navigation</span>
+              <span data-lang="id">Menjembatani Koordinat Digital dengan Kondisi Fisik Lapangan Melalui Integrasi Google Maps 3D &amp; Navigasi Rute Langsung</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">National Disaster Management Agency — Directorate of Rehabilitation and Reconstruction (Public Sector &amp; Post-Disaster Infrastructure Governance)</span>
+                <span data-lang="id">Badan Nasional Penanggulangan Bencana — Direktorat Rehabilitasi dan Rekonstruksi (Sektor Publik &amp; Tata Kelola Infrastruktur Pascabencana)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer, System Architect &amp; Technology Strategist</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Spatial Field Verification, 3D Geospatial Context, &amp; Last-Mile Field Navigation</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scale</span><span data-lang="id">Skala Penggunaan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Physical verification of post-disaster infrastructure assets across provinces and regencies/cities throughout Indonesia</span>
+                <span data-lang="id">Verifikasi Fisik Aset Infrastruktur Pascabencana Lintas Provinsi &amp; Kabupaten/Kota di Seluruh Indonesia</span>
+              </dd>
+            </div>
+          </dl>
+
+          <figure class="mt-10 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+            <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            </div>
+            <img
+              src="/assets/field-get-directions-C-7AbDVS.jpg"
+              width="1920"
+              height="1080"
+              alt="Asset detail popup with photos and attributes; the Get Directions button opens a Google Maps route to the asset's coordinates"
+              class="w-full h-auto block"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            Latitude and longitude on a meeting-room screen are often not enough to validate whether a reconstruction project
+            in a remote area actually exists—or what its surroundings look like. As Fullstack Engineer, System Architect &amp;
+            Technology Strategist, I designed and integrated a <strong>Field Verification &amp; Google Maps 3D Navigation
+            Layer</strong>, letting central leadership and field inspection teams move seamlessly from the national inventory
+            map to a Google Maps 3D view and start turn-by-turn navigation (Get Directions) straight to the asset's location.
+          </p>
+          <p data-lang="id">
+            Data koordinat lintang dan bujur (latitude/longitude) di atas meja rapat sering kali tidak cukup untuk memvalidasi
+            keberadaan maupun kondisi lingkungan sebuah proyek rekonstruksi di daerah terpencil. Saya merancang dan
+            mengintegrasikan <strong>Field Verification &amp; Google Maps 3D Navigation Layer</strong> sebagai Fullstack
+            Engineer, System Architect &amp; Technology Strategist—memungkinkan pimpinan pusat maupun tim inspeksi lapangan
+            beralih mulus dari peta inventaris nasional ke tampilan Google Maps 3D serta langsung memulai navigasi arah (Get
+            Directions) menuju titik lokasi aset.
+          </p>
+
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <p data-lang="en">
+            When supervising the results of post-disaster rehabilitation and reconstruction—bridges, dams, slope protection
+            structures, irrigation channels and public facility buildings—central and regional supervisors faced real obstacles
+            during physical verification:
+          </p>
+          <p data-lang="id">
+            Dalam pengawasan hasil rehabilitasi dan rekonstruksi infrastruktur pascabencana—seperti jembatan, bendungan,
+            bangunan pengaman tebing, saluran irigasi, maupun gedung fasilitas publik—tim pengawas pusat dan daerah menghadapi
+            kendala nyata saat melakukan verifikasi fisik:
+          </p>
+          <ul data-lang="en">
+            <li><strong>Limited 2D visual context:</strong> markers on a flat map don't realistically show terrain, the density of surrounding settlements or the existing condition of the structure on the ground.</li>
+            <li><strong>Last-mile navigation friction:</strong> many rehabilitated assets sit at sub-district and village level, on roads unfamiliar to central reviewers and auditors. Copying coordinates by hand into a separate navigation app slowed teams down in the field.</li>
+            <li><strong>Coordinate drift risk:</strong> without an easy way to validate locations visually against their surroundings (satellite imagery, terrain and Street View), coordinate entry errors by regional operators were hard to spot quickly from the centre.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Keterbatasan Konteks Visual 2D:</strong> Titik penanda (marker) pada peta datar dua dimensi tidak memperlihatkan topografi medan, kepadatan permukiman sekitar, maupun kondisi eksisting bangunan di lapangan secara realistis.</li>
+            <li><strong>Hambatan Navigasi Menuju Lokasi Terpencil (Last-Mile Friction):</strong> Banyak aset rehabilitasi berada di tingkat kecamatan hingga kelurahan/desa dengan akses jalan yang tidak familier bagi tim peninjau pusat maupun auditor. Menyalin koordinat secara manual ke aplikasi navigasi terpisah memperlambat pergerakan tim di lapangan.</li>
+            <li><strong>Risiko Ketidaksesuaian Lokasi (Coordinate Drift):</strong> Tanpa kemudahan validasi visual berbasis lingkungan sekitar (citra satelit, kontur medan, dan Street View), kesalahan input titik koordinat oleh operator daerah sulit dideteksi secara cepat dari pusat.</li>
+          </ul>
+
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <p data-lang="en">
+            Instead of building a 3D mapping engine from scratch at a high infrastructure cost, I made the architectural call to
+            orchestrate the Google Maps 3D ecosystem and industry-standard navigation directly from every asset entity:
+          </p>
+          <p data-lang="id">
+            Alih-alih membangun mesin pemetaan 3D dari nol yang memakan biaya infrastruktur tinggi, saya mengambil keputusan
+            arsitektur untuk mengorkestrasi ekosistem Google Maps 3D dan sistem navigasi standar industri langsung dari setiap
+            entitas aset:
+          </p>
+          <ul data-lang="en">
+            <li><strong>One-click transition to Google Maps 3D &amp; Street View:</strong> every asset coordinate supports layered visuals (Map, Satellite and Terrain) plus direct access to Google Maps 3D / Street View (Pegman), so decision-makers can inspect the geography and surroundings of an asset immersively.</li>
+            <li><strong>Direct Coordinate Routing (Get Directions):</strong> an action path from the asset detail straight into Google Maps routing, so field inspection teams and official visit delegations are guided from wherever they are to the asset's coordinates—no manual input.</li>
+            <li><strong>Contextual iconography for 8 infrastructure types:</strong> 8 dedicated icons and colour codes (Building, Protective Structure, Drainage, Bridge, Dam, Road, Irrigation and Other) with a legend at the bottom of the map, so an asset's physical character is recognisable before the 3D view is even opened.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>One-Click Transition ke Google Maps 3D &amp; Street View:</strong> Mengintegrasikan setiap koordinat aset dengan dukungan lapisan visual berlapis (Peta, Satelit, dan Medan/Terrain) serta akses langsung ke Google Maps 3D / Street View (Pegman) agar pengambil keputusan dapat memeriksa kontur geografis dan visual lingkungan sekitar aset secara imersif.</li>
+            <li><strong>Direct Coordinate Routing (Get Directions):</strong> Menyematkan jalur aksi langsung dari detail titik aset menuju layanan navigasi rute Google Maps, sehingga tim inspeksi lapangan maupun rombongan kunjungan kerja dapat langsung dipandu dari posisi mereka menuju titik koordinat aset tanpa input manual.</li>
+            <li><strong>Ikonografi Kontekstual 8 Tipe Infrastruktur:</strong> Merancang 8 penanda ikon dan kode warna spesifik (Gedung/Bangunan, Bangunan Pengaman, Drainase, Jembatan, Bendungan, Jalan, Irigasi, dan Lain-lain) lengkap dengan legenda di bagian bawah peta agar karakter fisik aset langsung dikenali bahkan sebelum tampilan 3D dibuka.</li>
+          </ul>
+
+          <figure class="not-prose my-8">
+            <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+              <span data-lang="en">Remote Inspection via Street View</span>
+              <span data-lang="id">Inspeksi Jarak Jauh melalui Street View</span>
+            </div>
+            <img
+              src="/assets/field-street-view-jkCjYCay.jpg"
+              width="2000"
+              height="1116"
+              alt="Street View of a rehabilitated drainage structure opened from the asset map, with the 8-type infrastructure legend below"
+              class="w-full h-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg"
+            />
+          </figure>
+
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Seamless Google Maps 3D &amp; Street View Handoff:</strong> a direct jump from an asset's location in the portal to Google Maps' 3D spatial view and Street View for remote visual inspection.</li>
+            <li><strong>Multi-Layer Topographic Switching (Map, Satellite, Terrain):</strong> flexible base-layer switching to fit the analysis—from administrative road boundaries to the elevation contours of disaster-prone areas.</li>
+            <li><strong>Instant Field Navigation (Get Directions):</strong> precise coordinate-based route triggers that work on both desktop and field teams' mobile devices.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Seamless Google Maps 3D &amp; Street View Handoff:</strong> Transisi langsung dari titik lokasi aset di dalam portal menuju tampilan spasial tiga dimensi dan Street View Google Maps untuk inspeksi visual jarak jauh.</li>
+            <li><strong>Multi-Layer Topographic Switching (Peta, Satelit, Medan):</strong> Fleksibilitas pergantian lapisan dasar peta untuk menyesuaikan kebutuhan analisis—mulai dari batas jalan administratif hingga kontur elevasi wilayah rawan bencana.</li>
+            <li><strong>Instant Field Navigation (Get Directions):</strong> Pemicu rute navigasi berbasis koordinat presisi yang kompatibel di perangkat desktop maupun seluler tim lapangan.</li>
+          </ul>
+
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Pre-inspection efficiency &amp; remote validation</span>
+                <span data-lang="id">Efisiensi Pra-Inspeksi &amp; Validasi Jarak Jauh</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Leadership and central verification teams can review an asset's physical surroundings—such as a bridge's position over a river or a slope protection wall—visually before scheduling a field visit.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Pimpinan dan tim verifikasi pusat dapat meninjau konteks lingkungan fisik aset (seperti posisi jembatan terhadap aliran sungai atau tebing pengaman) secara visual sebelum menjadwalkan kunjungan lapangan.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Faster mobility for supervisors &amp; auditors</span>
+                <span data-lang="id">Akselerasi Mobilitas Tim Pengawas &amp; Auditor</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">No more manual address hunting in disaster-affected areas: every asset links directly to route navigation to its exact coordinates.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Menghilangkan friksi pencarian alamat manual di daerah terdampak bencana karena setiap aset terhubung langsung dengan navigasi rute menuju titik koordinat akurat.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">More accurate regional spatial data</span>
+                <span data-lang="id">Peningkatan Akurasi Data Spasial Daerah</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Asset points that drift off the road, river or settlement they should sit on are easy to spot early.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Memudahkan deteksi dini apabila terdapat titik aset yang melenceng dari jalur jalan, sungai, atau kawasan permukiman yang seharusnya.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="geospatial-field-verification"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

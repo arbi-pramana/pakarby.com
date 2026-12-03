@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hybrid Payment Orchestration &amp; Per-Order Revenue Split — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: one checkout for a creator commerce platform that routes payment-gateway, manual-transfer and free orders, records gateway fees per order and splits every sale between creator, affiliator and platform, across 2,445 orders." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/creator-payment-orchestration-revenue-split/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Hybrid Payment Orchestration &amp; Per-Order Revenue Split — Case Study" />
+    <meta property="og:description" content="Routing gateway, manual-transfer and free orders through one checkout, with channel-aware fee capture and a per-order split between creator, affiliator and platform." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/creator-payment-orchestration-revenue-split/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hybrid Payment Orchestration &amp; Per-Order Revenue Split — Case Study" />
+    <meta name="twitter:description" content="Routing gateway, manual-transfer and free orders through one checkout, with channel-aware fee capture and a per-order split between creator, affiliator and platform." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Hybrid Payment Orchestration & Per-Order Revenue Split",
+        "url": "https://www.pakarby.com/case-study/creator-payment-orchestration-revenue-split/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Creator Commerce & Link-in-Bio Platform (B2C SaaS / Creator Economy)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Images: put files in ./images/ next to this file and use <img src="./images/name.png">.
+      All screenshots come from a local development copy filled with fictional demo data
+      (demo creator "Studio Rani", fictional buyers on example.com). The platform brand, logo
+      and local development URLs are replaced or hidden.
+    • Article text inside class="prose" is styled automatically: just write <h2>, <p>, <ul>, <img>.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #38</span>
+                <span data-lang="id">Studi Kasus #38</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Hybrid Payment Orchestration &amp; Per-Order Revenue Split</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Routing Gateway, Manual-Transfer and Free Orders Through One Checkout While Splitting Every Rupiah Correctly</span>
+              <span data-lang="id">Menyalurkan Pesanan via Payment Gateway, Transfer Manual, dan Produk Gratis Lewat Satu Checkout, Sambil Membagi Setiap Rupiah dengan Tepat</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Confidential Client — Creator Commerce &amp; Link-in-Bio Platform (B2C SaaS / Creator Economy)</span>
+                <span data-lang="id">Klien (Rahasia) — Platform Creator Commerce &amp; Link-in-Bio (B2C SaaS / Creator Economy)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer &amp; System Architect</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Payment Acceptance, Marketplace Revenue Accounting &amp; Seller Trust</span>
+                <span data-lang="id">Penerimaan Pembayaran, Akuntansi Pendapatan Marketplace &amp; Kepercayaan Penjual</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scale</span><span data-lang="id">Skala Penggunaan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">2,445 orders · gateway, manual transfer &amp; free checkout</span>
+                <span data-lang="id">2.445 pesanan · gateway, transfer manual &amp; checkout gratis</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: mobile checkout with payment methods, scrollable inside a phone-width frame -->
+          <figure class="mt-10">
+            <div class="max-w-sm mx-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Checkout · scroll ↓</span>
+                  <span data-lang="id">Checkout · gulir ↓</span>
+                </span>
+              </div>
+              <div class="max-h-[40rem] overflow-y-auto overscroll-contain bg-white" tabindex="0" aria-label="Mobile checkout screenshot (scrollable)">
+                <img
+                  src="/assets/checkout-payment-methods-YVp8xTv1.jpg"
+                  width="480"
+                  height="1568"
+                  alt="Mobile checkout for an e-book from a demo creator: cover image, strike-through price Rp 99.000 and sale price 49.000, order form with email and WhatsApp number, a voucher checkbox, payment method choice between 'Otomatis (rekomendasi)' and 'Transfer Manual', and an order summary with product price Rp49.000, unique code Rp943 and total Rp49.943 (fictional demo data)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-2xl mx-auto text-center text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">One checkout, two payment rails: an automatic gateway option recommended by default, and manual bank transfer to the creator with a unique code for matching.</span>
+              <span data-lang="id">Satu checkout, dua jalur pembayaran: opsi gateway otomatis yang direkomendasikan secara default, dan transfer bank manual ke rekening kreator dengan kode unik untuk pencocokan.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            Indonesian buyers pay in many ways, and creators selling on a shared platform need to trust that every sale is accounted for. We built a
+            <strong>hybrid checkout</strong> that routes each order to a <strong>payment gateway</strong> (Virtual Accounts, QRIS and e-wallets),
+            <strong>manual bank transfer</strong> straight to the creator, or a <strong>free</strong> path, and a <strong>per-order revenue ledger</strong>
+            that records price, discount, affiliate commission, gateway fee and the creator's net earning on every order. The same flow handled all <strong>2,445 orders</strong> on the platform.
+          </p>
+          <p data-lang="id">
+            Pembeli di Indonesia membayar dengan banyak cara, dan kreator yang berjualan di platform bersama perlu yakin setiap penjualan tercatat dengan benar. Kami membangun
+            <strong>checkout hibrida</strong> yang menyalurkan setiap pesanan ke <strong>payment gateway</strong> (Virtual Account, QRIS, dan e-wallet),
+            <strong>transfer bank manual</strong> langsung ke rekening kreator, atau jalur <strong>gratis</strong>, serta <strong>ledger pendapatan per pesanan</strong>
+            yang mencatat harga, diskon, komisi afiliasi, biaya gateway, dan pendapatan bersih kreator di setiap pesanan. Alur yang sama melayani seluruh <strong>2.445 pesanan</strong> di platform.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Buyers expect their own way to pay:</strong> some want QRIS or an e-wallet, others a Virtual Account from their bank, and many still prefer a plain bank transfer to the seller.</li>
+            <li><strong>Manual transfers are hard to match:</strong> two buyers paying the same price on the same day look identical on a bank statement.</li>
+            <li><strong>Marketplace money must be split:</strong> when an affiliator sells a creator's product, the platform has to hold the money, deduct the gateway fee and pay out commission and earnings correctly, and each party needs to see where the numbers came from.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Pembeli ingin cara bayar favoritnya:</strong> sebagian memilih QRIS atau e-wallet, sebagian Virtual Account dari banknya, dan banyak yang masih lebih nyaman transfer bank biasa ke penjual.</li>
+            <li><strong>Transfer manual sulit dicocokkan:</strong> dua pembeli yang membayar harga sama di hari yang sama terlihat identik di mutasi rekening.</li>
+            <li><strong>Uang marketplace harus dibagi:</strong> saat afiliator menjual produk milik kreator lain, platform harus memegang dananya, memotong biaya gateway, lalu membayarkan komisi dan pendapatan dengan tepat, dan setiap pihak perlu tahu asal angkanya.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Gateway First, Transfer Still Welcome:</strong> "Otomatis (rekomendasi)" creates an invoice on the payment gateway's hosted page; "Transfer Manual" sends the buyer to the creator's own bank accounts; price-0 products skip payment altogether.</li>
+            <li><strong>Unique Code for Reconciliation:</strong> manual transfers add a random 3-digit code (100–999) to the amount, the familiar Indonesian convention for telling identical transfers apart.</li>
+            <li><strong>Platform Settles Shared Sales:</strong> manual transfer is disabled for affiliate products, so money that has to be split always flows through the gateway.</li>
+            <li><strong>Fee and Split Stored per Order:</strong> the gateway fee is derived from the paid method and channel and saved on the order, next to the original price, discount, final price, affiliate commission and the owner's earning.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Gateway Diutamakan, Transfer Tetap Diterima:</strong> "Otomatis (rekomendasi)" membuat invoice di halaman pembayaran payment gateway; "Transfer Manual" mengarahkan pembeli ke rekening bank milik kreator; produk berharga 0 langsung melewati pembayaran.</li>
+            <li><strong>Kode Unik untuk Rekonsiliasi:</strong> transfer manual menambahkan kode acak 3 digit (100–999) ke nominal, konvensi yang sudah akrab di Indonesia untuk membedakan transfer yang nominalnya sama.</li>
+            <li><strong>Platform Menyelesaikan Penjualan Bersama:</strong> transfer manual dinonaktifkan untuk produk afiliasi, sehingga dana yang harus dibagi selalu melewati gateway.</li>
+            <li><strong>Biaya dan Pembagian Disimpan per Pesanan:</strong> biaya gateway dihitung dari metode dan kanal pembayaran lalu disimpan di pesanan, berdampingan dengan harga awal, diskon, harga akhir, komisi afiliasi, dan pendapatan pemilik produk.</li>
+          </ul>
+
+          <!-- How the split reads -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">How the split reads</span>
+              <span data-lang="id">Cara membaca pembagian</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white"><span class="text-emerald-700 dark:text-emerald-400">owner earning</span> = final price − affiliate commission − gateway fee</p>
+            <p class="mt-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">
+              The fee follows the channel the buyer actually used: for example a flat <strong>Rp4,480</strong> for a Virtual Account, <strong>1.5%</strong> for DANA,
+              <strong>2.73%</strong> for OVO and <strong>4%</strong> for ShopeePay. Illustration: a Rp49,000 e-book sold by an affiliator on a 25% commission and paid by
+              Virtual Account records a commission of Rp12,250, a fee of Rp4,480 and an owner earning of <strong>Rp32,270</strong>. Without an affiliator, the owner keeps Rp44,520.
+            </p>
+            <p class="mt-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">
+              Biaya mengikuti kanal yang benar-benar dipakai pembeli: misalnya flat <strong>Rp4.480</strong> untuk Virtual Account, <strong>1,5%</strong> untuk DANA,
+              <strong>2,73%</strong> untuk OVO, dan <strong>4%</strong> untuk ShopeePay. Ilustrasi: e-book Rp49.000 yang dijual afiliator dengan komisi 25% dan dibayar lewat
+              Virtual Account mencatat komisi Rp12.250, biaya Rp4.480, dan pendapatan pemilik <strong>Rp32.270</strong>. Tanpa afiliator, pemilik menerima Rp44.520.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Invoice After Gateway Settlement</span>
+                <span data-lang="id">Invoice Setelah Pelunasan via Gateway</span>
+              </div>
+              <div class="max-h-[32rem] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white" tabindex="0" aria-label="Paid invoice screenshot (scrollable)">
+                <img src="/assets/invoice-paid-xendit-DPAf6rgn.jpg" width="480" height="965" alt="Mobile invoice page from a demo creator with order status Completed, order ID, date and total Rp 49.000, buyer name, phone and an example.com email, the e-book line item, payment status PAID, payment method Xendit and an 'Akses Konten' button (fictional demo data)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Once the gateway webhook confirms payment, the order flips to paid and completed, and the buyer gets direct access to the content.</span>
+                <span data-lang="id">Begitu webhook gateway mengonfirmasi pembayaran, pesanan berubah menjadi lunas dan selesai, dan pembeli langsung mendapatkan akses ke konten.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Earnings Split for the Creator</span>
+                <span data-lang="id">Pembagian Pendapatan untuk Kreator</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/statistic-earnings-split-BDkFlQD3.jpg" width="1180" height="810" alt="Creator statistics page with earnings cards Utama (personal and affiliate), Follow Up and Belum Dibayar (unpaid orders split into personal and affiliate with counts), a ROAS calculator with ad-spend input, growth cards for week, month, quarter and year, and conversion rates without and with follow-up (fictional demo data)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Because every order carries its own split, the creator sees personal versus affiliate earnings, follow-up earnings and the unpaid pipeline separately.</span>
+                <span data-lang="id">Karena setiap pesanan membawa pembagiannya sendiri, kreator bisa melihat pendapatan pribadi dan afiliasi, pendapatan dari follow-up, serta pesanan yang belum dibayar secara terpisah.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Hardened Payment Webhook:</strong> verifies the gateway's <code>x-callback-token</code>, runs inside a database transaction and branches between creator-plan subscriptions and product orders.</li>
+            <li><strong>Channel-Aware Fee Capture:</strong> derives the fee from the callback's method and channel and stores it per order as <code>payment_fee</code>.</li>
+            <li><strong>Event-Driven Settlement:</strong> on <code>OrderPaid</code>, listeners credit the owner's and the affiliator's balances (gateway orders only, since manual transfers already reach the creator), increment sales counters on the product and the affiliate copy, send a server-side Meta Purchase event and email the buyer.</li>
+            <li><strong>Two-Axis Order State:</strong> an order status (pending, processing, completed, cancelled, expired) kept separate from a payment status (unpaid, paid).</li>
+            <li><strong>Earnings Breakdown:</strong> the statistics page splits income into personal and affiliate, follow-up earnings and the unpaid pipeline.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Webhook Pembayaran yang Diperkuat:</strong> memverifikasi <code>x-callback-token</code> dari gateway, berjalan di dalam transaksi database, dan memisahkan alur langganan paket kreator dari pesanan produk.</li>
+            <li><strong>Pencatatan Biaya Sesuai Kanal:</strong> menghitung biaya dari metode dan kanal pada callback lalu menyimpannya per pesanan sebagai <code>payment_fee</code>.</li>
+            <li><strong>Settlement Berbasis Event:</strong> saat <code>OrderPaid</code>, listener menambah saldo pemilik produk dan afiliator (hanya untuk pesanan gateway, karena transfer manual sudah langsung masuk ke kreator), menaikkan penghitung penjualan pada produk dan salinan afiliasinya, mengirim event Purchase Meta dari sisi server, dan mengirim email ke pembeli.</li>
+            <li><strong>Status Pesanan Dua Sumbu:</strong> status pesanan (pending, processing, completed, cancelled, expired) dipisahkan dari status pembayaran (unpaid, paid).</li>
+            <li><strong>Rincian Pendapatan:</strong> halaman statistik memecah pendapatan menjadi pribadi dan afiliasi, pendapatan dari follow-up, serta pesanan yang belum dibayar.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Three payment rails behind one checkout</span>
+                <span data-lang="id">Tiga jalur pembayaran di balik satu checkout</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">1,418 manual-transfer orders, 689 gateway orders and 338 free orders all ran through the same checkout and the same revenue ledger.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">1.418 pesanan transfer manual, 689 pesanan gateway, dan 338 pesanan gratis semuanya berjalan lewat checkout dan ledger pendapatan yang sama.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Gateway channels in real use</span>
+                <span data-lang="id">Kanal gateway yang benar-benar terpakai</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Paid gateway orders spread across QRIS, Mandiri, BRI and BNI Virtual Accounts, ShopeePay, DANA, OVO, BCA and LinkAja, each with its own fee captured automatically.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Pesanan gateway yang lunas tersebar di QRIS, Virtual Account Mandiri, BRI, dan BNI, ShopeePay, DANA, OVO, BCA, dan LinkAja, masing-masing dengan biaya yang tercatat otomatis.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A split every party can trace</span>
+                <span data-lang="id">Pembagian yang bisa ditelusuri setiap pihak</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Commission, fee and net earning are stored on the order itself rather than recalculated later, so creators, affiliators and the platform read the same numbers.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Komisi, biaya, dan pendapatan bersih disimpan langsung di pesanan, bukan dihitung ulang belakangan, sehingga kreator, afiliator, dan platform membaca angka yang sama.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="creator-payment-orchestration-revenue-split"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

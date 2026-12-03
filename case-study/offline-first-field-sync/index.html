@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline-First Field Data Capture &amp; Local Storage Sync Engine — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: an offline-first field data capture engine that lets regional operators record post-disaster assets and coordinates without internet, store them locally and sync to the central server once connectivity returns." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/offline-first-field-sync/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Offline-First Field Data Capture &amp; Local Storage Sync Engine — Case Study" />
+    <meta property="og:description" content="Regional operators keep recording post-disaster assets and coordinates with no signal; data persists locally and syncs to the central server once the connection returns." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/offline-first-field-sync/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Offline-First Field Data Capture &amp; Local Storage Sync Engine — Case Study" />
+    <meta name="twitter:description" content="Regional operators keep recording post-disaster assets and coordinates with no signal; data persists locally and syncs to the central server once the connection returns." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Offline-First Field Data Capture & Local Storage Sync Engine",
+        "url": "https://www.pakarby.com/case-study/offline-first-field-sync/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "National Disaster Management Agency — Directorate of Rehabilitation and Reconstruction"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+  </head>
+
+  <!-- HAND-WRITTEN CASE STUDY PAGE (see geospatial-disaster-recovery/index.html for notes) -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #13</span>
+                <span data-lang="id">Studi Kasus #13</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Offline-First Field Data Capture &amp; Local Storage Sync Engine</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Keeping Field Data Entry Running in Post-Disaster Areas Without Internet Through Local Storage Sync</span>
+              <span data-lang="id">Menjamin Kelancaran Input Data Lapangan di Wilayah Pascabencana Tanpa Koneksi Internet Melalui Local Storage Sync</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">National Disaster Management Agency — Directorate of Rehabilitation and Reconstruction (Public Sector &amp; Post-Disaster Infrastructure Governance)</span>
+                <span data-lang="id">Badan Nasional Penanggulangan Bencana — Direktorat Rehabilitasi dan Rekonstruksi (Sektor Publik &amp; Tata Kelola Infrastruktur Pascabencana)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer, System Architect &amp; Technology Strategist</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Offline-First Architecture, Client-Side Local Storage Persistence, &amp; Resilient Data Synchronization</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scale</span><span data-lang="id">Skala Penggunaan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Field data entry by regional operators in disaster-affected areas with limited internet connectivity</span>
+                <span data-lang="id">Pencatatan Lapangan oleh Operator Daerah di Wilayah Terdampak Bencana dengan Keterbatasan Konektivitas Internet</span>
+              </dd>
+            </div>
+          </dl>
+
+          <figure class="mt-10">
+            <img
+              src="/assets/field-hero-offline-sync-CjAO9t_g.jpg"
+              width="1920"
+              height="1080"
+              alt="Two mobile field screens: the Input Aset form with photos and coordinate reload, and the not-yet-uploaded asset record with the upload confirmation"
+              class="w-full h-auto block rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl"
+            />
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">An Offline-First Field Data Capture architecture built on browser Local Storage—letting regional operators keep entering and saving asset data and coordinates at post-disaster sites with no internet, then syncing it to the central server as soon as the connection returns.</span>
+              <span data-lang="id">Arsitektur Offline-First Field Data Capture berbasis browser Local Storage—memungkinkan operator daerah tetap menginput dan menyimpan data aset beserta koordinatnya di lokasi pascabencana tanpa internet, lalu menyinkronkannya ke server pusat segera setelah koneksi kembali tersedia.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            Post-disaster areas often suffer damage to telecommunications infrastructure, leaving field internet access unstable or
+            cut off entirely. As Fullstack Engineer, System Architect &amp; Technology Strategist, I designed an <strong>Offline-First
+            Field Data Capture &amp; Local Storage Sync Engine</strong>—giving regional operators the ability to record infrastructure
+            assets fully in offline mode with persistent storage in the device's Local Storage, then sync to the centre once the
+            network is back online.
+          </p>
+          <p data-lang="id">
+            Wilayah pascabencana sering mengalami kerusakan infrastruktur telekomunikasi sehingga akses internet di lapangan menjadi
+            tidak stabil atau terputus sama sekali. Sebagai Fullstack Engineer, System Architect &amp; Technology Strategist, saya
+            merancang <strong>Offline-First Field Data Capture &amp; Local Storage Sync Engine</strong>—memberikan kemampuan kepada
+            operator daerah untuk tetap melakukan pencatatan aset infrastruktur secara penuh di mode luring (offline) dengan
+            penyimpanan persisten di Local Storage perangkat, lalu menyinkronkannya ke pusat saat jaringan kembali online.
+          </p>
+
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <p data-lang="en">Web-based information systems usually depend entirely on a constant internet connection (always-online). Applied to asset data collection in disaster-affected areas, that dependency creates critical obstacles:</p>
+          <p data-lang="id">Sistem informasi berbasis web pada umumnya bergantung penuh pada koneksi internet konstan (always-online). Ketika diterapkan untuk pendataan aset di daerah terdampak bencana, ketergantungan ini menimbulkan hambatan kritis:</p>
+          <ul data-lang="en">
+            <li><strong>Failed data entry at remote sites:</strong> regional operators and field survey teams at bridges, dams or disaster-affected villages often lost signal mid-form, so data was lost and the work had to be redone.</li>
+            <li><strong>Delayed reporting to the centre:</strong> unable to enter data on site, operators fell back to paper or separate files and re-typed everything back at the regency office—stretching the reporting cycle and raising the risk of typos (human error).</li>
+            <li><strong>User frustration &amp; low system adoption:</strong> a system that keeps timing out or failing to save on a weak network made regional operators reluctant to use the app routinely.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Kegagalan Input Data di Lokasi Terpencil:</strong> Operator daerah atau tim survei lapangan yang berada di lokasi jembatan, bendungan, atau desa terdampak bencana sering kehilangan sinyal internet di tengah pengisian formulir, menyebabkan data hilang dan pekerjaan harus diulang.</li>
+            <li><strong>Penundaan Pelaporan ke Pusat:</strong> Karena tidak bisa menginput langsung di lapangan, operator terpaksa mencatat secara manual di kertas atau berkas terpisah lalu menyalin ulang saat kembali ke kantor kabupaten—memperpanjang siklus pelaporan dan meningkatkan risiko kesalahan ketik (human error).</li>
+            <li><strong>Frustrasi Pengguna &amp; Rendahnya Adopsi Sistem:</strong> Sistem yang sering mengalami timeout atau gagal menyimpan saat jaringan lemah membuat operator daerah enggan menggunakan aplikasi secara rutin.</li>
+          </ul>
+
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <p data-lang="en">I designed a <strong>Resilient Offline-First Client Persistence</strong> architecture so the app stays productive even in extreme network conditions:</p>
+          <p data-lang="id">Saya merancang arsitektur <strong>Resilient Offline-First Client Persistence</strong> agar aplikasi tetap produktif dalam kondisi jaringan ekstrem sekalipun:</p>
+          <ul data-lang="en">
+            <li><strong>Client-Side Local Storage Persistence:</strong> local storage (browser Local Storage) holds every asset form attribute—asset name, infrastructure category, administrative location, volume, value and coordinates—directly on the operator's device, with no need for an instant server response.</li>
+            <li><strong>Connection-Aware Queue &amp; Auto/Manual Sync Mechanism:</strong> a network state detector (online/offline state listener) and a sync queue. Data saved offline is clearly marked as a local draft and ready to send to the central database as soon as an internet connection is detected again.</li>
+            <li><strong>Conflict-Safe Data Submission:</strong> data structure validation before sync, and safe clearing of the local cache only after the central server confirms the data has been received and stored.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Client-Side Local Storage Persistence:</strong> Memanfaatkan mekanisme penyimpanan lokal (browser Local Storage) untuk menyimpan seluruh atribut formulir aset—mulai dari nama aset, kategori infrastruktur, lokasi administratif, volume, nilai, hingga koordinat—langsung di perangkat operator tanpa memerlukan respons server secara instan.</li>
+            <li><strong>Connection-Aware Queue &amp; Auto/Manual Sync Mechanism:</strong> Membangun detektor status jaringan (online/offline state listener) dan antrean sinkronisasi (sync queue). Data yang disimpan saat offline ditandai secara jelas sebagai draf lokal dan siap dikirimkan ke basis data pusat begitu koneksi internet terdeteksi kembali.</li>
+            <li><strong>Conflict-Safe Data Submission:</strong> Menyertakan validasi struktur data sebelum sinkronisasi dan pembersihan cache lokal yang aman hanya setelah server pusat mengonfirmasi bahwa data telah berhasil diterima dan tersimpan.</li>
+          </ul>
+
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-2 gap-8 items-start">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Local Storage While Offline</span>
+                <span data-lang="id">Penyimpanan Lokal Saat Mode Offline</span>
+              </div>
+              <img src="/assets/rbac-daerah-input-CzhHk4wC.jpg" width="605" height="1012" alt="Input Aset form with front/back/side photo slots, a Reload Koordinat button and the surveyor location map" class="w-full max-w-xs h-auto rounded-3xl border-8 border-slate-900 dark:border-slate-700 shadow-lg" />
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Safe on-device storage that prevents survey data from being lost even when the internet drops at a disaster site.</span>
+                <span data-lang="id">Mekanisme penyimpanan aman di perangkat pengguna yang mencegah hilangnya data survei meskipun sinyal internet terputus di lokasi bencana.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Sync Queue &amp; Status to the Centre</span>
+                <span data-lang="id">Antrean &amp; Status Sinkronisasi ke Pusat</span>
+              </div>
+              <img src="/assets/field-upload-sync-CJ0XMEAM.jpg" width="605" height="1012" alt="Not-yet-uploaded asset record (code, name, volume, budget year, type, district, village) with the upload confirmation dialog" class="w-full max-w-xs h-auto rounded-3xl border-8 border-slate-900 dark:border-slate-700 shadow-lg" />
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">A controlled sync flow that sends every local record to the central server intact as soon as the network is available again.</span>
+                <span data-lang="id">Alur sinkronisasi terkendali yang mengirimkan seluruh catatan lokal ke server pusat secara utuh begitu jaringan kembali tersedia.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Zero-Data-Loss Local Storage Engine:</strong> persistent client-side storage that keeps every asset form entry intact even if the browser is closed or the internet drops.</li>
+            <li><strong>Network State Detection &amp; Sync Queue:</strong> real-time connectivity monitoring with a structured send queue for when the device reconnects to the internet.</li>
+            <li><strong>Atomic Sync Confirmation:</strong> delivery integrity: a local record is only marked as synced after a success confirmation from the central server API.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Zero-Data-Loss Local Storage Engine:</strong> Penyimpanan persisten sisi klien (client-side) yang menjaga keutuhan seluruh isian data aset meskipun browser ditutup atau koneksi internet terputus.</li>
+            <li><strong>Network State Detection &amp; Sync Queue:</strong> Pemantauan status konektivitas real-time dengan antrean pengiriman data yang terstruktur saat perangkat kembali terhubung ke internet.</li>
+            <li><strong>Atomic Sync Confirmation:</strong> Jaminan integritas pengiriman di mana rekaman lokal hanya ditandai tersinkronisasi setelah mendapatkan konfirmasi sukses dari API server pusat.</li>
+          </ul>
+
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Continuous data collection in low-signal areas</span>
+                <span data-lang="id">Kontinuitas Pendataan di Wilayah Minim Sinyal</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Regional operators can work at remote infrastructure sites without being held back by post-disaster telecom conditions.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Operator daerah tetap dapat bekerja optimal di titik lokasi infrastruktur terpencil tanpa terhambat kondisi jaringan telekomunikasi pascabencana.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">No more double entry</span>
+                <span data-lang="id">Eliminasi Pekerjaan Ganda (Double Entry)</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">No need to write on paper and re-type at the office, so field data reaches the national system faster with fewer input errors.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Menghilangkan kebutuhan mencatat di kertas lalu menyalin ulang di kantor, sehingga mempercepat masuknya data lapangan ke sistem nasional sekaligus menekan kesalahan input.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">National-scale reliability</span>
+                <span data-lang="id">Keandalan Sistem Skala Nasional</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Higher trust and adoption among regional operators, because the app has proven resilient to real network conditions across Indonesia.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Meningkatkan kepercayaan dan tingkat adopsi operator daerah karena aplikasi terbukti tangguh menghadapi kondisi infrastruktur jaringan nyata di seluruh Indonesia.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="offline-first-field-sync"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

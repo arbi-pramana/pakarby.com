@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Promotional Coupon Engine &amp; Anchored Dynamic Pricing — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a dual-layer price architecture and real-time coupon engine for an EdTech marketplace with 50+ courses, letting the commercial team launch flash sales, Pre-Sales and creator promo codes without editing prices in the database." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/coupon-engine-anchored-pricing/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Promotional Coupon Engine &amp; Anchored Dynamic Pricing — Case Study" />
+    <meta property="og:description" content="Base price and selling price stored separately, auto-generated discount badges, Pre-Sale tags and a real-time coupon check at checkout, with a discount ledger that keeps every promo auditable." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/coupon-engine-anchored-pricing/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Promotional Coupon Engine &amp; Anchored Dynamic Pricing — Case Study" />
+    <meta name="twitter:description" content="Base price and selling price stored separately, auto-generated discount badges, Pre-Sale tags and a real-time coupon check at checkout, with a discount ledger that keeps every promo auditable." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Promotional Coupon Engine & Anchored Dynamic Pricing",
+        "url": "https://www.pakarby.com/case-study/coupon-engine-anchored-pricing/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "EdTech & Digital Skill Marketplace (B2C / Creator Economy)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Images: put files in ./images/ next to this file and use <img src="./images/name.png">.
+      All screenshots here are anonymised: the checkout crop excludes the site header/footer;
+      on the catalog the top-bar contacts, brand logo and the client domain on the Pre-Sale cover
+      are blurred and the footer is cropped off; the homepage crop has the contacts, logo and
+      brand name in the headline blurred.
+    • Supporting visuals are stacked (one per row), not side by side.
+    • Article text inside class="prose" is styled automatically: just write <h2>, <p>, <ul>, <img>.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #29</span>
+                <span data-lang="id">Studi Kasus #29</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Promotional Coupon Engine &amp; Anchored Dynamic Pricing</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Campaign Agility &amp; Revenue Uplift: a Promotional Coupon Engine &amp; Anchored Dynamic Pricing Architecture</span>
+              <span data-lang="id">Kelincahan Kampanye &amp; Revenue Uplift: Arsitektur Promotional Coupon Engine &amp; Anchored Dynamic Pricing</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Confidential EdTech Client — EdTech &amp; Digital Skill Marketplace (B2C / Creator Economy)</span>
+                <span data-lang="id">Klien EdTech (Rahasia) — EdTech &amp; Digital Skill Marketplace (B2C / Creator Economy)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer &amp; System Architect</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Pricing Strategy, Campaign Agility &amp; Average Order Value (AOV) Optimization</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scale</span><span data-lang="id">Skala Penggunaan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">50+ courses in the catalogue, Rp 626.9M+ gross transaction value</span>
+                <span data-lang="id">Mendukung 50+ katalog kursus dengan nilai transaksi kotor Rp 626,9 juta+</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: checkout coupon + anchored price -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">Checkout</span>
+              </div>
+              <div class="bg-white">
+                <img
+                  src="/assets/checkout-coupon-anchored-price-D6Vh5jxo.jpg"
+                  width="1440"
+                  height="1275"
+                  alt="Checkout for an effective negotiation course: Course Price shows Rp 700,000 struck through next to Rp 99,000, Discount Rp 0 and Total Rp 99,000; beside it a Have Coupon? field with an Apply Code button, followed by six payment methods and a Complete Checkout button"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">A real-time coupon validation module paired with struck-through (anchored) pricing to support buying psychology at checkout.</span>
+              <span data-lang="id">Modul validasi kode kupon real-time yang terintegrasi dengan tampilan harga coret (anchored pricing) untuk mendorong psikologi konversi saat checkout.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            To give the commercial team full agility in running flash sales, Pre-Sale launches and exclusive promos with creators, we
+            designed a <strong>Dynamic Pricing</strong> engine with unified <strong>coupon validation</strong>. The architecture separates
+            the <em>base price</em> from the <em>promotional price</em> and applies instant discounts through coupon codes without
+            compromising the integrity of the accounting reports.
+          </p>
+          <p data-lang="id">
+            Untuk memberikan kelincahan penuh bagi tim komersial dalam menjalankan strategi flash sale, peluncuran Pre-Sale, maupun kerja sama
+            promo eksklusif bersama kreator, kami merancang mesin penetapan harga dinamis (<strong>Dynamic Pricing</strong>) dan
+            <strong>validasi kupon</strong> terpadu. Arsitektur ini memisahkan harga dasar (<em>base price</em>) dari harga promosi
+            (<em>promotional/discounted price</em>) serta memungkinkan penerapan potongan harga instan via kode kupon tanpa mengganggu
+            integritas laporan akuntansi.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Pricing tactics drive the decision:</strong> for digital products, <em>price anchoring</em> (a normal price of Rp 700,000 – Rp 999,000 struck through to Rp 99,000 – Rp 199,000) and exclusive partner voucher codes are critical to speeding up the purchase decision.</li>
+            <li><strong>Manual price edits are risky:</strong> if operations has to change prices by hand in the database for every promo campaign, the risk of pricing errors is high and the history of discounts is hard to audit.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Strategi harga menentukan keputusan beli:</strong> dalam penjualan produk digital, strategi seperti <em>price anchoring</em> (menampilkan harga normal Rp 700.000 – Rp 999.000 yang dicoret menjadi Rp 99.000 – Rp 199.000) dan kode voucher eksklusif mitra sangat krusial untuk mempercepat keputusan beli.</li>
+            <li><strong>Ubah harga manual itu berisiko:</strong> jika tim operasional harus mengubah harga secara manual di database setiap kali ada kampanye promo, risiko kesalahan input harga sangat tinggi dan riwayat nilai diskon sulit diaudit.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Dual-Layer Price Architecture:</strong> the normal price and the active selling price are stored separately at catalogue level, so the system automatically calculates and shows a discount-percentage badge on every course card.</li>
+            <li><strong>Real-Time Coupon Validation Engine:</strong> a <em>Have Coupon?</em> module right next to the checkout cost breakdown that checks the code's eligibility immediately, recalculates the <em>Discount</em> and updates the <em>Total</em> before the invoice is issued.</li>
+            <li><strong>Campaign-Ready Tagging:</strong> support for special labels such as <em>Pre-Sale</em> and <em>Hot Promo</em> to create purchase urgency for new course launches.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Dual-Layer Price Architecture:</strong> menyimpan atribut harga normal dan harga jual aktif secara terpisah di tingkat katalog sehingga sistem otomatis menghitung dan menampilkan lencana persentase diskon (badge) di seluruh kartu kursus.</li>
+            <li><strong>Real-Time Coupon Validation Engine:</strong> menempatkan modul <em>Have Coupon?</em> tepat di samping rincian biaya checkout yang langsung memvalidasi kelayakan kode, menghitung ulang nominal <em>Discount</em>, dan memperbarui <em>Total</em> tagihan sebelum invoice diterbitkan.</li>
+            <li><strong>Campaign-Ready Tagging:</strong> mendukung label khusus seperti <em>Pre-Sale</em> dan <em>Hot Promo</em> untuk menciptakan urgensi pembelian pada rilis kelas baru.</li>
+          </ul>
+
+          <!-- How the price layers stack -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">How the price layers stack</span>
+              <span data-lang="id">Cara lapisan harga bekerja</span>
+            </div>
+            <dl class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                <dt class="font-semibold text-slate-500 dark:text-slate-400"><span data-lang="en">1 · Base price (anchor)</span><span data-lang="id">1 · Harga dasar (anchor)</span></dt>
+                <dd class="mt-1 font-display font-bold text-lg text-slate-400 line-through">Rp 999.000</dd>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                <dt class="font-semibold text-slate-500 dark:text-slate-400"><span data-lang="en">2 · Active selling price → badge</span><span data-lang="id">2 · Harga jual aktif → badge</span></dt>
+                <dd class="mt-1 font-display font-bold text-lg text-slate-900 dark:text-white">Rp 199.000 <span class="ml-1 align-middle text-xs px-2 py-0.5 rounded-full bg-indigo-600 text-white">-80%</span></dd>
+              </div>
+              <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40">
+                <dt class="font-semibold text-emerald-700 dark:text-emerald-400"><span data-lang="en">3 · Coupon at checkout</span><span data-lang="id">3 · Kupon saat checkout</span></dt>
+                <dd class="mt-1 font-display font-bold text-lg text-slate-900 dark:text-white">Total − Discount</dd>
+              </div>
+            </dl>
+            <p class="mt-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">
+              The badge is derived from layers 1 and 2, so it can never disagree with the prices. The coupon only touches the order, never the catalogue, and is recorded as its own line in the discount ledger.
+            </p>
+            <p class="mt-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">
+              Badge dihitung dari lapisan 1 dan 2, sehingga tidak mungkin berbeda dengan harganya. Kupon hanya memengaruhi pesanan, tidak pernah mengubah katalog, dan dicatat sebagai baris tersendiri di ledger diskon.
+            </p>
+          </div>
+
+          <!-- Supporting visuals (stacked) -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 xl:-mx-24 space-y-12">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Course Catalogue: Discount Badges &amp; Pre-Sale Offer</span>
+                <span data-lang="id">Katalog Kursus: Lencana Diskon &amp; Penawaran Pre-Sale</span>
+              </div>
+              <div class="max-h-[40rem] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white" tabindex="0" aria-label="Course catalogue screenshot (scrollable)">
+                <img src="/assets/catalog-discount-badges-presale-CQmkQLNN.jpg" width="1440" height="2080" alt="All Courses catalogue page showing 50 courses in a grid; cards carry struck-through normal prices (for example Rp 149,000 from Rp 999,000 and Rp 199,000 from Rp 300,000), percentage-off badges from -34% to -85%, and a Pre-Sale cover for an online CapCut class limited to the first 100 buyers (brand logo, contacts and client domain blurred)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Dynamic percentage-off labels and a Pre-Sale offer on the catalogue cards, without changing the product's base price structure.</span>
+                <span data-lang="id">Penerapan label diskon persentase dinamis dan penawaran Pre-Sale pada kartu katalog tanpa mengubah struktur harga dasar produk.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Homepage: Promo Announcement Bar &amp; Main Campaign Banner</span>
+                <span data-lang="id">Beranda: Bilah Pengumuman Promo &amp; Banner Kampanye Utama</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/homepage-promo-bar-hero-BTssql_Y.jpg" width="1200" height="900" alt="Homepage top: an announcement bar with a Hot label and the text 'Don't miss today's promo', a hero headline with 'Exclusive promo: 88% off all classes' and a See Promo Classes button, and a featured course card priced Rp 149,000 with Rp 999,000 struck through (brand logo, contacts and brand name blurred)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The promo story stays in sync from the homepage all the way to the final discount calculation at checkout.</span>
+                <span data-lang="id">Sinkronisasi narasi promo dari halaman depan hingga perhitungan diskon akhir di kasir.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Anchored Pricing &amp; Auto-Discount Badge Renderer:</strong> works automatically across every catalogue and course detail page.</li>
+            <li><strong>Dynamic Promotional Coupon Engine:</strong> calculates the discount directly in the checkout summary, in real time.</li>
+            <li><strong>Granular Discount Ledger:</strong> records the gross value, coupon discount and net amount paid for every transaction in a structured way.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Anchored Pricing &amp; Auto-Discount Badge Renderer:</strong> bekerja secara otomatis di seluruh halaman katalog dan detail kelas.</li>
+            <li><strong>Dynamic Promotional Coupon Engine:</strong> memberikan kalkulasi potongan langsung pada ringkasan checkout secara real-time.</li>
+            <li><strong>Granular Discount Ledger:</strong> mencatat nilai bruto, potongan kupon, dan nilai bersih terbayar per transaksi secara terstruktur.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Faster campaign launches</span>
+                <span data-lang="id">Efisiensi Peluncuran Kampanye</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Pre-Sale and seasonal promo launches went from needing technical changes to self-service configuration in minutes.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Mempercepat peluncuran kampanye Pre-Sale dan promo musiman dari yang sebelumnya memerlukan penyesuaian teknis menjadi konfigurasi mandiri dalam hitungan menit.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Accurate financial reconciliation</span>
+                <span data-lang="id">Akurasi Rekonsiliasi Keuangan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Promo value given out stays reconciled with the Rp 626,913,000 Total Gross Volume for several top products recorded on the executive dashboard.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Menjaga akurasi rekonsiliasi keuangan antara nilai promo yang diberikan dan Total Gross Volume Rp 626.913.000 untuk beberapa top products yang tercatat di dasbor eksekutif.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="coupon-engine-anchored-pricing"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

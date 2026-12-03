@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dual-Domain Architecture: Public Infrastructure vs. Housing Recovery — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a dual-domain recovery architecture that unifies public infrastructure assets and post-disaster housing in one national mapping platform, with separate data schemas, a shared administrative backbone and one consistent UX." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/dual-domain-recovery-architecture/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Dual-Domain Architecture: Public Infrastructure vs. Housing Recovery — Case Study" />
+    <meta property="og:description" content="Public infrastructure and post-disaster housing in one national map platform: an Aset/Rumah domain switcher, isolated taxonomies and a shared spatial core." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/dual-domain-recovery-architecture/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dual-Domain Architecture: Public Infrastructure vs. Housing Recovery — Case Study" />
+    <meta name="twitter:description" content="Public infrastructure and post-disaster housing in one national map platform: an Aset/Rumah domain switcher, isolated taxonomies and a shared spatial core." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Dual-Domain Architecture: Public Infrastructure vs. Housing Recovery",
+        "url": "https://www.pakarby.com/case-study/dual-domain-recovery-architecture/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "National Disaster Management Agency — Directorate of Rehabilitation and Reconstruction"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+  </head>
+
+  <!-- HAND-WRITTEN CASE STUDY PAGE (see geospatial-disaster-recovery/index.html for notes) -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #08</span>
+                <span data-lang="id">Studi Kasus #08</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Dual-Domain Architecture: Public Infrastructure vs. Housing Recovery</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Unifying the Governance of Public Infrastructure and Post-Disaster Community Housing in One Integrated Architecture</span>
+              <span data-lang="id">Menyatukan Tata Kelola Infrastruktur Publik dan Hunian Masyarakat Pascabencana dalam Satu Arsitektur Terpadu</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">National Disaster Management Agency — Directorate of Rehabilitation and Reconstruction (Public Sector &amp; Post-Disaster Infrastructure Governance)</span>
+                <span data-lang="id">Badan Nasional Penanggulangan Bencana — Direktorat Rehabilitasi dan Rekonstruksi (Sektor Publik &amp; Tata Kelola Infrastruktur Pascabencana)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer, System Architect &amp; Technology Strategist</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Domain-Driven Information Architecture, Multi-Entity Schema Modeling, &amp; Unified UX</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scale</span><span data-lang="id">Skala Penggunaan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Separate yet integrated management of national public infrastructure assets and post-disaster housing</span>
+                <span data-lang="id">Pengelolaan Terpisah namun Terintegrasi untuk Aset Infrastruktur Publik dan Rumah Hunian Pascabencana Nasional</span>
+              </dd>
+            </div>
+          </dl>
+
+          <figure class="mt-10 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+            <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            </div>
+            <img
+              src="/assets/asset-domain-map-CqZdsnJu.jpg"
+              width="1637"
+              height="1459"
+              alt="Aset / Rumah domain switcher at the top of the filter panel, next to a clustered map of Central Java infrastructure assets"
+              class="w-full h-auto block"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            Post-disaster recovery splits into two major streams with very different technical and administrative characteristics:
+            reconstruction of public infrastructure assets (bridges, schools, dams and roads) and recovery of the homes of affected
+            communities. As Fullstack Engineer, System Architect &amp; Technology Strategist, I designed a <strong>Dual-Domain
+            Recovery Architecture</strong> that brings both domains into one national mapping platform—keeping each domain's data
+            schema flexible while preserving a single, consistent user experience.
+          </p>
+          <p data-lang="id">
+            Pemulihan pascabencana terbagi menjadi dua fokus besar yang memiliki karakteristik teknis dan administratif yang sangat
+            berbeda: rekonstruksi aset infrastruktur publik (seperti jembatan, sekolah, bendungan, dan jalan) serta pemulihan rumah
+            hunian masyarakat terdampak bencana. Sebagai Fullstack Engineer, System Architect &amp; Technology Strategist, saya
+            merancang <strong>Dual-Domain Recovery Architecture</strong> yang menyatukan kedua domain tersebut dalam satu platform
+            pemetaan nasional—menjaga fleksibilitas skema data masing-masing domain sambil mempertahankan pengalaman pengguna yang
+            seragam.
+          </p>
+
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <p data-lang="en">
+            In the Directorate of Rehabilitation and Reconstruction's operations, records of public physical construction and of
+            housing assistance for residents can't simply be treated the same:
+          </p>
+          <p data-lang="id">
+            Dalam operasional Direktorat Rehabilitasi dan Rekonstruksi, pencatatan hasil pembangunan fisik publik dan bantuan
+            perumahan warga tidak dapat disamakan begitu saja:
+          </p>
+          <ul data-lang="en">
+            <li><strong>Different attribute structures &amp; classifications:</strong> public infrastructure is classified by technical sector (Building, Bridge, Drainage, Irrigation, Road, Dam) with a range of physical volume units, while housing recovery centres on dwelling units, damage levels and the spread of residential areas.</li>
+            <li><strong>Data pollution risk:</strong> merging thousands of residents' home locations in one area with public infrastructure points on a single map layer, without a firm separation, would drown out the visibility of strategic assets and confuse decision-makers.</li>
+            <li><strong>Duplicated system development:</strong> building two separate web portals for infrastructure and housing would double server maintenance costs, split the administrative region database, and force leadership to open two different systems when evaluating a region's recovery.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Perbedaan Struktur Atribut &amp; Klasifikasi:</strong> Infrastruktur publik diklasifikasikan berdasarkan sektor teknis (Gedung, Jembatan, Drainase, Irigasi, Jalan, Bendungan) dengan satuan volume fisik yang beragam, sedangkan pemulihan rumah berfokus pada unit hunian, tingkat kerusakan, dan sebaran kawasan permukiman.</li>
+            <li><strong>Risiko Kekeruhan Data (Data Pollution):</strong> Menggabungkan titik lokasi rumah warga yang berjumlah ribuan di satu kawasan dengan titik aset infrastruktur publik ke dalam satu lapisan peta tanpa pemisahan tegas akan menenggelamkan visibilitas aset strategis dan membingungkan pengambil keputusan.</li>
+            <li><strong>Duplikasi Pengembangan Sistem:</strong> Membangun dua portal web terpisah untuk infrastruktur dan perumahan akan menggandakan biaya pemeliharaan server, memecah basis data wilayah administratif, serta memaksa pimpinan membuka dua sistem berbeda saat mengevaluasi pemulihan suatu daerah.</li>
+          </ul>
+
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <p data-lang="en">
+            I designed a <strong>Domain Separation with Shared Spatial Core</strong> architecture to align the technical needs of both sectors:
+          </p>
+          <p data-lang="id">
+            Saya merancang arsitektur berbasis <strong>Domain Separation with Shared Spatial Core</strong> untuk menyelaraskan kebutuhan teknis kedua sektor:
+          </p>
+          <ul data-lang="en">
+            <li><strong>Context-Aware Domain Switcher (Aset vs. Rumah):</strong> the main entity switch sits prominently at the top of the left navigation panel. One click on the Aset (Assets) or Rumah (Housing) tab automatically reconfigures the map point layer, the relevant category filters and the column structure of the detail table below.</li>
+            <li><strong>Isolated Domain Taxonomy:</strong> the Aset domain keeps its 8 dedicated technical types (Building, Protective Structure, Drainage, Bridge, Dam, Road, Irrigation, Other), while the Rumah domain focuses on searching and mapping post-disaster housing by administrative region.</li>
+            <li><strong>Shared Administrative &amp; Geospatial Backbone:</strong> both domains share the same national region reference (Province → Regency/City → District → Village) and the same map engine, so administrative boundaries stay 100% consistent.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Context-Aware Domain Switcher (Aset vs. Rumah):</strong> Menempatkan kontrol pergantian entitas utama secara menonjol di puncak panel navigasi kiri. Satu klik pada tab Aset atau Rumah secara otomatis mengonfigurasi ulang lapisan titik peta, filter kategori yang relevan, serta struktur kolom tabel rincian di bawahnya.</li>
+            <li><strong>Isolated Domain Taxonomy:</strong> Mempertahankan 8 klasifikasi tipe teknis khusus pada domain Aset (Gedung/Bangunan, Bangunan Pengaman, Drainase, Jembatan, Bendungan, Jalan, Irigasi, Lain-lain), sementara domain Rumah difokuskan pada pencarian dan pemetaan sebaran hunian pascabencana per wilayah administratif.</li>
+            <li><strong>Shared Administrative &amp; Geospatial Backbone:</strong> Kedua domain berbagi fondasi referensi wilayah nasional (Provinsi → Kabupaten/Kota → Kecamatan → Kelurahan) dan mesin peta yang sama sehingga konsistensi batas wilayah tetap terjaga 100%.</li>
+          </ul>
+
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Aset Domain Mode (Public Infrastructure)</span>
+                <span data-lang="id">Mode Domain Aset (Infrastruktur Publik)</span>
+              </div>
+              <img
+                src="/assets/asset-domain-panel-D7X1yfxh.jpg"
+                width="566"
+                height="1299"
+                alt="Left panel with the Aset tab active, showing the 8 infrastructure type filters"
+                class="w-full h-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg"
+              />
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The Aset domain interface, optimised for exploring 8 post-disaster public infrastructure sectors.</span>
+                <span data-lang="id">Konfigurasi antarmuka domain Aset yang dioptimalkan untuk penelusuran 8 sektor infrastruktur publik pascabencana.</span>
+              </figcaption>
+            </figure>
+            <!--
+              RUMAH SCREENSHOT: uncomment once saved as ./images/housing-domain.jpg (blur recipient names/data first)
+
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Rumah Domain Mode (Community Housing)</span>
+                <span data-lang="id">Mode Domain Rumah (Hunian Masyarakat)</span>
+              </div>
+              <img src="./images/housing-domain.jpg" alt="Left panel and map with the Rumah tab active" class="w-full h-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg" />
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The Rumah domain interface, keeping residents' housing units visually separate from public infrastructure.</span>
+                <span data-lang="id">Konfigurasi antarmuka domain Rumah yang memisahkan sebaran unit hunian warga agar tidak tumpang tindih secara visual dengan infrastruktur publik.</span>
+              </figcaption>
+            </figure>
+            -->
+          </div>
+
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Instant Domain Context Switching:</strong> real-time switching between public infrastructure and community housing exploration on a single map canvas.</li>
+            <li><strong>Adaptive Filter &amp; Table Schema:</strong> filter parameters and the data detail structure adjust automatically to the entity the user has selected.</li>
+            <li><strong>Unified National Administrative Core:</strong> the region hierarchy down to village level across Indonesia stays in sync for both recovery domains.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Instant Domain Context Switching:</strong> Pergantian mode eksplorasi antara data infrastruktur publik dan perumahan masyarakat secara real-time dalam satu kanvas peta.</li>
+            <li><strong>Adaptive Filter &amp; Table Schema:</strong> Penyesuaian otomatis parameter penyaringan dan struktur rincian data mengikuti entitas yang sedang dipilih pengguna.</li>
+            <li><strong>Unified National Administrative Core:</strong> Sinkronisasi hierarki wilayah hingga tingkat kelurahan di seluruh Indonesia untuk kedua domain pemulihan.</li>
+          </ul>
+
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Clear cross-sector analysis</span>
+                <span data-lang="id">Kejelasan Analisis Lintas Sektor</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Leadership can weigh the recovery of residents' homes (Rumah) against the recovery of life-supporting facilities (infrastructure Aset) in an affected regency, on one platform.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Pimpinan dapat mengevaluasi keseimbangan antara pemulihan hunian warga (Rumah) dan pemulihan fasilitas penunjang kehidupan (Aset Infrastruktur) di suatu kabupaten terdampak bencana dalam satu platform.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Efficient governance &amp; system maintenance</span>
+                <span data-lang="id">Efisiensi Tata Kelola &amp; Pemeliharaan Sistem</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">No need to build and maintain two separate applications, while keeping state/regional government assets and community housing data from mixing.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Menghilangkan kebutuhan membangun dan memelihara dua aplikasi terpisah, sekaligus mencegah pencampuran data antara aset milik negara/pemda dan hunian masyarakat.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Ready to scale to new sectors</span>
+                <span data-lang="id">Skalabilitas Penambahan Sektor Baru</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The modular architecture can take on further recovery domains (such as economic/social recovery) in the future without reworking the core map structure.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Arsitektur modular ini siap mengakomodasi penambahan domain pemulihan lainnya (seperti pemulihan sektor ekonomi/sosial) di masa depan tanpa merombak struktur inti peta.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="dual-domain-recovery-architecture"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creator Wallet &amp; Withdrawal Governance — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a creator wallet credited only from gateway-settled orders, with payout bank accounts, a guarded withdrawal request, plan-based platform fees, snapshotted payout details and an admin-processed payout queue." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/creator-wallet-withdrawal-governance/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Creator Wallet &amp; Withdrawal Governance — Case Study" />
+    <meta property="og:description" content="A transparent balance, fee and payout flow that lets creators cash out without chasing support: available vs. pending balance, plan-based fees and an auditable withdrawal history." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/creator-wallet-withdrawal-governance/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Creator Wallet &amp; Withdrawal Governance — Case Study" />
+    <meta name="twitter:description" content="A transparent balance, fee and payout flow that lets creators cash out without chasing support: available vs. pending balance, plan-based fees and an auditable withdrawal history." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Creator Wallet & Withdrawal Governance",
+        "url": "https://www.pakarby.com/case-study/creator-wallet-withdrawal-governance/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Creator Commerce & Link-in-Bio Platform (B2C SaaS / Creator Economy)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Images: put files in ./images/ next to this file and use <img src="./images/name.png">.
+      All screenshots come from a local development copy filled with fictional demo data
+      (creator "Studio Rani", fictional buyers on example.com). The platform brand, logo and
+      local URLs are replaced or hidden; bank account numbers and amounts shown are fictional.
+    • Article text inside class="prose" is styled automatically: just write <h2>, <p>, <ul>, <img>.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #44</span>
+                <span data-lang="id">Studi Kasus #44</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Creator Wallet &amp; Withdrawal Governance</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">A Transparent Balance, Fee and Payout Flow That Lets Creators Cash Out Without Chasing Support</span>
+              <span data-lang="id">Alur Saldo, Biaya, dan Pencairan yang Transparan agar Kreator Bisa Menarik Dana Tanpa Harus Menghubungi Tim Support</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Confidential Client — Creator Commerce &amp; Link-in-Bio Platform (B2C SaaS / Creator Economy)</span>
+                <span data-lang="id">Klien (Rahasia) — Platform Creator Commerce &amp; Link-in-Bio (B2C SaaS / Creator Economy)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer &amp; System Architect</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Seller Trust, Payout Controls &amp; Financial Transparency</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scale</span><span data-lang="id">Skala Penggunaan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Used by creators to withdraw their funds in production</span>
+                <span data-lang="id">Dipakai langsung oleh kreator untuk mencairkan dana</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: withdrawal request modal -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Creator Dashboard · Withdraw Funds</span>
+                  <span data-lang="id">Dasbor Kreator · Tarik Dana</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/withdrawal-request-modal-G3b_uYlA.jpg"
+                  width="1440"
+                  height="900"
+                  alt="Tarik Dana (withdraw funds) modal showing a withdrawable balance of Rp1,450,000 next to a total balance of Rp1,850,000 and Rp400,000 in pending withdrawals, a Tarik semua (withdraw all) shortcut, validation messages that the amount cannot exceed the withdrawable balance and that the minimum withdrawal is Rp50,000, a payout bank account selector, and a summary of amount withdrawn, 1% admin fee and amount received (fictional demo data, platform brand replaced)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The withdrawal request shows exactly what can be withdrawn, what is already in flight and what will land in the bank after fees, before the creator presses Submit.</span>
+              <span data-lang="id">Form penarikan menampilkan dengan jelas saldo yang bisa ditarik, penarikan yang sedang diproses, dan dana yang akan diterima di rekening setelah biaya, sebelum kreator menekan Submit.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            When the platform collects a payment on a creator's behalf, the creator's trust depends on one question: <em>when do I
+            get my money, and how much?</em> We built a <strong>creator wallet</strong> that is credited only from
+            <strong>gateway-settled orders</strong>, and a <strong>self-service withdrawal flow</strong> that shows available and
+            pending balances, applies a <strong>plan-based platform fee</strong> up front and records every payout with a
+            <strong>snapshot of the destination account</strong>, so creators can cash out and audit their history without opening
+            a support ticket.
+          </p>
+          <p data-lang="id">
+            Saat platform menerima pembayaran atas nama kreator, kepercayaan kreator bergantung pada satu pertanyaan: <em>kapan
+            uang saya cair, dan berapa jumlahnya?</em> Kami membangun <strong>dompet kreator</strong> yang hanya bertambah dari
+            <strong>pesanan yang sudah settle di payment gateway</strong>, serta <strong>alur penarikan mandiri</strong> yang
+            menampilkan saldo tersedia dan saldo tertunda, menerapkan <strong>biaya platform sesuai paket</strong> sejak awal, dan
+            mencatat setiap pencairan beserta <strong>snapshot rekening tujuan</strong>, sehingga kreator bisa menarik dana dan
+            memeriksa riwayatnya tanpa membuka tiket support.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Two kinds of money, one balance:</strong> manual transfers go straight to the creator's own bank account, while gateway payments are collected by the platform. Mixing them in one balance would let a creator withdraw money the platform never received.</li>
+            <li><strong>Opaque payouts erode trust:</strong> without a clear view of available vs. pending funds and the exact fee, every withdrawal turns into a support conversation about why the amount differs from what the creator expected.</li>
+            <li><strong>Mutable records break audits:</strong> if a payout only references the creator's current bank account, editing or deleting that account later rewrites where past money appears to have gone.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Dua jenis uang, satu saldo:</strong> transfer manual langsung masuk ke rekening kreator, sedangkan pembayaran lewat gateway diterima oleh platform. Mencampur keduanya dalam satu saldo berisiko membuat kreator menarik dana yang tidak pernah diterima platform.</li>
+            <li><strong>Pencairan yang tidak jelas menggerus kepercayaan:</strong> tanpa tampilan saldo tersedia vs. tertunda dan biaya yang pasti, setiap penarikan berubah menjadi percakapan support tentang mengapa jumlahnya berbeda dari perkiraan kreator.</li>
+            <li><strong>Catatan yang bisa berubah merusak audit:</strong> jika pencairan hanya merujuk ke rekening kreator saat ini, mengubah atau menghapus rekening itu kemudian akan ikut mengubah tujuan dana di masa lalu.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Settlement-Only Crediting:</strong> the wallet grows only from gateway-paid orders, by the owner's earning or the affiliate's commission after the gateway fee. Manual transfers never touch it.</li>
+            <li><strong>Guardrails in the Request Itself:</strong> a minimum withdrawal of <strong>Rp50,000</strong>, a cap at the available balance (total minus pending withdrawals), and a summary of amount, admin fee and "what you receive" before submission.</li>
+            <li><strong>Immutable Payout Records:</strong> each request stores the amount, the platform fee and the amount received, plus a copy of the bank name and account, so history stays accurate even if the creator edits their accounts later.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Saldo Hanya dari Dana Settle:</strong> dompet hanya bertambah dari pesanan yang dibayar lewat gateway, sebesar pendapatan pemilik produk atau komisi afiliator setelah dipotong biaya gateway. Transfer manual tidak pernah masuk ke sini.</li>
+            <li><strong>Pengaman di Dalam Form:</strong> minimum penarikan <strong>Rp50.000</strong>, batas maksimal sebesar saldo tersedia (total dikurangi penarikan tertunda), dan ringkasan jumlah, biaya admin, serta "yang kamu terima" sebelum dikirim.</li>
+            <li><strong>Catatan Pencairan yang Tidak Berubah:</strong> setiap permintaan menyimpan jumlah, biaya platform, dan dana yang diterima, beserta salinan nama bank dan nomor rekening, sehingga riwayat tetap akurat meski kreator mengubah rekeningnya di kemudian hari.</li>
+          </ul>
+
+          <!-- How a withdrawal reads -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">How a withdrawal reads</span>
+              <span data-lang="id">Cara membaca penarikan</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white"><span data-lang="en">Received = amount − </span><span data-lang="id">Diterima = jumlah − </span><span class="text-emerald-700 dark:text-emerald-400"><span data-lang="en">amount × plan fee</span><span data-lang="id">jumlah × biaya paket</span></span></p>
+            <p class="mt-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">
+              Example from the demo account (Pro plan, 1% fee): a total balance of Rp1,850,000 with Rp400,000 already pending
+              leaves <strong>Rp1,450,000</strong> available. The pending Rp400,000 request is stored as Rp4,000 platform fee and
+              <strong>Rp396,000</strong> received. A Free-plan creator would pay 2%, read from the plan's configuration rather than
+              hard-coded.
+            </p>
+            <p class="mt-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">
+              Contoh dari akun demo (paket Pro, biaya 1%): total saldo Rp1.850.000 dengan Rp400.000 yang masih tertunda
+              menyisakan <strong>Rp1.450.000</strong> yang bisa ditarik. Permintaan Rp400.000 yang tertunda itu tersimpan sebagai
+              biaya platform Rp4.000 dan dana diterima <strong>Rp396.000</strong>. Kreator paket Free dikenai 2%, yang dibaca dari
+              konfigurasi paket, bukan ditulis langsung di kode.
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Withdrawal History</span>
+                <span data-lang="id">Riwayat Penarikan Dana</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/withdrawal-history-C35fM87Q.jpg" width="1440" height="936" alt="Penarikan Dana (withdrawals) page with a status filter, a date filter and a Tambah Penarikan button, and a table of three requests showing amount, platform fee at 1%, amount received by the member, request time and status, one pending and two completed (fictional demo data, platform brand replaced)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Every request keeps its own amount, fee and net figure, with a status filter so creators can track pending payouts themselves.</span>
+                <span data-lang="id">Setiap permintaan menyimpan jumlah, biaya, dan nilai bersihnya sendiri, dilengkapi filter status agar kreator bisa memantau pencairan yang tertunda secara mandiri.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Settings: Payout Bank Accounts</span>
+                <span data-lang="id">Pengaturan: Rekening Pencairan</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/payout-bank-accounts-DMJKZ6rE.jpg" width="1440" height="936" alt="Pengaturan (settings) page on the Rekening Bank tab with a Tambah Rekening Bank button and two bank accounts, BCA and Mandiri, each with edit and delete icons and a Jadikan akun pencairan (set as payout account) toggle, switched on for BCA (fictional demo data, fictional account numbers)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Creators register several bank accounts and mark one as the payout destination with a single toggle.</span>
+                <span data-lang="id">Kreator dapat mendaftarkan beberapa rekening dan menandai satu sebagai tujuan pencairan cukup dengan satu toggle.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Settlement-Linked Wallet:</strong> balances credited by the payment pipeline only for gateway orders, covering both product-owner earnings and affiliate commissions.</li>
+            <li><strong>Payout Account Management:</strong> multiple bank accounts per creator with one marked as the payout account.</li>
+            <li><strong>Guarded Withdrawal Request:</strong> available balance, total balance and pending withdrawals side by side, a Rp50,000 minimum, a cap at the available balance and a live fee summary.</li>
+            <li><strong>Plan-Based Platform Fee:</strong> the fee is taken at withdrawal and read from the creator's plan (Free 2%, Pro 1%); <code>amount</code>, <code>platform_fee</code> and <code>member_received</code> are stored per request.</li>
+            <li><strong>Admin Payout Queue:</strong> admins are emailed on each request and process it in a separate admin application, moving it from <em>pending</em> to <em>completed</em>.</li>
+            <li><strong>Balance Adjustments Ledger:</strong> a dedicated table lets admins record manual corrections instead of editing balances silently.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Dompet yang Terhubung ke Settlement:</strong> saldo hanya ditambahkan oleh alur pembayaran untuk pesanan gateway, mencakup pendapatan pemilik produk maupun komisi afiliasi.</li>
+            <li><strong>Manajemen Rekening Pencairan:</strong> beberapa rekening bank per kreator dengan satu rekening yang ditandai sebagai akun pencairan.</li>
+            <li><strong>Form Penarikan dengan Pengaman:</strong> saldo tersedia, total saldo, dan penarikan tertunda ditampilkan berdampingan, dengan minimum Rp50.000, batas sebesar saldo tersedia, dan ringkasan biaya secara langsung.</li>
+            <li><strong>Biaya Platform Berdasarkan Paket:</strong> biaya dipotong saat penarikan dan dibaca dari paket kreator (Free 2%, Pro 1%); <code>amount</code>, <code>platform_fee</code>, dan <code>member_received</code> disimpan di setiap permintaan.</li>
+            <li><strong>Antrean Pencairan Admin:</strong> admin menerima email untuk setiap permintaan dan memprosesnya di aplikasi admin terpisah, dari status <em>pending</em> menjadi <em>completed</em>.</li>
+            <li><strong>Ledger Penyesuaian Saldo:</strong> tabel khusus memungkinkan admin mencatat koreksi manual alih-alih mengubah saldo secara diam-diam.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Self-service payouts in production</span>
+                <span data-lang="id">Pencairan mandiri yang sudah berjalan di produksi</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Creators submitted their withdrawal requests through this flow, each with its fee and net amount fixed at the moment of request.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Kreator mengajukan permintaan penarikan melalui alur ini, masing-masing dengan biaya dan nilai bersih yang sudah dikunci saat permintaan dibuat.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Withdrawable money matches collected money</span>
+                <span data-lang="id">Dana yang bisa ditarik sesuai dengan dana yang diterima</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because only gateway-settled orders credit the wallet and pending requests are subtracted up front, creators cannot withdraw funds the platform has not received or has already promised to pay out.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena hanya pesanan yang settle di gateway yang menambah saldo dan permintaan tertunda langsung dikurangkan, kreator tidak bisa menarik dana yang belum diterima platform atau yang sudah dijadwalkan untuk dicairkan.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="creator-wallet-withdrawal-governance"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

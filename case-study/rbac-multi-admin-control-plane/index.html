@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enterprise RBAC &amp; Multi-Admin Control Plane — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a multi-admin control plane for an EdTech marketplace with role-based access control (Roles &amp; Admins), a central Media hub and protected Tools &amp; Settings, separating content, finance and security domains and isolating the admin plane from the member portal." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/rbac-multi-admin-control-plane/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Enterprise RBAC &amp; Multi-Admin Control Plane — Case Study" />
+    <meta property="og:description" content="Admins separated from Roles, granular per-module permissions, a central Media hub and protected system settings, so operations can be delegated safely without handing everyone Super Admin." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/rbac-multi-admin-control-plane/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Enterprise RBAC &amp; Multi-Admin Control Plane — Case Study" />
+    <meta name="twitter:description" content="Admins separated from Roles, granular per-module permissions, a central Media hub and protected system settings, so operations can be delegated safely without handing everyone Super Admin." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Enterprise RBAC & Multi-Admin Control Plane",
+        "url": "https://www.pakarby.com/case-study/rbac-multi-admin-control-plane/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "EdTech & Digital Skill Marketplace (B2C / Creator Economy)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Images: put files in ./images/ next to this file and use <img src="./images/name.png">.
+      All screenshots here are anonymised: the browser chrome with the local development URL is
+      cropped off; the admin brand logo and avatars are blurred; an instructor name in the course
+      filter is blurred; affiliate partner names are blurred; admin user names and email addresses
+      on the Users page are blurred; the member portal has the test account name, brand logo and
+      contacts blurred and its footer cropped off.
+    • Supporting visuals are stacked (one per row), not side by side.
+    • Article text inside class="prose" is styled automatically: just write <h2>, <p>, <ul>, <img>.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #35</span>
+                <span data-lang="id">Studi Kasus #35</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">Enterprise RBAC &amp; Multi-Admin Control Plane</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Security Governance &amp; Operational Scalability: an Enterprise RBAC, Media Asset Hub &amp; Multi-Admin Control Plane Architecture</span>
+              <span data-lang="id">Tata Kelola Keamanan &amp; Skalabilitas Operasional: Arsitektur Enterprise RBAC, Media Asset Hub, &amp; Multi-Admin Control Plane</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Confidential EdTech Client — EdTech &amp; Digital Skill Marketplace (B2C / Creator Economy)</span>
+                <span data-lang="id">Klien EdTech (Rahasia) — EdTech &amp; Digital Skill Marketplace (B2C / Creator Economy)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer &amp; System Architect</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Security &amp; Access Governance (RBAC), Operational Scalability &amp; Centralized Asset Control</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scale</span><span data-lang="id">Skala Penggunaan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Unified operational governance for 14,716+ users, 50+ courses &amp; Rp 626.9M+ in transactions</span>
+                <span data-lang="id">Tata kelola operasional terpadu untuk 14.716+ pengguna, 50+ kursus, &amp; transaksi Rp 626,9 juta+</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot: admin control plane -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin Control Plane</span>
+                  <span data-lang="id">Admin Control Plane</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/admin-executive-dashboard-CYyi9WW-.jpg"
+                  width="1843"
+                  height="1050"
+                  alt="Admin control plane: a sidebar with Dashboard, Media, Students, Courses, Posts, Pages, Payment Confirmations, Orders, Affiliate, Frontend CMS, Subscriptions, Roles, Admins, Tools and Settings next to the main dashboard with KPI cards, a course and date-range filter, a Gross Volume chart and an Orders Status chart (admin logo, avatars and an instructor name blurred)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">An admin control plane that separates the content domain (Media, Courses, Posts, Pages), the finance domain (Payment Confirmations, Orders, Affiliate) and security governance (Roles, Admins, Tools, Settings).</span>
+              <span data-lang="id">Arsitektur control plane administrasi yang memisahkan domain operasional konten (Media, Courses, Posts, Pages), keuangan (Payment Confirmations, Orders, Affiliate), serta tata kelola keamanan (Roles, Admins, Tools, Settings).</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            To keep the platform secure, orderly and ready to grow as the operations team expanded, we built a <strong>Multi-Admin Control Plane</strong>
+            with <strong>Role-Based Access Control</strong> (Roles &amp; Admins), a central asset repository (Media) and system configuration modules
+            (Tools &amp; Settings). This governance architecture protects the integrity of Rp 626.9M+ in financial data while letting operational work be
+            split across teams without compromising system security.
+          </p>
+          <p data-lang="id">
+            Untuk memastikan platform tetap aman, teratur, dan siap berkembang seiring bertambahnya tim operasional, kami membangun
+            <strong>Multi-Admin Control Plane</strong> yang dilengkapi dengan <strong>Role-Based Access Control</strong> (Roles &amp; Admins), repositori aset
+            terpusat (Media), serta modul konfigurasi sistem (Tools &amp; Settings). Arsitektur tata kelola ini melindungi integritas data keuangan bernilai
+            Rp 626,9 juta+ sekaligus memungkinkan pembagian tugas operasional lintas tim tanpa mengorbankan keamanan sistem.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Super Admin for everyone is a risk:</strong> as the platform grew from a startup into an operation handling thousands of transactions, giving every staff member Super Admin access created serious security risks, from accidentally deleting courses and changing payment configuration to leaking revenue and partner commission data.</li>
+            <li><strong>Scattered assets:</strong> storing visual assets in different places made the materials for dozens of courses inconsistent to manage.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Akses Super Admin untuk semua itu berisiko:</strong> saat platform digital berkembang dari skala rintisan menjadi operasional bervolume ribuan transaksi, pemberian akses Super Admin kepada seluruh staf menimbulkan risiko keamanan serius—mulai dari potensi kesalahan penghapusan kursus, perubahan konfigurasi pembayaran, hingga kebocoran data omset dan komisi mitra.</li>
+            <li><strong>Aset tersebar:</strong> penyimpanan aset visual secara tersebar membuat pengelolaan materi puluhan kelas menjadi tidak konsisten.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Granular Role-Based Access Control (RBAC):</strong> admin account management (Admins) is separated from access definitions (Roles), so the curriculum team, payment verification staff (Payment Confirmations) and the marketing team only get the authority their function needs.</li>
+            <li><strong>Centralized Digital Asset Management (Media Hub):</strong> one central Media module for every course cover, promo banner and visual asset across modules, managed to a common standard.</li>
+            <li><strong>Modular System Configuration &amp; Maintenance (Tools &amp; Settings):</strong> core application settings, payment methods and maintenance utilities are isolated in protected Tools and Settings modules.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Granular Role-Based Access Control (RBAC):</strong> memisahkan manajemen akun pengelola (Admins) dari definisi hak akses (Roles) sehingga tim kurikulum, staf verifikasi pembayaran (Payment Confirmations), dan tim pemasaran hanya memiliki wewenang sesuai tanggung jawab fungsinya.</li>
+            <li><strong>Centralized Digital Asset Management (Media Hub):</strong> menyediakan modul Media terpusat untuk mengelola seluruh gambar sampul kelas, banner promosi, dan aset visual lintas modul secara terstandar.</li>
+            <li><strong>Modular System Configuration &amp; Maintenance (Tools &amp; Settings):</strong> mengisolasi pengaturan inti aplikasi, metode pembayaran, dan utilitas pemeliharaan sistem ke dalam modul Tools dan Settings yang terlindungi.</li>
+          </ul>
+
+          <!-- Domains + RBAC model -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">Three domains in one control plane</span>
+              <span data-lang="id">Tiga domain dalam satu control plane</span>
+            </div>
+            <dl class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                <dt class="font-bold text-slate-900 dark:text-white"><span data-lang="en">Content</span><span data-lang="id">Konten</span></dt>
+                <dd class="mt-1 text-slate-600 dark:text-slate-300">Media · Courses · Posts · Pages</dd>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                <dt class="font-bold text-slate-900 dark:text-white"><span data-lang="en">Finance</span><span data-lang="id">Keuangan</span></dt>
+                <dd class="mt-1 text-slate-600 dark:text-slate-300">Payment Confirmations · Orders · Affiliate</dd>
+              </div>
+              <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40">
+                <dt class="font-bold text-slate-900 dark:text-white"><span data-lang="en">Security &amp; governance</span><span data-lang="id">Keamanan &amp; tata kelola</span></dt>
+                <dd class="mt-1 text-slate-600 dark:text-slate-300">Roles · Admins · Tools · Settings</dd>
+              </div>
+            </dl>
+            <div class="mt-5 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span data-lang="en">How access is granted</span>
+              <span data-lang="id">Cara akses diberikan</span>
+            </div>
+            <div class="mt-3 flex flex-wrap items-center gap-2 text-sm font-semibold">
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">Admin</span>
+              <span class="text-slate-400" aria-hidden="true">→</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">Role <span class="font-normal text-slate-500 dark:text-slate-400">(Administrator, Kontributor…)</span></span>
+              <span class="text-slate-400" aria-hidden="true">→</span>
+              <span class="px-3 py-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">Browse · Read · Edit · Add · Delete <span class="font-normal">/ <span data-lang="en">module</span><span data-lang="id">modul</span></span></span>
+            </div>
+          </div>
+
+          <!-- Supporting visuals (stacked) -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 xl:-mx-24 space-y-12">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Admins: Accounts Linked to Roles</span>
+                <span data-lang="id">Admins: Akun Pengelola Terhubung ke Role</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/admin-users-roles-list-DjYh7paz.jpg" width="1847" height="970" alt="Admin Users page with Add New and Bulk Delete buttons and a table of five admin accounts showing created date, avatar and role (four Administrators and one Kontributor) with View, Edit and Delete actions (admin names, email addresses, brand logo and avatars blurred)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Admin accounts are managed separately and each is linked to a role, such as Administrator or Kontributor (contributor).</span>
+                <span data-lang="id">Akun pengelola dikelola terpisah dan masing-masing terhubung ke sebuah role, seperti Administrator atau Kontributor.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Roles: Granular Permissions per Module</span>
+                <span data-lang="id">Roles: Hak Akses Granular per Modul</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/admin-role-permissions-X48IIG4m.jpg" width="1847" height="970" alt="Edit Role page for the Administrator role with a Select All / Deselect All toggle and permission checkboxes grouped by module, such as Browse Admin, Browse Media, Menus (Browse, Read, Edit, Add, Delete), Roles (Browse, Read, Edit, Add, Delete) and Users (brand logo and avatars blurred)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Each role is defined by per-module Browse, Read, Edit, Add and Delete permissions, so a role grants exactly what that function needs.</span>
+                <span data-lang="id">Setiap role didefinisikan dengan hak Browse, Read, Edit, Add, dan Delete per modul, sehingga role hanya memberi wewenang sesuai kebutuhan fungsinya.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Member Portal: End-User Session Boundary</span>
+                <span data-lang="id">Member Portal: Pemisahan Batas Sesi Pengguna Akhir</span>
+              </div>
+              <div class="max-h-[40rem] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white" tabindex="0" aria-label="Member dashboard screenshot (scrollable)">
+                <img src="/assets/member-portal-session-boundary-D6agO_Dc.jpg" width="1440" height="1470" alt="Student member dashboard with its own sidebar (Dashboard, My Profile, Kursus Saya, Affiliate, Order History, Settings, Logout), a help banner and Enrolled, Active and Completed course counters (test account name, brand logo and contacts blurred)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Strict session and access boundaries between the administrator interface and the end-user self-service portal (Student/Affiliate).</span>
+                <span data-lang="id">Pemisahan batas sesi dan hak akses ketat antara antarmuka operasional administrator dan portal mandiri pengguna akhir (Student/Affiliate).</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Admin Dashboard: Financial Audit &amp; Partner Performance Tables</span>
+                <span data-lang="id">Dasbor Admin: Tabel Audit Keuangan &amp; Kinerja Mitra</span>
+              </div>
+              <div class="overflow-x-auto overscroll-contain rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white" tabindex="0" aria-label="Top 5 Courses and Top 5 Affiliate tables screenshot">
+                <img src="/assets/admin-financial-partner-tables-DkHZS3tJ.jpg" width="1603" height="686" alt="Admin dashboard tables: Top 5 Courses with Total Order, Total Amount (Paid), Paid Ratio and Omset, and Top 5 Affiliate with the same columns (affiliate partner names blurred)" class="block max-w-none w-[56rem] xl:w-full h-auto" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Sensitive company data (revenue per product and partner commissions) is only visible to roles authorised through RBAC.</span>
+                <span data-lang="id">Proteksi visibilitas data sensitif perusahaan (omset per produk dan komisi mitra) melalui otorisasi berbasis peran (Role-Based Access Control).</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Role-Based Access Control (Roles &amp; Admins)</strong> with separation of authority across operational and finance modules.</li>
+            <li><strong>Centralized Media Repository</strong> for governing digital assets across 50+ courses.</li>
+            <li><strong>System Governance Utilities (Tools &amp; Settings)</strong> and strict session isolation between the Admin Plane and the Member Portal.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Role-Based Access Control (Roles &amp; Admins)</strong> dengan pemisahan wewenang lintas modul operasional dan keuangan.</li>
+            <li><strong>Centralized Media Repository</strong> untuk tata kelola aset digital lintas 50+ katalog kursus.</li>
+            <li><strong>System Governance Utilities (Tools &amp; Settings)</strong> serta isolasi sesi ketat antara Admin Plane dan Member Portal.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Protected data integrity</span>
+                <span data-lang="id">Integritas data terlindungi</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Transaction data (Rp 626.9M+ Gross Volume) and the personal data of 14,716+ students are protected from unauthorised access and human error.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Melindungi integritas data transaksi (Rp 626,9 juta+ Gross Volume) dan data pribadi 14.716+ siswa dari akses tidak sah maupun kesalahan operasional (human error).</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Safe, measurable delegation</span>
+                <span data-lang="id">Pendelegasian aman dan terukur</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Day-to-day work can be delegated to the operations team safely and measurably, without slowing down content releases or payment verification.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Mempermudah pendelegasian tugas harian kepada tim operasional secara aman dan terukur tanpa menghambat kecepatan rilis konten maupun verifikasi keuangan.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="rbac-multi-admin-control-plane"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

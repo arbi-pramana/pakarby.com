@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>High-Speed Spatial Map Rendering &amp; Multi-Layer Caching Architecture — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: multi-layer spatial caching, indexed queries, lightweight geo-payloads and non-blocking map hydration that keep a national post-disaster WebGIS fast when switching regions and asset filters." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/spatial-caching-performance/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="High-Speed Spatial Map Rendering &amp; Multi-Layer Caching Architecture — Case Study" />
+    <meta property="og:description" content="Multi-layer caching, indexed spatial queries and lightweight geo-payloads keep a national WebGIS map and its detail table fast and responsive on every filter change." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/spatial-caching-performance/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="High-Speed Spatial Map Rendering &amp; Multi-Layer Caching Architecture — Case Study" />
+    <meta name="twitter:description" content="Multi-layer caching, indexed spatial queries and lightweight geo-payloads keep a national WebGIS map and its detail table fast and responsive on every filter change." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "High-Speed Spatial Map Rendering & Multi-Layer Caching Architecture",
+        "url": "https://www.pakarby.com/case-study/spatial-caching-performance/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "National Disaster Management Agency — Directorate of Rehabilitation and Reconstruction"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-DgC76XRf.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCEOk7RF.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bx3O-O7p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-46Qhh_lk.css">
+  </head>
+
+  <!-- HAND-WRITTEN CASE STUDY PAGE (see geospatial-disaster-recovery/index.html for notes) -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #15</span>
+                <span data-lang="id">Studi Kasus #15</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">High-Speed Spatial Map Rendering &amp; Multi-Layer Caching Architecture</h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Speeding Up National Map Processing and Region Filter Response Through a Spatial Caching Strategy</span>
+              <span data-lang="id">Mempercepat Pemrosesan Peta Nasional dan Respons Filter Wilayah Melalui Strategi Caching Spasial</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">National Disaster Management Agency — Directorate of Rehabilitation and Reconstruction (Public Sector &amp; Post-Disaster Infrastructure Governance)</span>
+                <span data-lang="id">Badan Nasional Penanggulangan Bencana — Direktorat Rehabilitasi dan Rekonstruksi (Sektor Publik &amp; Tata Kelola Infrastruktur Pascabencana)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Fullstack Engineer, System Architect &amp; Technology Strategist</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">Spatial Query Optimization, Multi-Layer Caching Strategy, &amp; Low-Latency Frontend Rendering</dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"><span data-lang="en">Scale</span><span data-lang="id">Skala Penggunaan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fast access to the national interactive map and cross-province asset filtering on desktop &amp; mobile</span>
+                <span data-lang="id">Akses Cepat Peta Interaktif Nasional dan Penyaringan Data Aset Lintas Provinsi di Perangkat Desktop &amp; Mobile</span>
+              </dd>
+            </div>
+          </dl>
+
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              </div>
+              <img
+                src="/assets/perf-public-portal-CrBnKR-F.jpg"
+                width="2000"
+                height="856"
+                alt="National interactive map home page with post-disaster asset points loaded across every province"
+                class="w-full h-auto block"
+              />
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">A performance and spatial data caching architecture—keeping the national map canvas, thousands of asset coordinates and the detail table fast and responsive as users switch region or infrastructure category filters.</span>
+              <span data-lang="id">Arsitektur optimasi performa dan caching data spasial—memastikan kanvas peta nasional, ribuan koordinat aset, serta tabel rincian dapat dimuat dengan cepat dan responsif saat pengguna berpindah filter wilayah maupun kategori infrastruktur.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-li:my-1.5">
+
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            Web mapping applications (WebGIS) often lag when they have to load cross-province geographic data together with table
+            attribute details. As Fullstack Engineer, System Architect &amp; Technology Strategist, I designed a <strong>High-Speed
+            Spatial Map Rendering &amp; Multi-Layer Caching Architecture</strong>—optimising database query efficiency and applying
+            layered caching so the interactive map stays light, loads fast and responds well across different devices and user
+            network conditions.
+          </p>
+          <p data-lang="id">
+            Aplikasi pemetaan web (WebGIS) sering mengalami kelambatan (lag) ketika harus memuat data geografis lintas provinsi
+            bersamaan dengan rincian atribut tabel. Sebagai Fullstack Engineer, System Architect &amp; Technology Strategist, saya
+            merancang <strong>High-Speed Spatial Map Rendering &amp; Multi-Layer Caching Architecture</strong>—mengoptimalkan efisiensi
+            query basis data dan menerapkan mekanisme caching berlapis agar peta interaktif tetap ringan, cepat dimuat, dan responsif
+            di berbagai kondisi perangkat maupun jaringan pengguna.
+          </p>
+
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <p data-lang="en">In a national asset mapping system that combines an interactive map canvas with a detail table below it, page load performance decides how comfortable the system is to use:</p>
+          <p data-lang="id">Dalam sistem pemetaan aset nasional yang menggabungkan kanvas peta interaktif dengan tabel rincian data di bawahnya, performa pemuatan halaman menjadi faktor penentu kenyamanan pengguna:</p>
+          <ul data-lang="en">
+            <li><strong>Redundant database queries:</strong> region master data (Province, Regency/City), the 8 infrastructure categories and frequently accessed map point datasets could overload the database server if every user interaction triggered a raw query from scratch.</li>
+            <li><strong>Latency when switching region filters:</strong> when leaders or public users switch provinces or change the asset type filter during a coordination meeting, slow map loading interrupts the discussion and decision-making.</li>
+            <li><strong>Bandwidth use in the field:</strong> sending an oversized geographic payload in a single request makes the page feel heavy for users on a standard internet connection.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Beban Kueri Berulang (Redundant Database Queries):</strong> Data master wilayah (Provinsi, Kabupaten/Kota), kategori 8 tipe infrastruktur, serta dataset titik peta yang sering diakses berulang kali dapat membebani server basis data jika setiap interaksi pengguna memicu kueri mentah dari awal.</li>
+            <li><strong>Latensi Saat Pergantian Filter Wilayah:</strong> Ketika pimpinan atau pengguna publik berpindah antar-provinsi atau mengubah filter tipe aset selama rapat koordinasi, jeda muat peta yang lambat akan mengganggu alur diskusi dan pengambilan keputusan.</li>
+            <li><strong>Konsumsi Bandwidth pada Akses Lapangan:</strong> Mengirimkan muatan data (payload) geografis yang terlalu besar dalam satu kali permintaan membuat waktu buka halaman terasa berat bagi pengguna dengan koneksi internet standar.</li>
+          </ul>
+
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <p data-lang="en">I applied an end-to-end performance engineering approach across the backend and frontend:</p>
+          <p data-lang="id">Saya menerapkan pendekatan rekayasa performa end-to-end di sisi backend maupun frontend:</p>
+          <ul data-lang="en">
+            <li><strong>Multi-Layer Data &amp; Spatial Caching:</strong> caching for reference data that rarely changes (provinces, regencies/cities, the 8-type asset taxonomy) and for frequently requested spatial query results, so repeat requests are served instantly from memory without loading the main database.</li>
+            <li><strong>Lightweight Geo-Payload &amp; Indexed Querying:</strong> a slimmed-down JSON/spatial response that only carries the attributes needed to render map icons and active table rows, backed by indexes on the main filter columns (region code, year and asset type).</li>
+            <li><strong>Non-Blocking UI &amp; Progressive Map Hydration:</strong> the interface shell loads separately from the map marker layer updates, so the map canvas is interactive right away and never freezes the screen when switching filters.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Multi-Layer Data &amp; Spatial Caching:</strong> Menerapkan penyimpanan sementara (caching) untuk data referensi yang jarang berubah (daftar provinsi, kabupaten/kota, taksonomi 8 tipe aset) serta hasil kueri spasial yang sering diminta, sehingga permintaan berulang dapat dilayani secara instan dari memori cache tanpa membebani basis data utama.</li>
+            <li><strong>Lightweight Geo-Payload &amp; Indexed Querying:</strong> Merampingkan struktur respons JSON/spasial agar hanya mengirimkan atribut esensial yang dibutuhkan untuk merender ikon peta dan baris tabel aktif, didukung pengindeksan kolom filter utama (kode wilayah, tahun, dan tipe aset) pada basis data.</li>
+            <li><strong>Non-Blocking UI &amp; Progressive Map Hydration:</strong> Memisahkan siklus pemuatan kerangka antarmuka dengan pembaruan lapisan penanda (marker) peta sehingga kanvas peta langsung interaktif tanpa membekukan layar pengguna saat berpindah filter.</li>
+          </ul>
+
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <figure class="not-prose my-8">
+            <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+              <span data-lang="en">Instant Map &amp; Filter Response</span>
+              <span data-lang="id">Respons Instan Penyaringan Peta &amp; Filter</span>
+            </div>
+            <img src="/assets/rbac-public-map-NuMwegnW.jpg" width="1600" height="622" alt="National map with asset points across every province rendered at once" class="w-full h-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg" />
+            <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">Caching and indexed queries that update map points instantly whenever the region or sector parameters change.</span>
+              <span data-lang="id">Efisiensi caching dan pengindeksan kueri yang menghasilkan pembaruan titik peta secara instan saat parameter wilayah atau sektor diubah.</span>
+            </figcaption>
+          </figure>
+          <figure class="not-prose my-8">
+            <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+              <span data-lang="en">Unified Map &amp; Table Loading Without Lag</span>
+              <span data-lang="id">Pemuatan Terpadu Peta &amp; Tabel Tanpa Jeda</span>
+            </div>
+            <img src="/assets/audit-map-split-CT_6iqsQ.jpg" width="2000" height="1136" alt="Filter panel, clustered map of Central Java and the detail table tabs with EXPORT loaded together" class="w-full h-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg" />
+            <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">Optimised frontend–backend data payloads that balance complete audit information with fast page loads.</span>
+              <span data-lang="id">Optimasi payload data frontend–backend yang menjaga keseimbangan antara kelengkapan informasi audit dan kecepatan muat halaman.</span>
+            </figcaption>
+          </figure>
+
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Server &amp; Client Reference Caching:</strong> caching for administrative region master data, infrastructure categories and popular map queries to cut server response latency.</li>
+            <li><strong>Indexed Spatial &amp; Attribute Filtering:</strong> composite database indexes that speed up searches by any combination of region, year and asset category.</li>
+            <li><strong>Optimized JSON/Coordinate Payload Delivery:</strong> compressed, simplified data exchange between the backend and the frontend map engine for fast rendering.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Server &amp; Client Reference Caching:</strong> Mekanisme caching untuk data master wilayah administratif, kategori infrastruktur, dan kueri peta populer guna memangkas latensi respons server.</li>
+            <li><strong>Indexed Spatial &amp; Attribute Filtering:</strong> Pengindeksan komposit pada basis data untuk mempercepat pencarian berdasarkan kombinasi wilayah, tahun, dan kategori aset.</li>
+            <li><strong>Optimized JSON/Coordinate Payload Delivery:</strong> Kompresi dan penyederhanaan struktur pertukaran data antara backend dan mesin peta frontend untuk waktu render yang cepat.</li>
+          </ul>
+
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A fast, responsive user experience</span>
+                <span data-lang="id">Pengalaman Pengguna yang Cepat &amp; Responsif</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Leaders and the public can explore assets across provinces and switch infrastructure category filters smoothly, without long load times.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Pimpinan maupun masyarakat dapat menelusuri sebaran aset lintas provinsi dan mengganti filter kategori infrastruktur secara mulus tanpa menunggu waktu muat yang lama.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Efficient use of national server resources</span>
+                <span data-lang="id">Efisiensi Sumber Daya Server Nasional</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Fewer repeat queries to the database thanks to caching keep the portal stable even under many concurrent users across Indonesia.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Pengurangan beban kueri berulang ke basis data melalui strategi caching menjaga stabilitas performa portal meskipun diakses secara bersamaan oleh banyak pengguna di seluruh Indonesia.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Wider accessibility across devices</span>
+                <span data-lang="id">Aksesibilitas Lebih Luas di Berbagai Perangkat</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Light payloads keep the system comfortable to use on office computers at headquarters and on mobile devices in the field alike.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Muatan data yang ringan memastikan sistem tetap nyaman dibuka baik melalui komputer kerja di kantor pusat maupun perangkat seluler di lapangan.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="spatial-caching-performance"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

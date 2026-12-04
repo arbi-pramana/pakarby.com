@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Idle Attract Mode: Auto-Slideshow When the Kiosk Is Left Alone — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: when nobody touches the kiosk for a set time, it starts a full-screen slideshow of the archive, and the next touch brings visitors back to the menu." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/kiosk-idle-attract-slideshow/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Idle Attract Mode: Auto-Slideshow When the Kiosk Is Left Alone — Case Study" />
+    <meta property="og:description" content="When nobody touches the school kiosk for a set time, it starts a full-screen slideshow of the archive. One touch closes it and visitors are back where they were." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/kiosk-idle-attract-slideshow/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Idle Attract Mode: Auto-Slideshow When the Kiosk Is Left Alone — Case Study" />
+    <meta name="twitter:description" content="When nobody touches the school kiosk for a set time, it starts a full-screen slideshow of the archive. One touch closes it and visitors are back where they were." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Idle Attract Mode: Auto-Slideshow When the Kiosk Is Left Alone",
+        "url": "https://www.pakarby.com/case-study/kiosk-idle-attract-slideshow/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "International School (K-12 Education)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-Gbrffeis.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-B0sHkta8.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-BQlIo9rc.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-B7ZLBu83.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the kiosk and admin front end. Archive titles and
+      texts were replaced with fictional demo text, school photos are blurred for privacy,
+      alumni names and photos are fictional demo data (stock photos), the QR link points to
+      example.com, and the school's name and logo are hidden.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-700 dark:hover:text-indigo-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-indigo-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #81</span>
+                <span data-lang="id">Studi Kasus #81</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Idle Attract Mode: Auto-Slideshow When the Kiosk Is Left Alone</span>
+              <span data-lang="id">Idle Attract Mode: Auto-Slideshow When the Kiosk Is Left Alone</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">When Nobody Touches the Screen, the Kiosk Shows Its Archive on Its Own</span>
+              <span data-lang="id">Kalau Layar Tidak Disentuh, Kiosk Memutar Arsipnya Sendiri</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">International School (K-12 Education)</span>
+                <span data-lang="id">Sekolah Internasional (Pendidikan K-12)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer</span>
+                <span data-lang="id">Fullstack Engineer</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">A Kiosk That Never Sits on a Still Screen &amp; One Touch Back to Exploring</span>
+                <span data-lang="id">Kiosk yang Tidak Pernah Diam di Satu Layar &amp; Satu Sentuhan untuk Kembali Menjelajah</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Idle timer on the Standing TV view, a full-screen slideshow over every archive item, a manual Slideshow button, touch to exit, and idle time and slide duration set in the admin's TV settings</span>
+                <span data-lang="id">Timer idle di tampilan Standing TV, slideshow layar penuh untuk semua arsip, tombol Slideshow manual, sentuh untuk keluar, serta waktu idle dan durasi slide yang diatur di pengaturan TV admin</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="max-w-sm mx-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Standing TV · Slideshow</span>
+                  <span data-lang="id">Standing TV · Slideshow</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/kiosk-slideshow-CYh-93zp.jpg"
+                  width="960"
+                  height="1800"
+                  alt="Portrait kiosk screen covered by the idle slideshow: an orange badge with the counter 1 / 18 at the top left, a pill reading Sentuh layar untuk masuk with a hand icon at the top right, a full-bleed blurred aerial photo of the campus, and at the bottom the pillar badge 01 • OUR HISTORY, the item title Developing Wisdom: Fondasi Sekolah and a one-line description (demo data, school photos blurred, branding removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl mx-auto text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The slideshow after the idle timer runs out. Each slide is one archive item: its photo fills the screen, with the pillar badge, title and short description at the bottom. The counter shows the position in the archive, and the pill at the top tells passers-by that a touch opens the kiosk.</span>
+              <span data-lang="id">Slideshow yang muncul setelah timer idle habis. Satu slide berisi satu arsip: fotonya memenuhi layar, lalu di bawah ada badge pilar, judul, dan deskripsi singkat. Penghitung menunjukkan urutan arsip, dan pil di atas memberi tahu orang yang lewat bahwa satu sentuhan akan membuka kiosk.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-indigo-700 dark:prose-a:text-indigo-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            The school has a touch-screen kiosk, the <strong>Standing TV</strong>, that works as a digital museum of its
+            history, alumni and achievements. Most of the day nobody is using it. This part of the kiosk decides what the
+            screen does then. Every touch, click or key press restarts an <strong>idle timer</strong>. When the timer runs
+            out, a <strong>full-screen slideshow</strong> starts and steps through every archive item, one photo, pillar
+            and title at a time. A touch anywhere on the slideshow closes it, and the visitor is back on the screen that was
+            open before. Admins pick the idle time and how long each slide stays in the <strong>TV settings</strong> of the
+            admin panel.
+          </p>
+          <p data-lang="id">
+            Sekolah punya kiosk layar sentuh, namanya <strong>Standing TV</strong>, yang jadi museum digital untuk sejarah,
+            alumni, dan prestasi sekolah. Sebagian besar waktu, tidak ada yang memakainya. Bagian kiosk inilah yang mengatur
+            apa yang tampil di layar saat itu. Setiap sentuhan, klik, atau tombol keyboard memulai ulang
+            <strong>timer idle</strong>. Kalau timernya habis, <strong>slideshow layar penuh</strong> langsung jalan dan
+            menampilkan semua arsip satu per satu: foto, pilar, dan judulnya. Sentuh di mana saja, slideshow-nya tertutup,
+            dan pengunjung kembali ke layar yang tadi terbuka. Admin tinggal memilih lama waktu idle dan durasi tiap slide di
+            <strong>pengaturan TV</strong> pada panel admin.
+          </p>
+
+          <!-- Problem -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Problem</h2>
+          <h2 data-lang="id">Masalahnya</h2>
+          <ul data-lang="en">
+            <li><strong>A still menu looks switched off:</strong> a kiosk that shows the same home screen for hours blends into the wall. People walking past do not see that there is anything to explore.</li>
+            <li><strong>The archive stays hidden:</strong> photos and stories sit one or two taps deep inside six pillars. Unless someone starts tapping, none of that content is visible.</li>
+            <li><strong>The last visitor leaves a mess:</strong> someone opens a pillar, a search or a detail page and walks away. The next person finds the screen in the middle of someone else's visit.</li>
+            <li><strong>Nobody is there to reset it:</strong> the kiosk stands in a public area of the school. It has to recover on its own, without staff walking over to tap it.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Menu yang diam terlihat seperti mati:</strong> kiosk yang berjam-jam menampilkan layar beranda yang sama jadi tidak menarik perhatian. Orang yang lewat tidak sadar ada yang bisa dijelajahi.</li>
+            <li><strong>Arsipnya tidak kelihatan:</strong> foto dan cerita ada di dalam enam pilar, satu atau dua sentuhan dari beranda. Kalau tidak ada yang menyentuh, isinya tidak pernah terlihat.</li>
+            <li><strong>Pengunjung terakhir meninggalkan layar terbuka:</strong> seseorang membuka pilar, pencarian, atau halaman detail, lalu pergi. Orang berikutnya menemukan layar di tengah kunjungan orang lain.</li>
+            <li><strong>Tidak ada yang menjaga:</strong> kiosk berdiri di area umum sekolah. Kiosk harus bisa pulih sendiri, tanpa staf yang datang untuk menyentuhnya.</li>
+          </ul>
+
+          <!-- Solution -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Solution</h2>
+          <h2 data-lang="id">Solusinya</h2>
+          <ul data-lang="en">
+            <li><strong>Silence Starts the Show:</strong> the kiosk counts how long it has gone without input. After the set time, it covers the screen with a slideshow of the archive.</li>
+            <li><strong>The Archive Is the Screensaver:</strong> there is no separate promo reel to maintain. The slideshow reads the same archive items the kiosk shows in its pillars, so new content appears in it automatically.</li>
+            <li><strong>One Touch to Get Out:</strong> the whole slideshow is a single tap target. There is no button to find and no second step.</li>
+            <li><strong>Only on the Kiosk Side:</strong> the timer runs only while the Standing TV view is open. In the admin panel there is no timer and no slideshow, so admins are never interrupted while they edit.</li>
+            <li><strong>Settings, Not Code:</strong> the idle time and the slide duration are TV settings. The school can change them, or switch the timer off, without a new build.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Diam Berarti Mulai Tayang:</strong> kiosk menghitung berapa lama tidak ada input. Setelah waktunya lewat, layar ditutup oleh slideshow arsip.</li>
+            <li><strong>Arsipnya Jadi Screensaver:</strong> tidak ada video promo terpisah yang harus diurus. Slideshow memakai arsip yang sama dengan yang tampil di pilar, jadi konten baru otomatis ikut muncul.</li>
+            <li><strong>Satu Sentuhan untuk Keluar:</strong> seluruh slideshow adalah satu area sentuh. Tidak perlu mencari tombol, tidak ada langkah kedua.</li>
+            <li><strong>Hanya di Sisi Kiosk:</strong> timer hanya berjalan saat tampilan Standing TV terbuka. Di panel admin tidak ada timer dan tidak ada slideshow, jadi admin tidak terganggu saat mengedit.</li>
+            <li><strong>Lewat Pengaturan, Bukan Kode:</strong> waktu idle dan durasi slide ada di pengaturan TV. Sekolah bisa mengubahnya, atau mematikan timernya, tanpa build baru.</li>
+          </ul>
+
+          <!-- How it works -->
+          <a id="how-it-works" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">How It Works</h2>
+          <h2 data-lang="id">Cara Kerjanya</h2>
+
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
+              <span data-lang="en">One idle cycle</span>
+              <span data-lang="id">Satu siklus idle</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">idle timer → slideshow → </span><span data-lang="id">timer idle → slideshow → </span><span class="text-indigo-700 dark:text-indigo-400"><span data-lang="en">touch to exit</span><span data-lang="id">sentuh untuk keluar</span></span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Step</span><span data-lang="id">Tahap</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">What starts it</span><span data-lang="id">Pemicunya</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">What the kiosk does</span><span data-lang="id">Yang dilakukan kiosk</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Idle timer</span><span data-lang="id">Timer idle</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">The kiosk loads, the Standing TV view opens, or someone touches, clicks or presses a key</span><span data-lang="id">Kiosk dimuat, tampilan Standing TV dibuka, atau ada yang menyentuh, mengklik, atau menekan tombol</span></td>
+                    <td class="py-2.5"><span data-lang="en">Clears the running countdown and starts a new one with the idle time from the settings (30 seconds by default)</span><span data-lang="id">Menghapus hitungan yang sedang jalan dan memulai hitungan baru sesuai waktu idle di pengaturan (bawaannya 30 detik)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Slideshow</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">The countdown reaches zero, or a visitor taps "Slideshow" on the home screen</span><span data-lang="id">Hitungan sampai nol, atau pengunjung menekan "Slideshow" di beranda</span></td>
+                    <td class="py-2.5"><span data-lang="en">Covers the kiosk screen and shows item 1, then the next item at every slide interval (6 seconds by default), looping back to the first after the last</span><span data-lang="id">Menutup layar kiosk dan menampilkan arsip pertama, lalu arsip berikutnya setiap durasi slide (bawaannya 6 detik), dan kembali ke awal setelah arsip terakhir</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Touch to exit</span><span data-lang="id">Sentuh untuk keluar</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">A touch or click anywhere on the slideshow</span><span data-lang="id">Sentuhan atau klik di mana saja pada slideshow</span></td>
+                    <td class="py-2.5"><span data-lang="en">Stops the slides, hides the overlay, shows the screen that was open underneath, and starts a fresh idle countdown</span><span data-lang="id">Menghentikan slide, menyembunyikan overlay, menampilkan lagi layar yang tadi terbuka di bawahnya, lalu memulai hitungan idle yang baru</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <h3 data-lang="en">1. The idle timer</h3>
+          <h3 data-lang="id">1. Timer idle</h3>
+          <p data-lang="en">
+            The kiosk listens for three kinds of input on the whole page: a pointer press, a touch and a key press. Each one
+            cancels the countdown and starts it again from the full idle time. So a visitor reading a long article or dragging
+            through a list of chips keeps the kiosk awake with every tap. Only these three count: moving the mouse or scrolling
+            with a mouse wheel alone does not reset the timer. The countdown only runs while the Standing TV view is open and
+            the idle time is above zero. Switching to the admin panel stops any slideshow and cancels the countdown.
+          </p>
+          <p data-lang="id">
+            Kiosk mendengarkan tiga jenis input di seluruh halaman: tekanan pointer, sentuhan, dan tombol keyboard. Setiap
+            input membatalkan hitungan mundur lalu memulainya lagi dari awal. Jadi pengunjung yang sedang membaca artikel
+            panjang atau menggeser daftar kategori tetap membuat kiosk "bangun" setiap kali menyentuh layar. Hanya tiga itu
+            yang dihitung: menggerakkan mouse atau scroll pakai roda mouse saja tidak mengulang timer. Hitungan hanya berjalan
+            saat tampilan Standing TV terbuka dan waktu idle lebih dari nol. Begitu pindah ke panel admin, slideshow berhenti
+            dan hitungan dibatalkan.
+          </p>
+
+          <h3 data-lang="en">2. The slideshow</h3>
+          <h3 data-lang="id">2. Slideshow</h3>
+          <p data-lang="en">
+            When the countdown ends and the slideshow is not already showing, the kiosk opens a black overlay on top of the
+            kiosk screen, above any page or detail view that was open. It always starts at the first item of the archive list
+            and goes through every item in that order. New items are added at the top of that list, so the most recently added
+            one comes first. Each slide shows:
+          </p>
+          <p data-lang="id">
+            Saat hitungan habis dan slideshow belum tampil, kiosk membuka overlay hitam di atas layar kiosk, di atas halaman
+            atau detail apa pun yang sedang terbuka. Slideshow selalu mulai dari arsip pertama di daftar dan berjalan melewati
+            semua arsip sesuai urutan itu. Arsip baru masuk di bagian atas daftar, jadi yang paling baru ditambahkan tampil
+            duluan. Setiap slide berisi:
+          </p>
+          <ul data-lang="en">
+            <li>the item's main image across the whole screen, slightly darkened with a gradient so the text stays readable;</li>
+            <li>a badge and a counter such as "1 / 18", the position of the item in the archive;</li>
+            <li>the pill "Sentuh layar untuk masuk" ("Tap screen to explore" when the kiosk is in English);</li>
+            <li>the pillar badge, for example "01 • OUR HISTORY", then the item title and its short description, cut to three lines.</li>
+          </ul>
+          <ul data-lang="id">
+            <li>gambar utama arsip yang memenuhi layar, sedikit digelapkan dengan gradasi supaya teksnya tetap terbaca;</li>
+            <li>badge dan penghitung seperti "1 / 18", yaitu posisi arsip itu di dalam daftar;</li>
+            <li>pil "Sentuh layar untuk masuk" ("Tap screen to explore" saat kiosk dalam bahasa Inggris);</li>
+            <li>badge pilar, misalnya "01 • OUR HISTORY", lalu judul arsip dan deskripsi singkatnya, maksimal tiga baris.</li>
+          </ul>
+          <p data-lang="en">
+            The slide duration is read each time the slideshow starts. If the archive is empty, the slideshow does not open at all.
+          </p>
+          <p data-lang="id">
+            Durasi slide dibaca setiap kali slideshow dimulai. Kalau arsipnya kosong, slideshow tidak dibuka sama sekali.
+          </p>
+
+          <!-- Supporting visual: home with Slideshow button -->
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Manual Slideshow Button</span>
+                <span data-lang="id">Tombol Slideshow Manual</span>
+              </div>
+              <div class="max-w-sm mx-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Standing TV · Home</span>
+                    <span data-lang="id">Standing TV · Beranda</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/kiosk-home-D_ud-2Ki.jpg" width="960" height="1800" loading="lazy" alt="Kiosk home screen in Indonesian with the ID/EN switch, search and QR buttons at the top, the Museum Digital Interaktif hero, six numbered pillar cards from Our History to People Who Shaped Our School each with an archive count and Jelajahi, and a bottom strip with the hint Sentuh layar untuk eksplorasi mandiri, a Slideshow button with a play icon and a Buka di HP button (demo data, school photos blurred, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The home screen. The strip at the bottom has a "Slideshow" button that starts the same slideshow at once, without waiting for the timer. It also works when the automatic timer is switched off.</span>
+                <span data-lang="id">Layar beranda. Strip di bagian bawah punya tombol "Slideshow" yang langsung memutar slideshow yang sama, tanpa menunggu timer. Tombol ini tetap berfungsi walaupun timer otomatis dimatikan.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <h3 data-lang="en">3. Touch to exit</h3>
+          <h3 data-lang="id">3. Sentuh untuk keluar</h3>
+          <p data-lang="en">
+            The whole overlay is one tap target. A tap stops the slide interval, hides the overlay and starts a new idle
+            countdown. The slideshow does not navigate anywhere: it only covered the screen, so whatever was open before
+            appears again. If the kiosk was on the home screen, the visitor lands on the six pillars. If the last visitor left
+            a pillar or a detail page open, that page is still there.
+          </p>
+          <p data-lang="id">
+            Seluruh overlay adalah satu area sentuh. Sekali sentuh, interval slide berhenti, overlay disembunyikan, dan hitungan
+            idle baru dimulai. Slideshow tidak memindahkan halaman ke mana pun: ia hanya menutupi layar, jadi apa pun yang tadi
+            terbuka akan tampil lagi. Kalau kiosk sedang di beranda, pengunjung langsung melihat enam pilar. Kalau pengunjung
+            sebelumnya meninggalkan pilar atau halaman detail yang terbuka, halaman itu masih ada.
+          </p>
+
+          <!-- Configurable from the admin -->
+          <a id="settings" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Configurable from the Admin</h2>
+          <h2 data-lang="id">Bisa Diatur dari Admin</h2>
+          <p data-lang="en">
+            The admin panel sits behind a login and is a Laravel application. Besides the archive, alumni profiles and menu
+            pillars, it stores the TV settings that the kiosk reads. The idle and slideshow options live in the
+            "Pengaturan TV" tab.
+          </p>
+          <p data-lang="id">
+            Panel admin ada di balik login dan dibangun sebagai aplikasi Laravel. Selain arsip, profil alumni, dan pilar menu,
+            panel ini menyimpan pengaturan TV yang dibaca kiosk. Opsi idle dan slideshow ada di tab "Pengaturan TV".
+          </p>
+
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">TV Settings</span>
+                <span data-lang="id">Pengaturan TV</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · TV Settings</span>
+                    <span data-lang="id">Admin Panel · Pengaturan TV</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-settings-B9Ue8pu7.jpg" width="1440" height="900" loading="lazy" alt="Admin Control Panel on the Pengaturan TV tab: four stats cards with the Mode Standing TV card reading TOUCHSCREEN, a Keputusan Teknis &amp; Mode Perangkat panel with the interaction mode options Touchscreen Interactive (selected) and Scheduled Auto-Slideshow, a Timer Idle Auto-Slideshow select set to 30 Detik (Standar) and a Durasi Per Slide select set to 6 Detik (Direkomendasikan), and a second panel with the QR code URL and the default orientation set to Portrait Standing TV (9:16 Kiosk Frame) (demo data, school photos blurred, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The "Pengaturan TV" tab. Each change is saved as soon as a select or option changes, with no separate save button. The timer and slide duration on the left drive the idle behaviour; the panel on the right holds the QR link and the default orientation.</span>
+                <span data-lang="id">Tab "Pengaturan TV". Setiap perubahan langsung tersimpan begitu pilihan diganti, tanpa tombol simpan terpisah. Timer dan durasi slide di kiri mengatur perilaku idle; panel di kanan berisi tautan QR dan orientasi bawaan.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <ul data-lang="en">
+            <li><strong>"Timer Idle Auto-Slideshow":</strong> 15 seconds (meant for quick demos), 30 seconds (the default), 60 seconds, or "Nonaktifkan Timer Otomatis", which turns the automatic start off. The manual Slideshow button keeps working either way.</li>
+            <li><strong>"Durasi Per Slide":</strong> 4, 6 (recommended, the default) or 10 seconds per slide.</li>
+            <li><strong>"Mode Interaksi Perangkat TV":</strong> "Touchscreen Interactive" or "Scheduled Auto-Slideshow". The choice is saved and shown on the "Mode Standing TV" card at the top of the admin panel. In the current build it does not change how the kiosk behaves: the idle timer and slideshow work the same way in both modes.</li>
+            <li><strong>Where the settings apply:</strong> the idle time is read every time the countdown restarts, including when the Standing TV view opens again, and the slide duration is read each time a slideshow starts.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>"Timer Idle Auto-Slideshow":</strong> 15 detik (untuk demo cepat), 30 detik (bawaan), 60 detik, atau "Nonaktifkan Timer Otomatis" yang mematikan mulai otomatis. Tombol Slideshow manual tetap bisa dipakai.</li>
+            <li><strong>"Durasi Per Slide":</strong> 4, 6 (disarankan, bawaan), atau 10 detik per slide.</li>
+            <li><strong>"Mode Interaksi Perangkat TV":</strong> "Touchscreen Interactive" atau "Scheduled Auto-Slideshow". Pilihannya disimpan dan tampil di kartu "Mode Standing TV" di bagian atas panel admin. Di versi sekarang, pilihan ini belum mengubah perilaku kiosk: timer idle dan slideshow bekerja sama persis di kedua mode.</li>
+            <li><strong>Kapan pengaturan berlaku:</strong> waktu idle dibaca setiap kali hitungan mundur dimulai ulang, termasuk saat tampilan Standing TV dibuka lagi, dan durasi slide dibaca setiap kali slideshow dimulai.</li>
+          </ul>
+
+          <!-- Tech stack -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Tech Stack</h2>
+          <h2 data-lang="id">Tech Stack</h2>
+          <ul data-lang="en">
+            <li><strong>Kiosk front end:</strong> HTML and Tailwind CSS for the overlay and its gradient, vanilla JavaScript for the logic, and Lucide icons for the hand and play symbols.</li>
+            <li><strong>Idle watcher:</strong> document-level listeners for <code>pointerdown</code>, <code>touchstart</code> and <code>keydown</code>, registered once as passive listeners, so they never slow down scrolling or block a tap. A single <code>setTimeout</code> holds the countdown and is cleared on every input.</li>
+            <li><strong>Slide loop:</strong> one <code>setInterval</code> that moves an index through the archive and wraps around at the end. Stopping it always clears the interval, so two slideshows can never run at once.</li>
+            <li><strong>Admin:</strong> a Laravel application that stores the archive, alumni profiles, menu pillars and TV settings. The kiosk displays that content and follows those settings.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Front end kiosk:</strong> HTML dan Tailwind CSS untuk overlay dan gradasinya, vanilla JavaScript untuk logikanya, dan ikon Lucide untuk simbol tangan dan play.</li>
+            <li><strong>Pemantau idle:</strong> listener di level dokumen untuk <code>pointerdown</code>, <code>touchstart</code>, dan <code>keydown</code>, dipasang sekali sebagai listener pasif, jadi tidak memperlambat scroll atau menahan sentuhan. Satu <code>setTimeout</code> menyimpan hitungan mundur dan dihapus setiap ada input.</li>
+            <li><strong>Putaran slide:</strong> satu <code>setInterval</code> yang menggeser indeks melewati arsip dan kembali ke awal di ujungnya. Menghentikannya selalu menghapus interval, jadi tidak mungkin ada dua slideshow yang jalan bersamaan.</li>
+            <li><strong>Admin:</strong> aplikasi Laravel yang menyimpan arsip, profil alumni, pilar menu, dan pengaturan TV. Kiosk menampilkan konten itu dan mengikuti pengaturan tersebut.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The screen is never idle for long</span>
+                <span data-lang="id">Layar tidak dibiarkan kosong</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Once nobody is using it, the kiosk fills its screen with photos and titles from the archive. People walking past see real school history moving on the screen and a clear invitation to touch it.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Kalau tidak ada yang memakai, kiosk menampilkan foto dan judul dari arsip secara bergantian. Jadi orang yang lewat tetap bisa melihat sejarah sekolah, dan ada tulisan yang mengajak mereka menyentuh layar.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Nothing extra to maintain</span>
+                <span data-lang="id">Tidak perlu menyiapkan konten khusus</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The slideshow is built from the archive itself. When admins add an item, it becomes a slide too. There is no separate playlist or video to keep in sync with the museum.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Isi slideshow diambil langsung dari arsip yang sudah ada. Setiap kali admin menambah arsip baru, arsip itu otomatis ikut tampil sebagai slide. Tidak perlu bikin playlist atau video terpisah, lalu repot menyamakannya dengan isi museum.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Easy to start, easy to tune</span>
+                <span data-lang="id">Mudah dipakai, mudah diatur</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">A visitor needs one tap to leave the slideshow, with no button to hunt for. If the school finds the timer too eager or the slides too fast, an admin changes a select in the TV settings instead of asking for a code change.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Untuk keluar dari slideshow, pengunjung cukup menyentuh layar sekali. Tidak perlu cari tombol. Kalau slideshow terasa terlalu cepat muncul atau slidenya berganti terlalu cepat, admin tinggal ubah pilihannya di pengaturan TV. Tidak perlu minta developer mengubah kode.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="kiosk-idle-attract-slideshow"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

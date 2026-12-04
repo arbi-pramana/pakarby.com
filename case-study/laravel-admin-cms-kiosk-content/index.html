@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laravel Admin CMS for Kiosk Content and TV Settings — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a Laravel-based admin panel where school staff manage the kiosk’s archive, alumni profiles, menu pillars, sub-categories and TV settings from any device." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/laravel-admin-cms-kiosk-content/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Laravel Admin CMS for Kiosk Content and TV Settings — Case Study" />
+    <meta property="og:description" content="A Laravel-based admin panel where school staff manage the kiosk’s archive, alumni profiles, menu pillars, sub-categories and TV settings from any device." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/laravel-admin-cms-kiosk-content/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Laravel Admin CMS for Kiosk Content and TV Settings — Case Study" />
+    <meta name="twitter:description" content="A Laravel-based admin panel where school staff manage the kiosk’s archive, alumni profiles, menu pillars, sub-categories and TV settings from any device." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Laravel Admin CMS for Kiosk Content and TV Settings",
+        "url": "https://www.pakarby.com/case-study/laravel-admin-cms-kiosk-content/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "International School (K-12 Education)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-Gbrffeis.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-B0sHkta8.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-BQlIo9rc.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-B7ZLBu83.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the kiosk and admin front end. Every screenshot on
+      this page is taken from the admin's front-end build. Archive titles and texts were replaced
+      with fictional demo text, school photos are blurred for privacy, alumni names and photos are
+      fictional demo data (stock photos), the QR link points to example.com, and the school's name
+      and logo are hidden.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-700 dark:hover:text-indigo-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-indigo-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #84</span>
+                <span data-lang="id">Studi Kasus #84</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Laravel Admin CMS for Kiosk Content and TV Settings</span>
+              <span data-lang="id">Laravel Admin CMS for Kiosk Content and TV Settings</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Staff Run the Kiosk's Archive, Alumni, Menus and Screen Settings Without Calling a Developer</span>
+              <span data-lang="id">Staf Mengurus Arsip, Alumni, Menu, dan Pengaturan Layar Kiosk Tanpa Perlu Memanggil Developer</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">International School (K-12 Education)</span>
+                <span data-lang="id">Sekolah Internasional (Pendidikan K-12)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer</span>
+                <span data-lang="id">Fullstack Engineer</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Staff Self-Service, Type-Aware Forms &amp; Publication Control for Alumni</span>
+                <span data-lang="id">Staf Bisa Mengurus Sendiri, Form yang Menyesuaikan Tipe Konten &amp; Kontrol Publikasi Alumni</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">An admin panel behind a login with stats cards and four tabs: archive content, menu pillars and sub-categories, alumni directory and TV settings, plus image resizing and compression in the browser</span>
+                <span data-lang="id">Admin panel di balik login dengan kartu ringkasan dan empat tab: konten arsip, pilar menu dan sub-kategori, direktori alumni, dan pengaturan TV, plus pengecilan dan kompresi foto di browser</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin Panel · Content Management</span>
+                  <span data-lang="id">Admin Panel · Manajemen Konten</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/admin-content-DPV0DkXI.jpg"
+                  width="1440"
+                  height="1981"
+                  alt="Admin Control Panel with Salin Link Admin, Reset Demo and Buka Standing TV buttons in the header, four stats cards (Total Arsip Museum 18 across 6 main menus, Alumni Publik (Approved) 3 of 4, Video &amp; Then/Now 2, Mode Standing TV Touchscreen with portrait orientation), the tabs Manajemen Konten, Menu &amp; Sub-Kategori, Alumni and Pengaturan TV, and the Koleksi Arsip Museum Digital table with a main-menu filter, a media-type filter, a search box and 18 archive items, each with a blurred thumbnail, title, pillar and sub-category, year, a type badge (Artikel, Album with photo count, Video, Then &amp; Now) and edit and delete buttons (demo data, school photos blurred, branding removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The content tab of the admin panel. Four cards sum up the archive, the public alumni, the interactive media and the TV mode. Below them, every archive item sits in one table that staff can filter by main menu and media type or search by title or year. "Reset Demo" belongs to this demo build only: it restores the sample data.</span>
+              <span data-lang="id">Tab konten di admin panel. Empat kartu di atas merangkum jumlah arsip, alumni yang tampil publik, media interaktif, dan mode TV. Di bawahnya, semua arsip ada dalam satu tabel. Staf bisa memfilternya per menu utama dan tipe media, atau mencari lewat judul atau tahun. Tombol "Reset Demo" hanya ada di build demo ini, gunanya mengembalikan data contoh.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-indigo-700 dark:prose-a:text-indigo-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            The school's digital museum runs on a standing touch-screen TV, the "Standing TV". Its content changes often: a new
+            graduation album, an article about a milestone, an alumni profile, a new sub-category under a pillar. This case study
+            covers the <strong>admin panel</strong> behind it. It is a <strong>Laravel application</strong> that holds the
+            archive, the alumni profiles, the menu pillars and the TV settings, and the kiosk displays what it holds. Staff open it
+            in a browser, sign in, and manage everything from four tabs: <strong>Manajemen Konten</strong>,
+            <strong>Menu &amp; Sub-Kategori</strong>, <strong>Alumni</strong> and <strong>Pengaturan TV</strong>.
+            The content form changes its fields to match the media type, alumni only reach the screen once their status is
+            approved, and uploaded photos are resized and compressed in the browser before they are saved.
+          </p>
+          <p data-lang="id">
+            Museum digital sekolah ini tampil di TV layar sentuh yang berdiri, namanya "Standing TV". Isinya sering berubah:
+            album wisuda baru, artikel tentang sebuah tonggak sejarah, profil alumni, atau sub-kategori baru di sebuah pilar.
+            Studi kasus ini membahas <strong>admin panel</strong> di belakangnya. Admin ini adalah <strong>aplikasi Laravel</strong>
+            yang menyimpan arsip, profil alumni, pilar menu, dan pengaturan TV, lalu kiosk menampilkan isinya. Staf cukup membuka
+            browser, login, lalu mengatur semuanya dari empat tab: <strong>Manajemen Konten</strong>,
+            <strong>Menu &amp; Sub-Kategori</strong>, <strong>Alumni</strong>, dan <strong>Pengaturan TV</strong>.
+            Form konten menyesuaikan isiannya dengan tipe media, alumni baru muncul di layar setelah statusnya disetujui, dan foto
+            yang diunggah diperkecil serta dikompres di browser sebelum disimpan.
+          </p>
+
+          <!-- The problem -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Content that never stops growing:</strong> every school year adds photos, events, achievements and graduates. If each update needs a developer, the kiosk falls behind the school.</li>
+            <li><strong>Four kinds of content, four sets of fields:</strong> an article needs a body, an album needs many photos, a video needs a link, a Then &amp; Now item needs two matching photos. One generic form would let staff save items the kiosk cannot show properly.</li>
+            <li><strong>Alumni and privacy:</strong> a graduate's photo, name and message should only appear on a public screen once publication is agreed. That decision has to be easy to make and easy to reverse.</li>
+            <li><strong>The menu itself changes:</strong> pillars and sub-categories are not fixed. Staff need to rename a pillar, change its icon or add a sub-category without touching code.</li>
+            <li><strong>Phone photos are large:</strong> pictures straight from a phone or camera are far bigger than a TV card needs, and a kiosk full of oversized images is slow to browse.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Konten yang terus bertambah:</strong> setiap tahun ajaran ada foto, acara, prestasi, dan lulusan baru. Kalau setiap perubahan harus lewat developer, isi kiosk pasti tertinggal.</li>
+            <li><strong>Empat jenis konten, empat set isian:</strong> artikel butuh isi tulisan, album butuh banyak foto, video butuh link, dan Then &amp; Now butuh dua foto yang berpasangan. Kalau formnya satu untuk semua, staf bisa menyimpan konten yang tidak bisa ditampilkan dengan benar di kiosk.</li>
+            <li><strong>Alumni dan privasi:</strong> foto, nama, dan pesan alumni baru boleh tampil di layar publik setelah publikasinya disetujui. Keputusan ini harus gampang dibuat dan gampang dibatalkan.</li>
+            <li><strong>Menunya sendiri bisa berubah:</strong> pilar dan sub-kategori tidak tetap. Staf perlu bisa mengganti nama pilar, mengganti ikonnya, atau menambah sub-kategori tanpa menyentuh kode.</li>
+            <li><strong>Foto dari HP itu besar:</strong> foto langsung dari HP atau kamera jauh lebih besar dari yang dibutuhkan kartu di TV, dan kiosk yang penuh gambar besar jadi berat saat dijelajahi.</li>
+          </ul>
+
+          <!-- The solution -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>One Panel, Four Tabs:</strong> everything the kiosk shows is edited in one place, split by what it is: archive items, menu structure, alumni and TV behaviour.</li>
+            <li><strong>The Form Follows the Media Type:</strong> picking a type in the content form shows only the fields that type needs and marks the required ones. Saving checks them, so an album without photos or a video without a valid YouTube link is never stored.</li>
+            <li><strong>Publication Is a Status, Not a Deletion:</strong> each alumni profile is either "Approved (Publik)" or "Privat / Disembunyikan". One click flips it. A hidden profile stays in the directory but disappears from the kiosk.</li>
+            <li><strong>Menus Are Data:</strong> pillars and their sub-categories are records staff can add, edit and delete, each with a code, title, tagline and icon. The kiosk home screen is built from them.</li>
+            <li><strong>Shrink Images Before They Leave the Browser:</strong> uploads are checked, resized and re-encoded as JPEG on the staff member's own device, so only a right-sized image is saved.</li>
+            <li><strong>Usable on Any Device:</strong> the panel is marked "Desktop • Laptop • Mobile Ready". On small screens the tables turn into card lists and the tab bar can be dragged sideways.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satu Panel, Empat Tab:</strong> semua yang tampil di kiosk diatur di satu tempat, dipisah sesuai jenisnya: arsip, struktur menu, alumni, dan perilaku TV.</li>
+            <li><strong>Form Mengikuti Tipe Media:</strong> begitu tipe dipilih di form konten, yang muncul hanya isian yang dibutuhkan tipe itu, lengkap dengan tanda wajib. Saat disimpan, isian itu dicek. Jadi album tanpa foto atau video tanpa link YouTube yang valid tidak akan tersimpan.</li>
+            <li><strong>Publikasi Itu Status, Bukan Hapus:</strong> setiap profil alumni berstatus "Approved (Publik)" atau "Privat / Disembunyikan". Cukup satu klik untuk menggantinya. Profil yang disembunyikan tetap ada di direktori, tapi hilang dari kiosk.</li>
+            <li><strong>Menu Itu Data:</strong> pilar dan sub-kategorinya adalah data yang bisa ditambah, diubah, dan dihapus staf, masing-masing dengan kode, judul, tagline, dan ikon. Layar utama kiosk disusun dari data ini.</li>
+            <li><strong>Perkecil Foto Sebelum Keluar dari Browser:</strong> foto yang diunggah dicek, diperkecil, dan disimpan ulang sebagai JPEG di perangkat staf sendiri. Yang tersimpan hanya foto dengan ukuran yang pas.</li>
+            <li><strong>Bisa Dipakai di Perangkat Apa Saja:</strong> panelnya bertanda "Desktop • Laptop • Mobile Ready". Di layar kecil, tabel berubah jadi daftar kartu dan baris tab bisa digeser ke samping.</li>
+          </ul>
+
+          <!-- Architecture -->
+          <a id="architecture" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Architecture</h2>
+          <h2 data-lang="id">Arsitektur</h2>
+          <p data-lang="en">
+            The split is simple. The admin is a <strong>Laravel application</strong>. It holds four kinds of data: the archive
+            items, the alumni profiles, the menu pillars with their sub-categories, and the TV settings. The kiosk is the display
+            side. It reads that content and shows it on the Standing TV: the pillars on the home screen, the items inside each
+            pillar, the approved alumni, and the idle timer, slide duration, QR link and orientation from the settings. Staff only
+            ever touch the admin. From the admin header, "Buka Standing TV" switches to the kiosk view so they can check the result
+            straight away.
+          </p>
+          <p data-lang="id">
+            Pembagiannya sederhana. Admin adalah <strong>aplikasi Laravel</strong>. Isinya empat jenis data: item arsip, profil
+            alumni, pilar menu beserta sub-kategorinya, dan pengaturan TV. Kiosk adalah sisi tampilan. Kiosk membaca konten itu
+            lalu menampilkannya di Standing TV: pilar di layar utama, item di dalam tiap pilar, alumni yang sudah disetujui, serta
+            timer idle, durasi slide, link QR, dan orientasi dari pengaturan. Staf hanya berurusan dengan admin. Dari header admin,
+            tombol "Buka Standing TV" langsung pindah ke tampilan kiosk, jadi hasilnya bisa dicek saat itu juga.
+          </p>
+
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
+              <span data-lang="en">Who owns what</span>
+              <span data-lang="id">Siapa memegang apa</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">Staff → Laravel admin → </span><span data-lang="id">Staf → admin Laravel → </span><span class="text-indigo-700 dark:text-indigo-400">Standing TV</span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Data in the admin</span><span data-lang="id">Data di admin</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">What the kiosk does with it</span><span data-lang="id">Yang dilakukan kiosk dengannya</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Archive items</span><span data-lang="id">Item arsip</span></td>
+                    <td class="py-2.5"><span data-lang="en">Shows them inside their pillar and sub-category, opens each one in the view for its type, and cycles them in the idle slideshow</span><span data-lang="id">Menampilkannya di pilar dan sub-kategorinya, membuka tiap item sesuai tipenya, dan memutarnya di slideshow saat idle</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Menu pillars</span><span data-lang="id">Pilar menu</span></td>
+                    <td class="py-2.5"><span data-lang="en">Builds the home screen cards with code, title, tagline, icon and item count, plus the sub-category chips</span><span data-lang="id">Menyusun kartu di layar utama lengkap dengan kode, judul, tagline, ikon, dan jumlah item, plus chip sub-kategori</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Alumni profiles</span><span data-lang="id">Profil alumni</span></td>
+                    <td class="py-2.5"><span data-lang="en">Shows only approved profiles in the alumni cards, the year filters and search</span><span data-lang="id">Hanya menampilkan profil yang disetujui di kartu alumni, filter tahun, dan pencarian</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">TV settings</span><span data-lang="id">Pengaturan TV</span></td>
+                    <td class="py-2.5"><span data-lang="en">Uses the idle timer, slide duration, QR link and default orientation</span><span data-lang="id">Memakai timer idle, durasi slide, link QR, dan orientasi default</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Admin modules -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Admin Modules</h2>
+          <h2 data-lang="id">Modul Admin</h2>
+
+          <h3 data-lang="en">Getting In and the Header</h3>
+          <h3 data-lang="id">Masuk dan Header Admin</h3>
+          <p data-lang="en">
+            The admin panel is reached from the "Admin Panel" button in the kiosk's top bar, or from a shared admin link. Either
+            way it opens on the "Admin Panel Login" card first, so the panel sits behind a login. "Keluar" signs out. Once inside,
+            the header has three actions: <strong>"Salin Link Admin"</strong> copies the admin link to share with a colleague,
+            <strong>"Buka Standing TV"</strong> switches to the kiosk view, and "Reset Demo" exists only in the demo build to
+            restore the sample data.
+          </p>
+          <p data-lang="id">
+            Admin panel bisa dibuka dari tombol "Admin Panel" di bar atas kiosk, atau dari link admin yang dibagikan. Dua-duanya
+            selalu membuka kartu "Admin Panel Login" lebih dulu, jadi panelnya ada di balik login. Tombol "Keluar" untuk logout.
+            Setelah masuk, di header ada tiga aksi: <strong>"Salin Link Admin"</strong> menyalin link admin untuk dibagikan ke
+            rekan kerja, <strong>"Buka Standing TV"</strong> pindah ke tampilan kiosk, dan "Reset Demo" yang cuma ada di build demo
+            untuk mengembalikan data contoh.
+          </p>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Behind a Login</span>
+                <span data-lang="id">Di Balik Login</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Login</span>
+                    <span data-lang="id">Admin Panel · Login</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-login-B2aumI2R.jpg" width="1440" height="900" loading="lazy" alt="Admin Panel Login card with the subtitle about managing the archive and the Standing TV, an empty Username / Email Admin field, an empty Kata Sandi field, an orange Masuk ke Admin Panel button and a Kembali ke Layar Standing TV link, under a top bar with the Standing TV and Admin Panel switch (demo data, school photos blurred, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The login card staff see before the panel. "Kembali ke Layar Standing TV" leads back to the kiosk for anyone who opened the admin by mistake.</span>
+                <span data-lang="id">Kartu login yang dilihat staf sebelum masuk panel. Kalau ada yang tidak sengaja membuka admin, tombol "Kembali ke Layar Standing TV" membawanya kembali ke kiosk.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <h3 data-lang="en">Stats Cards</h3>
+          <h3 data-lang="id">Kartu Ringkasan</h3>
+          <ul data-lang="en">
+            <li><strong>Total Arsip Museum:</strong> the number of archive items and how many main menus they are spread across.</li>
+            <li><strong>Alumni Publik (Approved):</strong> approved profiles out of all profiles, for example 3 / 4.</li>
+            <li><strong>Video &amp; Then/Now:</strong> how many interactive items exist.</li>
+            <li><strong>Mode Standing TV:</strong> the interaction mode chosen in the settings and the current orientation.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Total Arsip Museum:</strong> jumlah item arsip dan tersebar di berapa menu utama.</li>
+            <li><strong>Alumni Publik (Approved):</strong> jumlah profil yang disetujui dibanding semua profil, misalnya 3 / 4.</li>
+            <li><strong>Video &amp; Then/Now:</strong> jumlah item interaktif yang ada.</li>
+            <li><strong>Mode Standing TV:</strong> mode interaksi yang dipilih di pengaturan dan orientasi yang sedang dipakai.</li>
+          </ul>
+
+          <h3 data-lang="en">Manajemen Konten (Archive Content)</h3>
+          <h3 data-lang="id">Manajemen Konten</h3>
+          <ul data-lang="en">
+            <li><strong>One table for the whole archive:</strong> each row shows a thumbnail, title and short description, the main menu and sub-category, the year or class, a type badge (Artikel, Album with its photo count, Video, Then &amp; Now) and edit and delete buttons.</li>
+            <li><strong>Filters and search:</strong> "Semua Menu Utama" narrows the list to one pillar, "Semua Tipe Media" to one type, and "Cari judul atau tahun..." searches titles, years and sub-category names as you type. After a new item is saved, the filters reset so it shows up in the list straight away.</li>
+            <li><strong>Pillar first, then sub-category:</strong> in the form, the sub-category dropdown only lists the sub-categories of the chosen main menu.</li>
+            <li><strong>Fields per type:</strong>
+              Photo Album gets a multi-photo upload (at least one photo, the first one becomes the cover, up to 100).
+              Artikel needs a thumbnail, which is also the article image, a short summary for the gallery card and the full body, where a blank line starts a new paragraph.
+              Video Memories needs a YouTube link (watch, youtu.be, shorts or embed links work) and takes an optional thumbnail. Without one, YouTube's own thumbnail is used.
+              Then &amp; Now needs two photos, "Then" and "Now".
+            </li>
+            <li><strong>Checks on save:</strong> a missing required photo, an empty article body or an invalid YouTube link stops the save with a short message that says what is missing.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satu tabel untuk seluruh arsip:</strong> setiap baris berisi thumbnail, judul, dan deskripsi singkat, menu utama dan sub-kategori, tahun atau angkatan, badge tipe (Artikel, Album beserta jumlah fotonya, Video, Then &amp; Now), serta tombol edit dan hapus.</li>
+            <li><strong>Filter dan pencarian:</strong> "Semua Menu Utama" untuk menyaring per pilar, "Semua Tipe Media" untuk menyaring per tipe, dan kolom "Cari judul atau tahun..." langsung mencari di judul, tahun, dan nama sub-kategori sambil mengetik. Setelah item baru disimpan, filter dikosongkan lagi supaya item itu langsung kelihatan di daftar.</li>
+            <li><strong>Pilih pilar dulu, baru sub-kategori:</strong> di form, pilihan sub-kategori hanya berisi sub-kategori milik menu utama yang dipilih.</li>
+            <li><strong>Isian sesuai tipe:</strong>
+              Photo Album punya upload banyak foto sekaligus (minimal satu, foto pertama jadi cover, maksimal 100).
+              Artikel wajib punya thumbnail yang sekaligus jadi gambar artikel, ringkasan singkat untuk kartu galeri, dan isi lengkap. Baris kosong berarti paragraf baru.
+              Video Memories wajib diisi link YouTube (link watch, youtu.be, shorts, atau embed bisa dipakai) dan boleh diberi thumbnail. Kalau kosong, dipakai thumbnail dari YouTube.
+              Then &amp; Now wajib punya dua foto, "Then" dan "Now".
+            </li>
+            <li><strong>Dicek saat disimpan:</strong> kalau foto wajib belum ada, isi artikel kosong, atau link YouTube tidak valid, penyimpanan dibatalkan dengan pesan singkat yang menyebut apa yang kurang.</li>
+          </ul>
+
+          <h3 data-lang="en">Menu &amp; Sub-Kategori (Pillars)</h3>
+          <h3 data-lang="id">Menu &amp; Sub-Kategori</h3>
+          <ul data-lang="en">
+            <li><strong>One card per pillar:</strong> code, title, tagline, the number of items in it ("4 Konten") and its sub-category chips, with Edit and Hapus buttons. "Tambah Menu Utama" adds a new pillar and suggests the next code number.</li>
+            <li><strong>The pillar form:</strong> "Kode Nomor", "Judul Menu Utama", "Subjudul / Tagline" and "Ikon (Lucide Icon)", picked from a short list such as Landmark, Graduation Cap, Camera, Trophy or Globe. The chosen icon appears on the pillar's card on the kiosk home screen.</li>
+            <li><strong>Sub-categories as a list:</strong> each sub-category is its own row with a delete button, and "Tambah Sub-Kategori" adds a row. Empty rows are ignored on save.</li>
+            <li><strong>Guards:</strong> a code already used by another pillar is refused, changing a pillar's code moves its items along with it, and the last remaining pillar cannot be deleted.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satu kartu per pilar:</strong> kode, judul, tagline, jumlah item di dalamnya ("4 Konten"), dan chip sub-kategorinya, dengan tombol Edit dan Hapus. "Tambah Menu Utama" untuk menambah pilar baru, dan nomor kode berikutnya sudah langsung disarankan.</li>
+            <li><strong>Form pilar:</strong> "Kode Nomor", "Judul Menu Utama", "Subjudul / Tagline", dan "Ikon (Lucide Icon)" yang dipilih dari daftar singkat, misalnya Landmark, Graduation Cap, Camera, Trophy, atau Globe. Ikon yang dipilih muncul di kartu pilar di layar utama kiosk.</li>
+            <li><strong>Sub-kategori berupa daftar:</strong> setiap sub-kategori ada di barisnya sendiri dengan tombol hapus, dan "Tambah Sub-Kategori" menambah baris baru. Baris yang kosong diabaikan saat disimpan.</li>
+            <li><strong>Pengaman:</strong> kode yang sudah dipakai pilar lain ditolak, mengganti kode pilar ikut memindahkan item-itemnya, dan pilar terakhir tidak bisa dihapus.</li>
+          </ul>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Menu Structure</span>
+                <span data-lang="id">Struktur Menu</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Menus &amp; Sub-Categories</span>
+                    <span data-lang="id">Admin Panel · Menu &amp; Sub-Kategori</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-menus-G_l5mACI.jpg" width="1440" height="1217" loading="lazy" alt="Menu &amp; Sub-Kategori tab titled Struktur Menu Utama &amp; Sub-Kategori with a Tambah Menu Utama button and six pillar cards, 01 Our History, 02 Alumni Gallery, 03 Memories Through the Years, 04 Alumni Stories, 05 Hall of Fame and 06 People Who Shaped Our School, each with a tagline, a content count badge such as 4 Konten, its sub-category chips and Edit and Hapus buttons (demo data, school photos blurred, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The six pillars of the kiosk home screen as editable cards. The badge counts the archive items in each pillar, and the chips are the sub-categories visitors see inside it.</span>
+                <span data-lang="id">Enam pilar di layar utama kiosk, tampil sebagai kartu yang bisa diedit. Badge-nya menghitung item arsip di tiap pilar, dan chip-nya adalah sub-kategori yang dilihat pengunjung di dalam pilar itu.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Editing a Pillar</span>
+                <span data-lang="id">Mengedit Pilar</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Edit Pillar</span>
+                    <span data-lang="id">Admin Panel · Edit Pilar</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-menu-form-VHkysdyH.jpg" width="1440" height="900" loading="lazy" alt="Edit Menu Utama &amp; Sub-Kategori dialog for pillar 01 OUR HISTORY with the fields Kode Nomor, Judul Menu Utama, Subjudul / Tagline and Ikon (Lucide Icon) set to Landmark (Sejarah), a Daftar Sub-Kategori list of rows (The Beginning, School Timeline, Our Campuses, Milestones, Then &amp; Now) each with a delete button, a Tambah Sub-Kategori button and Batal and Simpan Menu buttons (demo data, school photos blurred, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Editing the Our History pillar. Code, title, tagline and icon sit at the top, and the sub-categories are a list that grows with "Tambah Sub-Kategori" and shrinks with the bin buttons.</span>
+                <span data-lang="id">Mengedit pilar Our History. Kode, judul, tagline, dan ikon ada di atas. Sub-kategorinya berupa daftar yang bisa ditambah lewat "Tambah Sub-Kategori" dan dikurangi lewat tombol tempat sampah.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <h3 data-lang="en">Alumni (Directory and Publication)</h3>
+          <h3 data-lang="id">Alumni (Direktori dan Publikasi)</h3>
+          <ul data-lang="en">
+            <li><strong>Directory table:</strong> photo, name and a line of their message, "Tahun Kelulusan", "Universitas / Karier", "Status Publikasi" and edit and delete buttons. The tab says it plainly: only alumni with status "Approved (Disetujui)" appear on the Standing TV.</li>
+            <li><strong>One-click publication toggle:</strong> the status badge is a button. Clicking it switches between "Approved (Publik)" and "Privat / Disembunyikan", and a short message confirms whether the profile is now shown on or hidden from the TV.</li>
+            <li><strong>Alumni form:</strong> photo upload with preview, full name, graduation year, "Status Publikasi" ("Approved (Tampil di TV)" or "Pending / Privat"), current university or profession, and a short message to the school.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tabel direktori:</strong> foto, nama dan sepenggal pesannya, "Tahun Kelulusan", "Universitas / Karier", "Status Publikasi", serta tombol edit dan hapus. Di tab ini juga tertulis jelas: hanya alumni berstatus "Approved (Disetujui)" yang tampil di Standing TV.</li>
+            <li><strong>Ganti status publikasi dengan satu klik:</strong> badge status itu sebenarnya tombol. Sekali klik, statusnya berganti antara "Approved (Publik)" dan "Privat / Disembunyikan", lalu muncul pesan singkat yang memastikan profil itu sekarang tampil atau disembunyikan dari TV.</li>
+            <li><strong>Form alumni:</strong> upload foto dengan pratinjau, nama lengkap, tahun kelulusan, "Status Publikasi" ("Approved (Tampil di TV)" atau "Pending / Privat"), universitas atau profesi saat ini, dan pesan singkat untuk sekolah.</li>
+          </ul>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Alumni Directory</span>
+                <span data-lang="id">Direktori Alumni</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Alumni</span>
+                    <span data-lang="id">Admin Panel · Alumni</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-alumni-DTR08hJk.jpg" width="1440" height="963" loading="lazy" alt="Alumni tab titled Direktori Alumni with a note that only Approved (Disetujui) alumni appear on the Standing TV, a Tambah Data Alumni button and a table of four alumni with photo, name, quoted message, graduation year, university and career, three green Approved (Publik) badges and one amber Privat / Disembunyikan badge, plus edit and delete buttons per row (demo data, school photos blurred, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Four profiles, three public and one hidden. The hidden one stays in the directory with all its details, it just does not reach the kiosk. That matches the "3 / 4" on the stats card.</span>
+                <span data-lang="id">Empat profil, tiga tampil publik dan satu disembunyikan. Yang disembunyikan tetap ada di direktori lengkap dengan datanya, hanya tidak muncul di kiosk. Angka ini sama dengan "3 / 4" di kartu ringkasan.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <h3 data-lang="en">Pengaturan TV (TV Settings)</h3>
+          <h3 data-lang="id">Pengaturan TV</h3>
+          <ul data-lang="en">
+            <li><strong>"Mode Interaksi Perangkat TV":</strong> "Touchscreen Interactive" or "Scheduled Auto-Slideshow". The chosen mode is shown on the Mode Standing TV stats card.</li>
+            <li><strong>"Timer Idle Auto-Slideshow":</strong> 15, 30 or 60 seconds without a touch before the kiosk starts its slideshow, or off.</li>
+            <li><strong>"Durasi Per Slide":</strong> 4, 6 or 10 seconds per slide.</li>
+            <li><strong>"URL QR Code":</strong> the link behind the QR code on the kiosk. Change the URL and the QR image follows.</li>
+            <li><strong>"Default Orientasi Tampilan Preview":</strong> "Portrait Standing TV (9:16 Kiosk Frame)" or "Landscape / Fullscreen Responsive".</li>
+            <li><strong>No save button:</strong> each field saves as soon as it changes, and a short message confirms it.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>"Mode Interaksi Perangkat TV":</strong> "Touchscreen Interactive" atau "Scheduled Auto-Slideshow". Mode yang dipilih tampil di kartu ringkasan Mode Standing TV.</li>
+            <li><strong>"Timer Idle Auto-Slideshow":</strong> 15, 30, atau 60 detik tanpa sentuhan sebelum kiosk memulai slideshow, atau dimatikan.</li>
+            <li><strong>"Durasi Per Slide":</strong> 4, 6, atau 10 detik per slide.</li>
+            <li><strong>"URL QR Code":</strong> link di balik kode QR di kiosk. Begitu URL-nya diganti, gambar QR ikut berubah.</li>
+            <li><strong>"Default Orientasi Tampilan Preview":</strong> "Portrait Standing TV (9:16 Kiosk Frame)" atau "Landscape / Fullscreen Responsive".</li>
+            <li><strong>Tanpa tombol simpan:</strong> setiap isian langsung tersimpan begitu diubah, lalu muncul pesan singkat sebagai konfirmasi.</li>
+          </ul>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">TV Settings</span>
+                <span data-lang="id">Pengaturan TV</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · TV Settings</span>
+                    <span data-lang="id">Admin Panel · Pengaturan TV</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-settings-B9Ue8pu7.jpg" width="1440" height="900" loading="lazy" alt="Pengaturan TV tab with two panels: Keputusan Teknis &amp; Mode Perangkat with the interaction mode choice Touchscreen Interactive (selected) or Scheduled Auto-Slideshow, Timer Idle Auto-Slideshow set to 30 Detik (Standar) and Durasi Per Slide set to 6 Detik (Direkomendasikan); and QR Code Mobile &amp; Orientasi Layar with the URL QR Code field set to an example.com link and Default Orientasi Tampilan Preview set to Portrait Standing TV (9:16 Kiosk Frame) (demo data, school photos blurred, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Everything about how the Standing TV behaves, on one screen. The note under the QR field says it directly: the QR code on the TV updates to match the URL above.</span>
+                <span data-lang="id">Semua yang mengatur perilaku Standing TV ada di satu layar. Catatan di bawah kolom QR menjelaskannya langsung: kode QR di TV otomatis mengikuti URL di atasnya.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Image handling -->
+          <a id="images" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Image Handling in the Browser</h2>
+          <h2 data-lang="id">Pengolahan Foto di Browser</h2>
+          <p data-lang="en">
+            Every photo field in the admin goes through the same step before anything is saved. It runs on the staff member's own
+            device, in the browser.
+          </p>
+          <p data-lang="id">
+            Semua kolom foto di admin melewati langkah yang sama sebelum apa pun disimpan. Prosesnya berjalan di perangkat staf
+            sendiri, di dalam browser.
+          </p>
+          <ul data-lang="en">
+            <li><strong>Check first:</strong> files that are not images are refused, and so is any photo over the <strong>3 MB</strong> limit. The message names the file and its size.</li>
+            <li><strong>Resize to a maximum dimension:</strong> the longest side is scaled down to <strong>1280 px</strong> for main photos, "Then" photos, album photos and article images, <strong>480 px</strong> for card thumbnails and <strong>500 px</strong> for alumni photos. Smaller images are never enlarged.</li>
+            <li><strong>Re-encode as JPEG:</strong> the image is redrawn on a white background and saved as JPEG at quality 0.8 for album photos, 0.82 for content images and 0.85 for alumni photos.</li>
+            <li><strong>Albums in one go:</strong> staff can pick many photos at once, up to 100 per album. The status line counts progress ("Memproses foto 3 dari 12..."), and files that are too large or not images are skipped and reported, while the rest are added.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Dicek dulu:</strong> file yang bukan gambar ditolak, begitu juga foto yang lebih dari batas <strong>3 MB</strong>. Pesannya menyebut nama file dan ukurannya.</li>
+            <li><strong>Diperkecil sampai ukuran maksimal:</strong> sisi terpanjang diperkecil jadi <strong>1280 px</strong> untuk foto utama, foto "Then", foto album, dan gambar artikel, <strong>480 px</strong> untuk thumbnail kartu, dan <strong>500 px</strong> untuk foto alumni. Foto yang sudah kecil tidak diperbesar.</li>
+            <li><strong>Disimpan ulang sebagai JPEG:</strong> gambar digambar ulang di atas latar putih lalu disimpan sebagai JPEG dengan kualitas 0,8 untuk foto album, 0,82 untuk gambar konten, dan 0,85 untuk foto alumni.</li>
+            <li><strong>Album sekaligus:</strong> staf bisa memilih banyak foto sekaligus, maksimal 100 per album. Baris status menunjukkan progresnya ("Memproses foto 3 dari 12..."). File yang terlalu besar atau bukan gambar dilewati dan dilaporkan, sisanya tetap ditambahkan.</li>
+          </ul>
+
+          <!-- Tech stack -->
+          <a id="stack" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Tech Stack</h2>
+          <h2 data-lang="id">Tech Stack</h2>
+          <ul data-lang="en">
+            <li><strong>Admin application:</strong> Laravel, holding the archive, alumni profiles, menu pillars and TV settings.</li>
+            <li><strong>Front end:</strong> HTML, Tailwind CSS and vanilla JavaScript, with Lucide icons for the interface and the pillar icons.</li>
+            <li><strong>Media:</strong> YouTube embeds and thumbnails for video items, a QR image service for the kiosk's QR code, and the browser's canvas for resizing and compressing uploads.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Aplikasi admin:</strong> Laravel, yang menyimpan arsip, profil alumni, pilar menu, dan pengaturan TV.</li>
+            <li><strong>Front end:</strong> HTML, Tailwind CSS, dan vanilla JavaScript, dengan ikon Lucide untuk antarmuka dan ikon pilar.</li>
+            <li><strong>Media:</strong> embed dan thumbnail YouTube untuk item video, layanan gambar QR untuk kode QR di kiosk, dan canvas browser untuk memperkecil dan mengompres foto yang diunggah.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The kiosk keeps up with the school</span>
+                <span data-lang="id">Isi kiosk bisa mengikuti perkembangan sekolah</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">New albums, articles, videos, alumni and even new pillars are added by the staff who know the content. Nobody has to wait for a developer to change what the Standing TV shows.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Album, artikel, video, alumni baru, bahkan pilar baru ditambahkan sendiri oleh staf yang paham isinya. Tidak perlu menunggu developer untuk mengubah apa yang tampil di Standing TV.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Broken items are stopped at the form</span>
+                <span data-lang="id">Konten yang tidak lengkap tertahan di form</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because the form asks only for what each type needs and checks it on save, an item that reaches the kiosk has what its view requires: photos for an album, a body for an article, a valid link for a video, two photos for Then &amp; Now.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena form hanya meminta yang dibutuhkan tiap tipe dan mengeceknya saat disimpan, item yang sampai ke kiosk sudah punya semua yang dibutuhkan tampilannya: foto untuk album, isi untuk artikel, link yang valid untuk video, dan dua foto untuk Then &amp; Now.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Alumni privacy is one visible switch</span>
+                <span data-lang="id">Privasi alumni cukup satu tombol yang kelihatan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Each profile shows its publication status in the directory, and changing it takes one click. Hiding a profile does not lose its data, so it can be published again later without retyping anything.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Status publikasi setiap profil terlihat di direktori, dan menggantinya cukup sekali klik. Menyembunyikan profil tidak menghapus datanya, jadi nanti bisa ditampilkan lagi tanpa perlu mengetik ulang.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Right-sized photos by default</span>
+                <span data-lang="id">Ukuran foto otomatis pas</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Staff can upload straight from a phone or camera. The browser shrinks each photo to the size its place on the kiosk needs, so the archive stays light without anyone editing images first.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Staf bisa langsung mengunggah dari HP atau kamera. Browser memperkecil setiap foto sesuai kebutuhan tempatnya di kiosk, jadi arsip tetap ringan tanpa ada yang perlu mengedit foto dulu.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="laravel-admin-cms-kiosk-content"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

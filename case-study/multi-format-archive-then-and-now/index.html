@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-Format Archive: Articles, Photo Albums, Videos and Then &amp; Now — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: one archive that holds articles, swipeable photo albums, YouTube videos and Then &amp; Now comparisons, each with its own form fields and its own viewer on the kiosk." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/multi-format-archive-then-and-now/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Multi-Format Archive: Articles, Photo Albums, Videos and Then &amp; Now — Case Study" />
+    <meta property="og:description" content="One archive, four formats. The item type decides both the admin form and the viewer on the school's kiosk: articles, swipeable photo albums, YouTube videos and a drag slider for Then &amp; Now." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/multi-format-archive-then-and-now/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Multi-Format Archive: Articles, Photo Albums, Videos and Then &amp; Now — Case Study" />
+    <meta name="twitter:description" content="One archive, four formats. The item type decides both the admin form and the viewer on the school's kiosk: articles, swipeable photo albums, YouTube videos and a drag slider for Then &amp; Now." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Multi-Format Archive: Articles, Photo Albums, Videos and Then & Now",
+        "url": "https://www.pakarby.com/case-study/multi-format-archive-then-and-now/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "International School (K-12 Education)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-Gbrffeis.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-B0sHkta8.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-BQlIo9rc.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-B7ZLBu83.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the kiosk and admin front end. Archive titles and
+      texts were replaced with fictional demo text, school photos are blurred for privacy,
+      alumni names and photos are fictional demo data (stock photos), the QR link points to
+      example.com, and the school's name and logo are hidden.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-700 dark:hover:text-indigo-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-indigo-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #83</span>
+                <span data-lang="id">Studi Kasus #83</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Multi-Format Archive: Articles, Photo Albums, Videos and Then &amp; Now</span>
+              <span data-lang="id">Multi-Format Archive: Articles, Photo Albums, Videos and Then &amp; Now</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">One Content Model, Four Formats: the Type Decides the Admin Form and the Viewer on the Kiosk</span>
+              <span data-lang="id">Satu Model Konten, Empat Format: Tipe Menentukan Form di Admin dan Tampilan di Kiosk</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">International School (K-12 Education)</span>
+                <span data-lang="id">Sekolah Internasional (Pendidikan K-12)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer</span>
+                <span data-lang="id">Fullstack Engineer</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">One Content Model, a Viewer per Format &amp; a Form That Asks Only for What the Format Needs</span>
+                <span data-lang="id">Satu Model Konten, Tampilan Khusus per Format &amp; Form yang Hanya Meminta yang Dibutuhkan</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Four item types, a detail view per type on the kiosk (article reader, album with arrows, swipe and thumbnails, YouTube embed, Then &amp; Now drag slider), type-aware fields and required checks in the admin content form, multi-photo album upload and in-browser image compression</span>
+                <span data-lang="id">Empat tipe item, tampilan detail per tipe di kiosk (pembaca artikel, album dengan panah, swipe, dan thumbnail, embed YouTube, slider geser Then &amp; Now), field dan validasi wajib per tipe di form konten admin, upload album banyak foto, dan kompresi gambar di browser</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="max-w-sm mx-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Standing TV · Then &amp; Now</span>
+                  <span data-lang="id">Standing TV · Then &amp; Now</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/kiosk-then-now-COjJ0ZiM.jpg"
+                  width="960"
+                  height="1800"
+                  alt="Then and Now detail view on the kiosk: header OUR HISTORY • THEN &amp; NOW with the year line Dahulu vs 2026 and a Tutup button; one image split by an orange divider with a round drag handle, the left half labelled DAHULU (THEN) showing a classroom and the right half labelled SEKARANG (NOW); a hint to drag the orange line left or right, the title Transformasi Gedung Kampus with a short description, and a Kembali ke Galeri button at the bottom (demo data, school photos blurred, branding removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl mx-auto text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">A Then &amp; Now item on the kiosk. The old photo sits on top of the new one, and the orange divider sets how much of each is visible. Visitors drag it with a finger to compare the same place across the years.</span>
+              <span data-lang="id">Item Then &amp; Now di kiosk. Foto lama ditumpuk di atas foto baru, dan garis oranye mengatur seberapa banyak masing-masing terlihat. Pengunjung tinggal menggesernya dengan jari untuk membandingkan tempat yang sama dari tahun ke tahun.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-indigo-700 dark:prose-a:text-indigo-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            The school's touch-screen kiosk is a digital museum. Its archive is not one kind of material: there are written
+            stories, sets of event photos, recorded performances and pairs of old and new photos of the same place. Instead of a
+            separate module for each, every archive item shares one content model (pillar, sub-category, year, title, description,
+            image) and carries a <strong>type</strong>: <em>article</em>, <em>photo album</em>, <em>video</em> or
+            <em>Then &amp; Now</em>. The type decides two things. On the kiosk it picks the <strong>detail view</strong> that opens
+            when a visitor taps the card. In the admin panel it picks the <strong>form fields</strong> that appear and which of them
+            are required before the item can be saved.
+          </p>
+          <p data-lang="id">
+            Kiosk layar sentuh di sekolah ini adalah museum digital. Isi arsipnya macam-macam: ada cerita tertulis, kumpulan foto
+            acara, rekaman pertunjukan, dan pasangan foto lama dan baru dari tempat yang sama. Daripada membuat modul terpisah untuk
+            masing-masing, semua item arsip memakai satu model konten (pilar, sub-kategori, tahun, judul, deskripsi, gambar) dan
+            punya satu <strong>tipe</strong>: <em>artikel</em>, <em>album foto</em>, <em>video</em>, atau <em>Then &amp; Now</em>.
+            Tipe ini menentukan dua hal. Di kiosk, tipe memilih <strong>tampilan detail</strong> yang terbuka saat pengunjung
+            menyentuh kartunya. Di panel admin, tipe memilih <strong>field form</strong> yang muncul dan mana yang wajib diisi
+            sebelum item bisa disimpan.
+          </p>
+
+          <!-- Problem -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Problem</h2>
+          <h2 data-lang="id">Masalahnya (The Problem)</h2>
+          <ul data-lang="en">
+            <li><strong>Heritage comes in different shapes:</strong> a founding story needs room for text, a graduation needs many photos, a concert is a video, and a building's change only makes sense side by side. A single "image plus caption" card flattens all of them.</li>
+            <li><strong>A form for everything asks for too much:</strong> one long form with every possible field leaves admins guessing which fields matter for the item in front of them, and lets half-finished items through.</li>
+            <li><strong>Video is heavy to host:</strong> the school's recordings already live on YouTube. Re-uploading them to the kiosk would mean large files and another copy to manage.</li>
+            <li><strong>Photos come straight from phones and cameras:</strong> full-size files are much larger than a TV screen needs, and an album can hold many of them.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Bentuk arsip sejarah berbeda-beda:</strong> kisah berdirinya sekolah butuh ruang untuk teks, wisuda butuh banyak foto, konser berupa video, dan perubahan gedung baru terasa kalau dilihat berdampingan. Kartu "gambar plus keterangan" yang sama untuk semuanya membuat semua terasa datar.</li>
+            <li><strong>Satu form untuk semua terlalu banyak bertanya:</strong> form panjang berisi semua field membuat admin menebak-nebak field mana yang penting untuk item yang sedang diisi, dan item setengah jadi bisa lolos tersimpan.</li>
+            <li><strong>Video berat untuk di-hosting:</strong> rekaman sekolah sudah ada di YouTube. Mengunggahnya ulang ke kiosk berarti file besar dan satu salinan lagi yang harus diurus.</li>
+            <li><strong>Foto datang langsung dari HP dan kamera:</strong> ukuran aslinya jauh lebih besar dari yang dibutuhkan layar TV, dan satu album bisa berisi banyak foto.</li>
+          </ul>
+
+          <!-- Solution -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Solution</h2>
+          <h2 data-lang="id">Solusinya (The Solution)</h2>
+          <ul data-lang="en">
+            <li><strong>One Model, One Type Field:</strong> every item has the same core fields, plus a few type-specific ones: the extra photos of an album, the YouTube link of a video, the "Then" photo of a comparison, the full text of an article. Search, pillar pages and cards treat all items the same way.</li>
+            <li><strong>One Detail Modal, Four Bodies:</strong> the modal frame is shared (pillar and sub-category, year, "Tutup" at the top, "Kembali ke Galeri" at the bottom). Only the body changes with the type.</li>
+            <li><strong>A Form That Reshapes Itself:</strong> changing "Tipe Media" in the admin form shows the fields that type uses, hides the rest, and rewrites labels and hints. The save step then checks the type's own required fields.</li>
+            <li><strong>Link, Don't Upload, for Video:</strong> a video item is a YouTube link. The kiosk plays it through a YouTube embed and can take the card image from YouTube itself.</li>
+            <li><strong>Shrink Photos Before Saving:</strong> every image picked in the form is resized and re-encoded in the browser first, so a large phone photo never goes into the archive at full size.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satu Model, Satu Field Tipe:</strong> semua item punya field inti yang sama, ditambah beberapa field khusus tipe: foto tambahan untuk album, link YouTube untuk video, foto "Then" untuk perbandingan, dan isi lengkap untuk artikel. Pencarian, halaman pilar, dan kartu memperlakukan semua item dengan cara yang sama.</li>
+            <li><strong>Satu Modal Detail, Empat Isi:</strong> bingkai modalnya sama (pilar dan sub-kategori, tahun, tombol "Tutup" di atas, "Kembali ke Galeri" di bawah). Yang berubah hanya isinya, sesuai tipe.</li>
+            <li><strong>Form yang Menyesuaikan Diri:</strong> begitu "Tipe Media" diganti di form admin, field yang dipakai tipe itu muncul, sisanya disembunyikan, dan label serta petunjuknya ikut berubah. Saat disimpan, field wajib milik tipe itu dicek.</li>
+            <li><strong>Video Cukup Link, Bukan Upload:</strong> item video adalah link YouTube. Kiosk memutarnya lewat embed YouTube, dan gambar kartunya bisa diambil langsung dari YouTube.</li>
+            <li><strong>Foto Diperkecil Sebelum Disimpan:</strong> setiap gambar yang dipilih di form diubah ukurannya dan dikompres dulu di browser, jadi foto HP yang besar tidak pernah masuk arsip dalam ukuran aslinya.</li>
+          </ul>
+
+          <!-- Format overview table -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
+              <span data-lang="en">Four formats at a glance</span>
+              <span data-lang="id">Empat format sekilas</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">Same item, different </span><span data-lang="id">Item yang sama, </span><span class="text-indigo-700 dark:text-indigo-400"><span data-lang="en">form and viewer</span><span data-lang="id">form dan tampilan berbeda</span></span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Type</span><span data-lang="id">Tipe</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Required in the admin form</span><span data-lang="id">Wajib di form admin</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">Detail view on the kiosk</span><span data-lang="id">Tampilan detail di kiosk</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Article</span><span data-lang="id">Artikel</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Thumbnail image (also the article cover) and the full article text</span><span data-lang="id">Thumbnail (sekaligus sampul artikel) dan isi artikel lengkap</span></td>
+                    <td class="py-2.5"><span data-lang="en">Cover, "Artikel" badge, title, summary as a lead, then the text in paragraphs</span><span data-lang="id">Sampul, badge "Artikel", judul, ringkasan sebagai pembuka, lalu isi per paragraf</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Photo Album</span><span data-lang="id">Album Foto</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">At least one album photo. The first photo is the cover</span><span data-lang="id">Minimal satu foto album. Foto pertama jadi sampul</span></td>
+                    <td class="py-2.5"><span data-lang="en">Photo viewer with a counter, arrows, swipe and a thumbnail strip</span><span data-lang="id">Penampil foto dengan penghitung, panah, swipe, dan deretan thumbnail</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Video</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">A valid YouTube link. The thumbnail is optional</span><span data-lang="id">Link YouTube yang valid. Thumbnail opsional</span></td>
+                    <td class="py-2.5"><span data-lang="en">YouTube player embedded in the modal</span><span data-lang="id">Pemutar YouTube tertanam di dalam modal</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Then &amp; Now</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">A "Then" photo and a "Now" photo</span><span data-lang="id">Foto "Then" dan foto "Now"</span></td>
+                    <td class="py-2.5"><span data-lang="en">Both photos stacked under a draggable divider</span><span data-lang="id">Dua foto ditumpuk di bawah garis pemisah yang bisa digeser</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-xs text-slate-500 dark:text-slate-400">
+              <span data-lang="en">All types also need a pillar, sub-category, year (free text, so "2024", "2015/2016" or "Dahulu vs 2026" all work), title and description.</span>
+              <span data-lang="id">Semua tipe juga butuh pilar, sub-kategori, tahun (teks bebas, jadi "2024", "2015/2016", atau "Dahulu vs 2026" bisa dipakai), judul, dan deskripsi.</span>
+            </p>
+          </div>
+
+          <!-- The four formats -->
+          <a id="formats" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Four Formats</h2>
+          <h2 data-lang="id">Empat Format Arsip</h2>
+          <p data-lang="en">
+            On a pillar page every item is a card with a small badge for its type: "Artikel", "Video" or "Then &amp; Now". Album
+            cards show their sub-category instead, plus a photo count when the album has more than one photo. Tapping the card opens the same full-screen modal. The header and
+            footer stay put, and the body is built for the type.
+          </p>
+          <p data-lang="id">
+            Di halaman pilar, setiap item tampil sebagai kartu dengan badge kecil sesuai tipenya: "Artikel", "Video",
+            atau "Then &amp; Now". Kartu album menampilkan sub-kategorinya, ditambah jumlah foto kalau isinya lebih dari satu foto. Menyentuh kartu membuka modal layar
+            penuh yang sama. Header dan footer-nya tetap, sedangkan isinya disusun sesuai tipe.
+          </p>
+
+          <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <figure>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Standing TV · Article</span>
+                    <span data-lang="id">Standing TV · Artikel</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/kiosk-article-WgOFeBSP.jpg" width="960" height="1800" loading="lazy" alt="Article detail view on the kiosk: header OUR HISTORY • THE BEGINNING with Developing Wisdom as the year line and a Tutup button; a blurred cover photo of the campus, a green Artikel badge, the title Developing Wisdom: Fondasi Sekolah, a gold lead sentence about the school's vision, two body paragraphs below it, and a Kembali ke Galeri button at the bottom (demo data, school photos blurred, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Article: cover, badge, title, the summary in gold as a lead, then the full text split into paragraphs.</span>
+                <span data-lang="id">Artikel: sampul, badge, judul, ringkasan berwarna emas sebagai pembuka, lalu isi lengkap yang dipecah per paragraf.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Standing TV · Photo Album</span>
+                    <span data-lang="id">Standing TV · Album Foto</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/kiosk-album-R0yOJjQ9.jpg" width="960" height="1800" loading="lazy" alt="Photo album detail view on the kiosk: header ALUMNI GALLERY • GRADUATION MEMORIES with the year 2025 and a Tutup button; a blurred graduation photo with a 1 / 2 counter in the corner and round left and right arrow buttons, two thumbnails below with the first outlined in orange, the hint Geser foto atau sentuh thumbnail untuk melihat foto lainnya, the title Commencement Exercises — Class of 2025 and a short description (demo data, school photos blurred, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Photo album: the same frame, now with a counter, arrows, a thumbnail strip and a swipe hint.</span>
+                <span data-lang="id">Album foto: bingkai yang sama, kali ini dengan penghitung, panah, deretan thumbnail, dan petunjuk swipe.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Article -->
+          <h3 data-lang="en">1. Article</h3>
+          <h3 data-lang="id">1. Artikel</h3>
+          <p data-lang="en">
+            Articles carry the longer stories, such as how the school began. In the admin form, choosing "Artikel" hides the main
+            photo field and makes the thumbnail the article's only image: its label turns into "Thumbnail Image *wajib (gambar
+            kartu galeri &amp; gambar artikel)". The description field is relabelled "Ringkasan Artikel (tampil di kartu galeri)",
+            and a large "Isi Artikel *wajib" box appears, where a blank line starts a new paragraph. Because the article thumbnail
+            is also shown large in the reader, it is kept at full display size instead of being shrunk like a card thumbnail.
+            The item cannot be saved without the image or the text.
+          </p>
+          <p data-lang="id">
+            Artikel dipakai untuk cerita yang lebih panjang, misalnya awal mula sekolah. Di form admin, memilih "Artikel" akan
+            menyembunyikan field foto utama dan menjadikan thumbnail sebagai satu-satunya gambar artikel. Labelnya berubah jadi
+            "Thumbnail Image *wajib (gambar kartu galeri &amp; gambar artikel)". Field deskripsi berganti nama menjadi "Ringkasan
+            Artikel (tampil di kartu galeri)", lalu muncul kotak besar "Isi Artikel *wajib". Baris kosong di kotak ini berarti
+            paragraf baru. Karena thumbnail artikel juga tampil besar di halaman baca, ukurannya tidak diperkecil seperti
+            thumbnail kartu biasa. Item tidak bisa disimpan kalau gambar atau isinya masih kosong.
+          </p>
+          <p data-lang="en">
+            On the kiosk the reader shows the cover, the "Artikel" badge, the title, the summary as a gold lead line and the body
+            as separate paragraphs. The summary and body are escaped before they are placed on screen, so they always show as
+            plain text.
+          </p>
+          <p data-lang="id">
+            Di kiosk, halaman baca menampilkan sampul, badge "Artikel", judul, ringkasan sebagai kalimat pembuka berwarna emas,
+            lalu isi artikel per paragraf. Ringkasan dan isinya di-escape dulu sebelum ditampilkan, jadi selalu muncul
+            sebagai teks biasa.
+          </p>
+
+          <!-- Photo album -->
+          <h3 data-lang="en">2. Photo Album</h3>
+          <h3 data-lang="id">2. Album Foto</h3>
+          <p data-lang="en">
+            Albums hold event coverage, such as a graduation. On the kiosk the main photo fills the viewer and a counter shows
+            the position ("1 / 2"). Visitors can move through the album three ways: the round arrow buttons, a horizontal swipe
+            on the photo (a finger movement of more than 40 px counts as a swipe, so a light tap does not flip the photo), or a
+            tap on any thumbnail. The active thumbnail gets an orange border and the strip scrolls to keep it centred. The strip
+            can also be dragged sideways for long albums. Going past the last photo wraps back to the first. An album with only
+            one photo shows just the photo, with no arrows or thumbnails.
+          </p>
+          <p data-lang="id">
+            Album dipakai untuk dokumentasi acara, misalnya wisuda. Di kiosk, foto utama memenuhi area tampilan dan penghitung
+            menunjukkan posisinya ("1 / 2"). Pengunjung bisa berpindah foto dengan tiga cara: tombol panah bulat, swipe
+            horizontal di atas foto (gerakan jari lebih dari 40 px baru dihitung swipe, jadi sentuhan ringan tidak mengganti
+            foto), atau menyentuh salah satu thumbnail. Thumbnail yang aktif diberi garis oranye dan deretannya bergeser supaya
+            thumbnail itu tetap di tengah. Untuk album panjang, deretan thumbnail juga bisa digeser ke samping. Setelah foto
+            terakhir, tampilan kembali ke foto pertama. Album yang isinya cuma satu foto hanya menampilkan foto itu, tanpa panah
+            dan thumbnail.
+          </p>
+
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Admin Form: Photo Album</span>
+                <span data-lang="id">Form Admin: Album Foto</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Edit Content (Photo Album)</span>
+                    <span data-lang="id">Admin Panel · Edit Konten (Album Foto)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-form-album-WfvLkU_j.jpg" width="1440" height="900" loading="lazy" alt="Edit Konten form in the admin panel with Menu Utama 02 • ALUMNI GALLERY, Sub-Kategori Graduation Memories, Tipe Media Photo Album, year 2025 and the title Commencement Exercises — Class of 2025; a Foto Album *wajib section labelled min. 1 foto — foto pertama jadi cover with a 2 foto count, Upload Banyak Foto and Hapus Semua buttons and two numbered photo tiles each with a red remove button; below it an optional Thumbnail Image field and the Deskripsi &amp; Cerita Sejarah text (demo data, school photos blurred, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">"Upload Banyak Foto" takes many files at once. Tiles are numbered in album order, each can be removed on its own, and "Hapus Semua" clears the album. Tile 1 becomes the cover.</span>
+                <span data-lang="id">"Upload Banyak Foto" bisa menerima banyak file sekaligus. Setiap foto diberi nomor sesuai urutan album, bisa dihapus satu per satu, dan "Hapus Semua" mengosongkan album. Foto nomor 1 menjadi sampul.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <p data-lang="en">
+            In the form, "Photo Album" swaps the single main-photo field for an album section: "Foto Album *wajib (min. 1 foto —
+            foto pertama jadi cover)". An album takes up to 100 photos, each up to 3 MB. Files are processed one by one with a
+            progress line ("Memproses foto 1 dari …"). A file that is too large or is not an image is skipped, and a message says
+            how many were skipped. The thumbnail field stays optional here: left empty, the gallery card uses the first album
+            photo. Saving an album with no photos is refused.
+          </p>
+          <p data-lang="id">
+            Di form, "Photo Album" mengganti field foto utama dengan bagian album: "Foto Album *wajib (min. 1 foto — foto pertama
+            jadi cover)". Satu album bisa berisi sampai 100 foto, masing-masing maksimal 3 MB. File diproses satu per satu dengan
+            keterangan progres ("Memproses foto 1 dari …"). File yang terlalu besar atau bukan gambar dilewati, lalu muncul pesan
+            berapa file yang dilewati. Thumbnail di sini tetap opsional: kalau kosong, kartu galeri memakai foto pertama album.
+            Album tanpa foto tidak bisa disimpan.
+          </p>
+
+          <!-- Video -->
+          <h3 data-lang="en">3. YouTube Video</h3>
+          <h3 data-lang="id">3. Video YouTube</h3>
+          <p data-lang="en">
+            Video items point to recordings that already sit on YouTube. Nothing is uploaded. The form shows a red
+            "URL Video YouTube *wajib" field with the hint "Tempel link video YouTube (watch, youtu.be, shorts, atau embed)."
+            As the admin types, the hint changes to "✓ Link YouTube valid" or to a warning that the link is not a valid YouTube
+            video. The parser accepts watch links, youtu.be short links, Shorts, live, embed and privacy-enhanced embed links,
+            pulls out the 11-character video ID and saves one standard embed address. A link without a recognisable ID cannot
+            be saved.
+          </p>
+          <p data-lang="id">
+            Item video mengarah ke rekaman yang sudah ada di YouTube. Tidak ada yang perlu diunggah. Form menampilkan field merah
+            "URL Video YouTube *wajib" dengan petunjuk "Tempel link video YouTube (watch, youtu.be, shorts, atau embed)." Saat
+            admin mengetik, petunjuknya berubah menjadi "✓ Link YouTube valid" atau peringatan bahwa link itu bukan video YouTube
+            yang valid. Parser-nya menerima link watch, link pendek youtu.be, Shorts, live, embed, dan embed versi privasi, lalu
+            mengambil ID video 11 karakter dan menyimpannya sebagai satu alamat embed standar. Link yang ID-nya tidak dikenali
+            tidak bisa disimpan.
+          </p>
+          <p data-lang="en">
+            The thumbnail is optional: "Thumbnail Video (opsional — kosong = thumbnail YouTube otomatis)". If the admin leaves it
+            empty, the form preview switches to YouTube's own thumbnail for that video ("Memakai thumbnail YouTube otomatis") and
+            that image is saved as the card image. Because video uses this single thumbnail, the separate thumbnail field is
+            hidden for this type.
+          </p>
+          <p data-lang="id">
+            Thumbnail-nya opsional: "Thumbnail Video (opsional — kosong = thumbnail YouTube otomatis)". Kalau admin
+            membiarkannya kosong, pratinjau di form langsung memakai thumbnail bawaan YouTube untuk video itu ("Memakai
+            thumbnail YouTube otomatis") dan gambar itu yang disimpan sebagai gambar kartu. Karena video cukup memakai satu
+            thumbnail ini, field thumbnail terpisah disembunyikan untuk tipe ini.
+          </p>
+
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Kiosk: Video Item</span>
+                <span data-lang="id">Kiosk: Item Video</span>
+              </div>
+              <div class="max-w-sm mx-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Standing TV · Video</span>
+                    <span data-lang="id">Standing TV · Video</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/kiosk-video-CdMOSnhb.jpg" width="960" height="1800" loading="lazy" alt="Video detail view on the kiosk: header MEMORIES THROUGH THE YEARS • ARTS &amp; PERFORMANCES with the year 2025/2026 and a Tutup button; a blurred stage photo with a round orange play button and the label Dokumentasi Video Kenangan, the title An Evening with the Stars, a short description, and a Kembali ke Galeri button at the bottom (demo data, school photos blurred, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 max-w-sm mx-auto text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">This demo item has no YouTube link yet, so the kiosk shows its poster image with a play badge, "Dokumentasi Video Kenangan". With a valid link, the same spot holds the embedded YouTube player, full screen allowed.</span>
+                <span data-lang="id">Item demo ini belum punya link YouTube, jadi kiosk menampilkan gambar poster dengan badge putar, "Dokumentasi Video Kenangan". Kalau link-nya valid, tempat yang sama berisi pemutar YouTube tertanam yang bisa dibuka layar penuh.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Admin Form: Video</span>
+                <span data-lang="id">Form Admin: Video</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Edit Content (Video)</span>
+                    <span data-lang="id">Admin Panel · Edit Konten (Video)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-form-video-rWjoLozT.jpg" width="1440" height="900" loading="lazy" alt="Edit Konten form in the admin panel with Menu Utama 03 • MEMORIES THROUGH THE YEARS, Sub-Kategori Arts &amp; Performances, Tipe Media Video Memories, year 2025/2026 and the title An Evening with the Stars; a red URL Video YouTube *wajib field with a placeholder for watch and youtu.be links and the hint about accepted link formats; an optional Thumbnail Video field noting that an empty value uses the YouTube thumbnail; the description and Batal and Simpan Konten buttons (demo data, school photos blurred, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">With "Video Memories" selected, the YouTube link is the required field and the thumbnail is optional. The album, "Then" and separate thumbnail fields are hidden.</span>
+                <span data-lang="id">Saat "Video Memories" dipilih, link YouTube jadi field wajib dan thumbnail opsional. Field album, foto "Then", dan thumbnail terpisah disembunyikan.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Then & Now -->
+          <h3 data-lang="en">4. Then &amp; Now</h3>
+          <h3 data-lang="id">4. Then &amp; Now</h3>
+          <p data-lang="en">
+            Then &amp; Now shows how a place has changed. The modal stacks two photos in one frame: the "Now" photo underneath and
+            the "Then" photo on top, cropped to the width of the divider, which starts in the middle. Moving a finger across the
+            image moves the divider and its round handle to that point; with a mouse it follows the cursor. The position is
+            clamped between 5% and 95%, so neither photo can disappear completely and the handle never slips off the edge. The
+            frame only captures sideways movement and leaves vertical scrolling to the page. Labels read "DAHULU (THEN)" and
+            "SEKARANG (NOW)" in Indonesian and "THEN" and "NOW" in English, with a hint line under the image.
+          </p>
+          <p data-lang="id">
+            Then &amp; Now menunjukkan perubahan sebuah tempat. Modal menumpuk dua foto dalam satu bingkai: foto "Now" di bawah,
+            foto "Then" di atasnya, dipotong selebar posisi garis pemisah yang awalnya ada di tengah. Saat jari digerakkan di atas
+            gambar, garis pemisah dan pegangan bulatnya ikut pindah ke titik itu. Kalau pakai mouse, garisnya mengikuti kursor.
+            Posisinya dibatasi antara 5% dan 95%, jadi tidak ada foto yang hilang sepenuhnya dan pegangannya tidak keluar dari
+            tepi. Bingkai ini hanya menangkap gerakan ke samping, sedangkan gerakan naik-turun tetap dipakai untuk scroll halaman.
+            Labelnya "DAHULU (THEN)" dan "SEKARANG (NOW)" dalam bahasa Indonesia, "THEN" dan "NOW" dalam bahasa Inggris, dengan
+            satu baris petunjuk di bawah gambar.
+          </p>
+
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Admin Form: Then &amp; Now</span>
+                <span data-lang="id">Form Admin: Then &amp; Now</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Edit Content (Then &amp; Now)</span>
+                    <span data-lang="id">Admin Panel · Edit Konten (Then &amp; Now)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-form-then-now-C2WfgbDH.jpg" width="1440" height="900" loading="lazy" alt="Edit Konten form in the admin panel with Menu Utama 01 • OUR HISTORY, Sub-Kategori Then &amp; Now, Tipe Media Then &amp; Now Comparison, year Dahulu vs 2026 and the title Transformasi Gedung Kampus; an orange Foto 'Then' (Dahulu) *wajib box with a classroom preview and an Upload Foto 'Then' button, a Foto 'Now' (Sekarang) *wajib box with a blurred preview and an Upload Foto 'Now' button, both noting that a photo is saved, an optional Thumbnail Image field and the description (demo data, school photos blurred, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">"Then &amp; Now Comparison" adds a "Then" upload in orange and relabels the main photo as "Now". Both are marked *wajib. The gallery thumbnail stays optional and falls back to the "Now" photo.</span>
+                <span data-lang="id">"Then &amp; Now Comparison" menambah kotak upload foto "Then" berwarna oranye dan mengganti label foto utama menjadi "Now". Keduanya bertanda *wajib. Thumbnail galeri tetap opsional, dan kalau kosong memakai foto "Now".</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <p data-lang="en">
+            Saving a Then &amp; Now item without the "Then" photo stops with the message "Upload foto 'Then' untuk konten
+            Then &amp; Now." A missing "Now" photo is caught by the same main-photo check that other types use.
+          </p>
+          <p data-lang="id">
+            Menyimpan item Then &amp; Now tanpa foto "Then" akan berhenti dengan pesan "Upload foto 'Then' untuk konten
+            Then &amp; Now." Kalau foto "Now" yang kosong, pengecekan foto utama yang dipakai tipe lain juga akan menahannya.
+          </p>
+
+          <!-- Image handling -->
+          <h3 data-lang="en">Images Are Resized Before They Are Saved</h3>
+          <h3 data-lang="id">Gambar Diperkecil Sebelum Disimpan</h3>
+          <ul data-lang="en">
+            <li><strong>Checked first:</strong> a file that is not an image is refused, and so is any file over 3 MB, with a message naming the file and its size.</li>
+            <li><strong>Resized in the browser:</strong> main, "Then", "Now" and album photos are scaled so the longer side is at most 1280 px. Gallery-card thumbnails go down to 480 px, except an article's thumbnail, which stays at 1280 px because it is also the cover.</li>
+            <li><strong>Re-encoded as JPEG:</strong> the image is drawn on a white background and saved as JPEG at about 80% quality, so transparent PNGs do not turn black.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Dicek lebih dulu:</strong> file yang bukan gambar ditolak, begitu juga file di atas 3 MB, dengan pesan yang menyebut nama file dan ukurannya.</li>
+            <li><strong>Diperkecil di browser:</strong> foto utama, foto "Then", foto "Now", dan foto album diperkecil sampai sisi terpanjangnya maksimal 1280 px. Thumbnail kartu galeri jadi 480 px, kecuali thumbnail artikel yang tetap 1280 px karena sekaligus menjadi sampul.</li>
+            <li><strong>Disimpan ulang sebagai JPEG:</strong> gambar digambar di atas latar putih lalu disimpan sebagai JPEG dengan kualitas sekitar 80%, jadi PNG transparan tidak berubah jadi hitam.</li>
+          </ul>
+
+          <!-- Tech stack -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Tech Stack</h2>
+          <h2 data-lang="id">Teknologi yang Dipakai</h2>
+          <ul data-lang="en">
+            <li><strong>Kiosk front end:</strong> HTML, Tailwind CSS and vanilla JavaScript. One render function builds the detail modal body per type, and small handlers drive the album (arrows, swipe, thumbnails) and the Then &amp; Now divider.</li>
+            <li><strong>Icons:</strong> Lucide icons for the type badges, the play button, the album arrows and the slider handle.</li>
+            <li><strong>Video:</strong> YouTube embeds for playback and YouTube's own thumbnail images as the default card image.</li>
+            <li><strong>Admin side:</strong> content is entered in the admin panel, a Laravel application behind a login that stores the archive, alumni profiles, menu pillars and TV settings. The kiosk displays that content.</li>
+            <li><strong>Bilingual labels:</strong> the badges, hints and buttons in each detail view follow the kiosk's ID/EN language switch.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Front end kiosk:</strong> HTML, Tailwind CSS, dan vanilla JavaScript. Satu fungsi render menyusun isi modal detail sesuai tipe, dan beberapa handler kecil mengatur album (panah, swipe, thumbnail) serta garis pemisah Then &amp; Now.</li>
+            <li><strong>Ikon:</strong> Lucide icons untuk badge tipe, tombol putar, panah album, dan pegangan slider.</li>
+            <li><strong>Video:</strong> embed YouTube untuk pemutaran dan thumbnail bawaan YouTube sebagai gambar kartu default.</li>
+            <li><strong>Sisi admin:</strong> konten diisi lewat panel admin, yaitu aplikasi Laravel di balik halaman login yang menyimpan arsip, profil alumni, pilar menu, dan pengaturan TV. Kiosk menampilkan konten itu.</li>
+            <li><strong>Label dua bahasa:</strong> badge, petunjuk, dan tombol di setiap tampilan detail mengikuti tombol bahasa ID/EN di kiosk.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Each kind of memory is shown the way it makes sense</span>
+                <span data-lang="id">Setiap kenangan tampil sesuai jenisnya</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">A story reads like an article, an event can be flipped through photo by photo, a performance plays in place, and a building's change can be compared with one finger. Visitors get a viewer that fits the material instead of the same caption card for everything.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Cerita bisa dibaca seperti artikel. Foto acara bisa dilihat satu per satu. Video pertunjukan bisa langsung diputar di layar. Perubahan gedung bisa dibandingkan cukup dengan menggeser jari. Jadi pengunjung tidak cuma melihat kartu keterangan yang bentuknya sama untuk semua isi.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Admins fill in only what the format needs</span>
+                <span data-lang="id">Admin cukup mengisi yang memang perlu</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">One form covers all four types, but it only shows the relevant fields and checks them on save. An album without photos, a video without a working link, an article without text or a comparison without its old photo does not reach the kiosk half-finished.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Keempat jenis konten memakai satu form yang sama. Tapi kolom yang muncul hanya yang dibutuhkan jenis itu, dan isinya dicek saat disimpan. Jadi album tanpa foto, video tanpa link yang benar, artikel tanpa isi, atau perbandingan tanpa foto lama tidak akan muncul setengah jadi di kiosk.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Less file handling for video and photos</span>
+                <span data-lang="id">Tidak repot mengurus file video dan foto</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Videos stay on YouTube and only the link is entered, with the card image taken from YouTube when no thumbnail is uploaded. Photos are shrunk in the browser before saving, so admins can pick files straight from a phone or camera without resizing them first.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Video tetap disimpan di YouTube. Admin cukup menempelkan link-nya. Kalau tidak mengunggah thumbnail, gambar kartunya diambil otomatis dari YouTube. Foto juga diperkecil di browser sebelum disimpan, jadi admin bisa langsung pilih foto dari HP atau kamera tanpa harus mengecilkannya dulu.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="multi-format-archive-then-and-now"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

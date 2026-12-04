@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alumni Gallery with Publication Consent — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: an alumni directory on a public school kiosk where a profile only appears after its publication consent is approved, and the same rule applies to the gallery, year filter and search." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/alumni-gallery-publication-consent/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Alumni Gallery with Publication Consent — Case Study" />
+    <meta property="og:description" content="Alumni profiles on a public school kiosk appear only once their publication status is approved. The alumni cards, year filter and search all apply the same check." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/alumni-gallery-publication-consent/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Alumni Gallery with Publication Consent — Case Study" />
+    <meta name="twitter:description" content="Alumni profiles on a public school kiosk appear only once their publication status is approved. The alumni cards, year filter and search all apply the same check." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Alumni Gallery with Publication Consent",
+        "url": "https://www.pakarby.com/case-study/alumni-gallery-publication-consent/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "International School (K-12 Education)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-Gbrffeis.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-B0sHkta8.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-BQlIo9rc.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-B7ZLBu83.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the kiosk and admin front end. Archive titles and
+      texts were replaced with fictional demo text, school photos are blurred for privacy,
+      alumni names and photos are fictional demo data (stock photos), the QR link points to
+      example.com, and the school's name and logo are hidden.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-700 dark:hover:text-indigo-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-indigo-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #82</span>
+                <span data-lang="id">Studi Kasus #82</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Alumni Gallery with Publication Consent</span>
+              <span data-lang="id">Alumni Gallery with Publication Consent</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">An Alumni Profile Reaches the Public Kiosk Only After Its Publication Status Is Approved</span>
+              <span data-lang="id">Profil Alumni Baru Tampil di Kiosk Publik Setelah Status Publikasinya Disetujui</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">International School (K-12 Education)</span>
+                <span data-lang="id">Sekolah Internasional (Pendidikan K-12)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer</span>
+                <span data-lang="id">Fullstack Engineer</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Consent Before Display &amp; One Rule on Every Path to an Alumni Profile</span>
+                <span data-lang="id">Izin Dulu Baru Tampil &amp; Satu Aturan di Semua Jalur Menuju Profil Alumni</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Alumni profiles with photo, graduation year, university or career and a message, a publication status per profile in the admin panel, the kiosk's alumni directory with search, year dropdown and quick-year pills, and the kiosk's global search</span>
+                <span data-lang="id">Profil alumni dengan foto, tahun kelulusan, universitas atau karier, dan pesan, status publikasi per profil di panel admin, direktori alumni di kiosk dengan pencarian, dropdown tahun, dan tombol tahun cepat, serta pencarian global di kiosk</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="max-w-sm mx-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Standing TV · Alumni Gallery</span>
+                  <span data-lang="id">Standing TV · Galeri Alumni</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/kiosk-alumni-ClXMIXit.jpg"
+                  width="960"
+                  height="1800"
+                  alt="Kiosk in portrait showing the Alumni Gallery pillar in Indonesian: sub-category chips Semua Koleksi, Class Photos and Graduation Memories, an alumni search box, a Semua Tahun Kelulusan dropdown, quick-year pills from Semua Angkatan to 2025, the Direktori Alumni Terverifikasi heading with a Privacy Approved label, three alumni cards with photo, name, university and career, graduation year and a short quote, and below them two album cards, Commencement Exercises and Alumni Homecoming (demo data, school photos blurred, branding removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl mx-auto text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The Alumni Gallery on the kiosk. Three of the four profiles are approved, so only those three are listed under "Direktori Alumni Terverifikasi". The fourth profile is private, and its graduation year (2024/2025) is missing from the quick-year pills too. Alumni names and photos here are fictional demo data with stock photos.</span>
+              <span data-lang="id">Galeri Alumni di kiosk. Dari empat profil, tiga sudah disetujui, jadi hanya tiga itu yang muncul di bawah "Direktori Alumni Terverifikasi". Profil keempat masih privat, dan tahun kelulusannya (2024/2025) juga tidak ada di deretan tombol tahun. Nama dan foto alumni di sini fiktif, pakai foto stok.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-indigo-700 dark:prose-a:text-indigo-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan</h2>
+          <p data-lang="en">
+            The school runs a touch-screen kiosk, the "Standing TV", that works as a digital museum. One of its six pillars is the
+            <strong>Alumni Gallery</strong>: graduates with their photo, graduation year, university or career and a short
+            message to the school. Each profile carries a <strong>publication status</strong>, set by admins. A profile is shown on
+            the kiosk only when that status is <em>approved</em>. The check is not limited to the list of alumni cards. The year
+            dropdown, the quick-year pills, the alumni search box and the kiosk's global search all read the same status, so a
+            private profile cannot surface through a side route.
+          </p>
+          <p data-lang="id">
+            Sekolah ini punya kiosk layar sentuh, "Standing TV", yang berfungsi sebagai museum digital. Salah satu dari enam pilarnya
+            adalah <strong>Alumni Gallery</strong>: lulusan dengan foto, tahun kelulusan, universitas atau karier, dan pesan singkat
+            untuk sekolah. Setiap profil punya <strong>status publikasi</strong> yang diatur admin. Profil baru tampil di kiosk kalau
+            statusnya <em>approved</em>. Pengecekannya bukan cuma di daftar kartu alumni. Dropdown tahun, tombol tahun cepat, kotak
+            pencarian alumni, dan pencarian global kiosk juga membaca status yang sama. Jadi profil yang masih privat tidak bisa
+            muncul lewat jalan lain.
+          </p>
+
+          <!-- Problem -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Problem</h2>
+          <h2 data-lang="id">Masalahnya</h2>
+          <ul data-lang="en">
+            <li><strong>A public screen in a public place:</strong> the kiosk stands where students, parents and visitors walk past. Anything on it is effectively published.</li>
+            <li><strong>Alumni are adults with their own say:</strong> a graduate's face, name, university and personal message are personal data. Showing them without asking first is a privacy risk for the alumnus and for the school.</li>
+            <li><strong>Collecting is not the same as publishing:</strong> the school may hold a profile long before the graduate agrees to show it, or a graduate may later ask to be taken down. The data needs a state that says "keep, but do not show".</li>
+            <li><strong>Hiding the card is not enough:</strong> a kiosk with search and year filters has several ways to reach a person. If only the main list respects the decision, a name can still appear in search results or leak through a year filter.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Layar publik di tempat umum:</strong> kiosk berdiri di tempat siswa, orang tua, dan tamu lalu-lalang. Apa pun yang tampil di situ praktis sudah dipublikasikan.</li>
+            <li><strong>Alumni punya hak atas dirinya sendiri:</strong> wajah, nama, kampus, dan pesan pribadi seorang lulusan itu data pribadi. Menampilkannya tanpa izin dulu berisiko, buat alumninya dan buat sekolah.</li>
+            <li><strong>Menyimpan beda dengan menampilkan:</strong> sekolah bisa saja sudah punya data profil jauh sebelum alumninya setuju ditampilkan, atau alumni minta profilnya diturunkan belakangan. Datanya butuh status "simpan, tapi jangan tampilkan".</li>
+            <li><strong>Menyembunyikan kartu saja tidak cukup:</strong> kiosk yang punya pencarian dan filter tahun punya beberapa jalan untuk menemukan seseorang. Kalau cuma daftar utama yang patuh, nama itu masih bisa muncul di hasil pencarian atau bocor lewat filter tahun.</li>
+          </ul>
+
+          <!-- Solution -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Solution</h2>
+          <h2 data-lang="id">Solusinya</h2>
+          <ul data-lang="en">
+            <li><strong>One Flag per Profile:</strong> every alumni record has a publication status with two values, approved or private. In the admin it reads "Approved (Publik)" or "Privat / Disembunyikan".</li>
+            <li><strong>Private Unless Stated Otherwise:</strong> when a profile is loaded, a missing status is read as private. A record never becomes public by accident because a field was left empty.</li>
+            <li><strong>Filter First, Then Everything Else:</strong> every kiosk view that touches alumni starts by keeping only approved profiles. Year filters and text search run on that reduced list, never on the full one.</li>
+            <li><strong>Alumni Stay Out of the Slideshow:</strong> the idle slideshow cycles archive items only. Alumni profiles are never part of it.</li>
+            <li><strong>The Decision Lives in the Admin:</strong> admins set the status in the alumni form or flip it straight from the directory table with one click.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satu Penanda per Profil:</strong> setiap data alumni punya status publikasi dengan dua nilai, approved atau privat. Di admin tulisannya "Approved (Publik)" atau "Privat / Disembunyikan".</li>
+            <li><strong>Privat Kecuali Dinyatakan Lain:</strong> saat profil dimuat, status yang kosong dibaca sebagai privat. Jadi tidak ada profil yang tiba-tiba publik cuma karena satu kolom lupa diisi.</li>
+            <li><strong>Saring Dulu, Baru yang Lain:</strong> setiap tampilan kiosk yang menyentuh data alumni mulai dengan menyisakan profil yang approved saja. Filter tahun dan pencarian teks jalan di atas daftar yang sudah disaring itu, bukan daftar lengkapnya.</li>
+            <li><strong>Alumni Tidak Masuk Slideshow:</strong> slideshow saat kiosk diam hanya memutar item arsip. Profil alumni tidak pernah ikut.</li>
+            <li><strong>Keputusannya Ada di Admin:</strong> admin mengatur status di form alumni, atau langsung membaliknya dari tabel direktori dengan satu klik.</li>
+          </ul>
+
+          <!-- How consent is enforced -->
+          <a id="enforcement" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">How Consent Is Enforced</h2>
+          <h2 data-lang="id">Cara Izin Itu Dijaga</h2>
+          <p data-lang="en">
+            The status is checked separately in each place where the kiosk reads alumni data. There is no screen that lists
+            alumni without that check.
+          </p>
+          <p data-lang="id">
+            Status dicek terpisah di setiap tempat kiosk membaca data alumni. Tidak ada satu layar pun yang menampilkan alumni
+            tanpa pengecekan itu.
+          </p>
+
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
+              <span data-lang="en">Every path to an alumni profile</span>
+              <span data-lang="id">Semua jalan menuju profil alumni</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">approved only → year filter → text search → </span><span data-lang="id">approved saja → filter tahun → pencarian teks → </span><span class="text-indigo-700 dark:text-indigo-400"><span data-lang="en">on screen</span><span data-lang="id">tampil</span></span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Kiosk view</span><span data-lang="id">Tampilan kiosk</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">What it reads</span><span data-lang="id">Yang dibaca</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">A private profile</span><span data-lang="id">Profil privat</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Alumni cards ("Direktori Alumni Terverifikasi")</span><span data-lang="id">Kartu alumni ("Direktori Alumni Terverifikasi")</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Approved profiles, then narrowed by the selected year and the search text</span><span data-lang="id">Profil approved, lalu dipersempit oleh tahun yang dipilih dan teks pencarian</span></td>
+                    <td class="py-2.5"><span data-lang="en">Never listed. If nothing is left, the kiosk says no public alumni profile matches the filter</span><span data-lang="id">Tidak pernah tampil. Kalau tidak ada yang tersisa, kiosk menulis tidak ada profil alumni publik untuk filter itu</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Year dropdown and quick-year pills</span><span data-lang="id">Dropdown tahun dan tombol tahun cepat</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Graduation years of approved profiles, plus the years of archive items in the Alumni Gallery pillar</span><span data-lang="id">Tahun kelulusan profil approved, ditambah tahun item arsip di pilar Alumni Gallery</span></td>
+                    <td class="py-2.5"><span data-lang="en">Its year is not offered unless another approved profile or an archive item shares it</span><span data-lang="id">Tahunnya tidak muncul, kecuali ada profil approved lain atau item arsip dengan tahun yang sama</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Alumni search box in the pillar</span><span data-lang="id">Kotak pencarian alumni di pilar</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Name, graduation year and university or career of approved profiles</span><span data-lang="id">Nama, tahun kelulusan, dan universitas atau karier dari profil approved</span></td>
+                    <td class="py-2.5"><span data-lang="en">Typing the exact name returns nothing</span><span data-lang="id">Mengetik namanya persis pun tidak menghasilkan apa-apa</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Global search ("Pencarian Arsip &amp; Alumni")</span><span data-lang="id">Pencarian global ("Pencarian Arsip &amp; Alumni")</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">The same three fields of approved profiles, shown above the archive results (up to four profiles)</span><span data-lang="id">Tiga kolom yang sama dari profil approved, tampil di atas hasil arsip (maksimal empat profil)</span></td>
+                    <td class="py-2.5"><span data-lang="en">Not in the results</span><span data-lang="id">Tidak ada di hasil</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Idle slideshow</span><span data-lang="id">Slideshow saat diam</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Archive items only</span><span data-lang="id">Item arsip saja</span></td>
+                    <td class="py-2.5"><span data-lang="en">No alumni profile is shown, approved or not</span><span data-lang="id">Tidak ada profil alumni yang tampil, approved atau bukan</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p data-lang="en">
+            The search box and the year filter work together. Choosing a year in the dropdown or tapping a pill sets the same
+            value, and the pill row is rebuilt so the active year is highlighted. The filter then applies to both the alumni
+            cards and the album cards below them. Text search is case-insensitive and matches part of a word. On the album
+            cards it compares the title, year and description. The message field of a profile is not searched.
+          </p>
+          <p data-lang="id">
+            Kotak pencarian dan filter tahun bekerja bareng. Memilih tahun di dropdown atau menekan tombol tahun mengisi nilai yang
+            sama, lalu deretan tombolnya digambar ulang supaya tahun yang aktif tersorot. Filter itu berlaku untuk kartu alumni
+            sekaligus kartu album di bawahnya. Pencarian teks tidak peduli huruf besar-kecil dan cukup cocok sebagian kata. Untuk
+            kartu album, yang dicocokkan adalah judul, tahun, dan deskripsi. Pesan di profil alumni tidak ikut dicari.
+          </p>
+
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Global Search on the Kiosk</span>
+                <span data-lang="id">Pencarian Global di Kiosk</span>
+              </div>
+              <div class="max-w-sm mx-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Standing TV · Search</span>
+                    <span data-lang="id">Standing TV · Pencarian</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/kiosk-search-B4QWBFrf.jpg" width="960" height="1800" loading="lazy" alt="Kiosk search panel titled Pencarian Arsip &amp; Alumni with the query alumni typed in; five archive results are listed with their sub-category and year, such as Alumni Reunions 2026 Alumni Homecoming, Alumni at Universities 2026, Where Are They Now?, Alumni Achievements 2026 and Career &amp; Success Stories 2026, each with a blurred thumbnail, and no alumni profile cards (demo data, school photos blurred, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">"Pencarian Arsip &amp; Alumni" with the word "alumni". The results are archive items from several pillars. No profile card appears, because profiles are matched on name, year and university or career, and none of those contain the word. A matching profile would be listed above the archive items, and only if it is approved.</span>
+                <span data-lang="id">"Pencarian Arsip &amp; Alumni" dengan kata "alumni". Hasilnya item arsip dari beberapa pilar. Tidak ada kartu profil, karena profil dicocokkan lewat nama, tahun, dan universitas atau karier, dan tidak ada yang memuat kata itu. Kalau ada profil yang cocok, ia tampil di atas item arsip, dan itu pun hanya kalau sudah approved.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Admin workflow -->
+          <a id="admin" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Admin Workflow</h2>
+          <h2 data-lang="id">Alur Kerja Admin</h2>
+          <p data-lang="en">
+            Alumni profiles are managed in the admin panel, a Laravel application behind a login that stores the archive, alumni
+            profiles, menu pillars and TV settings that the kiosk displays. The "Alumni" tab lists every profile, public or not,
+            with its status. A stats card at the top counts public profiles against the total.
+          </p>
+          <p data-lang="id">
+            Profil alumni dikelola di panel admin, aplikasi Laravel di balik login yang menyimpan arsip, profil alumni, menu pilar,
+            dan pengaturan TV yang ditampilkan kiosk. Tab "Alumni" menampilkan semua profil, publik maupun tidak, lengkap dengan
+            statusnya. Kartu statistik di atas menghitung jumlah profil publik dibanding totalnya.
+          </p>
+
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Alumni Directory with Publication Status</span>
+                <span data-lang="id">Direktori Alumni dengan Status Publikasi</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Alumni</span>
+                    <span data-lang="id">Admin Panel · Alumni</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-alumni-DTR08hJk.jpg" width="1440" height="963" loading="lazy" alt="Admin Control Panel on the Alumni tab: stats cards including Alumni Publik (Approved) 3 / 4, then the Direktori Alumni table with columns Alumni, Tahun Kelulusan, Universitas / Karier, Status Publikasi and Aksi; three profiles carry a green Approved (Publik) badge and the fourth a yellow Privat / Disembunyikan badge, each row with edit and delete buttons, and a Tambah Data Alumni button above the table (demo data, school photos blurred, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The admin sees all four profiles. The status badge is also a button: clicking "Approved (Publik)" turns it into "Privat / Disembunyikan" and back, and a short message confirms whether the profile is now cleared for the TV or hidden from it. The "Alumni Publik (Approved)" card reads 3 / 4.</span>
+                <span data-lang="id">Admin melihat keempat profil. Badge status sekaligus tombol: klik "Approved (Publik)" dan statusnya berubah jadi "Privat / Disembunyikan", klik lagi untuk kembali. Muncul pesan singkat yang memastikan profil itu sekarang boleh tayang di TV atau disembunyikan. Kartu "Alumni Publik (Approved)" menunjukkan 3 / 4.</span>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Editing a Profile</span>
+                <span data-lang="id">Mengubah Profil</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Edit Alumni</span>
+                    <span data-lang="id">Admin Panel · Edit Alumni</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-alumni-form-4undX6n5.jpg" width="1440" height="900" loading="lazy" alt="Edit Profil Alumni dialog over the blurred admin panel: Upload Foto Alumni with a round photo preview, Pilih File Foto and Hapus buttons and the note Foto tersimpan; fields Nama Lengkap Alumni, Tahun Kelulusan 2024/2025, Status Publikasi set to Pending / Privat, Universitas / Profesi Saat Ini, and a message to the school, with Batal and Simpan Alumni buttons (demo data, school photos blurred, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The edit form for the private profile. "Status Publikasi" has two options, "Approved (Tampil di TV)" and "Pending / Privat". Name, graduation year, university or profession and the message are required. The photo is picked from a file and previewed as a round avatar before saving.</span>
+                <span data-lang="id">Form edit untuk profil yang masih privat. "Status Publikasi" punya dua pilihan, "Approved (Tampil di TV)" dan "Pending / Privat". Nama, tahun kelulusan, universitas atau profesi, dan pesan wajib diisi. Foto dipilih dari file dan langsung terlihat sebagai avatar bulat sebelum disimpan.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <ul data-lang="en">
+            <li><strong>Add:</strong> "Tambah Data Alumni" opens an empty form. The status starts on "Approved (Tampil di TV)", so for a graduate who has not agreed yet the admin switches it to "Pending / Privat" before saving.</li>
+            <li><strong>Edit:</strong> the form loads the current values, including the status. Saving replaces the profile with what is in the form.</li>
+            <li><strong>Toggle:</strong> the status badge in the table flips approved and private without opening the form. This is the quick way to take a profile down when a graduate withdraws.</li>
+            <li><strong>Delete:</strong> the trash button removes the profile from the directory.</li>
+            <li><strong>Photo handling:</strong> only image files are accepted, up to 3 MB. The browser resizes the photo so its longest side is at most 500 px and re-encodes it as JPEG at 85% quality before it is saved. A profile without a photo, or with a photo that fails to load, shows a neutral avatar placeholder.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tambah:</strong> "Tambah Data Alumni" membuka form kosong. Statusnya otomatis "Approved (Tampil di TV)", jadi kalau alumninya belum setuju, admin perlu mengganti ke "Pending / Privat" sebelum menyimpan.</li>
+            <li><strong>Ubah:</strong> form terisi nilai yang sekarang, termasuk statusnya. Saat disimpan, profil diganti dengan isi form.</li>
+            <li><strong>Balik status:</strong> badge status di tabel langsung membalik approved dan privat tanpa membuka form. Ini cara cepat menurunkan profil kalau alumninya menarik izin.</li>
+            <li><strong>Hapus:</strong> tombol tempat sampah menghapus profil dari direktori.</li>
+            <li><strong>Penanganan foto:</strong> hanya file gambar yang diterima, maksimal 3 MB. Browser mengecilkan foto sampai sisi terpanjangnya paling besar 500 px dan menyimpannya ulang sebagai JPEG dengan kualitas 85% sebelum disimpan. Profil tanpa foto, atau yang fotonya gagal dimuat, menampilkan avatar pengganti yang netral.</li>
+          </ul>
+
+          <!-- Tech stack -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Tech Stack</h2>
+          <h2 data-lang="id">Tech Stack</h2>
+          <ul data-lang="en">
+            <li><strong>Admin:</strong> a Laravel application that stores the archive, alumni profiles, menu pillars and TV settings. The kiosk displays that content.</li>
+            <li><strong>Kiosk and admin front end:</strong> HTML, Tailwind CSS and vanilla JavaScript, with Lucide icons.</li>
+            <li><strong>Photo resizing:</strong> done in the browser with an HTML canvas, before the photo is saved.</li>
+            <li><strong>Bilingual labels:</strong> the alumni section follows the kiosk's ID/EN switch, for example "Direktori Alumni Terverifikasi" becomes "Verified Alumni Directory".</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Admin:</strong> aplikasi Laravel yang menyimpan arsip, profil alumni, menu pilar, dan pengaturan TV. Kiosk menampilkan konten itu.</li>
+            <li><strong>Front end kiosk dan admin:</strong> HTML, Tailwind CSS, dan vanilla JavaScript, dengan ikon Lucide.</li>
+            <li><strong>Pengecilan foto:</strong> dikerjakan di browser memakai canvas HTML, sebelum foto disimpan.</li>
+            <li><strong>Label dua bahasa:</strong> bagian alumni ikut tombol ID/EN di kiosk, misalnya "Direktori Alumni Terverifikasi" menjadi "Verified Alumni Directory".</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Consent comes before the screen</span>
+                <span data-lang="id">Izin dulu, baru tampil di layar</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The school can keep a graduate's profile ready without showing it. Nothing about that person reaches the public kiosk until an admin marks it approved.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Sekolah bisa menyiapkan profil seorang lulusan tanpa langsung menampilkannya. Tidak ada data orang itu yang sampai ke kiosk publik sebelum admin menandainya approved.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">No side door through search or filters</span>
+                <span data-lang="id">Tidak ada pintu samping lewat pencarian atau filter</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because the cards, the year options and both searches each check the status, a visitor cannot find a private profile by typing a name or picking a year.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena kartu, pilihan tahun, dan kedua pencarian masing-masing mengecek status, pengunjung tidak bisa menemukan profil privat dengan mengetik nama atau memilih tahun.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Withdrawing is one click</span>
+                <span data-lang="id">Menarik izin cukup satu klik</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">If a graduate changes their mind, the admin flips the badge and the profile drops out of every alumni view on the kiosk. The data stays, so the profile can be shown again later without re-entering it.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Kalau alumni berubah pikiran, admin tinggal membalik badge-nya dan profil itu hilang dari semua tampilan alumni di kiosk. Datanya tetap tersimpan, jadi bisa ditampilkan lagi nanti tanpa diisi ulang.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Consistent, light photos</span>
+                <span data-lang="id">Foto rapi dan ringan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Admins can upload a photo straight from a phone. It is scaled down to a fixed maximum size first, so the alumni cards stay uniform and a large original never has to be loaded on the TV.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Admin bisa langsung mengunggah foto dari HP. Fotonya dikecilkan dulu ke ukuran maksimal yang tetap, jadi kartu alumni tetap seragam dan TV tidak perlu memuat foto asli yang besar.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="alumni-gallery-publication-consent"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

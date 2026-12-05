@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hourly Unit Reports per Machine with Excel Export — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a web report that shows every parameter of a machine hour by hour, next to its management value and its average, maximum and minimum, and exports the same view to a formatted Excel file." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/hourly-unit-reports-excel-export/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Hourly Unit Reports per Machine with Excel Export — Case Study" />
+    <meta property="og:description" content="Engineers pick a unit, a machine and a date range, read each parameter hour by hour with its management value, and download the same table as a formatted Excel file." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/hourly-unit-reports-excel-export/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hourly Unit Reports per Machine with Excel Export — Case Study" />
+    <meta name="twitter:description" content="Engineers pick a unit, a machine and a date range, read each parameter hour by hour with its management value, and download the same table as a formatted Excel file." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Hourly Unit Reports per Machine with Excel Export",
+        "url": "https://www.pakarby.com/case-study/hourly-unit-reports-excel-export/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Power Generation (Steam Power Plant)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-tOgtL-1V.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCO5Wa_Y.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bq6hhCyy.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-UMArt2z6.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the application loaded with the sample log files
+      that ship with the project (March 2018, Unit 4). The operator's name and logo are hidden
+      and the home page photo is blurred. Excel screenshots are the app's real exports opened
+      as HTML. Terminal screenshots show real output of the app's artisan commands run locally
+      (timestamps are from the local run).
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #92</span>
+                <span data-lang="id">Studi Kasus #92</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Hourly Unit Reports per Machine with Excel Export</span>
+              <span data-lang="id">Hourly Unit Reports per Machine with Excel Export</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Every Parameter, Every Hour, One Table, and the Same Table in Excel</span>
+              <span data-lang="id">Setiap Parameter, Setiap Jam, Satu Tabel, dan Tabel yang Sama di Excel</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Steam Power Plant Operator — Power Generation (2 Units)</span>
+                <span data-lang="id">Operator Pembangkit Listrik Tenaga Uap — Pembangkitan (2 Unit)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer</span>
+                <span data-lang="id">Fullstack Engineer</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Hourly Columns, Management Values &amp; AVG/MAX/MIN on One Screen</span>
+                <span data-lang="id">Kolom per Jam, Management Value &amp; AVG/MAX/MIN dalam Satu Layar</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Report page with unit tabs, LGD and LPD reports by machine, date range and hour, and a formatted .xlsx export</span>
+                <span data-lang="id">Halaman laporan dengan tab unit, laporan LGD dan LPD per mesin, rentang tanggal, dan jam, serta ekspor .xlsx yang rapi</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+            <figure class="mt-10">
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Report Web · LGD Boiler</span>
+                    <span data-lang="id">Web Laporan · LGD Boiler</span>
+                  </span>
+                </div>
+                <div class="max-h-[48rem] overflow-y-auto bg-white">
+                  <img src="/assets/lgd-report-BaOeR_CR.jpg" width="1440" height="2509" alt="Report page for Unit 4 with the form set to report LGD, machine BOILER and 06/03/2018, buttons Data, Export, Grafik and Reset, and a table whose rows are boiler parameters such as FD fan discharge pressure, combustion air flow and fuel oil supply pressure, with tag, unit, management value and one column per hour from 00:00 (sample data, operator branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">One machine, one day. Each row is a parameter with its tag, unit and management value. The columns run hour by hour and the table scrolls sideways to 23:00. Hours without a stored value show a dash.</span>
+                <span data-lang="id">Satu mesin, satu hari. Tiap baris adalah satu parameter lengkap dengan tag, satuan, dan management value. Kolomnya berjalan per jam dan tabel bisa digeser ke samping sampai 23:00. Jam yang tidak punya nilai tersimpan diberi tanda strip.</span>
+              </figcaption>
+            </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            Engineers at a steam power plant need to read what each machine did, hour by hour. The values arrive as exported log files, one folder per unit. This part of the system turns the stored values into a <strong>report page</strong>. The engineer picks a <strong>unit</strong>, a <strong>report type</strong>, a <strong>machine</strong> (or all machines), a <strong>date range</strong> and an <strong>hour</strong>. The page lists every parameter with its tag, unit and <strong>management value</strong>, one column per hour, and the <strong>average, maximum and minimum</strong>. The <strong>Export</strong> button downloads the same table as a formatted <strong>Excel</strong> file named after the unit, machine and dates.
+          </p>
+          <p data-lang="id">
+            Engineer di pembangkit listrik tenaga uap perlu melihat apa yang dikerjakan tiap mesin, jam demi jam. Nilainya datang sebagai file log hasil ekspor, satu folder per unit. Bagian sistem ini mengubah nilai yang sudah tersimpan menjadi <strong>halaman laporan</strong>. Engineer memilih <strong>unit</strong>, <strong>jenis laporan</strong>, <strong>mesin</strong> (atau semua mesin), <strong>rentang tanggal</strong>, dan <strong>jam</strong>. Halaman menampilkan setiap parameter dengan tag, satuan, dan <strong>management value</strong>, satu kolom per jam, plus <strong>rata-rata, maksimum, dan minimum</strong>. Tombol <strong>Export</strong> mengunduh tabel yang sama sebagai file <strong>Excel</strong> rapi yang namanya berisi unit, mesin, dan tanggal.
+          </p>
+
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>The logsheet was a file per day:</strong> an engineer who wanted one parameter over a few hours had to open a daily file and look for the row. Comparing two days meant opening two files.</li>
+            <li><strong>Two units, many machines:</strong> Unit 4 and Unit 5 each have four LGD machines and seven LPD machine groups. Each has its own folder of files, so there was no single place to look.</li>
+            <li><strong>A reading means little without its limit:</strong> the management value (for example &lt;140 or &gt;36) is what tells an engineer whether a number is normal, and it has to sit on the same row.</li>
+            <li><strong>Reports leave the screen:</strong> engineers still hand over, print and annotate the numbers in Excel, so the web view needed a download that looks like the page.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Logsheet berupa satu file per hari:</strong> engineer yang cuma butuh satu parameter selama beberapa jam harus membuka file harian dan mencari barisnya. Membandingkan dua hari berarti membuka dua file.</li>
+            <li><strong>Dua unit, banyak mesin:</strong> Unit 4 dan Unit 5 masing-masing punya empat mesin LGD dan tujuh grup mesin LPD. Masing-masing punya folder file sendiri, jadi tidak ada satu tempat untuk melihat semuanya.</li>
+            <li><strong>Angka tanpa batasnya tidak banyak artinya:</strong> management value (misalnya &lt;140 atau &gt;36) yang memberi tahu engineer apakah angka itu normal, dan harus berada di baris yang sama.</li>
+            <li><strong>Laporan harus keluar dari layar:</strong> engineer masih menyerahkan, mencetak, dan memberi catatan pada angka itu di Excel, jadi tampilan web butuh unduhan yang tampilannya sama dengan halaman.</li>
+          </ul>
+
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Filters, Not Folders:</strong> the form has four choices: report type, machine, dates and hour. Everything else is derived from them.</li>
+            <li><strong>One Row per Parameter, One Column per Hour:</strong> the layout engineers already know from the paper logsheet. Hours with no stored value show a dash, never a guess.</li>
+            <li><strong>Management Value Beside the Reading:</strong> for LGD, the management value is a column next to the tag and unit, so the limit is read with the number.</li>
+            <li><strong>One Source for Screen and Excel:</strong> the web table and the Excel file are built from the same report data, so they cannot disagree.</li>
+            <li><strong>The Same Form Also Opens the Chart:</strong> the Grafik button sends the same filters to a chart page, covered in a separate case study.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Filter, Bukan Folder:</strong> formulirnya hanya empat pilihan: jenis laporan, mesin, tanggal, dan jam. Sisanya diturunkan dari pilihan itu.</li>
+            <li><strong>Satu Baris per Parameter, Satu Kolom per Jam:</strong> tata letak yang sudah dikenal engineer dari logsheet kertas. Jam yang tidak punya nilai tersimpan diberi strip, tidak pernah diisi tebakan.</li>
+            <li><strong>Management Value di Samping Angka:</strong> untuk LGD, management value adalah kolom di sebelah tag dan satuan, jadi batasnya terbaca bersama angkanya.</li>
+            <li><strong>Satu Sumber untuk Layar dan Excel:</strong> tabel web dan file Excel dibuat dari data laporan yang sama, jadi tidak mungkin berbeda.</li>
+            <li><strong>Formulir yang Sama Juga Membuka Grafik:</strong> tombol Grafik mengirim filter yang sama ke halaman grafik, dibahas di studi kasus tersendiri.</li>
+          </ul>
+
+          <!-- Form table -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+              <span data-lang="en">The report form</span>
+              <span data-lang="id">Formulir laporan</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">Choose, press Data, then </span><span data-lang="id">Pilih, tekan Data, lalu </span><span class="text-sky-700 dark:text-sky-400">Export</span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Field or button</span><span data-lang="id">Isian atau tombol</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">What it does</span><span data-lang="id">Fungsinya</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Report</td>
+                    <td class="py-2.5"><span data-lang="en">LGD, LPD or GC File</span><span data-lang="id">LGD, LPD, atau GC File</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Machine</td>
+                    <td class="py-2.5"><span data-lang="en">One of the unit&#39;s machines, or ALL</span><span data-lang="id">Salah satu mesin unit, atau ALL</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Date Start / Date End</td>
+                    <td class="py-2.5"><span data-lang="en">Every date in the range gets its own block of hour columns</span><span data-lang="id">Setiap tanggal dalam rentang punya blok kolom jam sendiri</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Hour</td>
+                    <td class="py-2.5"><span data-lang="en">One hour, or 00:00 to 23:00</span><span data-lang="id">Satu jam, atau 00:00 sampai 23:00</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Data</td>
+                    <td class="py-2.5"><span data-lang="en">Shows the table on the page</span><span data-lang="id">Menampilkan tabel di halaman</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Export</td>
+                    <td class="py-2.5"><span data-lang="en">Downloads the same table as .xlsx</span><span data-lang="id">Mengunduh tabel yang sama sebagai .xlsx</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Grafik</td>
+                    <td class="py-2.5"><span data-lang="en">Opens the chart page with the same filters</span><span data-lang="id">Membuka halaman grafik dengan filter yang sama</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Reset</td>
+                    <td class="py-2.5"><span data-lang="en">Clears the form</span><span data-lang="id">Mengosongkan formulir</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure class="">
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Start: the Home Page</span>
+                <span data-lang="id">Awal: Halaman Beranda</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Report Web · Home</span>
+                    <span data-lang="id">Web Laporan · Beranda</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/front-home-BLQwZyFS.jpg" width="1440" height="900" loading="lazy" alt="Landing page titled MONITORING PLTU, subtitle STEAM POWER PLANT, with a blurred background photo and a REPORT DATA button (sample data, operator branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The entry point. One button, Report Data, leads to the report page. Unit 4 and Unit 5 are tabs on that page.</span>
+                <span data-lang="id">Pintu masuknya. Satu tombol, Report Data, membawa ke halaman laporan. Unit 4 dan Unit 5 adalah tab di halaman itu.</span>
+              </figcaption>
+            </figure>
+            <figure class="">
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">One Hour Only, with AVG, MAX and MIN</span>
+                <span data-lang="id">Satu Jam Saja, dengan AVG, MAX, dan MIN</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Report Web · LGD Turbine, one hour</span>
+                    <span data-lang="id">Web Laporan · LGD Turbine, satu jam</span>
+                  </span>
+                </div>
+                <div class="max-h-[48rem] overflow-y-auto bg-white">
+                  <img src="/assets/lgd-report-hour-DfydOK7t.jpg" width="1440" height="1981" loading="lazy" alt="Report page for Unit 4 with report LGD, machine TURBINE, date 17/03/2018 and hour 09:00, showing turbine parameters such as rotor position, throttle pressure and main steam temp with management values, the 09:00 value and AVG, MAX and MIN columns (sample data, operator branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Hour set to 09:00. The table shrinks to one value column, followed by AVG, MAX and MIN. Those three are calculated from all stored values of the parameter in the chosen dates, so they differ from the 09:00 value.</span>
+                <span data-lang="id">Jam diset ke 09:00. Tabel menyusut jadi satu kolom nilai, lalu AVG, MAX, dan MIN. Ketiganya dihitung dari semua nilai tersimpan parameter itu di tanggal yang dipilih, jadi berbeda dari nilai jam 09:00.</span>
+              </figcaption>
+            </figure>
+            <figure class="">
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The LPD Report: Gaps Stay Visible</span>
+                <span data-lang="id">Laporan LPD: Celah Tetap Terlihat</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Report Web · LPD DEH Data</span>
+                    <span data-lang="id">Web Laporan · LPD DEH Data</span>
+                  </span>
+                </div>
+                <div class="max-h-[48rem] overflow-y-auto bg-white">
+                  <img src="/assets/lpd-report-c4fk_zxJ.jpg" width="1440" height="1700" loading="lazy" alt="Report page for Unit 4 with report LPD, machine DEH DATA and dates 22/03/2018 to 23/03/2018, showing dashes in the hourly columns 00:00 to 03:00, values from 04:00 to 07:00 and dashes again from 08:00 for parameters such as first stage steam press, main steam flow and rotor position (sample data, operator branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The LPD report has the same layout, without the management value column. Here the file covered 04:00 to 07:00 only, so those four hours hold values and every other hour shows a dash instead of a made-up number.</span>
+                <span data-lang="id">Laporan LPD punya tata letak yang sama, tanpa kolom management value. Di sini filenya hanya mencakup 04:00 sampai 07:00, jadi hanya empat jam itu yang berisi nilai dan jam lainnya diberi strip, bukan angka karangan.</span>
+              </figcaption>
+            </figure>
+            <figure class="">
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Excel Export: LGD</span>
+                <span data-lang="id">Ekspor Excel: LGD</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Excel Export · [LGD] Unit 4 - BOILER (2018-03-06_2018-03-06).xlsx</span>
+                    <span data-lang="id">Ekspor Excel · [LGD] Unit 4 - BOILER (2018-03-06_2018-03-06).xlsx</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/excel-lgd-Dg0FNx0B.jpg" width="1440" height="900" loading="lazy" alt="The LGD boiler export opened as a sheet: a bold header with Parameter, Tag, Unit and Management Value, the date 06 Mar 2018 over 24 hourly columns from 00:00 to 23:00, then AVG, MAX and MIN columns, with thin borders around every cell (sample data, operator branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The same table as a sheet. Header in bold, thin borders on every cell, a heavier outline, fixed widths for the first four columns, and a frozen pane so the parameter names stay in view while scrolling.</span>
+                <span data-lang="id">Tabel yang sama dalam bentuk sheet. Header tebal, garis tipis di setiap sel, garis luar yang lebih tebal, lebar tetap untuk empat kolom pertama, dan frozen pane supaya nama parameter tetap terlihat saat digeser.</span>
+              </figcaption>
+            </figure>
+            <figure class="">
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Excel Export: LPD over Two Dates</span>
+                <span data-lang="id">Ekspor Excel: LPD untuk Dua Tanggal</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Excel Export · [LPD] Unit 4 - DEH DATA (2018-03-22_2018-03-23).xlsx</span>
+                    <span data-lang="id">Ekspor Excel · [LPD] Unit 4 - DEH DATA (2018-03-22_2018-03-23).xlsx</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/excel-lpd-BODROkBO.jpg" width="1440" height="1100" loading="lazy" alt="Cropped view of the LPD DEH DATA export with dates 22 Mar 2018 and the start of the next day, 24 hourly columns each, values only from 04:00 to 07:00 and dashes in every other hour (sample data, operator branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The LPD export for two dates, cropped. Each date gets its own block of 24 hour columns, side by side. The image shows only the left part of a wide sheet.</span>
+                <span data-lang="id">Ekspor LPD untuk dua tanggal, dipotong. Setiap tanggal punya blok 24 kolom jam sendiri, berdampingan. Gambar hanya menampilkan sisi kiri dari sheet yang lebar.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Unit Tabs:</strong> Unit 4 and Unit 5 are tabs on the report page. Each tab reads that unit&#39;s own data.</li>
+            <li><strong>Report Type and Machine:</strong> the report is LGD, LPD or GC File. For LGD and LPD the engineer picks one machine or ALL machines of the unit. The machine list changes with the report type.</li>
+            <li><strong>Date Range and Hour:</strong> Date Start and Date End, and an hour from 00:00 to 23:00 or the full day. The form starts with the day before the latest LGD report in the database.</li>
+            <li><strong>Hourly Table:</strong> Parameter, Tag, Unit and, for LGD, Management Value, then one column per hour for every date in the range, with the date as a header above its hours. For ALL, each machine is a block with its name as a heading row.</li>
+            <li><strong>AVG, MAX and MIN:</strong> each parameter gets three closing columns calculated from every stored value in the chosen dates. They do not change when a single hour is selected.</li>
+            <li><strong>Excel Export:</strong> the Export button downloads an .xlsx file named like <code>[LGD] Unit 4 - BOILER (2018-03-06_2018-03-06).xlsx</code>, with the report type, unit, machine (or ALL) and dates. The sheet has a bold header, thin borders, fixed column widths and a frozen pane. It uses the same hour choice as the screen.</li>
+            <li><strong>GC File Export:</strong> the same Export button also downloads the GC File report for a unit and dates, as <code>Unit 4 (dates).xlsx</code>. It is covered in its own case study.</li>
+            <li><strong>Stack:</strong> Laravel 5.5, Blade views with Bootstrap and a small Vue 2 form, MySQL, and maatwebsite/excel on PhpSpreadsheet for the export.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tab Unit:</strong> Unit 4 dan Unit 5 adalah tab di halaman laporan. Setiap tab membaca data unitnya sendiri.</li>
+            <li><strong>Jenis Laporan dan Mesin:</strong> laporannya LGD, LPD, atau GC File. Untuk LGD dan LPD, engineer memilih satu mesin atau ALL mesin di unit itu. Daftar mesin berubah mengikuti jenis laporan.</li>
+            <li><strong>Rentang Tanggal dan Jam:</strong> Date Start dan Date End, serta satu jam dari 00:00 sampai 23:00 atau sehari penuh. Formulir diawali dengan hari sebelum laporan LGD terbaru di database.</li>
+            <li><strong>Tabel per Jam:</strong> Parameter, Tag, Unit, dan untuk LGD, Management Value, lalu satu kolom per jam untuk setiap tanggal dalam rentang, dengan tanggal sebagai header di atas jamnya. Untuk ALL, setiap mesin menjadi satu blok dengan namanya sebagai baris judul.</li>
+            <li><strong>AVG, MAX, dan MIN:</strong> tiap parameter punya tiga kolom penutup yang dihitung dari semua nilai tersimpan di tanggal yang dipilih. Nilainya tidak berubah saat satu jam dipilih.</li>
+            <li><strong>Ekspor Excel:</strong> tombol Export mengunduh file .xlsx dengan nama seperti <code>[LGD] Unit 4 - BOILER (2018-03-06_2018-03-06).xlsx</code>, berisi jenis laporan, unit, mesin (atau ALL), dan tanggal. Sheet-nya punya header tebal, garis tipis, lebar kolom tetap, dan frozen pane. Pilihan jamnya sama dengan di layar.</li>
+            <li><strong>Ekspor GC File:</strong> tombol Export yang sama juga mengunduh laporan GC File untuk satu unit dan tanggal, sebagai <code>Unit 4 (tanggal).xlsx</code>. Dibahas di studi kasus tersendiri.</li>
+            <li><strong>Stack:</strong> Laravel 5.5, view Blade dengan Bootstrap dan formulir Vue 2 kecil, MySQL, serta maatwebsite/excel di atas PhpSpreadsheet untuk ekspor.</li>
+          </ul>
+
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">One parameter takes a few clicks</span>
+                <span data-lang="id">Satu parameter cukup beberapa klik</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Choose the unit, the machine and the day. The row is on screen with its tag and limit next to it. There is no daily file to open and search.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Pilih unit, mesin, dan harinya. Barisnya langsung tampil dengan tag dan batasnya di sebelahnya. Tidak perlu membuka dan mencari di file harian.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Gaps are visible, not hidden</span>
+                <span data-lang="id">Celah terlihat, tidak disembunyikan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">When a file did not cover an hour, the cell shows a dash. An engineer reading the LPD page can see at once which hours have data and which do not.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Kalau sebuah file tidak mencakup suatu jam, selnya diberi strip. Engineer yang membaca halaman LPD langsung tahu jam mana yang punya data dan mana yang tidak.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">What is on the screen is what is in the file</span>
+                <span data-lang="id">Yang di layar sama dengan yang di file</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because the web table and the Excel export share one data source, a number an engineer saw on the page is the number in the file they hand over.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena tabel web dan ekspor Excel memakai satu sumber data, angka yang dilihat engineer di halaman adalah angka yang ada di file yang diserahkan.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="hourly-unit-reports-excel-export"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

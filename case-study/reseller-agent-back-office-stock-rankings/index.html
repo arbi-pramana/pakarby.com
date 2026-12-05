@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reseller and Agent Back Office: Purchasing, Stock, Expenses and Rankings — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: resellers and agents buy stock from the owner, track their own stock, sales and expenses, and see a profit report, while the owner ranks partners by completed sales." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/reseller-agent-back-office-stock-rankings/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Reseller and Agent Back Office: Purchasing, Stock, Expenses and Rankings — Case Study" />
+    <meta property="og:description" content="Partners order stock from the owner at their category price, keep their own stock, sales and expenses, and read a profit report. The owner ranks partners by completed sales and reads an activity log." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/reseller-agent-back-office-stock-rankings/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Reseller and Agent Back Office: Purchasing, Stock, Expenses and Rankings — Case Study" />
+    <meta name="twitter:description" content="Partners order stock from the owner at their category price, keep their own stock, sales and expenses, and read a profit report. The owner ranks partners by completed sales and reads an activity log." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Reseller and Agent Back Office: Purchasing, Stock, Expenses and Rankings",
+        "url": "https://www.pakarby.com/case-study/reseller-agent-back-office-stock-rankings/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Food & Beverage Business (Online Ordering)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-tOgtL-1V.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCO5Wa_Y.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bq6hhCyy.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-UMArt2z6.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the application seeded with fictional demo data
+      (customers, partners, orders, vouchers, expenses). Product photos are placeholders,
+      product names and descriptions were neutralised, the brand name and logo are hidden,
+      the storefront hero photo is blurred and customer testimonials are hidden.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-amber-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-amber-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #90</span>
+                <span data-lang="id">Studi Kasus #90</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Reseller and Agent Back Office: Purchasing, Stock, Expenses and Rankings</span>
+              <span data-lang="id">Reseller and Agent Back Office: Purchasing, Stock, Expenses and Rankings</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Partners Run Their Own Stock and Books, and the Owner Sees Who Sells the Most</span>
+              <span data-lang="id">Mitra Mengelola Stok dan Pembukuannya Sendiri, dan Pemilik Melihat Siapa yang Paling Banyak Menjual</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Food &amp; Beverage Brand — Online Sandwich Business</span>
+                <span data-lang="id">Brand Makanan &amp; Minuman — Bisnis Sandwich Online</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer</span>
+                <span data-lang="id">Fullstack Engineer</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Partner Self-Service, One Stock Ledger per Seller &amp; Rankings by Completed Sales</span>
+                <span data-lang="id">Layanan Mandiri untuk Mitra, Satu Buku Stok per Penjual &amp; Peringkat dari Penjualan Selesai</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Reseller and agent portals (purchasing, products and stock, sales, expenses, profit report) and, in the admin panel, partner rankings, an income and expense report and an activity log</span>
+                <span data-lang="id">Portal reseller dan agen (pembelian, produk dan stok, penjualan, pengeluaran, laporan laba) serta, di panel admin, peringkat mitra, laporan pemasukan dan pengeluaran, dan log aktivitas</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Reseller Portal · Purchasing</span>
+                    <span data-lang="id">Portal Reseller · Pembelian</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/reseller-purchasing-CRaKQMJq.jpg" width="1440" height="900" alt="Reseller Portal page Daftar Pembelian with a date filter, four counters (Belum Bayar, Belum Diproses, Belum Dikirim, Belum Selesai) and two purchase orders, PO #21 for Choco Lava x 40 and Choco Cheese x 20 and PO #16 for Choco Lava x 30 and Milk Cheese x 20, each with a green Tagihan amount, four round status icons for payment, processing, shipping and completion, a courier line and a Catatan box (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The reseller's purchasing list. Each card is one purchase order to the owner: the items, the amount due, the courier and four round icons for paid, processed, shipped and completed. The four counters at the top count the orders that have not reached each step yet.</span>
+                <span data-lang="id">Daftar pembelian milik reseller. Satu kartu adalah satu pesanan ke pemilik: barangnya, tagihannya, kurirnya, dan empat ikon bulat untuk sudah bayar, diproses, dikirim, dan selesai. Empat angka di atas menghitung pesanan yang belum sampai ke tiap langkah itu.</span>
+              </figcaption>
+            </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-amber-700 dark:prose-a:text-amber-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            A sandwich business sells through its own web store and through <strong>resellers</strong> and <strong>agents</strong>.
+            Partners do not only resell. They also buy their stock from the owner, hold it, sell it to their own customers and
+            pay their own costs. This part of the system gives every partner a <strong>back office</strong> for that: a purchasing
+            list, a product list with stock, sales, expenses and an income and expense report. On the owner side, partners are
+            <strong>ranked by the value of their completed sales</strong>, and a log records who did what in the system.
+          </p>
+          <p data-lang="id">
+            Sebuah bisnis sandwich menjual lewat toko webnya sendiri dan lewat <strong>reseller</strong> serta <strong>agen</strong>.
+            Mitra tidak sekadar menjual ulang. Mereka juga kulakan stok dari pemilik, menyimpannya, menjualnya ke pelanggan
+            mereka sendiri, dan menanggung biayanya sendiri. Bagian sistem ini memberi setiap mitra sebuah <strong>back office</strong>
+            untuk itu: daftar pembelian, daftar produk beserta stok, penjualan, pengeluaran, dan laporan pemasukan dan pengeluaran.
+            Di sisi pemilik, mitra <strong>diperingkat dari nilai penjualan mereka yang sudah selesai</strong>, dan sebuah log
+            mencatat siapa melakukan apa di sistem.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Restocking by chat:</strong> a partner who ran low had to ask the owner by message, and the owner had to work out the right price for that partner's category and quantity.</li>
+            <li><strong>Stock in two heads:</strong> what a partner held, and what they had sold, lived in their own notes. Nobody could check it against what the owner had shipped.</li>
+            <li><strong>Costs outside the picture:</strong> a partner's delivery fees or rent for a stand were never next to their sales, so "did I earn anything this month" was a guess.</li>
+            <li><strong>No fair way to compare partners:</strong> the owner had many partners but no single list that said who was selling the most in a period.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Kulakan lewat chat:</strong> mitra yang stoknya menipis harus minta ke pemilik lewat pesan, dan pemilik harus menghitung harga yang pas untuk kategori dan jumlah pesanan mitra itu.</li>
+            <li><strong>Stok ada di kepala masing-masing:</strong> apa yang dipegang mitra dan apa yang sudah terjual hanya ada di catatan mereka. Tidak ada yang bisa mencocokkannya dengan barang yang sudah dikirim pemilik.</li>
+            <li><strong>Biaya di luar gambaran:</strong> ongkos antar atau sewa lapak mitra tidak pernah berdampingan dengan penjualannya, sehingga "bulan ini untung atau tidak" hanya tebakan.</li>
+            <li><strong>Tidak ada cara yang adil membandingkan mitra:</strong> pemilik punya banyak mitra tetapi tidak punya satu daftar yang bilang siapa paling banyak menjual dalam suatu periode.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Buying From the Owner Is an Order:</strong> a partner's restock uses the same order engine as a customer's purchase. It has a payment date and proof of payment, processing, shipping and completion. The owner needs no separate tool for it.</li>
+            <li><strong>The Server Sets the Price:</strong> the partner picks products and quantities, and the price is calculated again on the server from the partner's category and the quantity. A partner cannot send a different price.</li>
+            <li><strong>One Stock Ledger per Seller:</strong> every change in a partner's stock is a line with type in or out, quantity, resulting stock and a note. A completed purchase adds stock and a sale takes it out, so the number can always be explained.</li>
+            <li><strong>Costs Sit Next to Sales:</strong> a partner's expenses are stored per seller, so the report can set them against income for the same dates.</li>
+            <li><strong>Rank by Completed Sales:</strong> only orders that are completed count, so a pending or unpaid order does not lift anyone's position.</li>
+            <li><strong>Log What People Do:</strong> actions across the admin, reseller and agent portals are written to one activity log that the owner can filter and search.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Kulakan ke Pemilik adalah Sebuah Pesanan:</strong> restock mitra memakai mesin pesanan yang sama dengan pembelian pelanggan. Ada tanggal dan bukti bayar, proses, pengiriman, dan penyelesaian. Pemilik tidak butuh alat terpisah untuk itu.</li>
+            <li><strong>Server yang Menentukan Harga:</strong> mitra memilih produk dan jumlah, lalu harga dihitung ulang di server dari kategori mitra dan jumlahnya. Mitra tidak bisa mengirim harga yang lain.</li>
+            <li><strong>Satu Buku Stok per Penjual:</strong> setiap perubahan stok mitra adalah satu baris dengan tipe masuk atau keluar, jumlah, stok setelahnya, dan catatan. Pembelian yang selesai menambah stok dan penjualan mengurangi, sehingga angkanya selalu bisa dijelaskan.</li>
+            <li><strong>Biaya Berdampingan dengan Penjualan:</strong> pengeluaran mitra disimpan per penjual, sehingga laporan bisa membandingkannya dengan pemasukan pada tanggal yang sama.</li>
+            <li><strong>Peringkat dari Penjualan yang Selesai:</strong> hanya pesanan yang sudah selesai yang dihitung, jadi pesanan yang masih tertunda atau belum dibayar tidak mengangkat posisi siapa pun.</li>
+            <li><strong>Catat yang Dikerjakan Orang:</strong> aksi di portal admin, reseller, dan agen ditulis ke satu log aktivitas yang bisa difilter dan dicari pemilik.</li>
+          </ul>
+
+          <!-- Flow table -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+              <span data-lang="en">One cycle of a partner's stock</span>
+              <span data-lang="id">Satu putaran stok mitra</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">order → pay → ship → complete → </span><span data-lang="id">pesan → bayar → kirim → selesai → </span><span class="text-amber-700 dark:text-amber-400"><span data-lang="en">sell</span><span data-lang="id">jual</span></span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Step</span><span data-lang="id">Langkah</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">What happens</span><span data-lang="id">Yang terjadi</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">What the system records</span><span data-lang="id">Yang dicatat sistem</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Order</span><span data-lang="id">Pesan</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">The partner fills Beli Produk. Prices are worked out on the server from the partner's category and the quantity</span><span data-lang="id">Mitra mengisi Beli Produk. Harga dihitung di server dari kategori mitra dan jumlah pesanan</span></td>
+                    <td class="py-2.5"><span data-lang="en">A purchase order is saved to the owner. An expense for the purchase is created for the partner</span><span data-lang="id">Pesanan pembelian tersimpan atas nama pemilik. Pengeluaran untuk pembelian itu dibuat untuk mitra</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Pay</span><span data-lang="id">Bayar</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">The partner uploads a proof of payment image and the payment date</span><span data-lang="id">Mitra mengunggah gambar bukti bayar dan tanggal bayarnya</span></td>
+                    <td class="py-2.5"><span data-lang="en">The payment date is stored on the order and the paid icon lights up</span><span data-lang="id">Tanggal bayar tersimpan di pesanan dan ikon bayar menyala</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Ship</span><span data-lang="id">Kirim</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">The owner processes and ships the order from the admin panel</span><span data-lang="id">Pemilik memproses dan mengirim pesanan dari panel admin</span></td>
+                    <td class="py-2.5"><span data-lang="en">The processed and shipped icons light up with the courier and tracking number</span><span data-lang="id">Ikon diproses dan dikirim menyala beserta kurir dan nomor resi</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Complete</span><span data-lang="id">Selesai</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">The owner marks the order completed</span><span data-lang="id">Pemilik menandai pesanan selesai</span></td>
+                    <td class="py-2.5"><span data-lang="en">The quantities are added to the partner's stock, with a stock history line for each product</span><span data-lang="id">Jumlah barang ditambahkan ke stok mitra, dengan satu baris riwayat stok untuk tiap produk</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Sell</span><span data-lang="id">Jual</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">The partner records a sale to a customer in the portal</span><span data-lang="id">Mitra mencatat penjualan ke pelanggan di portalnya</span></td>
+                    <td class="py-2.5"><span data-lang="en">The quantities leave the partner's stock. When the sale is completed it counts in the partner's income, the report and the ranking</span><span data-lang="id">Jumlah barang keluar dari stok mitra. Saat penjualan selesai, nilainya masuk ke pemasukan mitra, laporan, dan peringkat</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Placing a Purchase Order</span>
+                <span data-lang="id">Membuat Pesanan Pembelian</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Reseller Portal · Beli Produk</span>
+                    <span data-lang="id">Portal Reseller · Beli Produk</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/reseller-purchasing-create-BnDuS-Ep.jpg" width="1440" height="1419" loading="lazy" alt="Reseller Portal form Beli Produk with a Rincian Pesanan block and a Tambah Produk button showing Belum ada produk dipilih, a Pengiriman block with Alamat Supply set to a supply address of the owner, a destination address select, courier, service, weight and Ongkos Kirim fields, a Catatan box, a Ringkasan block with Harga Normal, Potongan Harga, Ongkos Kirim and Total Keseluruhan, and a SIMPAN button (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The Beli Produk form, empty. Products are added with Tambah Produk. The partner picks one of the owner's supply addresses ("Alamat Supply"), a destination address, courier and service, and a note. The Ringkasan block shows the normal price, any price cut, shipping and the total. SIMPAN saves the order.</span>
+                <span data-lang="id">Form Beli Produk dalam keadaan kosong. Produk ditambah lewat Tambah Produk. Mitra memilih salah satu alamat supply milik pemilik ("Alamat Supply"), alamat tujuan, kurir dan layanan, serta catatan. Blok Ringkasan menampilkan harga normal, potongan harga, ongkos kirim, dan total. SIMPAN menyimpan pesanannya.</span>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Partner's Own Product List and Stock</span>
+                <span data-lang="id">Daftar Produk dan Stok Milik Mitra</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Reseller Portal · Products</span>
+                    <span data-lang="id">Portal Reseller · Produk</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/reseller-product-D7VM0EGn.jpg" width="1440" height="1285" loading="lazy" alt="Reseller Portal Produk list with columns No., Gambar, Nama, Harga Beli (Rp), Harga Jual (Rp) and Stok; standard sandwiches such as Beef Cheese, Pizza Mozzarella, Milk Cheese, Choco Cheese, Chicken Black Pepper and Choco Lava have a buy price of 30.000 and a sell price of 35.000, topping items have 2.500 and 3.000, and the stock column shows 13 for Milk Cheese, 7 for Choco Lava and 0 for the rest, with pagination below (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Every product the partner may sell, with the buy price from their own category ("Harga Beli"), the customer price ("Harga Jual") and the stock they hold ("Stok"). The stock number is a link that opens the stock history of that product.</span>
+                <span data-lang="id">Semua produk yang boleh dijual mitra, lengkap dengan harga beli sesuai kategorinya ("Harga Beli"), harga untuk pelanggan ("Harga Jual"), dan stok yang dipegang ("Stok"). Angka stok adalah tautan yang membuka riwayat stok produk itu.</span>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Recording Expenses</span>
+                <span data-lang="id">Mencatat Pengeluaran</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Reseller Portal · Expense</span>
+                    <span data-lang="id">Portal Reseller · Expense</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/reseller-expense-DK7U3Krc.jpg" width="1440" height="900" loading="lazy" alt="Reseller Portal Expense page with a date range filter, a Tambah Baru button and a table with Tanggal, Nama Pengeluaran, Harga/Biaya, Jumlah and Subtotal for two expenses, Ongkos antar of 120.000 and Sewa etalase pameran of 300.000, each with edit and delete icons, and a Total of 420.000 (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Expenses the partner enters by hand: date, name, price and quantity, with a total for the chosen period. These rows have edit and delete icons. Expenses created by a purchase order do not (see the capabilities below).</span>
+                <span data-lang="id">Pengeluaran yang dicatat sendiri oleh mitra: tanggal, nama, harga, dan jumlah, dengan total untuk periode yang dipilih. Baris ini punya ikon ubah dan hapus. Pengeluaran yang lahir dari pesanan pembelian tidak punya (lihat kapabilitas di bawah).</span>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Income Against Expenses</span>
+                <span data-lang="id">Pemasukan Dibanding Pengeluaran</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Reseller Portal · Income and Expense Report</span>
+                    <span data-lang="id">Portal Reseller · Laporan Pemasukan dan Pengeluaran</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/reseller-report-profit-CYhyZSMK.jpg" width="1440" height="900" loading="lazy" alt="Reseller Portal report Laporan Pengeluaran dan Pendapatan with a date range, summary tiles for Gross Sales, Net Sales, Transaksi, Ongkir and Discount, a Highcharts column chart Grafik Pemasukan dan Pengeluaran with blue income bars and red expense bars per day, and a side panel with Total Pemasukan Rp1.050.000, Total Pengeluaran Rp420.000 and Selisih Rp630.000 (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The partner's report for a date range. A column chart draws income (blue) and expenses (red) per day, and the side panel gives Total Pemasukan, Total Pengeluaran and the difference, "Selisih". The tiles above split the sales into gross, net, shipping and discount.</span>
+                <span data-lang="id">Laporan mitra untuk rentang tanggal tertentu. Grafik kolom menggambar pemasukan (biru) dan pengeluaran (merah) per hari, dan panel samping memberi Total Pemasukan, Total Pengeluaran, serta selisihnya, "Selisih". Kartu di atasnya memecah penjualan menjadi kotor, bersih, ongkir, dan diskon.</span>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Ranking Resellers</span>
+                <span data-lang="id">Peringkat Reseller</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Reseller Ranking</span>
+                    <span data-lang="id">Admin Panel · Peringkat Reseller</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-rank-reseller-CqpQxdP6.jpg" width="1440" height="900" loading="lazy" alt="Admin Panel page Peringkat Penjualan Reseller with a date filter and three ranked cards: number 1 Snack Corner Bekasi (Reseller Gold) with Total Penjualan Rp1.391.250, number 2 Dapur Rina Bandung (Reseller Silver) with Rp1.050.000 and number 3 Bekal Sehat Depok (Reseller Silver) with Rp472.500 (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The owner's reseller ranking for a date range. Each card shows the rank, the partner, their category in brackets and "Total Penjualan". The amounts are demo data.</span>
+                <span data-lang="id">Peringkat reseller untuk pemilik pada rentang tanggal tertentu. Setiap kartu menampilkan urutan, nama mitra, kategorinya dalam kurung, dan "Total Penjualan". Angkanya data demo.</span>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Ranking Agents</span>
+                <span data-lang="id">Peringkat Agen</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Agent Ranking</span>
+                    <span data-lang="id">Admin Panel · Peringkat Agen</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-rank-agent-37u236Cv.jpg" width="1440" height="900" loading="lazy" alt="Admin Panel page Peringkat Penjualan Agent with a date filter and two ranked cards: number 1 Agen Nusantara Semarang (Agent X) with Total Penjualan Rp4.025.000 and number 2 Agen Timur Surabaya (Agent Y) with Rp2.037.000 (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The same view for agents, listed separately from resellers. Agents are ranked among agents and resellers among resellers.</span>
+                <span data-lang="id">Tampilan yang sama untuk agen, dipisah dari reseller. Agen diperingkat dengan sesama agen, reseller dengan sesama reseller.</span>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Owner's Own Report</span>
+                <span data-lang="id">Laporan Milik Pemilik</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Income and Expense Report</span>
+                    <span data-lang="id">Admin Panel · Laporan Pemasukan dan Pengeluaran</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-report-profit-YWrGlyg_.jpg" width="1440" height="973" loading="lazy" alt="Admin Panel report Laporan Pengeluaran dan Pendapatan for the owner with a date range, summary tiles for Gross Sales, Net Sales, Transaksi, Ongkir and Discount, a column chart of daily income in blue and expenses in red, a side panel with Total Pemasukan, Total Pengeluaran and Selisih, and a sidebar group Peringkat Penjualan with Peringkat Reseller and Peringkat Agent (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The same report, opened from the owner's side. It also sits next to the two ranking pages in the "Peringkat Penjualan" menu group.</span>
+                <span data-lang="id">Laporan yang sama, dibuka dari sisi pemilik. Menunya juga berdampingan dengan dua halaman peringkat di grup "Peringkat Penjualan".</span>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Activity Log</span>
+                <span data-lang="id">Log Aktivitas</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Activity Log</span>
+                    <span data-lang="id">Admin Panel · Log Aktivitas</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-log-olL7jCP5.jpg" width="1440" height="900" loading="lazy" alt="Admin Panel page Log Aktifitas with a date range, a user select showing Semua pengguna, a Pencarian field and a list of entries with name, time and message, such as a customer login and the admin adding the reseller Bekal Sehat Depok, the agents Agen Nusantara Semarang and Agen Timur Surabaya and the customer Andi Pratama (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Each entry has who did it, when, and a readable sentence such as "menambahkan reseller …". The owner can filter by date range and user, and search the text.</span>
+                <span data-lang="id">Setiap catatan berisi siapa yang melakukannya, kapan, dan satu kalimat yang mudah dibaca seperti "menambahkan reseller …". Pemilik bisa memfilter berdasarkan rentang tanggal dan pengguna, serta mencari teksnya.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Purchasing List:</strong> "Daftar Pembelian" filters by date and by status (not paid, not processed, not shipped, not completed), with a counter for each. A card shows the items, the amount due, the courier and four step icons.</li>
+            <li><strong>Placing a Purchase Order:</strong> "Beli Produk" takes products and quantities (a minimum per product applies where the owner has set one), one of the owner's supply addresses, a destination address, courier, weight, shipping cost and a note. The order is saved against the owner as the seller who handles it.</li>
+            <li><strong>Category Price:</strong> the price comes from the partner's seller category, including quantity tiers, the same pricing that was set up in the admin panel. The partner's own screen shows it as "Harga Beli".</li>
+            <li><strong>Payment Proof:</strong> the partner uploads an image and a payment date for their own order. An order can be edited only by the partner who placed it.</li>
+            <li><strong>Product List and Stock History:</strong> products show buy price, customer price and current stock. A product's stock history lists each in or out with its quantity, the stock after it and a note such as the order it came from.</li>
+            <li><strong>Automatic Expense for a Purchase:</strong> saving a purchase order also creates an expense named after the order for the order total. Expenses that come from an order cannot be edited or deleted by hand. The others can.</li>
+            <li><strong>Income and Expense Report:</strong> a chart per day, with total income, total expense and the difference. Income is the value of the seller's completed orders, and expenses are that seller's expense rows. The owner opens the same report for the owner's own orders and expenses.</li>
+            <li><strong>Partner Rankings:</strong> separate pages for resellers and agents, for a date range (this month by default). Partners are sorted by the value of completed orders they handled, and each card shows the partner's category.</li>
+            <li><strong>Activity Log:</strong> entries for logins and for actions such as adding a partner or customer, with the user and time. The owner filters by date range and user and searches the text.</li>
+            <li><strong>Agent Portal:</strong> the agent portal has the same modules as the reseller portal. Partners differ by their seller category, which sets prices and minimum orders.</li>
+            <li><strong>Stack:</strong> Laravel 5.3, MySQL, Blade views with Vue.js and jQuery on the list and form pages, Highcharts for the report charts.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Daftar Pembelian:</strong> "Daftar Pembelian" bisa difilter berdasarkan tanggal dan status (belum dibayar, belum diproses, belum dikirim, belum selesai), dengan penghitung untuk masing-masing. Satu kartu menampilkan barang, tagihan, kurir, dan empat ikon langkah.</li>
+            <li><strong>Membuat Pesanan Pembelian:</strong> "Beli Produk" menerima produk dan jumlah (ada minimum per produk bila pemilik menetapkannya), salah satu alamat supply pemilik, alamat tujuan, kurir, berat, ongkos kirim, dan catatan. Pesanan disimpan dengan pemilik sebagai penjual yang menanganinya.</li>
+            <li><strong>Harga Kategori:</strong> harga berasal dari kategori penjual milik mitra, termasuk tingkat harga per jumlah, sama dengan harga yang diatur di panel admin. Di layar mitra harga itu tampil sebagai "Harga Beli".</li>
+            <li><strong>Bukti Bayar:</strong> mitra mengunggah gambar dan tanggal bayar untuk pesanannya sendiri. Pesanan hanya bisa diubah oleh mitra yang membuatnya.</li>
+            <li><strong>Daftar Produk dan Riwayat Stok:</strong> produk menampilkan harga beli, harga pelanggan, dan stok saat ini. Riwayat stok sebuah produk mencantumkan tiap masuk atau keluar beserta jumlah, stok sesudahnya, dan catatan seperti pesanan asalnya.</li>
+            <li><strong>Pengeluaran Otomatis untuk Pembelian:</strong> menyimpan pesanan pembelian juga membuat satu pengeluaran bernama sesuai pesanan itu, senilai total pesanan. Pengeluaran dari pesanan tidak bisa diubah atau dihapus manual. Yang lain bisa.</li>
+            <li><strong>Laporan Pemasukan dan Pengeluaran:</strong> grafik per hari, dengan total pemasukan, total pengeluaran, dan selisihnya. Pemasukan adalah nilai pesanan selesai milik penjual itu, dan pengeluaran adalah baris pengeluaran penjual itu. Pemilik membuka laporan yang sama untuk pesanan dan pengeluaran miliknya sendiri.</li>
+            <li><strong>Peringkat Mitra:</strong> halaman terpisah untuk reseller dan agen, untuk rentang tanggal (bulan ini secara default). Mitra diurutkan dari nilai pesanan selesai yang mereka tangani, dan tiap kartu menampilkan kategori mitra.</li>
+            <li><strong>Log Aktivitas:</strong> berisi login dan aksi seperti menambah mitra atau pelanggan, lengkap dengan pengguna dan waktu. Pemilik memfilter berdasarkan rentang tanggal dan pengguna, serta mencari teksnya.</li>
+            <li><strong>Portal Agen:</strong> portal agen punya modul yang sama dengan portal reseller. Mitra dibedakan oleh kategori penjualnya, yang menentukan harga dan minimum pemesanan.</li>
+            <li><strong>Stack:</strong> Laravel 5.3, MySQL, view Blade dengan Vue.js dan jQuery di halaman daftar dan form, Highcharts untuk grafik laporan.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Restocking becomes an order, not a conversation</span>
+                <span data-lang="id">Restock menjadi pesanan, bukan percakapan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The partner chooses what to buy and sees the price for their category. The owner sees the same order in the admin panel and moves it along. Both sides look at one record.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Mitra memilih apa yang dibeli dan melihat harga untuk kategorinya. Pemilik melihat pesanan yang sama di panel admin dan menjalankannya. Kedua pihak melihat satu catatan.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A stock number that can be explained</span>
+                <span data-lang="id">Angka stok yang bisa dijelaskan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Stock moves only through purchases and sales, and each move leaves a line in the history. When a partner asks why a product shows 7, the answer is in that list.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Stok hanya bergerak lewat pembelian dan penjualan, dan setiap gerakan meninggalkan satu baris di riwayat. Saat mitra bertanya kenapa sebuah produk menunjukkan 7, jawabannya ada di daftar itu.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Partners see income against costs</span>
+                <span data-lang="id">Mitra melihat pemasukan dibanding biaya</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">With sales, purchases and other expenses in the same place, a partner can read the difference for any period without keeping a separate notebook.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Dengan penjualan, pembelian, dan pengeluaran lain di satu tempat, mitra bisa membaca selisihnya untuk periode apa pun tanpa buku catatan terpisah.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The owner can compare partners and trace changes</span>
+                <span data-lang="id">Pemilik bisa membandingkan mitra dan menelusuri perubahan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The ranking pages answer "who sold the most this month" from completed orders only. The activity log shows who added a partner, a customer or an order, and when.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Halaman peringkat menjawab "siapa paling banyak menjual bulan ini" hanya dari pesanan yang sudah selesai. Log aktivitas menunjukkan siapa yang menambah mitra, pelanggan, atau pesanan, dan kapan.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="reseller-agent-back-office-stock-rankings"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

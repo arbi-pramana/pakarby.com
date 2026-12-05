@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voucher and Discount Engine with Per-Customer Rules — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: voucher codes with percent or fixed amounts, validity dates, minimum and maximum order rules and customer-specific codes, plus product discounts shown as strike-through prices." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/voucher-discount-engine-customer-rules/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Voucher and Discount Engine with Per-Customer Rules — Case Study" />
+    <meta property="og:description" content="Voucher codes with percent or fixed amounts, validity dates, minimum and maximum order rules and customer-specific codes, plus product discounts shown as strike-through prices." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/voucher-discount-engine-customer-rules/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Voucher and Discount Engine with Per-Customer Rules — Case Study" />
+    <meta name="twitter:description" content="Voucher codes with percent or fixed amounts, validity dates, minimum and maximum order rules and customer-specific codes, plus product discounts shown as strike-through prices." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Voucher and Discount Engine with Per-Customer Rules",
+        "url": "https://www.pakarby.com/case-study/voucher-discount-engine-customer-rules/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Food & Beverage Business (Online Ordering)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-tOgtL-1V.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCO5Wa_Y.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bq6hhCyy.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-UMArt2z6.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the application seeded with fictional demo data
+      (customers, partners, orders, vouchers, expenses). Product photos are placeholders,
+      product names and descriptions were neutralised, the brand name and logo are hidden,
+      the storefront hero photo is blurred and customer testimonials are hidden.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+    <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-amber-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-amber-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #89</span>
+                <span data-lang="id">Studi Kasus #89</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Voucher and Discount Engine with Per-Customer Rules</span>
+              <span data-lang="id">Voucher and Discount Engine with Per-Customer Rules</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">A Code Is a Short List of Rules, and Checkout Enforces Them</span>
+              <span data-lang="id">Kode Voucher Adalah Daftar Aturan Singkat, dan Checkout yang Menegakkannya</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Food &amp; Beverage Brand — Online Sandwich Business</span>
+                <span data-lang="id">Brand Makanan &amp; Minuman — Bisnis Sandwich Online</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer</span>
+                <span data-lang="id">Fullstack Engineer</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Rules Stored with the Code, Checked Twice &amp; Product Discounts Kept Separate</span>
+                <span data-lang="id">Aturan Disimpan Bersama Kode, Dicek Dua Kali &amp; Diskon Produk Dipisah</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Voucher and product discount management in the admin panel, voucher box at storefront checkout, voucher check on admin-created orders, strike-through prices on the menu</span>
+                <span data-lang="id">Pengelolaan voucher dan diskon produk di panel admin, kotak voucher di checkout toko online, pengecekan voucher pada pesanan buatan admin, harga dicoret di menu</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin Panel · Voucher</span>
+                  <span data-lang="id">Admin Panel · Voucher</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img src="/assets/admin-vouchers-rtzJ2bCY.jpg" width="1440" height="900" alt="Voucher list in the admin panel with four codes: ANDI25K for Rp25000 off, GAJIAN for Rp15000 off, HEMAT10 for 10% and LAUNCH20 for 20%, each with a short description, start and expiry dates and a used-over-allowed count such as 1/3, 1/100, 2/50 and 0/30 (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The voucher list. Each row has the code, a description, the discount, the start and expiry dates and how many times it was used out of how many are allowed. A Status filter sits top left and Tambah Baru adds a code.</span>
+              <span data-lang="id">Daftar voucher. Setiap baris berisi kode, keterangan, potongan, tanggal mulai dan expired, serta berapa kali dipakai dari jumlah yang diizinkan. Filter Status ada di kiri atas, dan Tambah Baru untuk membuat kode baru.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-amber-700 dark:prose-a:text-amber-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            An online sandwich business wanted to run promotions without editing prices by hand. There are two tools for it.
+            A <strong>voucher</strong> is a code the customer types at checkout. It takes a percentage or a fixed amount off the
+            order, works between two dates, can be limited to a number of uses, and can carry rules: a
+            <strong>minimum</strong> or <strong>maximum order</strong> value, or <strong>one specific customer</strong>.
+            A <strong>product discount</strong> is different. It lowers the price of one item for a period, and the storefront shows
+            the old price struck through. Both are managed by the owner's staff in the admin panel, and the checkout enforces the rules,
+            so nobody has to police them by hand.
+          </p>
+          <p data-lang="id">
+            Sebuah bisnis sandwich online ingin menjalankan promo tanpa mengubah harga satu per satu. Ada dua alatnya.
+            <strong>Voucher</strong> adalah kode yang diketik pelanggan saat checkout. Kode itu memotong persen atau nominal tertentu dari
+            pesanan, berlaku di antara dua tanggal, bisa dibatasi jumlah pemakaiannya, dan bisa membawa aturan: nilai
+            <strong>minimal</strong> atau <strong>maksimal belanja</strong>, atau <strong>khusus satu pelanggan</strong>.
+            <strong>Diskon produk</strong> lain lagi. Diskon ini menurunkan harga satu item selama periode tertentu, dan toko online
+            menampilkan harga lamanya dicoret. Keduanya diatur staf pemilik di panel admin, dan checkout yang menegakkan aturannya,
+            jadi tidak ada yang perlu menjaganya manual.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>A promo is a price edit nobody remembers to undo:</strong> lowering a price for a weekend means raising it again on Monday, for every item involved.</li>
+            <li><strong>A thank-you for one customer:</strong> a loyal customer deserves a code of their own, and it must not work for anyone else who hears about it.</li>
+            <li><strong>Codes that spend too much:</strong> a fixed discount on a tiny order, or a percentage on a very large one, can cost more than the owner meant to give.</li>
+            <li><strong>Codes that never stop:</strong> without dates and a use limit, an old code keeps working after the promotion is over.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Promo berarti mengubah harga yang lupa dikembalikan:</strong> menurunkan harga untuk akhir pekan berarti menaikkannya lagi hari Senin, untuk setiap item yang terlibat.</li>
+            <li><strong>Ucapan terima kasih untuk satu pelanggan:</strong> pelanggan setia pantas punya kode sendiri, dan kode itu tidak boleh bisa dipakai orang lain yang kebetulan tahu.</li>
+            <li><strong>Kode yang terlalu boros:</strong> potongan nominal pada pesanan kecil, atau persen pada pesanan yang sangat besar, bisa lebih mahal dari yang ingin diberikan pemilik.</li>
+            <li><strong>Kode yang tidak pernah berhenti:</strong> tanpa tanggal dan batas pemakaian, kode lama tetap berlaku setelah promonya selesai.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Two Tools, Two Jobs:</strong> a product discount changes what an item costs. A voucher changes what an order costs. Keeping them apart means the menu can show a sale price without any code being typed.</li>
+            <li><strong>Rules Live with the Code:</strong> minimum order, maximum order and the allowed customer are saved in one JSON column on the voucher. A new kind of rule is a new key, not a new table.</li>
+            <li><strong>Empty Means No Rule:</strong> a field left blank in the form adds nothing to the rules. A code with no rules works for anyone with any basket.</li>
+            <li><strong>The Customer Rule Is an ID, Not a Hint:</strong> a customer-specific code stores the customer's ID and is rejected for every other account.</li>
+            <li><strong>Check Twice:</strong> the code is checked when the customer presses Apply and checked again when the order is placed, so a basket changed in between cannot slip through.</li>
+            <li><strong>One Discount per Order, Before Tax and Shipping:</strong> the voucher applies to the items subtotal. Tax is then worked out on what remains, and shipping is added last.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Dua Alat, Dua Tugas:</strong> diskon produk mengubah harga sebuah item. Voucher mengubah harga sebuah pesanan. Dengan dipisah, menu bisa menampilkan harga promo tanpa ada kode yang diketik.</li>
+            <li><strong>Aturan Menempel pada Kode:</strong> minimal belanja, maksimal belanja, dan pelanggan yang boleh memakai disimpan dalam satu kolom JSON di voucher. Jenis aturan baru berarti key baru, bukan tabel baru.</li>
+            <li><strong>Kosong Berarti Tanpa Aturan:</strong> kolom yang dikosongkan di form tidak menambah apa pun ke aturan. Kode tanpa aturan berlaku untuk siapa saja dengan belanja berapa pun.</li>
+            <li><strong>Aturan Pelanggan Berupa ID, Bukan Sekadar Imbauan:</strong> kode khusus pelanggan menyimpan ID pelanggannya dan ditolak untuk akun lain.</li>
+            <li><strong>Dicek Dua Kali:</strong> kode dicek saat pelanggan menekan Apply dan dicek lagi saat pesanan dibuat, jadi keranjang yang berubah di antaranya tidak lolos begitu saja.</li>
+            <li><strong>Satu Diskon per Pesanan, Sebelum Pajak dan Ongkir:</strong> voucher dipakai pada subtotal item. Pajak dihitung dari sisanya, dan ongkos kirim ditambahkan terakhir.</li>
+          </ul>
+
+          <!-- Rules table -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+              <span data-lang="en">What checkout asks of a code</span>
+              <span data-lang="id">Yang ditanyakan checkout pada sebuah kode</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">exists and in date → uses left → new to this customer → </span><span data-lang="id">ada dan masih berlaku → sisa pemakaian → baru untuk pelanggan ini → </span><span class="text-amber-700 dark:text-amber-400"><span data-lang="en">rules pass</span><span data-lang="id">aturan terpenuhi</span></span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Check</span><span data-lang="id">Pengecekan</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">What it looks at</span><span data-lang="id">Yang dilihat</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">If it fails</span><span data-lang="id">Kalau gagal</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Active and in date</span><span data-lang="id">Aktif dan masih berlaku</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">The code exists, is switched on, and today falls between its start and expiry date</span><span data-lang="id">Kodenya ada, aktif, dan hari ini ada di antara tanggal mulai dan expired</span></td>
+                    <td class="py-2.5">"Voucher tidak tersedia"</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Uses left</span><span data-lang="id">Sisa pemakaian</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Orders already placed with the code are fewer than the allowed count</span><span data-lang="id">Pesanan yang sudah memakai kode lebih sedikit dari jumlah yang diizinkan</span></td>
+                    <td class="py-2.5">"Voucher tidak tersedia"</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Once per customer</span><span data-lang="id">Sekali per pelanggan</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">This customer has no earlier order with the code</span><span data-lang="id">Pelanggan ini belum punya pesanan sebelumnya dengan kode itu</span></td>
+                    <td class="py-2.5">"Voucher sudah pernah digunakan"</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Specific customer</span><span data-lang="id">Pelanggan tertentu</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">If the code names a customer, the buyer must be that customer</span><span data-lang="id">Kalau kode menyebut pelanggan, pembelinya harus pelanggan itu</span></td>
+                    <td class="py-2.5">"Voucher tidak valid"</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Minimum and maximum</span><span data-lang="id">Minimal dan maksimal</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">The basket total, toppings included, is not below the minimum and not above the maximum</span><span data-lang="id">Total keranjang, termasuk topping, tidak di bawah minimal dan tidak di atas maksimal</span></td>
+                    <td class="py-2.5">"Voucher tidak valid"</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+          <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Rules: One Form</span>
+                <span data-lang="id">Aturannya: Satu Form</span>
+              </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin Panel · Create Voucher</span>
+                  <span data-lang="id">Admin Panel · Buat Voucher</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img src="/assets/admin-voucher-form-BEuPVcGA.jpg" width="1440" height="900" loading="lazy" alt="Create Voucher dialog over the voucher list with fields Kode Voucher, Jumlah Voucher, Potongan, Jenis Potongan set to persen, Tanggal Mulai, Tanggal Expired, Min. Pembelian, Max. Pembelian, Pengguna Voucher set to Siapa Saja and Keterangan, with Batal and Simpan buttons (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The Create Voucher dialog. Min. Pembelian, Max. Pembelian and Pengguna Voucher are the optional rules. Left empty, the code works for anyone with any basket. "Jenis Potongan" switches between percent and nominal.</span>
+              <span data-lang="id">Dialog Create Voucher. Min. Pembelian, Max. Pembelian, dan Pengguna Voucher adalah aturan opsional. Kalau dikosongkan, kode berlaku untuk siapa saja dengan belanja berapa pun. "Jenis Potongan" memilih persen atau nominal.</span>
+            </figcaption>
+          </figure>
+          <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Product Discounts</span>
+                <span data-lang="id">Diskon Produk</span>
+              </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin Panel · Discount</span>
+                  <span data-lang="id">Admin Panel · Diskon</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img src="/assets/admin-discounts-BPuNt7wO.jpg" width="1440" height="900" loading="lazy" alt="Discount list in the admin panel with Pizza Mozzarella at 15% going from 35.000 struck through to 29.750 and Chicken Black Pepper at 10% going from 35.000 struck through to 31.500, each with start and end dates (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">Product discounts are a separate list. Each row names one product, the percentage and the dates. The Harga column already shows the result: old price struck through, new price after it.</span>
+              <span data-lang="id">Diskon produk ada di daftar tersendiri. Setiap baris menyebut satu produk, persentasenya, dan tanggalnya. Kolom Harga langsung menunjukkan hasilnya: harga lama dicoret, harga baru di sebelahnya.</span>
+            </figcaption>
+          </figure>
+          <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Storefront Menu</span>
+                <span data-lang="id">Menu di Toko Online</span>
+              </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Storefront · Menu</span>
+                  <span data-lang="id">Toko Online · Menu</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/front-menu-CjI5k-jT.jpg" width="1440" height="2100" loading="lazy" alt="Storefront menu page with seven sandwich cards on placeholder photos; Pizza Mozzarella shows 35.000 struck through next to 29.750 and Chicken Black Pepper shows 35.000 struck through next to 31.500, while the other five stay at Rp 35.000, each card with See detail and Add to cart buttons (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">What the customer sees. Only the two discounted items carry a struck-through price. The rest show a single price. The discounted price is also the one that goes into the cart.</span>
+              <span data-lang="id">Yang dilihat pelanggan. Hanya dua item diskon yang punya harga dicoret. Sisanya hanya punya satu harga. Harga diskon itu juga yang masuk ke keranjang.</span>
+            </figcaption>
+          </figure>
+          <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Checkout: the Voucher Box</span>
+                <span data-lang="id">Checkout: Kotak Voucher</span>
+              </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Storefront · Checkout</span>
+                  <span data-lang="id">Toko Online · Checkout</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img src="/assets/front-checkout-C_HPE1Ls.jpg" width="1440" height="1490" loading="lazy" alt="Checkout page showing Daftar Pesanan with Choco Lava times 3 with two toppings, total Rp 132.000, then shipping address, delivery method and contact fields, and at the bottom a Summary table with Total Harga, Ongkos Kirim and Total Tagihan, next to a Punya Voucher? box with a Voucher code field, an Apply button and a Proses Pesanan button (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">Checkout. The voucher box sits next to the Summary. The customer types a code and presses Apply. The code is checked then, and again when the order is placed.</span>
+              <span data-lang="id">Checkout. Kotak voucher ada di samping Summary. Pelanggan mengetik kode lalu menekan Apply. Kodenya dicek saat itu, dan dicek lagi saat pesanan dibuat.</span>
+            </figcaption>
+          </figure>
+          <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Discount on the Order</span>
+                <span data-lang="id">Diskon di Pesanan</span>
+              </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin Panel · Order Detail</span>
+                  <span data-lang="id">Admin Panel · Detail Pesanan</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img src="/assets/admin-order-detail-completed-K1b_1IHT.jpg" width="1440" height="1101" loading="lazy" alt="Admin order detail page for a completed order with customer, shipping and payment proof, an item table with Choco Lava, its two topping lines and Milk Cheese, then Subtotal 210.000, Diskon 25.000, Pajak (5%) 10.500, Ongkos Kirim 18.000 and Total Tagihan 213.500 (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">An order that used a voucher. Diskon is its own line between Subtotal and the rest, so the owner can see what the code took off. The order stores the voucher code and the discount amount.</span>
+              <span data-lang="id">Pesanan yang memakai voucher. Diskon punya baris sendiri di antara Subtotal dan biaya lainnya, jadi pemilik bisa melihat berapa yang dipotong kode. Pesanan menyimpan kode voucher dan nominal diskonnya.</span>
+            </figcaption>
+          </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Voucher List:</strong> code, description, discount, start and expiry date, and a used-over-allowed count. A Status filter narrows the list to active, disabled or expired codes. When a code has been used, its count opens the completed orders that used it.</li>
+            <li><strong>Voucher Form:</strong> code (it must be new), number of uses, discount, "Jenis Potongan" (persen or nominal), start and expiry date, "Min. Pembelian", "Max. Pembelian", "Pengguna Voucher" and a description. The description is required.</li>
+            <li><strong>Two Ways to Discount:</strong> a percentage is worked out on the items subtotal and rounded. A nominal code takes off the fixed amount.</li>
+            <li><strong>Customer-Specific Codes:</strong> "Pengguna Voucher" is picked from the customer list. The default is "Siapa Saja" (anyone).</li>
+            <li><strong>Checkout Voucher Box:</strong> "Punya Voucher?" with a code field and Apply. The reply is either the discount amount or one of the messages in the table above. The code is checked once more when the order is placed.</li>
+            <li><strong>Admin-Created Orders:</strong> when staff build an order for a customer, they can pick an active voucher or create one on the spot. The same active, date and rule checks run. The reseller and agent portals do not apply vouchers.</li>
+            <li><strong>Discount Shown on the Order:</strong> the order stores the voucher code and the discount amount. The detail page shows Diskon as its own line, and a cancelled order keeps both.</li>
+            <li><strong>Product Discounts:</strong> a percentage on one product between two dates. The list shows the old price struck through and the new one. The menu, the product page and the cart use the discounted price, toppings included. Because the voucher applies to the items subtotal, a product discount and a voucher stack.</li>
+            <li><strong>Audit Trail:</strong> creating, editing and deleting a voucher is written to the activity log with the voucher's data.</li>
+            <li><strong>Stack:</strong> Laravel 5.3, MySQL with the voucher rules in a JSON column, Blade views with Vue on the admin pages and Vue with jQuery on the storefront.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Daftar Voucher:</strong> kode, keterangan, potongan, tanggal mulai dan expired, serta hitungan terpakai dari yang diizinkan. Filter Status mempersempit daftar ke kode aktif, nonaktif, atau expired. Kalau sebuah kode sudah dipakai, angkanya bisa diklik untuk melihat pesanan selesai yang memakainya.</li>
+            <li><strong>Form Voucher:</strong> kode (harus baru), jumlah pemakaian, potongan, "Jenis Potongan" (persen atau nominal), tanggal mulai dan expired, "Min. Pembelian", "Max. Pembelian", "Pengguna Voucher", dan keterangan. Keterangan wajib diisi.</li>
+            <li><strong>Dua Cara Memotong:</strong> persen dihitung dari subtotal item lalu dibulatkan. Kode nominal memotong jumlah tetap.</li>
+            <li><strong>Kode Khusus Pelanggan:</strong> "Pengguna Voucher" dipilih dari daftar customer. Bawaannya "Siapa Saja".</li>
+            <li><strong>Kotak Voucher di Checkout:</strong> "Punya Voucher?" dengan kolom kode dan tombol Apply. Jawabannya berupa nominal potongan atau salah satu pesan di tabel di atas. Kodenya dicek sekali lagi saat pesanan dibuat.</li>
+            <li><strong>Pesanan Buatan Admin:</strong> saat staf membuat pesanan untuk pelanggan, mereka bisa memilih voucher aktif atau membuat voucher baru di tempat. Pengecekan aktif, tanggal, dan aturan yang sama berjalan. Portal reseller dan agen tidak memakai voucher.</li>
+            <li><strong>Diskon Tampil di Pesanan:</strong> pesanan menyimpan kode voucher dan nominal diskonnya. Halaman detail menampilkan Diskon sebagai baris sendiri, dan pesanan yang dibatalkan tetap menyimpan keduanya.</li>
+            <li><strong>Diskon Produk:</strong> persentase untuk satu produk di antara dua tanggal. Daftarnya menampilkan harga lama dicoret dan harga baru. Menu, halaman produk, dan keranjang memakai harga diskon, termasuk topping. Karena voucher dipakai pada subtotal item, diskon produk dan voucher bisa bertumpuk.</li>
+            <li><strong>Jejak Audit:</strong> membuat, mengubah, dan menghapus voucher dicatat di log aktivitas beserta datanya.</li>
+            <li><strong>Stack:</strong> Laravel 5.3, MySQL dengan aturan voucher di kolom JSON, view Blade dengan Vue di halaman admin dan Vue dengan jQuery di toko online.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A promo has a start and an end</span>
+                <span data-lang="id">Promo punya awal dan akhir</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The owner sets the dates once. The sale price appears when the period starts and the old price returns when it ends, without anyone editing the product.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Pemilik mengatur tanggalnya sekali. Harga promo muncul saat periode mulai dan harga lama kembali saat periode berakhir, tanpa ada yang mengubah produknya.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A gift for one person stays with that person</span>
+                <span data-lang="id">Hadiah untuk satu orang tetap milik orang itu</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">A customer-specific code is tied to one account. If the code is shared, it is rejected for everyone else.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Kode khusus pelanggan terikat ke satu akun. Kalau kodenya dibagikan, kode itu ditolak untuk orang lain.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The limits are in the code, not in a reminder</span>
+                <span data-lang="id">Batasnya ada di kode, bukan di pengingat</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Dates, a use limit, one use per customer and a minimum or maximum basket are all enforced at checkout. Staff can see on the voucher list how many times each code has been used.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Tanggal, batas pemakaian, satu kali per pelanggan, dan minimal atau maksimal belanja semuanya ditegakkan saat checkout. Staf bisa melihat di daftar voucher berapa kali tiap kode sudah dipakai.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="voucher-discount-engine-customer-rules"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

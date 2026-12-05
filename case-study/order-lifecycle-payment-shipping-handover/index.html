@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Lifecycle with Payment, Shipping, Completion and Seller Handover — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: every order moves through payment, processing, shipping with a tracking number and completion, can be handed over to a reseller or agent, or cancelled into a separate archive." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/order-lifecycle-payment-shipping-handover/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Order Lifecycle with Payment, Shipping, Completion and Seller Handover — Case Study" />
+    <meta property="og:description" content="Each order goes through payment, processing, shipping with a tracking number and completion. It can be handed over to a reseller or agent, or cancelled into a separate list." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/order-lifecycle-payment-shipping-handover/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Order Lifecycle with Payment, Shipping, Completion and Seller Handover — Case Study" />
+    <meta name="twitter:description" content="Each order goes through payment, processing, shipping with a tracking number and completion. It can be handed over to a reseller or agent, or cancelled into a separate list." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Order Lifecycle with Payment, Shipping, Completion and Seller Handover",
+        "url": "https://www.pakarby.com/case-study/order-lifecycle-payment-shipping-handover/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Food & Beverage Business (Online Ordering)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-tOgtL-1V.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCO5Wa_Y.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bq6hhCyy.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-UMArt2z6.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the application seeded with fictional demo data
+      (customers, partners, orders, vouchers, expenses). Product photos are placeholders,
+      product names and descriptions were neutralised, the brand name and logo are hidden,
+      the storefront hero photo is blurred and customer testimonials are hidden.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-amber-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-amber-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #88</span>
+                <span data-lang="id">Studi Kasus #88</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Order Lifecycle with Payment, Shipping, Completion and Seller Handover</span>
+              <span data-lang="id">Order Lifecycle with Payment, Shipping, Completion and Seller Handover</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Every Order Has a Clear Next Step, and Can Be Handed Over or Cancelled Without Losing It</span>
+              <span data-lang="id">Setiap Pesanan Punya Langkah Berikutnya yang Jelas, dan Bisa Dialihkan atau Dibatalkan Tanpa Hilang</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Food &amp; Beverage Brand — Online Sandwich Business</span>
+                <span data-lang="id">Brand Makanan &amp; Minuman — Bisnis Sandwich Online</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer</span>
+                <span data-lang="id">Fullstack Engineer</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Dated Steps Instead of One Status Field, Reversible Actions &amp; Handover to Partners</span>
+                <span data-lang="id">Langkah Bertanggal, Bukan Satu Kolom Status, Aksi yang Bisa Dibatalkan &amp; Pengalihan ke Partner</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Order list and detail in the admin panel, payment confirmation with proof, shipping with a tracking number, completion, handover to a reseller or agent, cancel and restore, manual order creation, the customer's order history and an activity log entry for each action</span>
+                <span data-lang="id">Daftar dan detail pesanan di panel admin, konfirmasi pembayaran dengan bukti, pengiriman dengan nomor resi, penyelesaian, pengalihan ke reseller atau agen, batal dan restore, pembuatan pesanan manual, riwayat pesanan customer, dan catatan log aktivitas untuk setiap aksi</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Orders</span>
+                    <span data-lang="id">Admin Panel · Pesanan</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-orders-BDgapgT4.jpg" width="1440" height="900" alt="Admin order list titled Penjualan Pusat with a date filter, Export Excel and Tambah Baru buttons, four counters (Belum Bayar, Belum Diproses, Belum Dikirim, Belum Selesai), a status filter and order cards PO #15 and PO #13 with items, a red unpaid Tagihan box and a green paid one, five grey or green status icons, the courier label, and action buttons (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The order list. Four counters at the top (Belum Bayar, Belum Diproses, Belum Dikirim, Belum Selesai) show what is waiting. Each card shows the items, the amount due (red until paid, green after), five status icons, the courier and the action buttons.</span>
+              <span data-lang="id">Daftar pesanan. Empat penghitung di atas (Belum Bayar, Belum Diproses, Belum Dikirim, Belum Selesai) menunjukkan apa yang sedang menunggu. Setiap kartu menampilkan barang, jumlah tagihan (merah sampai dibayar, hijau sesudahnya), lima ikon status, kurir, dan tombol aksi.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-amber-700 dark:prose-a:text-amber-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            A sandwich business takes orders from its web store, from resellers and from agents. Payment is a <strong>bank transfer</strong>,
+            so every order needs a person to check it, pack it, ship it and close it. This part of the system gives each order a
+            path with <strong>dated steps</strong>: payment confirmed, processed, shipped with a <strong>tracking number</strong> and completed.
+            Admin staff move an order forward from its detail page. An order can also be <strong>handed over</strong> to a reseller or
+            agent, or <strong>cancelled</strong>, which moves it to a separate list from which it can be restored. Every one of these actions
+            writes a line to the activity log.
+          </p>
+          <p data-lang="id">
+            Sebuah bisnis sandwich menerima pesanan dari toko online, dari reseller, dan dari agen. Pembayarannya lewat
+            <strong>transfer bank</strong>, jadi setiap pesanan butuh orang yang mengecek, mengemas, mengirim, lalu menutupnya. Bagian
+            sistem ini memberi setiap pesanan jalur dengan <strong>langkah bertanggal</strong>: pembayaran dikonfirmasi, diproses, dikirim
+            dengan <strong>nomor resi</strong>, lalu selesai. Staf admin menggerakkan pesanan dari halaman detailnya. Pesanan juga bisa
+            <strong>dialihkan</strong> ke reseller atau agen, atau <strong>dibatalkan</strong>, dan pesanan yang batal pindah ke daftar
+            tersendiri yang bisa di-restore. Setiap aksi ini menulis satu baris di log aktivitas.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Transfers have to be matched by hand:</strong> a customer pays by bank transfer and sends proof. Someone must see the proof, record the payment date and mark the order as paid.</li>
+            <li><strong>Nobody knows what is waiting:</strong> without steps on the order, the owner cannot tell which orders are unpaid, which are paid but not shipped and which are shipped but not closed.</li>
+            <li><strong>Orders land with the wrong seller:</strong> an order can come in at the owner level when a reseller or agent is the better one to fill it. It needs to move without being typed again.</li>
+            <li><strong>Mistakes happen:</strong> a payment is marked by accident, a parcel is marked shipped too early, an order is cancelled and then comes back. Each of these has to be undone cleanly, including the stock.</li>
+            <li><strong>Phone and chat orders:</strong> some customers order outside the web store, and staff still need to enter them in the same list.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Transfer harus dicocokkan manual:</strong> customer membayar lewat transfer bank dan mengirim bukti. Seseorang harus melihat buktinya, mencatat tanggal bayar, dan menandai pesanan sudah dibayar.</li>
+            <li><strong>Tidak ada yang tahu apa yang sedang menunggu:</strong> tanpa langkah di pesanan, owner tidak bisa membedakan mana yang belum dibayar, mana yang sudah dibayar tapi belum dikirim, dan mana yang sudah dikirim tapi belum ditutup.</li>
+            <li><strong>Pesanan masuk ke seller yang kurang tepat:</strong> pesanan bisa masuk di level owner padahal reseller atau agen lebih cocok memenuhinya. Pesanan harus bisa pindah tanpa diketik ulang.</li>
+            <li><strong>Kesalahan pasti terjadi:</strong> pembayaran salah ditandai, paket ditandai terkirim terlalu cepat, pesanan dibatalkan lalu muncul lagi. Semuanya harus bisa dibatalkan dengan rapi, termasuk stoknya.</li>
+            <li><strong>Pesanan lewat telepon dan chat:</strong> sebagian customer memesan di luar toko online, dan staf tetap perlu memasukkannya ke daftar yang sama.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Dates Instead of One Status Field:</strong> an order stores a payment date, a processed time, a shipped time and a completed time. The status icons and the four counters are read from those columns, so each step is either set or empty.</li>
+            <li><strong>Each Step Has Its Undo:</strong> after Konfirmasi Pembayaran the button becomes Hapus Data Pembayaran. After Kirim it becomes Hapus Data Pengiriman. A completed order can be set back with Pesanan Belum Selesai. Nothing is a one-way door until the order is closed.</li>
+            <li><strong>Buttons Follow the State:</strong> Pesanan Selesai appears only when the order is paid and shipped. Alihkan ke Reseller/Agent is offered only while the order is not both paid and shipped. A completed order hides the payment, shipping and cancel buttons.</li>
+            <li><strong>Processing Is Automatic:</strong> there is no separate Process button. When staff confirm a payment, or ship the order, it is marked as processed.</li>
+            <li><strong>The Tracking Number Belongs to Couriers:</strong> the shipping dialog asks for a No. Resi only when the order uses a courier. Cash on delivery and other methods are marked shipped without one.</li>
+            <li><strong>Handover Moves the Order, Not a Copy:</strong> the order keeps its number, items and customer. Only the seller who handles it changes, and the processed mark is cleared so the new seller starts from their own step.</li>
+            <li><strong>Cancelled Orders Go to an Archive:</strong> a cancel copies the order, with who cancelled it, into its own table and puts the stock back. From there it can be restored or deleted for good.</li>
+            <li><strong>Closing Feeds Everything Else:</strong> only completed orders count in a partner's income chart, their ranking and the sold-items report. When the buyer is a partner, completing the order also adds the items to that partner's stock.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tanggal, Bukan Satu Kolom Status:</strong> pesanan menyimpan tanggal bayar, waktu diproses, waktu dikirim, dan waktu selesai. Ikon status dan empat penghitung dibaca dari kolom-kolom itu, jadi setiap langkah pasti terisi atau kosong.</li>
+            <li><strong>Setiap Langkah Punya Pembatalannya:</strong> setelah Konfirmasi Pembayaran, tombolnya berubah menjadi Hapus Data Pembayaran. Setelah Kirim, menjadi Hapus Data Pengiriman. Pesanan yang sudah selesai bisa dikembalikan lewat Pesanan Belum Selesai. Tidak ada pintu satu arah sampai pesanan ditutup.</li>
+            <li><strong>Tombol Mengikuti Keadaan:</strong> Pesanan Selesai muncul hanya saat pesanan sudah dibayar dan dikirim. Alihkan ke Reseller/Agent hanya ditawarkan selama pesanan belum dibayar dan dikirim sekaligus. Pesanan yang sudah selesai menyembunyikan tombol pembayaran, pengiriman, dan batal.</li>
+            <li><strong>Pemrosesan Otomatis:</strong> tidak ada tombol Proses tersendiri. Saat staf mengonfirmasi pembayaran, atau mengirim pesanan, pesanan otomatis ditandai diproses.</li>
+            <li><strong>Nomor Resi Milik Kurir:</strong> dialog pengiriman hanya meminta No. Resi jika pesanan memakai kurir. Cash on delivery dan metode lain ditandai terkirim tanpa resi.</li>
+            <li><strong>Pengalihan Memindahkan Pesanan, Bukan Menyalinnya:</strong> nomor, barang, dan customer tetap sama. Hanya seller yang menanganinya yang berganti, dan tanda diproses dihapus supaya seller baru memulai dari langkahnya sendiri.</li>
+            <li><strong>Pesanan Batal Masuk Arsip:</strong> pembatalan menyalin pesanan, beserta siapa yang membatalkan, ke tabel tersendiri dan mengembalikan stok. Dari sana pesanan bisa di-restore atau dihapus permanen.</li>
+            <li><strong>Penutupan Menggerakkan Hal Lain:</strong> hanya pesanan selesai yang masuk ke grafik pendapatan partner, peringkat, dan laporan barang terjual. Jika pembelinya partner, menyelesaikan pesanan juga menambah stok partner itu.</li>
+          </ul>
+
+          <!-- Lifecycle table -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+              <span data-lang="en">The life of one order</span>
+              <span data-lang="id">Perjalanan satu pesanan</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">paid → processed → shipped → </span><span data-lang="id">dibayar → diproses → dikirim → </span><span class="text-amber-700 dark:text-amber-400"><span data-lang="en">completed</span><span data-lang="id">selesai</span></span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Step</span><span data-lang="id">Langkah</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">How an order gets there</span><span data-lang="id">Cara pesanan sampai di sini</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">What it changes</span><span data-lang="id">Yang berubah</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Unpaid</span><span data-lang="id">Belum dibayar</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Created from the web store, or by staff with Tambah Pesanan</span><span data-lang="id">Dibuat dari toko online, atau oleh staf lewat Tambah Pesanan</span></td>
+                    <td class="py-2.5"><span data-lang="en">The amount box is red. It counts under Belum Bayar</span><span data-lang="id">Kotak tagihan merah. Dihitung di Belum Bayar</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Paid</span><span data-lang="id">Dibayar</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">The customer uploads a transfer proof, or staff use Konfirmasi Pembayaran with a date and an optional proof</span><span data-lang="id">Customer mengunggah bukti transfer, atau staf memakai Konfirmasi Pembayaran dengan tanggal dan bukti opsional</span></td>
+                    <td class="py-2.5"><span data-lang="en">The payment date is stored and the amount box turns green. A staff confirmation also marks the order as processed</span><span data-lang="id">Tanggal bayar tersimpan dan kotak tagihan hijau. Konfirmasi oleh staf juga menandai pesanan diproses</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Shipped</span><span data-lang="id">Dikirim</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Staff press Kirim, enter the No. Resi for a courier order and save</span><span data-lang="id">Staf menekan Kirim, mengisi No. Resi untuk pesanan kurir, lalu menyimpan</span></td>
+                    <td class="py-2.5"><span data-lang="en">The shipped time and tracking number are stored. The detail page shows a No. Resi panel</span><span data-lang="id">Waktu kirim dan nomor resi tersimpan. Halaman detail menampilkan panel No. Resi</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Completed</span><span data-lang="id">Selesai</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Staff press Pesanan Selesai, offered once the order is paid and shipped</span><span data-lang="id">Staf menekan Pesanan Selesai, yang muncul setelah pesanan dibayar dan dikirim</span></td>
+                    <td class="py-2.5"><span data-lang="en">The order counts in reports and rankings. Pesanan Belum Selesai reverses it</span><span data-lang="id">Pesanan dihitung di laporan dan peringkat. Pesanan Belum Selesai membatalkannya</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Handed over</span><span data-lang="id">Dialihkan</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Staff press Alihkan ke Reseller/Agent and pick a seller in Pilih Seller, while the order is not yet both paid and shipped</span><span data-lang="id">Staf menekan Alihkan ke Reseller/Agent dan memilih seller di Pilih Seller, selama pesanan belum dibayar dan dikirim sekaligus</span></td>
+                    <td class="py-2.5"><span data-lang="en">The handling seller changes and the processed mark is cleared. The order shows in that seller's own list</span><span data-lang="id">Seller yang menangani berganti dan tanda diproses dihapus. Pesanan tampil di daftar milik seller itu</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Cancelled</span><span data-lang="id">Dibatalkan</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Staff press Batalkan Pesanan and confirm the warning dialog (Konfirmasi Pembatalan)</span><span data-lang="id">Staf menekan Batalkan Pesanan dan menyetujui dialog peringatan (Konfirmasi Pembatalan)</span></td>
+                    <td class="py-2.5"><span data-lang="en">Stock is put back and the order moves to Pesanan Dibatalkan, where it can be restored or deleted</span><span data-lang="id">Stok dikembalikan dan pesanan pindah ke Pesanan Dibatalkan, tempat ia bisa di-restore atau dihapus</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Unpaid: Waiting for Payment</span>
+                <span data-lang="id">Belum Dibayar: Menunggu Pembayaran</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Order Detail (unpaid)</span>
+                    <span data-lang="id">Admin Panel · Detail Pesanan (belum dibayar)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-order-detail-unpaid-DkVaQI39.jpg" width="1440" height="990" loading="lazy" alt="Detail Pesanan for an order that is not paid yet: customer, courier and destination address, two order lines with a subtotal, 5% tax, shipping cost and Total Tagihan, all five status icons grey, and the action column with Edit pesanan, Konfirmasi Pembayaran, Kirim, Alihkan ke Reseller/Agent and Batalkan Pesanan (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">A new order before any payment. The five round icons at the top are all grey. The action column offers Konfirmasi Pembayaran, Kirim, Alihkan ke Reseller/Agent and Batalkan Pesanan. The total is the items plus tax plus the shipping cost.</span>
+                <span data-lang="id">Pesanan baru sebelum ada pembayaran. Lima ikon bulat di atas masih abu-abu. Kolom aksi menawarkan Konfirmasi Pembayaran, Kirim, Alihkan ke Reseller/Agent, dan Batalkan Pesanan. Totalnya adalah harga barang ditambah pajak dan ongkos kirim.</span>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Paid: Payment Date and Transfer Proof</span>
+                <span data-lang="id">Sudah Dibayar: Tanggal dan Bukti Transfer</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Order Detail (paid)</span>
+                    <span data-lang="id">Admin Panel · Detail Pesanan (sudah dibayar)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-order-detail-open-DFagBaDs.jpg" width="1440" height="990" loading="lazy" alt="Detail Pesanan for a paid order that is not shipped yet: the first three status icons are green, a green Pembayaran panel shows the payment date and an uploaded transfer proof image, and the action column now offers Hapus Data Pembayaran, Kirim, Alihkan ke Reseller/Agent and Batalkan Pesanan (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The same screen after payment. A green Pembayaran panel shows the payment date and the transfer proof image. The first three icons are green: proof, paid and processed. The payment button has turned into Hapus Data Pembayaran, so a wrong confirmation can be undone.</span>
+                <span data-lang="id">Layar yang sama setelah pembayaran. Panel hijau Pembayaran menampilkan tanggal bayar dan gambar bukti transfer. Tiga ikon pertama hijau: bukti, dibayar, dan diproses. Tombol pembayaran berubah menjadi Hapus Data Pembayaran, jadi konfirmasi yang keliru bisa dibatalkan.</span>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Shipping: Tracking Number</span>
+                <span data-lang="id">Pengiriman: Nomor Resi</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Shipping Dialog</span>
+                    <span data-lang="id">Admin Panel · Dialog Pengiriman</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-order-shipping-modal-xEhM9x1K.jpg" width="1440" height="900" loading="lazy" alt="Pengiriman dialog opened over the order list from the truck button, with a No. Resi text field, the note that the order will be marked as shipped, and Batal and Simpan Status Pengiriman buttons (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The Pengiriman dialog opens from the truck button on a card. For a courier order it asks for a No. Resi. Saving marks the order as shipped. For cash on delivery and other methods the field is not shown.</span>
+                <span data-lang="id">Dialog Pengiriman terbuka dari tombol truk di kartu pesanan. Untuk pesanan kurir, dialog meminta No. Resi. Menyimpan akan menandai pesanan sudah dikirim. Untuk cash on delivery dan metode lain, kolom resi tidak muncul.</span>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Seller Handover: Pilih Seller</span>
+                <span data-lang="id">Pengalihan ke Seller: Pilih Seller</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Hand Over an Order</span>
+                    <span data-lang="id">Admin Panel · Alihkan Pesanan</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-order-switch-C8xwTU06.jpg" width="1440" height="900" loading="lazy" alt="Pilih Seller dialog opened from the Alihkan Pesanan button, with a type filter set to Agen dan Reseller, a Cari nama search box and a list of partners with their category: Agent Y, Agent X, Reseller Silver, Reseller Gold and the Owner (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The Pilih Seller dialog lists the partners with their category (Agent X, Agent Y, Reseller Silver, Reseller Gold) and the owner. It can be filtered by type and searched by name. Picking one gives the order to that seller.</span>
+                <span data-lang="id">Dialog Pilih Seller menampilkan para partner beserta kategorinya (Agent X, Agent Y, Reseller Silver, Reseller Gold) dan owner. Daftarnya bisa difilter per tipe dan dicari lewat nama. Memilih satu partner menyerahkan pesanan ke seller itu.</span>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Cancelled Orders</span>
+                <span data-lang="id">Pesanan Dibatalkan</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Cancelled Orders</span>
+                    <span data-lang="id">Admin Panel · Pesanan Dibatalkan</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-canceled-BS91BIHZ.jpg" width="1440" height="900" loading="lazy" alt="Pesanan Dibatalkan page with a date filter and one cancelled order card PO #40 showing its item, an unpaid Tagihan box, grey status icons, the courier label, the name of who posted it, and Detail, Restore and Hapus buttons (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Cancelled orders live in their own list, with who posted each one. A card has three actions: Detail, Restore to bring the order back, and Hapus to delete it for good.</span>
+                <span data-lang="id">Pesanan yang dibatalkan punya daftar sendiri, lengkap dengan siapa yang membuatnya. Kartunya punya tiga aksi: Detail, Restore untuk mengembalikan pesanan, dan Hapus untuk menghapusnya permanen.</span>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Creating an Order by Hand</span>
+                <span data-lang="id">Membuat Pesanan Manual</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Add Order</span>
+                    <span data-lang="id">Admin Panel · Tambah Pesanan</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-order-create-BCQ-mE2E.jpg" width="1440" height="1178" loading="lazy" alt="Tambah Pesanan form with Pemesan (Pilih Customer, Tambah Customer), Catatan, Rincian Pesanan with a Tambah Produk button, Pengiriman, Voucher Discount with Kode Voucher, Pilih Voucher and Buat Baru, a Pembayaran block with Status Pembayaran set to Belum Dibayar, a Ringkasan with Harga Normal, Potongan Harga, Ongkos Kirim, Pajak and Total Keseluruhan, and a SIMPAN button (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">For phone and chat orders, staff can create an order themselves: pick or add a customer, add products, choose a voucher, set the shipping and mark whether it is already paid. The summary on the right-hand side builds the total as the form is filled in. The shipping cost is a field staff can type.</span>
+                <span data-lang="id">Untuk pesanan lewat telepon atau chat, staf bisa membuat pesanan sendiri: pilih atau tambah customer, tambah produk, pilih voucher, atur pengiriman, dan tandai apakah sudah dibayar. Ringkasan membentuk total selagi form diisi. Ongkos kirim adalah kolom yang bisa diketik staf.</span>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Customer's Side: My Orders</span>
+                <span data-lang="id">Sisi Customer: My Orders</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Storefront · My Orders</span>
+                    <span data-lang="id">Toko Online · My Orders</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/front-my-orders-DC5tWuuY.jpg" width="1440" height="1581" loading="lazy" alt="My Orders page of the storefront with a Semua pesanan filter and two order cards, PO #9 and PO #1, each with five green status icons, the items (one with its toppings listed underneath), a green Tagihan box with the amount, the courier label and a Detail button, above the site footer (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">What a customer sees after logging in. Each order shows the same five status icons, its items with toppings, the amount, the courier and a Detail button. The status filter at the top narrows the list. This screen shows the state of the order. It does not claim anything about tracking.</span>
+                <span data-lang="id">Yang dilihat customer setelah login. Setiap pesanan menampilkan lima ikon status yang sama, barang beserta topping, jumlah tagihan, kurir, dan tombol Detail. Filter status di atas mempersempit daftar. Layar ini menunjukkan keadaan pesanan, bukan pelacakan paket.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Order List:</strong> filter by date range or month, search by recipient name, and narrow by Belum Dibayar, Belum Diproses, Belum Dikirim or Belum Selesai. Each card carries the same row of action buttons as the detail page. Orders can also be exported to Excel and ticked for printing.</li>
+            <li><strong>Order Detail:</strong> the customer, the shipping method and destination, the order lines, subtotal, tax, shipping cost and Total Tagihan, with the five status icons at the top and the actions on the right.</li>
+            <li><strong>Payment:</strong> the storefront lets a customer upload a transfer proof from My Orders. Staff can also confirm a payment with a date and an optional proof, and remove it again. Removing it clears both the date and the image.</li>
+            <li><strong>Shipping:</strong> a small dialog saves the shipped state and, for courier orders, the No. Resi. Hapus Data Pengiriman sets the order back to not shipped.</li>
+            <li><strong>Completion:</strong> Pesanan Selesai and its undo. When the buyer is a partner, completing adds the ordered items to the partner's stock and undoing takes them out again.</li>
+            <li><strong>Handover:</strong> Pilih Seller with a type filter and name search, listing resellers, agents and the owner. The same actions exist in the reseller and agent portals for the orders each of them handles.</li>
+            <li><strong>Cancel and Restore:</strong> cancelling returns the stock taken by the order and archives it with who cancelled. Restore takes the stock again and puts the order back. Hapus removes it together with its lines.</li>
+            <li><strong>Manual Orders:</strong> Tambah Pesanan with customer picker, product picker, voucher, shipping method (Ekspedisi, Cash on Delivery or Lainnya), a courier choice that includes Input sendiri, an editable Ongkos Kirim, a payment status and a live Ringkasan. Saving takes the ordered items out of the seller's stock.</li>
+            <li><strong>Customer History:</strong> My Orders in the storefront lists the customer's orders with the same five icons, the items with their toppings, the courier and the amount, with a status filter.</li>
+            <li><strong>Activity Log:</strong> creating, editing, confirming payment, removing payment, shipping, removing shipping, completing, undoing completion, cancelling, handing over, restoring and deleting an order each write an entry.</li>
+            <li><strong>Stack:</strong> Laravel 5.3 with MySQL, Blade views and Vue.js on the order screens. The code also has a RajaOngkir integration for courier rates by region. This page does not show it, because the screenshots use demo data.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Daftar Pesanan:</strong> filter berdasarkan rentang tanggal atau bulan, cari nama penerima, dan persempit lewat Belum Dibayar, Belum Diproses, Belum Dikirim, atau Belum Selesai. Setiap kartu membawa deretan tombol aksi yang sama dengan halaman detail. Pesanan juga bisa diekspor ke Excel dan dicentang untuk dicetak.</li>
+            <li><strong>Detail Pesanan:</strong> customer, metode dan tujuan pengiriman, barang pesanan, subtotal, pajak, ongkos kirim, dan Total Tagihan, dengan lima ikon status di atas dan aksi di sisi kanan.</li>
+            <li><strong>Pembayaran:</strong> toko online memungkinkan customer mengunggah bukti transfer dari My Orders. Staf juga bisa mengonfirmasi pembayaran dengan tanggal dan bukti opsional, lalu menghapusnya lagi. Menghapus akan mengosongkan tanggal dan gambarnya.</li>
+            <li><strong>Pengiriman:</strong> dialog kecil menyimpan status terkirim dan, untuk pesanan kurir, No. Resi. Hapus Data Pengiriman mengembalikan pesanan ke belum dikirim.</li>
+            <li><strong>Penyelesaian:</strong> Pesanan Selesai beserta pembatalannya. Jika pembelinya partner, menyelesaikan pesanan menambah barang ke stok partner dan pembatalannya menguranginya lagi.</li>
+            <li><strong>Pengalihan:</strong> Pilih Seller dengan filter tipe dan pencarian nama, berisi reseller, agen, dan owner. Aksi yang sama ada di portal reseller dan agen untuk pesanan yang masing-masing tangani.</li>
+            <li><strong>Batal dan Restore:</strong> pembatalan mengembalikan stok yang diambil pesanan dan mengarsipkannya beserta siapa yang membatalkan. Restore mengambil stok lagi dan mengembalikan pesanan. Hapus menghilangkannya bersama baris barangnya.</li>
+            <li><strong>Pesanan Manual:</strong> Tambah Pesanan dengan pemilih customer, pemilih produk, voucher, metode pengiriman (Ekspedisi, Cash on Delivery, atau Lainnya), pilihan kurir yang mencakup Input sendiri, Ongkos Kirim yang bisa diisi, status pembayaran, dan Ringkasan langsung. Menyimpan akan mengurangi stok seller sesuai barang yang dipesan.</li>
+            <li><strong>Riwayat Customer:</strong> My Orders di toko online menampilkan pesanan customer dengan lima ikon yang sama, barang beserta topping, kurir, dan jumlah tagihan, dengan filter status.</li>
+            <li><strong>Log Aktivitas:</strong> membuat, mengubah, mengonfirmasi pembayaran, menghapus pembayaran, mengirim, menghapus pengiriman, menyelesaikan, membatalkan penyelesaian, membatalkan pesanan, mengalihkan, me-restore, dan menghapus pesanan masing-masing menulis satu catatan.</li>
+            <li><strong>Stack:</strong> Laravel 5.3 dengan MySQL, view Blade, dan Vue.js di layar pesanan. Kodenya juga punya integrasi RajaOngkir untuk tarif kurir per wilayah. Halaman ini tidak menampilkannya, karena screenshot memakai data demo.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The list answers "what is waiting?"</span>
+                <span data-lang="id">Daftar menjawab "apa yang sedang menunggu?"</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The four counters and the filter turn the order list into a to-do list: unpaid, not processed, not shipped, not completed. Staff open it and see where to start.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Empat penghitung dan filter mengubah daftar pesanan menjadi daftar tugas: belum dibayar, belum diproses, belum dikirim, belum selesai. Staf membukanya dan langsung tahu harus mulai dari mana.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Mistakes can be undone</span>
+                <span data-lang="id">Kesalahan bisa dibatalkan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">A wrong payment, a shipping mark set too early or a cancelled order that comes back all have a button to reverse them. Stock follows the order in both directions, so the numbers stay consistent.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Pembayaran yang salah, tanda kirim yang terlalu cepat, atau pesanan batal yang kembali, semuanya punya tombol untuk dibalik. Stok mengikuti pesanan ke dua arah, sehingga angkanya tetap konsisten.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The owner can pass work to partners</span>
+                <span data-lang="id">Owner bisa menyerahkan pekerjaan ke partner</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">An order that arrives at the owner level can be given to a reseller or agent from the order card, with no retyping. The partner then works it with the same buttons from their own portal.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Pesanan yang masuk di level owner bisa diberikan ke reseller atau agen dari kartu pesanan, tanpa mengetik ulang. Partner lalu mengerjakannya dengan tombol yang sama dari portalnya sendiri.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Every action leaves a trace</span>
+                <span data-lang="id">Setiap aksi meninggalkan jejak</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because payment, shipping, completion, handover and cancellation each write to the activity log, the owner can see who did what to an order and when.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena pembayaran, pengiriman, penyelesaian, pengalihan, dan pembatalan masing-masing menulis ke log aktivitas, owner bisa melihat siapa melakukan apa pada sebuah pesanan dan kapan.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="order-lifecycle-payment-shipping-handover"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

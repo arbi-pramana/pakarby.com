@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-Channel Food Ordering: Web Store, Resellers and Agents in One System — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: one Laravel system for a sandwich business that sells through its own web store, a reseller network and regional agents, each with its own portal and one shared catalogue and order flow." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/multi-channel-food-ordering-platform/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Multi-Channel Food Ordering: Web Store, Resellers and Agents in One System — Case Study" />
+    <meta property="og:description" content="One Laravel application serves a web store, a reseller portal, an agent portal and an owner admin panel, with one shared catalogue and one order flow." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/multi-channel-food-ordering-platform/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Multi-Channel Food Ordering: Web Store, Resellers and Agents in One System — Case Study" />
+    <meta name="twitter:description" content="One Laravel application serves a web store, a reseller portal, an agent portal and an owner admin panel, with one shared catalogue and one order flow." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Multi-Channel Food Ordering: Web Store, Resellers and Agents in One System",
+        "url": "https://www.pakarby.com/case-study/multi-channel-food-ordering-platform/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Food & Beverage Business (Online Ordering)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-tOgtL-1V.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCO5Wa_Y.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bq6hhCyy.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-UMArt2z6.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the application seeded with fictional demo data
+      (customers, partners, orders, vouchers, expenses). Product photos are placeholders,
+      product names and descriptions were neutralised, the brand name and logo are hidden,
+      the storefront hero photo is blurred and customer testimonials are hidden.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-amber-700 selection:text-white">
+
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-amber-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #85</span>
+                <span data-lang="id">Studi Kasus #85</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Multi-Channel Food Ordering: Web Store, Resellers and Agents in One System</span>
+              <span data-lang="id">Multi-Channel Food Ordering: Web Store, Resellers and Agents in One System</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Customers, Resellers and Agents Order Through Their Own Door, and Every Order Lands in One Place</span>
+              <span data-lang="id">Pelanggan, Reseller, dan Agen Memesan Lewat Pintunya Masing-masing, dan Semua Pesanan Masuk ke Satu Tempat</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Food &amp; Beverage Brand — Online Sandwich Business</span>
+                <span data-lang="id">Brand Makanan &amp; Minuman — Bisnis Sandwich Online</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer</span>
+                <span data-lang="id">Fullstack Engineer</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">One Application, Four Portals, Partners as Sellers with a Category &amp; One Shared Order Flow</span>
+                <span data-lang="id">Satu Aplikasi, Empat Portal, Mitra sebagai Seller dengan Kategori &amp; Satu Alur Pesanan Bersama</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Public storefront, owner admin panel, reseller portal and agent portal in one Laravel application, partner and category management, orders from every channel in one list, order hand-off between sellers and an activity log</span>
+                <span data-lang="id">Toko online publik, panel admin pemilik, portal reseller, dan portal agen dalam satu aplikasi Laravel, manajemen mitra dan kategori, pesanan dari semua jalur dalam satu daftar, serah terima pesanan antar seller, dan log aktivitas</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Dashboard</span>
+                    <span data-lang="id">Admin Panel · Dashboard</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-dashboard-DMuE_40n.jpg" width="1440" height="900" alt="Owner admin dashboard with a left menu (Dashboard, Katalog, Penjualan, Kelola Diskon, Kelola Voucher, Expense, Laporan, Customer, Reseller, Agent, User, Log Aktivitas, Email Blast, Pengaturan), four tiles for orders today, unprocessed orders, items sold and profit this month, and a monthly sales statistics line chart (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The owner's dashboard. The left menu is the whole business in one list: catalogue, sales, discounts, vouchers, expenses, reports, customers, resellers, agents, users, the activity log and email blast. Partners never see this menu.</span>
+              <span data-lang="id">Dashboard pemilik. Menu di kiri adalah seluruh bisnis dalam satu daftar: katalog, penjualan, diskon, voucher, expense, laporan, customer, reseller, agen, user, log aktivitas, dan email blast. Mitra tidak pernah melihat menu ini.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-amber-700 dark:prose-a:text-amber-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            A sandwich business sells in three ways: on its own <strong>web store</strong>, through <strong>resellers</strong> and
+            through regional <strong>agents</strong>. One Laravel application serves all of them. Customers order on the
+            storefront. Resellers and agents log in to their own <strong>portals</strong> to buy stock from the owner, record
+            their sales and expenses and manage their customers. The owner works in an <strong>admin panel</strong> that lists
+            every order, partner and product. Owner, resellers and agents are all <strong>sellers</strong> with a category, and
+            every order, whichever door it came through, is the same kind of record.
+          </p>
+          <p data-lang="id">
+            Bisnis sandwich ini jualan dengan tiga cara: lewat <strong>toko online</strong> sendiri, lewat <strong>reseller</strong>,
+            dan lewat <strong>agen</strong> daerah. Semuanya dilayani satu aplikasi Laravel. Pelanggan memesan di toko online.
+            Reseller dan agen login ke <strong>portal</strong> masing-masing untuk kulakan ke pemilik, mencatat penjualan dan
+            expense, dan mengelola customer mereka. Pemilik bekerja di <strong>admin panel</strong> yang menampilkan semua
+            pesanan, mitra, dan produk. Pemilik, reseller, dan agen sama-sama <strong>seller</strong> dengan sebuah kategori,
+            dan setiap pesanan, dari pintu mana pun, adalah jenis catatan yang sama.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Three ways to sell, one set of books:</strong> the business sells on its own web store, through resellers and through regional agents. Tracking those as three separate lists means the owner never sees one picture of orders, stock and partners.</li>
+            <li><strong>Partners need their own space:</strong> a reseller should see its own products, stock, customers and expenses, not another partner's, and should not touch the owner's catalogue.</li>
+            <li><strong>Different partners, different terms:</strong> a Silver reseller, a Gold reseller and an agent do not buy on the same terms. The system needed to know which kind of partner each one is.</li>
+            <li><strong>Orders move between hands:</strong> an order that arrives at the owner may be better fulfilled by a partner, and a partner restocks by ordering from the owner. Both are orders and should look alike.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tiga cara jualan, satu pembukuan:</strong> bisnis ini jualan lewat toko online sendiri, lewat reseller, dan lewat agen daerah. Kalau dicatat sebagai tiga daftar terpisah, pemilik tidak pernah melihat satu gambaran pesanan, stok, dan mitra.</li>
+            <li><strong>Mitra butuh ruang sendiri:</strong> reseller harus melihat produk, stok, customer, dan expense miliknya sendiri, bukan milik mitra lain, dan tidak boleh mengubah katalog pemilik.</li>
+            <li><strong>Mitra beda, syarat beda:</strong> reseller Silver, reseller Gold, dan agen tidak membeli dengan syarat yang sama. Sistem perlu tahu jenis mitra masing-masing.</li>
+            <li><strong>Pesanan berpindah tangan:</strong> pesanan yang masuk ke pemilik kadang lebih pas dipenuhi mitra, dan mitra kulakan dengan memesan ke pemilik. Keduanya sama-sama pesanan dan sebaiknya tampil seragam.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>One Application, Four Entry Points:</strong> the storefront at the root, the owner's admin panel, a reseller portal and an agent portal. Each has its own routes, controllers, login and menu, but all four share one codebase, one database and one set of models.</li>
+            <li><strong>Partners Are Sellers with a Category:</strong> owner, resellers and agents live in one sellers table. Each partner belongs to a category (Reseller Silver, Reseller Gold, Agent X, Agent Y, Agent Z), and the category is what later decides prices and minimum orders.</li>
+            <li><strong>One Order Model for Every Channel:</strong> a storefront order, a reseller's sale and a partner's stock purchase are all orders. Two fields tell them apart: who added the order and which seller handles it.</li>
+            <li><strong>Partners Buy Stock the Same Way Customers Buy Food:</strong> a reseller or agent opens Pembelian and orders from the owner. The owner sees it as an order, and the partner's expense is recorded from it.</li>
+            <li><strong>The Owner Sees Everything, Partners See Their Own:</strong> the admin panel lists orders per channel and every partner; a partner portal only lists orders handled by that partner and customers of that partner.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satu Aplikasi, Empat Pintu Masuk:</strong> toko online di alamat utama, panel admin pemilik, portal reseller, dan portal agen. Masing-masing punya route, controller, login, dan menu sendiri, tetapi keempatnya memakai satu codebase, satu database, dan satu set model.</li>
+            <li><strong>Mitra adalah Seller dengan Kategori:</strong> pemilik, reseller, dan agen ada di satu tabel seller. Setiap mitra masuk ke satu kategori (Reseller Silver, Reseller Gold, Agent X, Agent Y, Agent Z), dan kategori itulah yang kemudian menentukan harga dan minimum pemesanan.</li>
+            <li><strong>Satu Model Pesanan untuk Semua Jalur:</strong> pesanan toko online, penjualan reseller, dan pembelian stok oleh mitra semuanya adalah pesanan. Dua kolom yang membedakannya: siapa yang memasukkan pesanan dan seller mana yang menanganinya.</li>
+            <li><strong>Mitra Kulakan seperti Pelanggan Memesan:</strong> reseller atau agen membuka Pembelian dan memesan ke pemilik. Pemilik melihatnya sebagai pesanan, dan expense mitra tercatat dari pesanan itu.</li>
+            <li><strong>Pemilik Melihat Semuanya, Mitra Hanya Miliknya:</strong> panel admin menampilkan pesanan per jalur dan semua mitra; portal mitra hanya menampilkan pesanan yang ditangani mitra itu dan customer miliknya.</li>
+          </ul>
+
+          <!-- Channel table -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+              <span data-lang="en">Four entry points, one system</span>
+              <span data-lang="id">Empat pintu masuk, satu sistem</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">customers · owner · resellers · </span><span data-lang="id">pelanggan · pemilik · reseller · </span><span class="text-amber-700 dark:text-amber-400"><span data-lang="en">agents</span><span data-lang="id">agen</span></span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Entry point</span><span data-lang="id">Pintu masuk</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Who uses it</span><span data-lang="id">Siapa yang memakai</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">What it covers</span><span data-lang="id">Cakupannya</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Storefront</span><span data-lang="id">Toko Online</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Customers register or log in, add items to the cart and check out</span><span data-lang="id">Pelanggan daftar atau login, memasukkan item ke keranjang, lalu checkout</span></td>
+                    <td class="py-2.5"><span data-lang="en">Orders are handled by the owner</span><span data-lang="id">Pesanan ditangani pemilik</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Admin panel</span><span data-lang="id">Admin Panel</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">The owner's staff</span><span data-lang="id">Staf pemilik</span></td>
+                    <td class="py-2.5"><span data-lang="en">Catalogue, prices, vouchers, discounts, orders from every channel, partners, reports and the activity log</span><span data-lang="id">Katalog, harga, voucher, diskon, pesanan dari semua jalur, mitra, laporan, dan log aktivitas</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Reseller portal</span><span data-lang="id">Portal Reseller</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Resellers (Silver or Gold)</span><span data-lang="id">Reseller (Silver atau Gold)</span></td>
+                    <td class="py-2.5"><span data-lang="en">Products and stock, purchasing from the owner, own sales, expenses, reports, own customers</span><span data-lang="id">Produk dan stok, pembelian ke pemilik, penjualan sendiri, expense, laporan, customer sendiri</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Agent portal</span><span data-lang="id">Portal Agen</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Regional agents (Agent X, Y or Z)</span><span data-lang="id">Agen daerah (Agent X, Y, atau Z)</span></td>
+                    <td class="py-2.5"><span data-lang="en">The same modules as the reseller portal, under agent categories</span><span data-lang="id">Modul yang sama dengan portal reseller, dengan kategori agen</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Storefront: Where Customers Order</span>
+                <span data-lang="id">Toko Online: Tempat Pelanggan Memesan</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Storefront · Home</span>
+                    <span data-lang="id">Toko Online · Beranda</span>
+                  </span>
+                </div>
+                <div class="max-h-[48rem] overflow-y-auto bg-white">
+                  <img src="/assets/front-home-BZpQ-DVu.jpg" width="1440" height="2352" loading="lazy" alt="Storefront home page with a blurred hero banner, four feature icons (Tahan Lama, Tanpa Pengawet, Mudah Disajikan, Enak dan Bergizi) and a Discover Menu grid of sandwiches with prices, strike-through prices on two items and Add to table buttons, plus Login and Register links in the header (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The public storefront. Customers browse the menu, register or log in, and order. Two items show a struck-through price next to the discounted one. The full page scrolls inside the frame.</span>
+                <span data-lang="id">Toko online untuk publik. Pelanggan melihat menu, daftar atau login, lalu memesan. Dua item menampilkan harga coret di samping harga diskonnya. Halaman penuh bisa di-scroll di dalam bingkai.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Reseller Portal</span>
+                <span data-lang="id">Portal Reseller</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Reseller Portal · Dashboard</span>
+                    <span data-lang="id">Portal Reseller · Dashboard</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/reseller-dashboard-DyvCs8HJ.jpg" width="1440" height="900" loading="lazy" alt="Reseller portal dashboard for a reseller shop with a smaller menu (Dashboard, Produk, Pembelian, Penjualan, Expense, Laporan, Customer, Pengaturan), four tiles and a monthly sales statistics chart (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">A reseller logs in to its own portal. The menu is shorter than the owner's: products and stock, purchasing from the owner (Pembelian), the reseller's own sales (Penjualan), expenses, reports and its own customers. The numbers on the tiles cover only this reseller.</span>
+                <span data-lang="id">Reseller login ke portalnya sendiri. Menunya lebih ringkas dari menu pemilik: produk dan stok, pembelian ke pemilik (Pembelian), penjualan reseller sendiri (Penjualan), expense, laporan, dan customer miliknya. Angka di tile hanya mencakup reseller ini.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Agent Portal</span>
+                <span data-lang="id">Portal Agen</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Agent Portal · Dashboard</span>
+                    <span data-lang="id">Portal Agen · Dashboard</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/agent-dashboard-Clgy9roJ.jpg" width="1440" height="900" loading="lazy" alt="Agent portal dashboard for a regional agent with the same menu as the reseller portal and four tiles and a monthly sales chart, all showing zero for this demo agent (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The agent portal has the same shape as the reseller portal, with its own login. This demo agent has no orders yet, so the tiles read zero. The difference between the two kinds of partner is the category, not the screens.</span>
+                <span data-lang="id">Portal agen punya bentuk yang sama dengan portal reseller, dengan login sendiri. Agen demo ini belum punya pesanan, jadi tile-nya bernilai nol. Beda antara dua jenis mitra ada di kategorinya, bukan di layarnya.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Admin: Managing Resellers</span>
+                <span data-lang="id">Admin: Mengelola Reseller</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Resellers</span>
+                    <span data-lang="id">Admin Panel · Reseller</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-resellers-DSAYwym6.jpg" width="1440" height="900" loading="lazy" alt="Admin reseller list with a category filter, a name search and a Tambah Baru button, showing three resellers with their category (Reseller Silver or Reseller Gold), address, region and phone number, and Daftar Reseller and Kategori Reseller in the sub menu (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The owner adds a reseller with Tambah Baru, chooses its category and gives it a login. Each row shows the category (Reseller Silver or Reseller Gold) and the shipping region. The sub menu next to the list manages the categories themselves.</span>
+                <span data-lang="id">Pemilik menambah reseller lewat Tambah Baru, memilih kategorinya, dan memberinya login. Tiap baris menampilkan kategori (Reseller Silver atau Reseller Gold) dan wilayahnya. Sub menu di samping daftar dipakai untuk mengelola kategorinya.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Admin: Managing Agents</span>
+                <span data-lang="id">Admin: Mengelola Agen</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Agents</span>
+                    <span data-lang="id">Admin Panel · Agen</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-agents-e71QxTY5.jpg" width="1440" height="900" loading="lazy" alt="Admin agent list with a category filter, a name search and a Tambah Baru button, showing two agents with their category (Agent X or Agent Y), address, region and phone number (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Agents are managed the same way, in their own list with their own categories (Agent X, Agent Y and Agent Z exist as categories). Agents are regional, so the address and region sit in the row.</span>
+                <span data-lang="id">Agen dikelola dengan cara yang sama, di daftar sendiri dengan kategori sendiri (kategori Agent X, Agent Y, dan Agent Z). Agen bersifat regional, jadi alamat dan wilayah tampil di baris.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Admin: Orders That Involve Resellers</span>
+                <span data-lang="id">Admin: Pesanan yang Melibatkan Reseller</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Reseller Sales</span>
+                    <span data-lang="id">Admin Panel · Penjualan Reseller</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-order-reseller-CeKKkG1D.jpg" width="1440" height="900" loading="lazy" alt="Admin page Penjualan Reseller with counters for unpaid, unprocessed, not shipped and not completed orders, and order cards PO #14 and PO #28 showing items with nested toppings, an amount due, four status icons, the shipping method, who posted the order and a Lihat detail button (demo data, placeholder photos, branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Orders from the reseller channel in the owner's panel. The sub menu splits Penjualan Pusat, Penjualan Reseller and Penjualan Agent, plus Pesanan Dibatalkan. Each card shows the items (with toppings under their sandwich), the amount due, four status icons, the shipping method and "Diposting Oleh", the person or partner who posted the order, with their category.</span>
+                <span data-lang="id">Pesanan dari jalur reseller di panel pemilik. Sub menunya memisahkan Penjualan Pusat, Penjualan Reseller, dan Penjualan Agent, ditambah Pesanan Dibatalkan. Tiap kartu menampilkan item (topping di bawah sandwichnya), tagihan, empat ikon status, metode pengiriman, dan "Diposting Oleh", yaitu orang atau mitra yang memasukkan pesanan, lengkap dengan kategorinya.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Storefront:</strong> a public menu with prices and discounted prices, customer registration and login (email and password, plus social login through Socialite), a cart and a checkout. Storefront orders are assigned to the owner as the handling seller.</li>
+            <li><strong>Admin Panel:</strong> menu for Katalog, Penjualan, Kelola Diskon, Kelola Voucher, Expense, Laporan, Customer, Reseller, Agent, User, Log Aktivitas, Email Blast and Pengaturan. The dashboard shows orders today, unprocessed orders, items sold and profit this month, with a monthly chart.</li>
+            <li><strong>Partner Management:</strong> the owner creates resellers and agents (name, category, address and region, and a login with a password), edits or deletes them, and filters the list by category. The reseller and agent categories have their own pages.</li>
+            <li><strong>Orders per Channel:</strong> the admin Penjualan menu has Penjualan Pusat, Penjualan Reseller, Penjualan Agent, Buat Baru (the owner can create an order by hand) and Pesanan Dibatalkan. The channel lists filter by who added or who handles the order.</li>
+            <li><strong>Partner Portals:</strong> Produk, Pembelian, Penjualan, Expense, Laporan and Customer, scoped to the logged-in partner. A reseller creates a purchase order to the owner, which is saved with the owner as the handling seller and records an expense for the partner.</li>
+            <li><strong>Hand-Off Between Sellers:</strong> an order can be switched to another seller, which changes who handles it and resets its processed state.</li>
+            <li><strong>Activity Log:</strong> admin, reseller and agent controllers write log entries for actions such as login, logout, order changes and expenses. The admin panel has a Log Aktivitas page for them.</li>
+            <li><strong>Stack:</strong> Laravel 5.3 with Blade views, MySQL, Vue.js 1 and jQuery on the pages, Highcharts for the dashboard charts, and one route file per module and per entry point.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Toko online:</strong> menu publik dengan harga dan harga diskon, pendaftaran dan login pelanggan (email dan password, ditambah login sosial lewat Socialite), keranjang, dan checkout. Pesanan dari toko online ditangani oleh pemilik.</li>
+            <li><strong>Admin Panel:</strong> menu Katalog, Penjualan, Kelola Diskon, Kelola Voucher, Expense, Laporan, Customer, Reseller, Agent, User, Log Aktivitas, Email Blast, dan Pengaturan. Dashboard menampilkan order hari ini, pesanan belum diproses, item terjual, dan untung bulan ini, dengan grafik bulanan.</li>
+            <li><strong>Manajemen Mitra:</strong> pemilik membuat reseller dan agen (nama, kategori, alamat dan wilayah, serta login dengan password), mengubah atau menghapusnya, dan memfilter daftar per kategori. Kategori reseller dan agen punya halaman sendiri.</li>
+            <li><strong>Pesanan per Jalur:</strong> menu Penjualan di admin berisi Penjualan Pusat, Penjualan Reseller, Penjualan Agent, Buat Baru (pemilik bisa membuat pesanan manual), dan Pesanan Dibatalkan. Daftar per jalur memfilter berdasarkan siapa yang menambahkan atau menangani pesanan.</li>
+            <li><strong>Portal Mitra:</strong> Produk, Pembelian, Penjualan, Expense, Laporan, dan Customer, dibatasi untuk mitra yang login. Reseller membuat pesanan pembelian ke pemilik, yang tersimpan dengan pemilik sebagai seller penanganan dan mencatat expense untuk mitra.</li>
+            <li><strong>Serah Terima antar Seller:</strong> pesanan bisa dialihkan ke seller lain, yang mengubah siapa yang menangani dan mengembalikan status diprosesnya.</li>
+            <li><strong>Log Aktivitas:</strong> controller admin, reseller, dan agen menulis catatan log untuk aksi seperti login, logout, perubahan pesanan, dan expense. Panel admin punya halaman Log Aktivitas untuk melihatnya.</li>
+            <li><strong>Stack:</strong> Laravel 5.3 dengan view Blade, MySQL, Vue.js 1 dan jQuery di halaman, Highcharts untuk grafik dashboard, dan satu file route per modul untuk tiap pintu masuk.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">One place to see every order</span>
+                <span data-lang="id">Satu tempat untuk melihat semua pesanan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Orders from the web store, from resellers and from agents land in the same order table. The owner opens one panel and filters by channel, instead of collecting three reports.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Pesanan dari toko online, reseller, dan agen masuk ke tabel pesanan yang sama. Pemilik cukup membuka satu panel dan memfilter per jalur, tanpa mengumpulkan tiga laporan.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Partners work in their own portal</span>
+                <span data-lang="id">Mitra bekerja di portalnya sendiri</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">A reseller or agent logs in to a portal that shows its own products, stock, customers and expenses. The owner does not have to enter their data, and they do not see the owner's admin panel.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Reseller atau agen login ke portal yang menampilkan produk, stok, customer, dan expense miliknya. Pemilik tidak perlu memasukkan data mereka, dan mereka tidak melihat panel admin pemilik.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A new kind of partner is a category, not a new build</span>
+                <span data-lang="id">Jenis mitra baru cukup dengan kategori, bukan build baru</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because partners are sellers with a category, adding another tier means adding a category. The portals, the order flow and the reports stay as they are.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena mitra adalah seller dengan kategori, menambah tingkatan baru berarti menambah kategori. Portal, alur pesanan, dan laporan tidak berubah.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="multi-channel-food-ordering-platform"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

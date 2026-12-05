@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Automated Control-Room Logsheet Built from Mapped Tags — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: the hourly control-room logsheet of two units is defined as a 214-row mapping per unit. Each row takes one tag or a sum, average or difference of several tags from the stored data, a job fills it every hour and it downloads as Excel in the control room’s own layout." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/automated-control-room-logsheet-gc/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Automated Control-Room Logsheet Built from Mapped Tags — Case Study" />
+    <meta property="og:description" content="The hourly control-room logsheet is a 214-row mapping per unit. A job fills each row from stored tags every hour, and the sheet downloads as Excel in the control room’s own layout." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/automated-control-room-logsheet-gc/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Automated Control-Room Logsheet Built from Mapped Tags — Case Study" />
+    <meta name="twitter:description" content="The hourly control-room logsheet is a 214-row mapping per unit. A job fills each row from stored tags every hour, and the sheet downloads as Excel in the control room’s own layout." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Automated Control-Room Logsheet Built from Mapped Tags",
+        "url": "https://www.pakarby.com/case-study/automated-control-room-logsheet-gc/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Power Generation (Steam Power Plant)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-tOgtL-1V.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCO5Wa_Y.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bq6hhCyy.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-UMArt2z6.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the application loaded with the sample log files
+      that ship with the project (March 2018, Unit 4). The operator's name and logo are hidden
+      and the home page photo is blurred. Excel screenshots are the app's real exports opened
+      as HTML. Terminal screenshots show real output of the app's artisan commands run locally
+      (timestamps are from the local run).
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #94</span>
+                <span data-lang="id">Studi Kasus #94</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Automated Control-Room Logsheet Built from Mapped Tags</span>
+              <span data-lang="id">Automated Control-Room Logsheet Built from Mapped Tags</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">The Hourly Logsheet Is a Mapping, and a Job Fills It</span>
+              <span data-lang="id">Logsheet per Jam Adalah Sebuah Mapping, dan Sebuah Job yang Mengisinya</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Steam Power Plant Operator — Power Generation (2 Units)</span>
+                <span data-lang="id">Operator Pembangkit Listrik Tenaga Uap — Pembangkitan (2 Unit)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer</span>
+                <span data-lang="id">Fullstack Engineer</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Logsheet as Configuration, Tag Rules Instead of Typing &amp; the Control Room's Own Layout</span>
+                <span data-lang="id">Logsheet sebagai Konfigurasi, Aturan Tag Menggantikan Ketikan &amp; Tata Letak Milik Control Room</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">A 214-row logsheet mapping per unit, tag, sum, average and difference rules, an hourly job, a stored value per row and hour, and an Excel export in the control room layout</span>
+                <span data-lang="id">Mapping logsheet 214 baris per unit, aturan tag, jumlah, rata-rata, dan selisih, job per jam, satu nilai tersimpan per baris dan jam, dan ekspor Excel dengan tata letak control room</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Excel Export · Unit 4 (2018-03-07).xlsx</span>
+                  <span data-lang="id">Ekspor Excel · Unit 4 (2018-03-07).xlsx</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/excel-gc-BEXwZ9ra.jpg" width="1440" height="2200" alt="Excel logsheet export for Unit 4, 07/03/2018 at 00:00. Header rows read control room, Date and TIME, then sections GENERATOR, BOILER, FLUE GAS and DRAFT with rows such as Gen Output (MW) with tag GCP-R-4542 and Unit Aux Power (MW) with the source text penjumlahan GCP-R-4508, GCP-R-4517, GCP-R-4525. Columns are Tag No, Point ID, tag or source, management value, unit and the hour value. Rows marked MANUAL have no value (sample data, operator branding removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The logsheet for Unit 4 at 00:00 on 7 March 2018, exported as Excel. Each row shows its tag number, the tag or rule it comes from, the management value with its unit, and the value for the hour. Rows with a rule such as "penjumlahan" (sum) or "selisih" (difference) say how they are computed. The frame scrolls, and the full sheet is shown.</span>
+              <span data-lang="id">Logsheet Unit 4 pukul 00:00 tanggal 7 Maret 2018, diekspor ke Excel. Tiap baris menunjukkan nomor tag, tag atau aturan sumbernya, management value beserta satuannya, dan nilai untuk jam itu. Baris dengan aturan seperti "penjumlahan" atau "selisih" menjelaskan cara menghitungnya. Frame bisa digulir, dan seluruh sheet ditampilkan.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            The control room of a steam power plant keeps an <strong>hourly logsheet</strong> for each unit: a fixed list of
+            readings such as generator output, air and flue gas temperatures and furnace draft. Many of those numbers are not a
+            single tag. Some are the sum of three tags, the average of two, or a difference. This system describes the logsheet as a
+            <strong>mapping of 214 rows per unit</strong>. Each row says which tag, or which combination of tags, gives its value.
+            A scheduled job fills the values <strong>every hour</strong> from the data already stored from the plant's log files,
+            and the logsheet <strong>downloads as Excel</strong> in the layout the control room already uses.
+          </p>
+          <p data-lang="id">
+            Control room pembangkit listrik tenaga uap menyimpan <strong>logsheet per jam</strong> untuk setiap unit: daftar
+            tetap berisi pembacaan seperti output generator, temperatur udara dan flue gas, serta draft furnace. Banyak angkanya
+            bukan satu tag. Ada yang jumlah tiga tag, rata-rata dua tag, atau selisih. Sistem ini menuliskan logsheet sebagai
+            <strong>mapping 214 baris per unit</strong>. Tiap baris menyebut tag mana, atau kombinasi tag mana, yang menjadi nilainya.
+            Job terjadwal mengisi nilainya <strong>setiap jam</strong> dari data yang sudah tersimpan dari file log pembangkit,
+            dan logsheet bisa <strong>diunduh sebagai Excel</strong> dengan tata letak yang sudah biasa dipakai control room.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>A sheet filled by hand:</strong> every hour someone has to read the values off other screens and reports and type them into the logsheet, for two units.</li>
+            <li><strong>Formulas live in people's heads:</strong> Unit Aux Power is a sum, Air Flow (Ave) is an average, a draft row is a difference. Which tags go into each one is knowledge that is easy to lose or to apply differently from shift to shift.</li>
+            <li><strong>The layout is fixed:</strong> the control room already has a sheet with its own sections, tag numbers and management values. A new tool that changes the layout would not be used.</li>
+            <li><strong>A gap is hard to see:</strong> when a number is missing, nobody knows whether the plant did not report it or somebody forgot to copy it.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Sheet yang diisi manual:</strong> tiap jam seseorang harus membaca nilai dari layar dan laporan lain lalu mengetiknya ke logsheet, untuk dua unit.</li>
+            <li><strong>Rumus ada di kepala orang:</strong> Unit Aux Power itu jumlah, Air Flow (Ave) itu rata-rata, baris draft itu selisih. Tag mana yang masuk ke tiap rumus mudah hilang, atau dipakai berbeda dari shift ke shift.</li>
+            <li><strong>Tata letaknya sudah baku:</strong> control room sudah punya sheet dengan bagian, nomor tag, dan management value sendiri. Alat baru yang mengubah tata letak itu tidak akan dipakai.</li>
+            <li><strong>Data yang kosong sulit terlihat:</strong> kalau ada angka yang hilang, tidak ada yang tahu apakah pembangkit tidak mengirimnya atau ada yang lupa menyalinnya.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>The Logsheet Is Configuration:</strong> one file per unit lists every row of the sheet in order: name, tag number, point ID, the tag text shown to the operator, the management value with its unit, and the source. Changing a row means editing that list, not the code that computes it.</li>
+            <li><strong>Reuse the Data Already Stored:</strong> the job does not read plant files. It reads the LGD and LPD values that the importers already put in the database, found by tag and unit for one hour.</li>
+            <li><strong>Four Kinds of Rule Cover the Sheet:</strong> a single tag, a sum, an average, or a difference. For the odd formula, a row can hold a small function. Rows with no source stay empty on purpose, such as section titles and MANUAL rows.</li>
+            <li><strong>Store the Result, Then Export:</strong> each computed value is saved per row and per hour. The Excel export only reads stored values, so downloading is quick and the sheet always shows what the job wrote.</li>
+            <li><strong>Run Behind the Hour:</strong> the job runs at minute 30 and computes the previous hour, after the hourly LGD import at minute 00 and the LPD import at minute 10 have had time to finish.</li>
+            <li><strong>Keep the House Layout:</strong> the export reproduces the control room's own sheet: a "control room" header, Date and TIME rows, the unit name and one column per hour.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Logsheet Adalah Konfigurasi:</strong> satu file per unit mendaftar semua baris sheet secara berurutan: nama, nomor tag, point ID, teks tag yang dilihat operator, management value beserta satuannya, dan sumber. Mengubah satu baris berarti mengedit daftar itu, bukan kode yang menghitungnya.</li>
+            <li><strong>Pakai Ulang Data yang Sudah Tersimpan:</strong> job tidak membaca file dari pembangkit. Job membaca nilai LGD dan LPD yang sudah dimasukkan importer ke database, dicari lewat tag dan unit untuk satu jam.</li>
+            <li><strong>Empat Jenis Aturan Menutup Seluruh Sheet:</strong> satu tag, jumlah, rata-rata, atau selisih. Untuk rumus yang tidak biasa, satu baris bisa berisi fungsi kecil. Baris tanpa sumber sengaja dibiarkan kosong, seperti judul bagian dan baris MANUAL.</li>
+            <li><strong>Simpan Hasilnya, Baru Ekspor:</strong> tiap nilai hasil hitung disimpan per baris dan per jam. Ekspor Excel hanya membaca nilai tersimpan, jadi unduhnya cepat dan sheet selalu menampilkan apa yang ditulis job.</li>
+            <li><strong>Jalan Setelah Jamnya Lewat:</strong> job jalan di menit 30 dan menghitung jam sebelumnya, setelah impor LGD di menit 00 dan impor LPD di menit 10 sempat selesai.</li>
+            <li><strong>Tata Letak Tetap Milik Mereka:</strong> ekspor meniru sheet control room sendiri: header "control room", baris Date dan TIME, nama unit, dan satu kolom per jam.</li>
+          </ul>
+
+          <!-- Rule table -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+              <span data-lang="en">One row, one rule</span>
+              <span data-lang="id">Satu baris, satu aturan</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">LGD / LPD data → rule → </span><span data-lang="id">Data LGD / LPD → aturan → </span><span class="text-sky-700 dark:text-sky-400">logsheet value</span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Source</span><span data-lang="id">Sumber</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">What it does</span><span data-lang="id">Fungsinya</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">Example from the Unit 4 sheet</span><span data-lang="id">Contoh dari sheet Unit 4</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">tag</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">One tag, read as it is</span><span data-lang="id">Satu tag, dibaca apa adanya</span></td>
+                    <td class="py-2.5"><span data-lang="en">Gen Output reads GCP-R-4542 from the LPD data</span><span data-lang="id">Gen Output membaca GCP-R-4542 dari data LPD</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">sums</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Add the listed tags</span><span data-lang="id">Menjumlahkan tag yang disebut</span></td>
+                    <td class="py-2.5"><span data-lang="en">Unit Aux Power adds three LGD tags</span><span data-lang="id">Unit Aux Power menjumlahkan tiga tag LGD</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">avg</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Average the listed tags</span><span data-lang="id">Merata-rata tag yang disebut</span></td>
+                    <td class="py-2.5"><span data-lang="en">Air Flow (Ave) averages the A and B air flow tags</span><span data-lang="id">Air Flow (Ave) merata-rata tag air flow A dan B</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">subs</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">First tag minus the others</span><span data-lang="id">Tag pertama dikurangi yang lain</span></td>
+                    <td class="py-2.5"><span data-lang="en">A difference between two pressure tags, as in the draft rows</span><span data-lang="id">Selisih dua tag tekanan, seperti pada baris draft</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">closure</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">A small function for odd formulas</span><span data-lang="id">Fungsi kecil untuk rumus yang tidak biasa</span></td>
+                    <td class="py-2.5"><span data-lang="en">Feed Water Control Open is three tags added, then divided by 2</span><span data-lang="id">Feed Water Control Open adalah tiga tag dijumlah, lalu dibagi 2</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">none</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">No source: the row stays empty</span><span data-lang="id">Tanpa sumber: baris dibiarkan kosong</span></td>
+                    <td class="py-2.5"><span data-lang="en">Section titles, blank lines and MANUAL rows that operators fill by hand</span><span data-lang="id">Judul bagian, baris kosong, dan baris MANUAL yang diisi operator dengan tangan</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Hourly Job: Computing Each Row</span>
+                <span data-lang="id">Job per Jam: Menghitung Tiap Baris</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden max-w-4xl mx-auto">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Terminal · php artisan gc-report:get 2018-03-07 00:00</span>
+                  <span data-lang="id">Terminal · php artisan gc-report:get 2018-03-07 00:00</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-slate-900">
+                <img src="/assets/term-gc-C2S2JWmG.jpg" width="811" height="748" loading="lazy" alt="Terminal running gc-report:get for 2018-03-07 00:00. Each line prints a logsheet row key such as gc-unit-4:44d3b8ec909ef695537b2e32025fdc46 followed by its computed value, for example 135.1, 30.8, 251.2 and 525.3 (sample data, operator branding removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Running the job by hand for 7 March 2018 at 00:00. It goes through the rows of the mapping and prints each row's key with the value it computed. In production the scheduler runs the same command at minute 30 of every hour for the previous hour. The computed value is saved under that key and hour, and running it again for the same hour updates the value.</span>
+                <span data-lang="id">Menjalankan job secara manual untuk 7 Maret 2018 pukul 00:00. Job membaca baris-baris mapping dan mencetak key tiap baris beserta nilai hasil hitungnya. Di produksi, scheduler menjalankan command yang sama di menit 30 setiap jam untuk jam sebelumnya. Nilainya disimpan dengan key dan jam itu, dan menjalankannya lagi untuk jam yang sama memperbarui nilainya.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Source 1: the LGD Report</span>
+                <span data-lang="id">Sumber 1: Laporan LGD</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Report Web · LGD, BOILER, Unit 4</span>
+                  <span data-lang="id">Web Laporan · LGD, BOILER, Unit 4</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/lgd-report-BaOeR_CR.jpg" width="1440" height="2509" loading="lazy" alt="Report page for Unit 4 with report LGD, machine BOILER and date 06/03/2018, showing parameters such as FD FAN 4A DISCHARGE PRESSURE with tag 4LPT-0100, FUEL GAS FLOW and AIR HEATER GAS IN TEMP, each with unit, management value and hourly columns from 00:00 to 08:00 (sample data, operator branding removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The LGD data of the Unit 4 boiler. Tags such as 4LPT-0100 and TE-4085/87 appear here and in the logsheet mapping. The logsheet does not copy this table. It looks up the same tags for one hour, and a sum rule such as Unit Aux Power reads several LGD tags at once.</span>
+                <span data-lang="id">Data LGD boiler Unit 4. Tag seperti 4LPT-0100 dan TE-4085/87 muncul di sini dan di mapping logsheet. Logsheet tidak menyalin tabel ini. Logsheet mencari tag yang sama untuk satu jam, dan aturan jumlah seperti Unit Aux Power membaca beberapa tag LGD sekaligus.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Source 2: the LPD Report</span>
+                <span data-lang="id">Sumber 2: Laporan LPD</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Report Web · LPD, DEH DATA, Unit 4</span>
+                  <span data-lang="id">Web Laporan · LPD, DEH DATA, Unit 4</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/lpd-report-c4fk_zxJ.jpg" width="1440" height="1700" loading="lazy" alt="Report page for Unit 4 with report LPD, machine DEH DATA and dates 22/03/2018 to 23/03/2018, listing parameters such as 1ST STAGE STEAM PRESS and MAIN STEAM FLOW with tag, unit and hourly columns, where only 04:00 to 07:00 hold values and the other hours show a dash (sample data, operator branding removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The LPD data of the DEH DATA group. Most rows of the logsheet read LPD tags. Values exist only for the hours that the imported file covers (04:00 to 07:00 here), and the other hours show a dash. A logsheet row for an hour with no file has nothing to read.</span>
+                <span data-lang="id">Data LPD untuk grup DEH DATA. Sebagian besar baris logsheet membaca tag LPD. Nilai hanya ada untuk jam yang dicakup file yang diimpor (di sini 04:00 sampai 07:00), dan jam lainnya tampil sebagai strip. Baris logsheet untuk jam tanpa file tidak punya apa-apa untuk dibaca.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>The Mapping:</strong> a configuration file per unit with 214 rows. Rows without a source are section titles, blank lines or MANUAL entries. The rest each have a source, and in the Unit 5 file 118 do.</li>
+            <li><strong>Lookup by Tag and Unit:</strong> for a given hour the job finds the stored value of a tag in the LGD or LPD data of that unit. A row can show one tag text to the operator and look up another, so the sheet can keep its wording.</li>
+            <li><strong>Sum, Average and Difference:</strong> the rule types take a list of tags. A difference takes the first tag and subtracts the rest. A row that needs more, such as dividing by 3 or by 2, uses a small function.</li>
+            <li><strong>Hourly Schedule:</strong> <code>gc-report:get "1hour"</code> runs at minute 30 of every hour and writes its own log file. The command also accepts a time such as <code>2018-03-07 00:00</code> to compute one past hour, for both units.</li>
+            <li><strong>Inspect Option:</strong> when a tag has no value for an hour, the job writes a warning to the log. With the inspect option it also records whether the tag exists, how many values exist at that hour and whether this tag has one.</li>
+            <li><strong>Upsert per Row and Hour:</strong> a result is saved by row key and hour. Re-running an hour updates its values and does not add duplicates.</li>
+            <li><strong>Excel Export:</strong> on the report page, choose GC File, a unit, a date range and optionally one hour, then Export. The file has the control room header, bold header rows, thin borders with a medium outline, set column widths and frozen panes so the labels stay in view.</li>
+            <li><strong>Stack:</strong> Laravel 5.5, MySQL, the Laravel scheduler with artisan commands, Blade views rendered to Excel with maatwebsite/excel and PhpSpreadsheet.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Mapping-nya:</strong> satu file konfigurasi per unit dengan 214 baris. Baris tanpa sumber adalah judul bagian, baris kosong, atau entri MANUAL. Sisanya masing-masing punya sumber, dan di file Unit 5 jumlahnya 118.</li>
+            <li><strong>Pencarian lewat Tag dan Unit:</strong> untuk jam tertentu, job mencari nilai tersimpan sebuah tag di data LGD atau LPD unit itu. Satu baris bisa menampilkan satu teks tag ke operator dan mencari tag lain, jadi sheet tetap memakai penulisannya sendiri.</li>
+            <li><strong>Jumlah, Rata-rata, dan Selisih:</strong> jenis aturan ini menerima daftar tag. Selisih mengambil tag pertama lalu mengurangkan sisanya. Baris yang butuh lebih, seperti dibagi 3 atau dibagi 2, memakai fungsi kecil.</li>
+            <li><strong>Jadwal per Jam:</strong> <code>gc-report:get "1hour"</code> berjalan di menit 30 setiap jam dan menulis file lognya sendiri. Command ini juga menerima waktu seperti <code>2018-03-07 00:00</code> untuk menghitung satu jam yang lalu, untuk kedua unit.</li>
+            <li><strong>Opsi Inspect:</strong> kalau sebuah tag tidak punya nilai pada satu jam, job menulis peringatan ke log. Dengan opsi inspect, job juga mencatat apakah tag itu ada, berapa banyak nilai di jam itu, dan apakah tag ini punya nilai.</li>
+            <li><strong>Upsert per Baris dan Jam:</strong> hasil disimpan berdasarkan key baris dan jam. Menjalankan ulang satu jam memperbarui nilainya dan tidak menambah duplikat.</li>
+            <li><strong>Ekspor Excel:</strong> di halaman laporan, pilih GC File, unit, rentang tanggal, dan jika perlu satu jam, lalu Export. File punya header control room, baris header tebal, border tipis dengan garis luar sedang, lebar kolom yang diatur, dan frozen pane agar label tetap terlihat.</li>
+            <li><strong>Stack:</strong> Laravel 5.5, MySQL, Laravel scheduler dengan command artisan, view Blade yang dirender ke Excel dengan maatwebsite/excel dan PhpSpreadsheet.</li>
+          </ul>
+
+          <!-- Honest limits -->
+          <h2 data-lang="en">What the Sample Shows About Gaps</h2>
+          <h2 data-lang="id">Yang Terlihat dari Sampel Soal Data Kosong</h2>
+          <p data-lang="en">
+            In the sample export, Unit Aux Power and A-AH Diff Gas Draft show 0 at 00:00, while the neighbouring rows have values.
+            Most likely the sample files hold no data for those tags at that hour. A single-tag row stays empty when its tag is missing, but a
+            sum, an average or a difference over missing tags comes out as 0. This is a point to keep in mind when reading the sheet:
+            a 0 in a computed row can mean "no data" and not a real reading. The job's warning log is the place to check.
+          </p>
+          <p data-lang="id">
+            Di ekspor sampel, Unit Aux Power dan A-AH Diff Gas Draft menunjukkan 0 pada pukul 00:00, sementara baris di dekatnya
+            punya nilai. Kemungkinan besar file sampel tidak punya data untuk tag-tag itu pada jam tersebut. Baris satu tag tetap kosong
+            kalau tag-nya tidak ada, tetapi jumlah, rata-rata, atau selisih atas tag yang hilang hasilnya 0. Ini perlu diingat saat
+            membaca sheet: angka 0 di baris hasil hitung bisa berarti "tidak ada data", bukan pembacaan sungguhan. Log peringatan job
+            adalah tempat untuk memeriksanya.
+          </p>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The sheet fills itself</span>
+                <span data-lang="id">Sheet terisi sendiri</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Once the plant files are imported, the logsheet values follow every hour without anyone copying a number. Engineers only fill the MANUAL rows that no tag can supply.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Begitu file pembangkit diimpor, nilai logsheet terisi tiap jam tanpa ada yang menyalin angka. Engineer cukup mengisi baris MANUAL yang tidak bisa disuplai tag mana pun.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Every formula is written down once</span>
+                <span data-lang="id">Setiap rumus ditulis satu kali</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Which tags make up Unit Aux Power, or the difference in a draft row, is readable in the mapping and printed in the sheet's own tag column. The same rule applies to every hour and every shift.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Tag mana yang membentuk Unit Aux Power, atau selisih di baris draft, bisa dibaca di mapping dan tercetak di kolom tag pada sheet. Aturan yang sama berlaku untuk setiap jam dan setiap shift.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Same sheet, same habits</span>
+                <span data-lang="id">Sheet yang sama, kebiasaan yang sama</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The control room keeps reading the layout it knows, with the same sections, tag numbers and management values. What changed is where the numbers come from.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Control room tetap membaca tata letak yang mereka kenal, dengan bagian, nomor tag, dan management value yang sama. Yang berubah hanyalah asal angkanya.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="automated-control-room-logsheet-gc"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

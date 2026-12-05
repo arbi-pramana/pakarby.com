@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plant Data Operations: Alarm Events, Retention and Data Checks — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: the operational side of a plant data system, with an archive of control-system alarm events, a command that shows which hours have no data, scheduled 30-day retention and an admin panel for parameters and reports." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/plant-data-operations-alarms-retention/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Plant Data Operations: Alarm Events, Retention and Data Checks — Case Study" />
+    <meta property="og:description" content="Alarm events from the control system are archived in a searchable list, a command shows which hours have no data, a nightly job removes data older than 30 days, and an admin panel keeps parameters and reports editable." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/plant-data-operations-alarms-retention/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Plant Data Operations: Alarm Events, Retention and Data Checks — Case Study" />
+    <meta name="twitter:description" content="Alarm events from the control system are archived in a searchable list, a command shows which hours have no data, a nightly job removes data older than 30 days, and an admin panel keeps parameters and reports editable." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Plant Data Operations: Alarm Events, Retention and Data Checks",
+        "url": "https://www.pakarby.com/case-study/plant-data-operations-alarms-retention/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Power Generation (Steam Power Plant)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-tOgtL-1V.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCO5Wa_Y.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bq6hhCyy.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-UMArt2z6.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the application loaded with the sample log files
+      that ship with the project (March 2018, Unit 4). The operator's name and logo are hidden
+      and the home page photo is blurred. Excel screenshots are the app's real exports opened
+      as HTML. Terminal screenshots show real output of the app's artisan commands run locally
+      (timestamps are from the local run).
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #95</span>
+                <span data-lang="id">Studi Kasus #95</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Plant Data Operations: Alarm Events, Retention and Data Checks</span>
+              <span data-lang="id">Plant Data Operations: Alarm Events, Retention and Data Checks</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">A Plant Data System Also Needs Looking After: Archive the Alarms, Show the Gaps, Clean Up on a Schedule</span>
+              <span data-lang="id">Sistem Data Pembangkit Juga Perlu Dirawat: Arsipkan Alarm, Tunjukkan yang Kosong, Bersihkan Sesuai Jadwal</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Steam Power Plant Operator — Power Generation (2 Units)</span>
+                <span data-lang="id">Operator Pembangkit Listrik Tenaga Uap — Pembangkitan (2 Unit)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer</span>
+                <span data-lang="id">Fullstack Engineer</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Alarm Archive, Visible Data Gaps &amp; Predictable 30-Day Retention</span>
+                <span data-lang="id">Arsip Alarm, Data Kosong yang Terlihat &amp; Retensi 30 Hari yang Terprediksi</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">EVT alarm importer and list, scan:empty-log gap scanner, scheduled remove-old-data job, and admin CRUD for LGD and LPD parameters and reports</span>
+                <span data-lang="id">Importer dan daftar alarm EVT, pemindai data kosong scan:empty-log, job remove-old-data terjadwal, serta CRUD admin untuk parameter dan laporan LGD dan LPD</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin Panel · EVT Reports</span>
+                  <span data-lang="id">Admin Panel · EVT Reports</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/admin-evt-report-Dvn5yAhb.jpg"
+                  width="1440"
+                  height="900"
+                  alt="EVT Reports list in the admin panel with a Create button and a search box, and a table of alarm events with outbreak time, outbreak millisecond, tag, message such as DST 1 LEVEL HIGH ON and DST 1 LEVEL HIGH OFF, OID, status, group, code, level, region and station name, each row with Edit and Delete buttons (sample data, operator branding removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The EVT archive. Every row is one event from the control system's export: when it happened, to the millisecond, which tag raised it and the message text. A level-high alarm shows up as an ON row and an OFF row with the same tag.</span>
+              <span data-lang="id">Arsip EVT. Setiap baris adalah satu event dari file ekspor sistem kontrol: kapan terjadinya sampai milidetik, tag mana yang memicunya, dan teks pesannya. Alarm level-high muncul sebagai satu baris ON dan satu baris OFF dengan tag yang sama.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            A steam power plant with two units produces more than hourly readings. The control system also exports
+            <strong>alarm and event logs</strong>, and the readings themselves arrive as files that can be late, partial or missing.
+            Once a data system holds both, someone has to look after it. This part of the system covers four jobs: an
+            <strong>EVT archive</strong> of alarm events, a <strong>scanner</strong> that prints how many values exist for every hour,
+            a scheduled <strong>30-day retention</strong> job, and an <strong>admin panel</strong> where engineers edit machine
+            parameters, management values and reports.
+          </p>
+          <p data-lang="id">
+            Pembangkit listrik tenaga uap dengan dua unit menghasilkan lebih dari sekadar pembacaan per jam. Sistem kontrol juga
+            mengekspor <strong>log alarm dan event</strong>, dan pembacaan itu sendiri datang sebagai file yang bisa terlambat,
+            tidak lengkap, atau hilang. Begitu sistem data menyimpan keduanya, ada yang harus merawatnya. Bagian sistem ini
+            mencakup empat pekerjaan: <strong>arsip EVT</strong> untuk event alarm, <strong>pemindai</strong> yang mencetak jumlah
+            data untuk setiap jam, job <strong>retensi 30 hari</strong> terjadwal, dan <strong>admin panel</strong> tempat
+            engineer mengubah parameter mesin, management value, dan laporan.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Alarm logs sit in files:</strong> an EVT export is a CSV on a folder. To ask what happened to one tag around a given time, an engineer opens files one by one.</li>
+            <li><strong>An empty hour looks like any other hour:</strong> if a file never arrived, the report shows dashes. Nothing says whether the plant had no data or the import missed it.</li>
+            <li><strong>Hourly data piles up:</strong> every machine parameter adds a row for every hour, for two units. Without a rule, the tables only grow.</li>
+            <li><strong>Parameters change:</strong> a management value gets revised, a tag is renamed. If that needs a developer and a database edit, reports stay wrong until someone does it.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Log alarm ada di file:</strong> ekspor EVT adalah CSV di sebuah folder. Untuk bertanya apa yang terjadi pada satu tag di waktu tertentu, engineer harus membuka file satu per satu.</li>
+            <li><strong>Jam kosong terlihat sama seperti jam lain:</strong> kalau sebuah file tidak datang, laporan menampilkan tanda strip. Tidak ada yang bilang apakah memang tidak ada data atau import-nya yang terlewat.</li>
+            <li><strong>Data per jam menumpuk:</strong> setiap parameter mesin menambah satu baris untuk setiap jam, di dua unit. Tanpa aturan, tabelnya hanya membesar.</li>
+            <li><strong>Parameter berubah:</strong> management value direvisi, tag diganti nama. Kalau itu butuh developer dan edit database, laporan tetap salah sampai ada yang mengerjakannya.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Keep Alarms Beside the Readings:</strong> EVT files are imported into the same database, with a row per event and the unit it came from, and listed in the same admin panel as the other data.</li>
+            <li><strong>Ask the Database, Not the Files:</strong> the scanner does not look at folders. It counts what is stored for each hour, so it answers the question that matters: is the data in the system?</li>
+            <li><strong>Make Gaps Loud:</strong> an hour with nothing is printed in red. An hour with data is printed plain.</li>
+            <li><strong>A Fixed Window of Detail:</strong> hourly data is kept for 30 days and a nightly job removes the rest, so the size of the tables stays bounded without anyone deciding each time.</li>
+            <li><strong>Parameters Are Data:</strong> names, tags, units and management values live in tables with an edit form. Engineers change them without touching code.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Alarm Disimpan di Samping Pembacaan:</strong> file EVT diimpor ke database yang sama, satu baris per event beserta unit asalnya, dan ditampilkan di admin panel yang sama dengan data lain.</li>
+            <li><strong>Tanya Database, Bukan File:</strong> pemindai tidak melihat folder. Ia menghitung apa yang tersimpan untuk setiap jam, jadi menjawab pertanyaan yang penting: apakah datanya sudah ada di sistem?</li>
+            <li><strong>Buat Data Kosong Mencolok:</strong> jam tanpa data dicetak merah. Jam yang ada datanya dicetak biasa.</li>
+            <li><strong>Jendela Detail yang Tetap:</strong> data per jam disimpan 30 hari dan job malam menghapus sisanya, sehingga ukuran tabel tetap terbatas tanpa ada yang memutuskannya setiap kali.</li>
+            <li><strong>Parameter adalah Data:</strong> nama, tag, satuan, dan management value ada di tabel dengan form ubah. Engineer mengubahnya tanpa menyentuh kode.</li>
+          </ul>
+
+          <!-- Table -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+              <span data-lang="en">The operations toolkit</span>
+              <span data-lang="id">Perangkat operasional</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">archive → check → </span><span data-lang="id">arsipkan → periksa → </span><span class="text-sky-700 dark:text-sky-400"><span data-lang="en">clean up</span><span data-lang="id">bersihkan</span></span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold">Command</th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">When it runs</span><span data-lang="id">Kapan berjalan</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">What it does</span><span data-lang="id">Fungsinya</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">dump:evt</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">On demand, not in the scheduler</span><span data-lang="id">Dijalankan manual, tidak ada di scheduler</span></td>
+                    <td class="py-2.5"><span data-lang="en">Reads the EVT CSV files of both units and stores one row per event. A file already imported is skipped</span><span data-lang="id">Membaca file CSV EVT kedua unit dan menyimpan satu baris per event. File yang sudah diimpor dilewati</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">scan:empty-log</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">On demand, with a start and optional end date</span><span data-lang="id">Manual, dengan tanggal mulai dan tanggal akhir opsional</span></td>
+                    <td class="py-2.5"><span data-lang="en">Prints the LGD, LPD and GC value counts for every hour in the range</span><span data-lang="id">Mencetak jumlah data LGD, LPD, dan GC untuk setiap jam dalam rentang itu</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">remove-old-data</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Daily at 01:00, with the argument 30day</span><span data-lang="id">Setiap hari pukul 01:00, dengan argumen 30day</span></td>
+                    <td class="py-2.5"><span data-lang="en">Deletes LGD and LPD reports and their hourly details, and GC rows, older than the given time</span><span data-lang="id">Menghapus laporan LGD dan LPD beserta detail per jamnya, serta baris GC, yang lebih lama dari waktu yang diberikan</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure class="max-w-4xl mx-auto ">
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Finding the Gaps: scan:empty-log</span>
+                <span data-lang="id">Menemukan yang Kosong: scan:empty-log</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Terminal · php artisan scan:empty-log</span>
+                    <span data-lang="id">Terminal · php artisan scan:empty-log</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-slate-900">
+                  <img src="/assets/term-scan-DIfNSPcc.jpg" width="684" height="748" loading="lazy" alt="Terminal output of php artisan scan:empty-log from 2018-03-22 02:00 to 2018-03-22 09:00, headed Thursday 22 Mar 2018, with one line per hour; hours 00:00 to 03:00 and 08:00 to 23:00 read 0 LGD, 0 LPD, 0 GC in red, and hours 04:00 to 07:00 read 0 LGD, 146 LPD, 238 GC (sample data, operator branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">One line per hour with the number of LGD, LPD and GC values stored. Hours with nothing are red. In this sample day the LPD file covers 04:00 to 07:00, so those four hours have values and the rest are red. The hours after 09:00 also print because the scanner always lists the whole day of the last date.</span>
+                <span data-lang="id">Satu baris per jam berisi jumlah data LGD, LPD, dan GC yang tersimpan. Jam tanpa data berwarna merah. Di hari contoh ini file LPD hanya mencakup 04:00 sampai 07:00, jadi empat jam itu berisi data dan sisanya merah. Jam setelah 09:00 ikut tercetak karena pemindai selalu mencantumkan satu hari penuh untuk tanggal terakhir.</span>
+              </figcaption>
+            </figure>
+            <figure class="">
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Parameters as Editable Data</span>
+                <span data-lang="id">Parameter sebagai Data yang Bisa Diubah</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · LGD Machine Parameters</span>
+                    <span data-lang="id">Admin Panel · LGD Machine Parameters</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-lgd-machine-parameter-BVh53hib.jpg" width="1440" height="900" loading="lazy" alt="List Lgd Machine Parameters in the admin panel with columns Name, Tag, Unit, Management Value and L Idol, showing rows such as FD FAN 4A DISCHARGE PRESSURE with tag 4LPT-0100, unit mmH2O and management value 950, COMBUSTION AIR FLOW 4A and FUEL OIL SUPPLY PRESS., with Edit and Delete buttons and pagination (sample data, operator branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">LGD machine parameters. Each row has a name, a tag, a unit, a management value and an L Idol identifier. The list can be searched by any of these.</span>
+                <span data-lang="id">Parameter mesin LGD. Setiap baris punya nama, tag, satuan, management value, dan identifier L Idol. Daftar ini bisa dicari lewat kolom mana pun.</span>
+              </figcaption>
+            </figure>
+            <figure class="">
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · Edit LGD Machine Parameter</span>
+                    <span data-lang="id">Admin Panel · Edit LGD Machine Parameter</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-lgd-machine-parameter-edit-DiOebFGz.jpg" width="1440" height="900" loading="lazy" alt="Edit Lgd Machine Parameters form in the admin panel with the fields Name FD FAN 4A DISCHARGE PRESSURE, Tag 4LPT-0100, Unit mmH2O, Management Value 950 and L Idol 0-L_IDOL_LGV00FU, all marked required, with Cancel and Save buttons (sample data, operator branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The edit form. All five fields are required. Changing the management value here changes what the LGD report shows next to that parameter.</span>
+                <span data-lang="id">Form ubah. Kelima kolom wajib diisi. Mengubah management value di sini mengubah angka yang tampil di samping parameter itu pada laporan LGD.</span>
+              </figcaption>
+            </figure>
+            <figure class="max-w-4xl mx-auto ">
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Re-Running the Importers</span>
+                <span data-lang="id">Menjalankan Ulang Importer</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Terminal · php artisan dump:latest-lgd / dump:latest-lpd</span>
+                    <span data-lang="id">Terminal · php artisan dump:latest-lgd / dump:latest-lpd</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-slate-900">
+                  <img src="/assets/term-ingest-GvNo3Sy4.jpg" width="1139" height="191" loading="lazy" alt="Terminal output of php artisan dump:latest-lgd for March 2018 and php artisan dump:latest-lpd for unit 4, listing BOILER DAILY REPORT 20180306.xls, TURBINE DAILY REPORT 20180317.xls, LPD/BOILER PERFORMANCE_201803070000-201803070107.csv and LPD/DEH DATA_201803220400-201803220800.csv, each ending in DONE (sample data, operator branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The importers can be re-run over a date window. The LPD importer checks each hour already stored for a machine and adds only what is missing, so a second run does not duplicate values. Timestamps are from the local run.</span>
+                <span data-lang="id">Importer bisa dijalankan ulang untuk satu rentang tanggal. Importer LPD memeriksa jam yang sudah tersimpan untuk suatu mesin dan hanya menambah yang belum ada, jadi menjalankan kedua kali tidak menggandakan data. Waktu di layar berasal dari proses lokal.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>EVT Import:</strong> <code>dump:evt</code> goes through the EVT folder of each unit, reads every CSV and stores outbreak time, milliseconds, tag, message, OID, status, group, code, level, region and station name, together with the unit and the file it came from. Files already recorded in the import log are skipped. It is run by hand; it is not in the scheduler.</li>
+            <li><strong>EVT List:</strong> the admin panel lists events and searches across all of those fields. Rows can also be created, edited and deleted.</li>
+            <li><strong>Gap Scanner:</strong> <code>scan:empty-log</code> takes a start date and an optional end date (it defaults to now). For each hour it counts LGD values, LPD values and GC logsheet values, and prints zeros in a warning colour. It counts across both units, so it shows whether the hour has data at all, not which unit is missing.</li>
+            <li><strong>Import Log:</strong> every imported file is recorded with its type, unit, file name and start and finish time. The scheduled importers each write their own log file under storage.</li>
+            <li><strong>Retention:</strong> <code>remove-old-data</code> accepts a relative time such as <code>30day</code> and deletes LGD reports and details, LPD reports and details, and GC logsheet rows older than that. The scheduler runs it daily at 01:00 with 30 days. EVT rows and the import log are not part of this job.</li>
+            <li><strong>Admin CRUD:</strong> behind a login, engineers manage EVT reports, LGD and LPD machine parameters (LGD ones carry a management value and an L Idol field), LGD and LPD reports and their hourly details.</li>
+            <li><strong>Stack:</strong> Laravel 5.5, MySQL, artisan commands under the Laravel scheduler, and a generated Blade admin panel.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Import EVT:</strong> <code>dump:evt</code> menelusuri folder EVT tiap unit, membaca setiap CSV, dan menyimpan outbreak time, milidetik, tag, pesan, OID, status, group, code, level, region, dan nama station, beserta unit dan file asalnya. File yang sudah tercatat di log import dilewati. Dijalankan manual, tidak ada di scheduler.</li>
+            <li><strong>Daftar EVT:</strong> admin panel menampilkan event dan mencari di semua kolom itu. Baris juga bisa dibuat, diubah, dan dihapus.</li>
+            <li><strong>Pemindai Data Kosong:</strong> <code>scan:empty-log</code> menerima tanggal mulai dan tanggal akhir opsional (bawaannya sekarang). Untuk setiap jam ia menghitung data LGD, LPD, dan logsheet GC, lalu mencetak angka nol dengan warna peringatan. Hitungannya gabungan kedua unit, jadi ia menunjukkan apakah jam itu punya data, bukan unit mana yang kosong.</li>
+            <li><strong>Log Import:</strong> setiap file yang diimpor dicatat dengan tipe, unit, nama file, serta waktu mulai dan selesai. Importer terjadwal masing-masing menulis file log sendiri di storage.</li>
+            <li><strong>Retensi:</strong> <code>remove-old-data</code> menerima waktu relatif seperti <code>30day</code> dan menghapus laporan beserta detail LGD, laporan beserta detail LPD, dan baris logsheet GC yang lebih lama dari itu. Scheduler menjalankannya setiap hari pukul 01:00 dengan 30 hari. Baris EVT dan log import tidak ikut job ini.</li>
+            <li><strong>CRUD Admin:</strong> di balik login, engineer mengelola EVT report, parameter mesin LGD dan LPD (yang LGD punya management value dan kolom L Idol), laporan LGD dan LPD beserta detail per jamnya.</li>
+            <li><strong>Stack:</strong> Laravel 5.5, MySQL, command artisan di bawah Laravel scheduler, dan admin panel Blade hasil generate.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Alarm history is one search away</span>
+                <span data-lang="id">Riwayat alarm cukup satu pencarian</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">An engineer can type a tag or part of a message into the EVT list and see its ON and OFF events with their times, instead of opening export files.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Engineer bisa mengetik tag atau sebagian pesan di daftar EVT dan melihat event ON dan OFF beserta waktunya, tanpa membuka file ekspor.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A gap is visible before someone asks about it</span>
+                <span data-lang="id">Data kosong terlihat sebelum ada yang bertanya</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">One command shows which hours have values and which do not. Whoever supports the system can tell a missing file from a quiet hour and re-run an importer for just that window.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Satu command menunjukkan jam mana yang berisi data dan mana yang tidak. Orang yang mendukung sistem bisa membedakan file yang hilang dari jam yang memang sepi, lalu menjalankan ulang importer untuk rentang itu saja.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Housekeeping and parameter changes need no developer</span>
+                <span data-lang="id">Perawatan data dan perubahan parameter tidak butuh developer</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Old hourly data is cleared every night on the 30-day rule, and parameters, management values and reports are edited in the admin panel. The people who know the plant can fix their own reference data.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Data per jam yang lama dibersihkan setiap malam dengan aturan 30 hari, dan parameter, management value, serta laporan diubah di admin panel. Orang yang paham pembangkitnya bisa memperbaiki data acuannya sendiri.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="plant-data-operations-alarms-retention"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Automated Ingestion of Power Plant Log Files into One Database — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: scheduled jobs that pick up the control system's daily LGD reports and LPD performance files for two generating units, parse Excel and CSV, register new tags automatically and store hourly values in one MySQL database." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/automated-plant-log-file-ingestion/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Automated Ingestion of Power Plant Log Files into One Database — Case Study" />
+    <meta property="og:description" content="Scheduled jobs read each unit's daily LGD Excel reports and LPD CSV files, register new tags on the fly and store hourly values in one database, adding only the hours still missing." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/automated-plant-log-file-ingestion/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Automated Ingestion of Power Plant Log Files into One Database — Case Study" />
+    <meta name="twitter:description" content="Scheduled jobs read each unit's daily LGD Excel reports and LPD CSV files, register new tags on the fly and store hourly values in one database, adding only the hours still missing." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Automated Ingestion of Power Plant Log Files into One Database",
+        "url": "https://www.pakarby.com/case-study/automated-plant-log-file-ingestion/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Power Generation (Steam Power Plant)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-tOgtL-1V.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCO5Wa_Y.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bq6hhCyy.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-UMArt2z6.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the application loaded with the sample log files
+      that ship with the project (March 2018, Unit 4). The operator's name and logo are hidden
+      and the home page photo is blurred. Excel screenshots are the app's real exports opened
+      as HTML. Terminal screenshots show real output of the app's artisan commands run locally
+      (timestamps are from the local run).
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #91</span>
+                <span data-lang="id">Studi Kasus #91</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Automated Ingestion of Power Plant Log Files into One Database</span>
+              <span data-lang="id">Automated Ingestion of Power Plant Log Files into One Database</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Files in a Folder per Unit Become Hourly Rows, Without Anyone Copying Them</span>
+              <span data-lang="id">File di Folder Tiap Unit Menjadi Data Per Jam, Tanpa Perlu Disalin Manual</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Steam Power Plant Operator — Power Generation (2 Units)</span>
+                <span data-lang="id">Operator Pembangkit Listrik Tenaga Uap — Pembangkitan (2 Unit)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer</span>
+                <span data-lang="id">Fullstack Engineer</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Schedule-Driven File Import, Tags Registered from Headers &amp; Safe Re-Runs</span>
+                <span data-lang="id">Impor File Terjadwal, Tag Didaftarkan dari Header &amp; Aman Dijalankan Ulang</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Two units, a storage folder per unit, an hourly LGD importer, an LPD importer every four hours, Excel and CSV parsers, an import log and an admin panel to inspect the stored data</span>
+                <span data-lang="id">Dua unit, satu folder penyimpanan per unit, importer LGD tiap jam, importer LPD tiap empat jam, parser Excel dan CSV, log impor, dan panel admin untuk memeriksa data yang tersimpan</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin Panel · LPD Reports</span>
+                  <span data-lang="id">Admin Panel · LPD Reports</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img src="/assets/admin-lpd-report-CEpqSqpd.jpg" width="1440" height="900" alt="Admin Panel list titled List Lpd Report with two rows for Unit 4: BOILER PERFORMANCE from 2018-03-07 00:00:00 to 01:07:00 and DEH DATA from 2018-03-22 04:00:00 to 08:00:00, with Edit and Delete buttons (sample data, operator branding removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The LPD files that have been imported, as the admin panel lists them: machine, time start, time end and unit. Name and time range come from the file name. The sample list has two files.</span>
+              <span data-lang="id">File LPD yang sudah diimpor, seperti daftar di panel admin: mesin, waktu mulai, waktu akhir, dan unit. Nama dan rentang waktunya diambil dari nama file. Daftar contoh ini berisi dua file.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            A steam power plant runs two generating units, Unit 4 and Unit 5. The control system of each unit does not feed a
+            database. It writes <strong>files</strong> into a folder: one <strong>LGD</strong> logsheet report per machine per day
+            as an Excel file, and <strong>LPD</strong> performance data as CSV files that cover a time range. This system watches
+            those folders on a <strong>schedule</strong>, reads the new files, registers every tag it has not seen before and stores
+            the values per hour in <strong>one MySQL database</strong>. Reading a file a second time is safe: only the hours that
+            are still missing are added, and every import leaves an entry in an import log.
+          </p>
+          <p data-lang="id">
+            Pembangkit listrik tenaga uap ini punya dua unit, Unit 4 dan Unit 5. Sistem kontrol tiap unit tidak mengisi database.
+            Sistem itu menulis <strong>file</strong> ke sebuah folder: satu laporan logsheet <strong>LGD</strong> per mesin per hari
+            dalam format Excel, dan data performa <strong>LPD</strong> dalam file CSV yang mencakup satu rentang waktu. Sistem ini
+            memantau folder-folder itu secara <strong>terjadwal</strong>, membaca file baru, mendaftarkan setiap tag yang belum
+            pernah ada, lalu menyimpan nilainya per jam di <strong>satu database MySQL</strong>. Membaca file yang sama dua kali
+            aman: hanya jam yang belum ada yang ditambahkan, dan setiap impor tercatat di log impor.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Data sat in files:</strong> every day and every machine produced another Excel or CSV file. To compare an hour across machines, someone had to open several of them.</li>
+            <li><strong>Two formats:</strong> the daily LGD report is a workbook with its own layout. The LPD file is a CSV with many readings inside one hour. Neither could be searched or summed as it was.</li>
+            <li><strong>Many tags:</strong> the plant names every signal with a tag. A hand-kept list of them goes stale the moment the control system adds a signal.</li>
+            <li><strong>Overlapping files:</strong> the same hour can appear in more than one file. Copying them in by hand risks gaps and duplicates.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Data tersimpan di file:</strong> setiap hari dan setiap mesin menghasilkan file Excel atau CSV baru. Untuk membandingkan satu jam di beberapa mesin, seseorang harus membuka beberapa file sekaligus.</li>
+            <li><strong>Dua format:</strong> laporan harian LGD adalah workbook dengan tata letaknya sendiri. File LPD adalah CSV dengan banyak pembacaan dalam satu jam. Keduanya tidak bisa dicari atau dijumlahkan apa adanya.</li>
+            <li><strong>Banyak sekali tag:</strong> pembangkit memberi nama setiap sinyal dengan tag. Daftar tag yang dicatat manual cepat usang begitu sistem kontrol menambah sinyal.</li>
+            <li><strong>File yang tumpang tindih:</strong> jam yang sama bisa muncul di lebih dari satu file. Menyalinnya manual berisiko menimbulkan celah dan data ganda.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Read the Files the Plant Already Writes:</strong> the app does not talk to the control system. It reads the exported files from one folder per unit, so nothing on the plant side has to change.</li>
+            <li><strong>Let a Schedule Do the Pick-Up:</strong> LGD runs every hour for today's files, and LPD every four hours for files that ended in the last four hours. Each scheduled run writes its own log file.</li>
+            <li><strong>The Tag Is the Identity:</strong> a parameter is found by its tag. If the tag is new, a machine parameter is created from the file's own header, with name and unit. No one maintains a master list first.</li>
+            <li><strong>Store One Value per Parameter per Hour:</strong> LGD already holds hourly values. For LPD, the many readings inside an hour are averaged into one.</li>
+            <li><strong>Make a Re-Run Harmless:</strong> before inserting, the importer checks which hours are already stored for that unit and inserts only the rest. Running a command again after a failure, or over an older date range, does not duplicate data.</li>
+            <li><strong>Keep a Trace of Every Import:</strong> each file read starts a record with its type, unit and file name, and finishes it with the start and finish time and a summary of what was stored.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Baca File yang Memang Sudah Dihasilkan Sistem Kontrol:</strong> aplikasi tidak terhubung ke sistem kontrol. Aplikasi membaca file ekspor dari satu folder per unit, jadi tidak ada yang perlu diubah di sisi pembangkit.</li>
+            <li><strong>Jadwal yang Mengambil File:</strong> LGD berjalan setiap jam untuk file hari ini, dan LPD setiap empat jam untuk file yang berakhir dalam empat jam terakhir. Setiap run terjadwal menulis file lognya sendiri.</li>
+            <li><strong>Tag adalah Identitas:</strong> parameter dicari lewat tag-nya. Kalau tag-nya baru, parameter mesin dibuat dari header file itu sendiri, lengkap dengan nama dan unit. Tidak ada yang perlu menyusun daftar induk lebih dulu.</li>
+            <li><strong>Simpan Satu Nilai per Parameter per Jam:</strong> LGD sudah berisi nilai per jam. Untuk LPD, banyak pembacaan dalam satu jam dirata-rata menjadi satu nilai.</li>
+            <li><strong>Jalankan Ulang Tidak Berbahaya:</strong> sebelum insert, importer memeriksa jam mana yang sudah tersimpan untuk unit itu dan hanya memasukkan sisanya. Menjalankan command lagi setelah gagal, atau pada rentang tanggal lama, tidak membuat data ganda.</li>
+            <li><strong>Setiap Impor Meninggalkan Jejak:</strong> setiap file yang dibaca membuka catatan berisi tipe, unit, dan nama file, lalu menutupnya dengan waktu mulai dan selesai serta ringkasan apa yang tersimpan.</li>
+          </ul>
+
+          <!-- Folder / schedule table -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+              <span data-lang="en">What each unit folder holds</span>
+              <span data-lang="id">Isi folder tiap unit</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">files in a folder → parser → </span><span data-lang="id">file di folder → parser → </span><span class="text-sky-700 dark:text-sky-400">hourly rows in MySQL</span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Source</span><span data-lang="id">Sumber</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">What the file is</span><span data-lang="id">Isi file</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">When it is picked up</span><span data-lang="id">Kapan diambil</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">LGD/</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">One Excel (.xls) report per machine per day, named like <code>BOILER DAILY REPORT 20180306.xls</code>. Four machines per unit: BOILER, GENERAL, GENERATOR, TURBINE</span><span data-lang="id">Satu laporan Excel (.xls) per mesin per hari, bernama seperti <code>BOILER DAILY REPORT 20180306.xls</code>. Empat mesin per unit: BOILER, GENERAL, GENERATOR, TURBINE</span></td>
+                    <td class="py-2.5"><span data-lang="en">Every hour, on the hour, for today's files</span><span data-lang="id">Setiap jam, tepat di menit 00, untuk file hari ini</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">LPD/</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">CSV files named <code>&lt;MACHINE&gt;_&lt;start&gt;-&lt;end&gt;.csv</code> with a time range in the name. Seven machine groups per unit, such as BOILER PERFORMANCE and DEH DATA</span><span data-lang="id">File CSV bernama <code>&lt;MESIN&gt;_&lt;mulai&gt;-&lt;akhir&gt;.csv</code> dengan rentang waktu di namanya. Tujuh kelompok mesin per unit, misalnya BOILER PERFORMANCE dan DEH DATA</span></td>
+                    <td class="py-2.5"><span data-lang="en">At minute 10 of every fourth hour, for files that ended in the last four hours</span><span data-lang="id">Di menit ke-10 setiap empat jam, untuk file yang berakhir dalam empat jam terakhir</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Step 1: Scheduled Pick-Up in the Terminal</span>
+                <span data-lang="id">Langkah 1: Pengambilan Terjadwal di Terminal</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden max-w-4xl mx-auto">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Terminal · dump:latest-lgd and dump:latest-lpd</span>
+                    <span data-lang="id">Terminal · dump:latest-lgd dan dump:latest-lpd</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-slate-900">
+                  <img src="/assets/term-ingest-GvNo3Sy4.jpg" width="1139" height="191" loading="lazy" alt="Terminal output of php artisan dump:latest-lgd for March 2018 dumping BOILER DAILY REPORT 20180306.xls and TURBINE DAILY REPORT 20180317.xls from unit 4, then php artisan dump:latest-lpd with --unit=4 dumping LPD/BOILER PERFORMANCE_201803070000-201803070107.csv and LPD/DEH DATA_201803220400-201803220800.csv, each line ending in DONE (sample data, operator branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Both commands run against a folder of sample files with a date range. dump:latest-lgd finds the daily Excel reports of each unit, dump:latest-lpd finds the CSV files whose end time falls in the range, and each file prints DONE when it is stored. The timestamps are from the local run.</span>
+                <span data-lang="id">Kedua command dijalankan pada folder file contoh dengan rentang tanggal. dump:latest-lgd mencari laporan harian Excel tiap unit, dump:latest-lpd mencari file CSV yang waktu akhirnya masuk rentang, dan setiap file mencetak DONE setelah tersimpan. Timestamp-nya dari proses lokal.</span>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Step 2: One Row per Imported Daily Report</span>
+                <span data-lang="id">Langkah 2: Satu Baris per Laporan Harian yang Diimpor</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · LGD Reports</span>
+                    <span data-lang="id">Admin Panel · LGD Reports</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-lgd-report-Bi37W-5C.jpg" width="1440" height="900" loading="lazy" alt="Admin Panel list titled List Lgd Report with two rows for Unit 4: BOILER dated 2018-03-06 and TURBINE dated 2018-03-17, each with Edit and Delete buttons (sample data, operator branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Each daily LGD file becomes one report: machine, date and unit. Importing the same file again finds this row and reuses it.</span>
+                <span data-lang="id">Setiap file LGD harian menjadi satu laporan: mesin, tanggal, dan unit. Mengimpor file yang sama lagi akan menemukan baris ini dan memakainya ulang.</span>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Step 3: Stored Hourly Values</span>
+                <span data-lang="id">Langkah 3: Nilai Per Jam yang Tersimpan</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · LGD Report Detail</span>
+                    <span data-lang="id">Admin Panel · LGD Report Detail</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-lgd-report-detail-BWczNzur.jpg" width="1440" height="900" loading="lazy" alt="Admin Panel list titled List Lgd Report Detail showing hourly rows for the BOILER report and the parameter FD FAN 4A DISCHARGE PRESSURE from 2018-03-06 00:00:00 to 09:00:00 with a stored value on each row, and pagination running to page 77 (sample data, operator branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The detail table holds one row per parameter per hour: the report, the machine parameter, the datetime and the value. The sample shows FD FAN 4A DISCHARGE PRESSURE for the first hours of 6 March 2018. The list runs to 77 pages of such rows.</span>
+                <span data-lang="id">Tabel detail berisi satu baris per parameter per jam: laporan, parameter mesin, datetime, dan nilai. Contoh ini menampilkan FD FAN 4A DISCHARGE PRESSURE pada jam-jam pertama 6 Maret 2018. Daftarnya mencapai 77 halaman baris seperti ini.</span>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Step 4: Tags Registered from File Headers</span>
+                <span data-lang="id">Langkah 4: Tag Didaftarkan dari Header File</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Panel · LPD Machine Parameters</span>
+                    <span data-lang="id">Admin Panel · LPD Machine Parameters</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/admin-lpd-machine-parameter-BBKraxC1.jpg" width="1440" height="900" loading="lazy" alt="Admin Panel list titled List Lpd Machine Parameters with name, tag and unit columns, for example GENERATOR 4 MW with tag GCP-R-4542 in MW, LOAD RATE with tag 4UMC-0002 and TURBINE FIRST STAGE-METAL TEMP with tag TE-4104 in degC, with pagination running to page 34 (sample data, operator branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Nobody typed these. Name, tag and unit come from the three header rows of the LPD files, and a tag is added the first time it appears. The list can still be edited by hand in the admin panel.</span>
+                <span data-lang="id">Tidak ada yang mengetiknya. Nama, tag, dan unit diambil dari tiga baris header file LPD, dan sebuah tag ditambahkan saat pertama kali muncul. Daftarnya tetap bisa diedit manual di panel admin.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>One Folder per Unit:</strong> Unit 4 and Unit 5 each have their own storage disk, set by a path in the environment configuration, with LGD, LPD and EVT sub-folders.</li>
+            <li><strong>Hourly LGD Import:</strong> <code>dump:latest-lgd</code> runs at minute 00 of every hour with today as the minimum date. It lists the <code>.xls</code> files of each unit, reads the date from the file name and hands each file to <code>dump:lgd</code>.</li>
+            <li><strong>LPD Import Every Four Hours:</strong> <code>dump:latest-lpd</code> runs at minute 10 every four hours with a minimum time of four hours ago. It selects CSV files whose name matches the machine-and-time-range pattern and whose end time falls in the window. A <code>--unit</code> option limits it to one unit.</li>
+            <li><strong>Excel Reader:</strong> for LGD, the reader takes tag, parameter name, unit and management value from the header rows of the first sheet, the OID from another sheet, and 24 hourly rows from the data sheet. It uses PhpSpreadsheet.</li>
+            <li><strong>CSV Reader:</strong> for LPD, the first three rows give the tag, name and unit of each column, and the rows below are timestamped readings. The importer gathers readings up to each full hour and stores their average.</li>
+            <li><strong>Tags Registered Automatically:</strong> LGD and LPD parameters are looked up by tag and created from the file header when missing. The LGD parameter also keeps its management value and OID.</li>
+            <li><strong>Safe Re-Runs:</strong> the importers load the hours already stored for the unit and insert only the missing ones. An LGD report is found by unit, date and machine, so the same daily file maps to one report.</li>
+            <li><strong>Import Log:</strong> every file creates a record with type (LGD, LPD or EVT), unit and file name, a start time, a finish time and a JSON summary. Scheduled runs also append their output to a log file per command.</li>
+            <li><strong>Admin Panel to Inspect:</strong> behind a login, the admin panel lists LGD and LPD reports, report details and machine parameters, with search, edit and delete.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 with the Laravel scheduler and artisan commands, PHP with PhpSpreadsheet for Excel and CSV, and MySQL.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satu Folder per Unit:</strong> Unit 4 dan Unit 5 masing-masing punya disk penyimpanan sendiri, diatur lewat path di konfigurasi environment, dengan sub-folder LGD, LPD, dan EVT.</li>
+            <li><strong>Impor LGD Tiap Jam:</strong> <code>dump:latest-lgd</code> berjalan di menit 00 setiap jam dengan tanggal minimum hari ini. Command ini mendaftar file <code>.xls</code> tiap unit, membaca tanggal dari nama file, lalu menyerahkan tiap file ke <code>dump:lgd</code>.</li>
+            <li><strong>Impor LPD Tiap Empat Jam:</strong> <code>dump:latest-lpd</code> berjalan di menit ke-10 setiap empat jam dengan waktu minimum empat jam lalu. Command ini memilih file CSV yang namanya cocok dengan pola mesin dan rentang waktu, dan waktu akhirnya masuk jendela itu. Opsi <code>--unit</code> membatasinya ke satu unit.</li>
+            <li><strong>Pembaca Excel:</strong> untuk LGD, reader mengambil tag, nama parameter, unit, dan management value dari baris header sheet pertama, OID dari sheet lain, dan 24 baris per jam dari sheet data. Reader memakai PhpSpreadsheet.</li>
+            <li><strong>Pembaca CSV:</strong> untuk LPD, tiga baris pertama memberi tag, nama, dan unit tiap kolom, dan baris di bawahnya adalah pembacaan bertimestamp. Importer mengumpulkan pembacaan sampai tiap jam penuh lalu menyimpan rata-ratanya.</li>
+            <li><strong>Tag Terdaftar Otomatis:</strong> parameter LGD dan LPD dicari lewat tag dan dibuat dari header file kalau belum ada. Parameter LGD juga menyimpan management value dan OID-nya.</li>
+            <li><strong>Aman Dijalankan Ulang:</strong> importer memuat jam yang sudah tersimpan untuk unit itu dan hanya memasukkan yang kurang. Laporan LGD dicari lewat unit, tanggal, dan mesin, jadi file harian yang sama menjadi satu laporan.</li>
+            <li><strong>Log Impor:</strong> setiap file membuat catatan berisi tipe (LGD, LPD, atau EVT), unit, nama file, waktu mulai, waktu selesai, dan ringkasan JSON. Run terjadwal juga menambahkan outputnya ke file log per command.</li>
+            <li><strong>Panel Admin untuk Memeriksa:</strong> di balik login, panel admin menampilkan daftar laporan LGD dan LPD, detail laporan, dan parameter mesin, lengkap dengan pencarian, edit, dan hapus.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 dengan Laravel scheduler dan command artisan, PHP dengan PhpSpreadsheet untuk Excel dan CSV, serta MySQL.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Files become one queryable record</span>
+                <span data-lang="id">File menjadi satu data yang bisa ditanyakan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Values from both units, both formats and every machine end up in the same tables, keyed by unit, parameter and hour. That is what makes reports, charts and logsheets possible without opening a single file.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Nilai dari kedua unit, kedua format, dan semua mesin berakhir di tabel yang sama, dengan kunci unit, parameter, dan jam. Itu yang membuat laporan, grafik, dan logsheet bisa dibuat tanpa membuka satu file pun.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">No one copies files in</span>
+                <span data-lang="id">Tidak ada yang menyalin file manual</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Once the control system drops a file in the folder, the next scheduled run finds it. A new tag in the file shows up in the parameter list on its own, so the system keeps working when signals are added.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Begitu sistem kontrol menaruh file di folder, run terjadwal berikutnya menemukannya. Tag baru di file muncul sendiri di daftar parameter, jadi sistem tetap jalan saat sinyal ditambah.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A late or repeated file does no harm</span>
+                <span data-lang="id">File terlambat atau berulang tidak merusak data</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because only missing hours are inserted, an engineer can re-run an import for a past date range and fill a gap without worrying about duplicates. The import log shows which file was read, for which unit and when.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena hanya jam yang kurang yang dimasukkan, engineer bisa menjalankan ulang impor untuk rentang tanggal lampau dan menutup celah tanpa khawatir data ganda. Log impor menunjukkan file mana yang dibaca, untuk unit apa, dan kapan.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="automated-plant-log-file-ingestion"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

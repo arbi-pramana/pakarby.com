@@ -1,0 +1,1 @@
+import{c as m,_ as o,a as i}from"./styles-tOgtL-1V.js";import{_ as f,a as _}from"./CtaBand-BCO5Wa_Y.js";function t(e,n,c={}){const a=document.getElementById(e);a&&m(n,c).mount(a)}t("site-header",o);const s=document.getElementById("case-study-nav");s&&t("case-study-nav",f,{slug:s.dataset.slug});t("site-cta",_);t("site-footer",i);

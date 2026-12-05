@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Trend Charts for Plant Parameters — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a chart view where engineers search a machine’s parameters, click the ones they want and see them as lines on one hourly timeline, built with Vue and Chart.js on top of the report data." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/interactive-plant-parameter-trend-charts/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Interactive Trend Charts for Plant Parameters — Case Study" />
+    <meta property="og:description" content="Engineers search a machine’s parameters, click the ones they want and see them as lines on one hourly timeline, built with Vue and Chart.js on top of the report data." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/interactive-plant-parameter-trend-charts/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Interactive Trend Charts for Plant Parameters — Case Study" />
+    <meta name="twitter:description" content="Engineers search a machine’s parameters, click the ones they want and see them as lines on one hourly timeline, built with Vue and Chart.js on top of the report data." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Interactive Trend Charts for Plant Parameters",
+        "url": "https://www.pakarby.com/case-study/interactive-plant-parameter-trend-charts/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Power Generation (Steam Power Plant)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-tOgtL-1V.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BCO5Wa_Y.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-Bq6hhCyy.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-UMArt2z6.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the application loaded with the sample log files
+      that ship with the project (March 2018, Unit 4). The operator's name and logo are hidden
+      and the home page photo is blurred. Excel screenshots are the app's real exports opened
+      as HTML. Terminal screenshots show real output of the app's artisan commands run locally
+      (timestamps are from the local run).
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #93</span>
+                <span data-lang="id">Studi Kasus #93</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Interactive Trend Charts for Plant Parameters</span>
+              <span data-lang="id">Interactive Trend Charts for Plant Parameters</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Search a Machine's Parameters, Click to Plot, and Compare Them on One Hourly Timeline</span>
+              <span data-lang="id">Cari Parameter Mesin, Klik untuk Menampilkan, dan Bandingkan di Satu Garis Waktu per Jam</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Steam Power Plant Operator — Power Generation (2 Units)</span>
+                <span data-lang="id">Operator Pembangkit Listrik Tenaga Uap — Pembangkitan (2 Unit)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer</span>
+                <span data-lang="id">Fullstack Engineer</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Trends Next to the Table, One Click per Line &amp; the Same Data as the Report</span>
+                <span data-lang="id">Tren di Samping Tabel, Satu Klik per Garis &amp; Data yang Sama dengan Laporan</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">A Grafik button on the report form for LGD and LPD, a searchable parameter list grouped by machine, and a Chart.js line chart with one colour per line</span>
+                <span data-lang="id">Tombol Grafik di form laporan untuk LGD dan LPD, daftar parameter yang bisa dicari dan dikelompokkan per mesin, dan grafik garis Chart.js dengan satu warna per garis</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Report Web · Grafik, Boiler</span>
+                  <span data-lang="id">Web Laporan · Grafik, Boiler</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/lgd-graph-BD3jCkqi.jpg"
+                  width="1440"
+                  height="1431"
+                  alt="Report page for Unit 4 with the LGD report, BOILER machine and 06/03/2018 selected, and the Grafik button pressed. A search box and the list of BOILER parameters sit on the left, with four highlighted in their own colours (FD FAN 4A DISCHARGE PRESSURE, COMBUSTION AIR FLOW 4A, FUEL OIL SUPPLY PRESS., FUEL OIL SUPPLY FLOW). On the right a line chart plots those four over 00:00 to 23:00 with a legend above it; the fan discharge pressure line has two peaks around 10:00 and between 12:00 and 15:00 while the other three stay low and flat (sample data, operator branding removed)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">The Boiler of Unit 4 for one day. Four parameters are clicked in the list, and each one is drawn as a line in the same colour as its row. Everything is on one vertical scale, so the fan discharge pressure (hundreds of mmH2O) dwarfs the three smaller readings.</span>
+              <span data-lang="id">Boiler Unit 4 untuk satu hari. Empat parameter diklik di daftar, dan masing-masing digambar sebagai garis dengan warna yang sama dengan barisnya. Semuanya memakai satu skala vertikal, jadi tekanan discharge fan (ratusan mmH2O) membuat tiga pembacaan yang lebih kecil tampak datar.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            The plant's hourly reports are tables: one row per parameter, one column per hour. A table is good for reading a
+            value. It is poor at showing a <strong>shape</strong>, such as a reading that climbs for a few hours and drops
+            again. The report page has a second button next to <strong>Data</strong> and <strong>Export</strong> called
+            <strong>Grafik</strong>. It takes the same choices (unit, LGD or LPD report, machine, dates) and opens the result as a
+            chart. The parameters of the chosen machines are listed on the left with a <strong>search box</strong>. Clicking a
+            parameter adds its line in its own colour, and clicking again removes it. Engineers can put related readings on one
+            <strong>hourly timeline</strong> and see when they moved.
+          </p>
+          <p data-lang="id">
+            Laporan per jam di plant berbentuk tabel: satu baris per parameter, satu kolom per jam. Tabel enak untuk membaca
+            satu nilai. Tapi kurang enak untuk melihat <strong>bentuk</strong> datanya, misalnya pembacaan yang naik beberapa jam
+            lalu turun lagi. Di halaman laporan ada tombol kedua di samping <strong>Data</strong> dan <strong>Export</strong>,
+            namanya <strong>Grafik</strong>. Tombol ini memakai pilihan yang sama (unit, laporan LGD atau LPD, mesin, tanggal)
+            dan membuka hasilnya sebagai grafik. Parameter dari mesin yang dipilih tampil di sebelah kiri dengan
+            <strong>kotak pencarian</strong>. Klik satu parameter dan garisnya muncul dengan warnanya sendiri, klik lagi untuk
+            menghapusnya. Engineer bisa menaruh beberapa pembacaan yang berkaitan di satu <strong>garis waktu per jam</strong>
+            dan melihat kapan semuanya bergerak.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>A table hides the shape:</strong> with 24 hourly columns and many rows, spotting a rise, a dip or a flat line means scanning numbers one by one.</li>
+            <li><strong>Related readings sit far apart:</strong> a boiler or turbine report lists many parameters. Two that belong together may be several rows away from each other.</li>
+            <li><strong>Comparing meant exporting:</strong> to see two readings together, an engineer had to export to Excel and build a chart by hand, for every question.</li>
+            <li><strong>A new tool must not need new data:</strong> engineers already trust the report page. A chart that read from somewhere else could disagree with it.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tabel menyembunyikan bentuk data:</strong> dengan 24 kolom jam dan banyak baris, melihat kenaikan, penurunan, atau garis datar berarti memindai angka satu per satu.</li>
+            <li><strong>Pembacaan yang berkaitan berjauhan:</strong> laporan boiler atau turbine berisi banyak parameter. Dua parameter yang saling terkait bisa terpisah beberapa baris.</li>
+            <li><strong>Membandingkan berarti ekspor:</strong> untuk melihat dua pembacaan bersamaan, engineer harus ekspor ke Excel lalu membuat grafik manual, setiap kali ada pertanyaan.</li>
+            <li><strong>Alat baru tidak boleh butuh data baru:</strong> engineer sudah percaya pada halaman laporan. Grafik yang membaca dari tempat lain bisa saja berbeda angkanya.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>One Form, Three Views:</strong> Data, Export and Grafik are buttons on the same form. The engineer picks the unit, report, machine and dates once and chooses how to look at them.</li>
+            <li><strong>Same Data as the Table:</strong> the chart uses the same report data builders as the table view, so a point on a line is the value stored for that hour.</li>
+            <li><strong>The Engineer Picks the Lines:</strong> nothing is drawn at first. A chart with every parameter at once would be unreadable, so the list starts unselected and the engineer adds only what the question needs.</li>
+            <li><strong>The List Is the Legend:</strong> a selected row takes the colour of its line. The legend above the chart repeats the parameter name and unit.</li>
+            <li><strong>Search over Scrolling:</strong> with ALL machines selected the list grows long. A search box filters it as you type and keeps the machine headings so you know where a parameter belongs.</li>
+            <li><strong>Browser-Side Interaction:</strong> the page loads the values once. Selecting, searching and deselecting happen in the browser with Vue, and Chart.js redraws without another request to the server.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satu Form, Tiga Tampilan:</strong> Data, Export, dan Grafik adalah tombol di form yang sama. Engineer memilih unit, laporan, mesin, dan tanggal sekali, lalu memilih cara melihatnya.</li>
+            <li><strong>Data yang Sama dengan Tabel:</strong> grafik memakai pembentuk data laporan yang sama dengan tampilan tabel, jadi titik di garis adalah nilai yang tersimpan untuk jam itu.</li>
+            <li><strong>Engineer yang Memilih Garis:</strong> awalnya tidak ada yang digambar. Grafik dengan semua parameter sekaligus tidak akan terbaca, jadi daftar dimulai tanpa pilihan dan engineer menambahkan hanya yang dibutuhkan.</li>
+            <li><strong>Daftar Sekaligus Legenda:</strong> baris yang dipilih berwarna sama dengan garisnya. Legenda di atas grafik mengulang nama parameter dan satuannya.</li>
+            <li><strong>Cari, Bukan Gulir:</strong> dengan mesin ALL daftarnya panjang. Kotak pencarian menyaringnya saat mengetik dan tetap menampilkan judul mesin supaya jelas parameter itu milik siapa.</li>
+            <li><strong>Interaksi di Browser:</strong> halaman memuat nilainya sekali. Memilih, mencari, dan membatalkan pilihan terjadi di browser dengan Vue, dan Chart.js menggambar ulang tanpa request lagi ke server.</li>
+          </ul>
+
+          <!-- How it works -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+              <span data-lang="en">From a click to a line</span>
+              <span data-lang="id">Dari klik ke garis</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">Grafik → pick parameters → <span class="text-sky-700 dark:text-sky-400">compare lines</span></span>
+              <span data-lang="id">Grafik → pilih parameter → <span class="text-sky-700 dark:text-sky-400">bandingkan garis</span></span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Step</span><span data-lang="id">Langkah</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">What the engineer does</span><span data-lang="id">Yang dilakukan engineer</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">What the page does</span><span data-lang="id">Yang dilakukan halaman</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">1</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Chooses unit, LGD or LPD, machine and dates, then presses Grafik</span><span data-lang="id">Memilih unit, LGD atau LPD, mesin, dan tanggal, lalu menekan Grafik</span></td>
+                    <td class="py-2.5"><span data-lang="en">Loads the stored hourly values for those dates and builds the parameter list, grouped by machine</span><span data-lang="id">Memuat nilai per jam yang tersimpan untuk tanggal itu dan menyusun daftar parameter, dikelompokkan per mesin</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">2</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Types in the search box</span><span data-lang="id">Mengetik di kotak pencarian</span></td>
+                    <td class="py-2.5"><span data-lang="en">Filters the list by name, ignoring upper and lower case, and hides machines with no match</span><span data-lang="id">Menyaring daftar berdasarkan nama tanpa membedakan huruf besar atau kecil, dan menyembunyikan mesin yang tidak cocok</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">3</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Clicks a parameter</span><span data-lang="id">Mengklik sebuah parameter</span></td>
+                    <td class="py-2.5"><span data-lang="en">Colours the row and adds its line to the chart</span><span data-lang="id">Mewarnai barisnya dan menambahkan garisnya ke grafik</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">4</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Clicks it again</span><span data-lang="id">Mengkliknya lagi</span></td>
+                    <td class="py-2.5"><span data-lang="en">Clears the colour and removes the line</span><span data-lang="id">Menghapus warna dan garisnya</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Turbine: Three Lines, One Shared Change</span>
+                <span data-lang="id">Turbine: Tiga Garis, Satu Perubahan Bersama</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Report Web · Grafik, Turbine</span>
+                    <span data-lang="id">Web Laporan · Grafik, Turbine</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/lgd-graph-turbine-BkLXWHRk.jpg" width="1440" height="1431" loading="lazy" alt="Report page for Unit 4 with the LGD report, TURBINE machine and 17/03/2018 selected, and the Grafik button pressed. The TURBINE parameter list on the left has three parameters highlighted (LH-GV POSITION, DIFFERENTIAL EXPANSION, COLD REHEAT PRESSURE). The chart plots them from 00:00 to 23:00: LH-GV position rises from about 60 to about 78 percent between 09:00 and 10:00 and returns to about 60 at 15:00, cold reheat pressure rises from about 23 to about 30 and falls at the same hours, and differential expansion stays near 6 (sample data, operator branding removed)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <span data-lang="en">The Turbine of Unit 4 on another day. In this sample, the LH-GV position and the cold reheat pressure both step up at about 10:00 and step back down at about 15:00, while the differential expansion stays flat. Seeing the two rise together is what a single table row cannot show. What the sample means for the plant is for the engineers to judge.</span>
+                <span data-lang="id">Turbine Unit 4 di hari lain. Di data contoh ini, posisi LH-GV dan tekanan cold reheat sama-sama naik sekitar pukul 10:00 dan turun lagi sekitar pukul 15:00, sementara differential expansion tetap datar. Dua garis yang naik bersamaan inilah yang tidak terlihat dari satu baris tabel. Artinya apa bagi plant, itu penilaian engineer.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Grafik Button:</strong> sits beside Data and Export on the report form and shows for LGD and LPD reports. The GC File report has no chart. Asking for a chart of any other report returns an error.</li>
+            <li><strong>Unit Tabs and the Shared Form:</strong> Unit 4 and Unit 5 tabs, report type, machine (or ALL), Date Start, Date End and Hour. The machine list follows the report type.</li>
+            <li><strong>Timeline:</strong> the horizontal axis lists every hour of the chosen dates, labelled like 06 Mar, 10:00. A multi-day range gives one continuous timeline. The Hour field does not narrow the chart, which always shows all 24 hours of each date.</li>
+            <li><strong>Parameter List:</strong> every parameter that has stored values in the range, grouped under its machine heading. Rows are clickable, and a selected row takes the colour of its line.</li>
+            <li><strong>Search:</strong> a text box above the list that filters by parameter name as you type, ignoring case, and drops machine headings that have no match.</li>
+            <li><strong>Colours:</strong> each parameter gets a random mid-range colour when the page loads, so the colours change on every reload. Lines are drawn without fill and the legend shows the name and unit.</li>
+            <li><strong>One Vertical Scale:</strong> all selected lines share one Y axis. Parameters in very different ranges, such as a pressure in the hundreds next to a flow in the tens, are hard to compare in shape. Picking parameters with similar ranges gives the clearest chart.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 and Blade render the page and embed the data as JSON. Vue 2 handles the list, search and selection, and Chart.js draws the line chart. MySQL holds the hourly values filled by the file importers.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tombol Grafik:</strong> ada di samping Data dan Export pada form laporan dan muncul untuk laporan LGD dan LPD. Laporan GC File tidak punya grafik. Meminta grafik untuk laporan lain menghasilkan error.</li>
+            <li><strong>Tab Unit dan Form Bersama:</strong> tab Unit 4 dan Unit 5, jenis laporan, mesin (atau ALL), Date Start, Date End, dan Hour. Daftar mesin mengikuti jenis laporan.</li>
+            <li><strong>Garis Waktu:</strong> sumbu horizontal menampilkan setiap jam dari tanggal yang dipilih, berlabel seperti 06 Mar, 10:00. Rentang beberapa hari menjadi satu garis waktu yang menyambung. Isian Hour tidak mempersempit grafik, yang selalu menampilkan 24 jam penuh untuk tiap tanggal.</li>
+            <li><strong>Daftar Parameter:</strong> setiap parameter yang punya nilai tersimpan di rentang itu, dikelompokkan di bawah judul mesinnya. Baris bisa diklik, dan baris yang dipilih berwarna sama dengan garisnya.</li>
+            <li><strong>Pencarian:</strong> kotak teks di atas daftar yang menyaring berdasarkan nama parameter saat mengetik, tanpa membedakan huruf besar atau kecil, dan menyembunyikan judul mesin yang tidak ada hasilnya.</li>
+            <li><strong>Warna:</strong> setiap parameter mendapat warna acak yang tidak terlalu terang atau gelap saat halaman dimuat, jadi warnanya berubah tiap reload. Garis digambar tanpa isian dan legenda menampilkan nama serta satuan.</li>
+            <li><strong>Satu Skala Vertikal:</strong> semua garis yang dipilih memakai satu sumbu Y. Parameter dengan rentang nilai sangat berbeda, misalnya tekanan ratusan di samping flow puluhan, sulit dibandingkan bentuknya. Memilih parameter dengan rentang mirip menghasilkan grafik yang paling jelas.</li>
+            <li><strong>Stack:</strong> Laravel 5.5 dan Blade merender halaman dan menyisipkan data sebagai JSON. Vue 2 menangani daftar, pencarian, dan pilihan, dan Chart.js menggambar grafik garisnya. MySQL menyimpan nilai per jam yang diisi oleh importer file.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Shapes are visible at a glance</span>
+                <span data-lang="id">Bentuk data terlihat sekilas</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">A step, a spike or a flat line shows up as soon as the line is drawn. The engineer no longer has to read 24 numbers to find the hour where something changed.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Lonjakan, kenaikan bertahap, atau garis datar langsung terlihat begitu garisnya digambar. Engineer tidak perlu lagi membaca 24 angka untuk mencari jam saat sesuatu berubah.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Comparing needs no export</span>
+                <span data-lang="id">Membandingkan tidak perlu ekspor</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Two or three related parameters can be put side by side in a few clicks and swapped just as fast. A new question is a new click, not a new spreadsheet.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Dua atau tiga parameter yang berkaitan bisa disandingkan dalam beberapa klik dan diganti secepat itu juga. Pertanyaan baru berarti klik baru, bukan spreadsheet baru.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The chart and the table agree</span>
+                <span data-lang="id">Grafik dan tabel sama angkanya</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Both views read the same stored hourly values for the same dates. If a point looks odd on the chart, the engineer can press Data on the same form and check that exact hour in the table.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Kedua tampilan membaca nilai per jam tersimpan yang sama untuk tanggal yang sama. Kalau satu titik di grafik tampak aneh, engineer tinggal menekan Data di form yang sama dan mengecek jam itu di tabel.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="interactive-plant-parameter-trend-charts"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

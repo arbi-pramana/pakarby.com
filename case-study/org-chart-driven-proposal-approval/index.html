@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Step-by-Step Proposal Approval Derived from the Org Chart — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: each position in the org chart carries its own approval chain, so a proposal automatically goes to the right supervisor and then the right manager, one step at a time, with every approval visible to the employee." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/org-chart-driven-proposal-approval/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Step-by-Step Proposal Approval Derived from the Org Chart — Case Study" />
+    <meta property="og:description" content="Nobody picks an approver by hand. The employee's position decides who approves and in which order, a manager only sees a proposal after the supervisor has approved it, and the employee can follow every step." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/org-chart-driven-proposal-approval/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Step-by-Step Proposal Approval Derived from the Org Chart — Case Study" />
+    <meta name="twitter:description" content="Nobody picks an approver by hand. The employee's position decides who approves and in which order, a manager only sees a proposal after the supervisor has approved it, and the employee can follow every step." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Step-by-Step Proposal Approval Derived from the Org Chart",
+        "url": "https://www.pakarby.com/case-study/org-chart-driven-proposal-approval/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Internal Innovation Programme (Power Generation)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-CsIFO3q0.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-DUiq_FZo.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-YjKeGquc.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-UMArt2z6.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the application with demo proposals entered for two
+      teams under one operations manager (Nov 2026). All employee names and employee numbers
+      were replaced with fictitious ones, and the organisation's name and logo are removed from
+      the header and the position list. The approve dialog was photographed, not confirmed.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-teal-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-teal-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #102</span>
+                <span data-lang="id">Studi Kasus #102</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Step-by-Step Proposal Approval Derived from the Org Chart</span>
+              <span data-lang="id">Approval Proposal Bertahap yang Diturunkan dari Struktur Organisasi</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Nobody Picks an Approver by Hand: the Employee's Position Decides Who Approves, and in What Order</span>
+              <span data-lang="id">Tidak Ada yang Memilih Approver Secara Manual: Jabatan Karyawan yang Menentukan Siapa yang Menyetujui, dan Urutannya</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Power Generation Unit — Energy (Internal Innovation Programme)</span>
+                <span data-lang="id">Unit Pembangkit Listrik — Energi (Program Inovasi Internal)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer &amp; System Architect</span>
+                <span data-lang="id">Fullstack Engineer &amp; System Architect</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Approval Routing by Position, Step Gates &amp; Visible Progress</span>
+                <span data-lang="id">Rute Approval per Jabatan, Gerbang per Tahap &amp; Progres yang Terlihat</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Org chart import of 327 employees in 165 positions, approval chain per position, automatic approver list on submit, step-by-step queues, approve with confirmation, and approval badges for everyone</span>
+                <span data-lang="id">Impor struktur 327 karyawan di 165 jabatan, rantai approval per jabatan, daftar approver otomatis saat proposal dikirim, antrean per tahap, approve dengan konfirmasi, dan badge approval yang bisa dilihat semua pihak</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web App · Manager's Proposal List</span>
+                  <span data-lang="id">Aplikasi Web · Daftar Proposal Manajer</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/01-manager-queue-Byasrh6K.jpg"
+                  width="1440"
+                  height="640"
+                  alt="Proposal Listing for the operations manager with four proposals from two teams. Each row has an Approval column with one badge per approver: green with a tick for approved, grey with a clock for waiting. The first row, Penyesuaian Dosing Kimia Air Umpan, shows the supervisor approved and the manager waiting, with green Approve and orange Return buttons. The other three rows are approved by both and only show Read (demo data, fictitious names)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The operations manager's list. It only holds proposals whose supervisor has already approved, from both teams that report to this manager. The top one is waiting for the manager, so it has Approve and Return. The rest are done.</span>
+              <span data-lang="id">Daftar milik manajer operasi. Isinya hanya proposal yang sudah di-approve supervisornya, dari dua tim yang melapor ke manajer ini. Proposal paling atas sedang menunggu manajer, jadi ada tombol Approve dan Return. Sisanya sudah selesai.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-teal-700 dark:prose-a:text-teal-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            Before a proposal can go to the jury, the employee's own chain of command has to agree that it is real and worth
+            judging: usually their supervisor first, then their manager. With more than 300 employees in over 160 positions, keeping
+            track of who should approve whose proposal by hand does not work. This part of the system reads the
+            <strong>org chart</strong> instead. Every position has its own <strong>approval chain</strong>, step by step. When an
+            employee submits, the system looks up the people who hold those positions and creates their approvals. A manager
+            <strong>only sees the proposal once the supervisor has approved it</strong>, and everyone, including the employee,
+            can see who has approved and who is still pending.
+          </p>
+          <p data-lang="id">
+            Sebelum proposal bisa sampai ke juri, atasan karyawan itu sendiri harus setuju bahwa proposalnya nyata dan layak dinilai:
+            biasanya supervisor dulu, lalu manajer. Dengan lebih dari 300 karyawan di lebih dari 160 jabatan, mengatur siapa harus
+            meng-approve proposal siapa secara manual tidak akan jalan. Bagian sistem ini membaca <strong>struktur organisasi</strong>.
+            Setiap jabatan punya <strong>rantai approval</strong>-nya sendiri, tahap demi tahap. Saat karyawan mengirim proposal, sistem
+            mencari siapa saja pemegang jabatan itu dan membuatkan daftar approval-nya. Manajer <strong>baru melihat proposal setelah
+            supervisor meng-approve</strong>, dan semua orang, termasuk karyawan pengirim, bisa melihat siapa yang sudah approve dan siapa yang belum.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Who approves depends on where you sit:</strong> an operator in one block reports to a different supervisor than an analyst in the lab, and some positions have no supervisor at all.</li>
+            <li><strong>Managers were asked too early:</strong> a manager would get a proposal that the supervisor had not even looked at yet.</li>
+            <li><strong>Employees could not see where their proposal was:</strong> after sending it, the only way to know was to ask around.</li>
+            <li><strong>People change positions:</strong> a list of named approvers goes out of date as soon as someone is moved or promoted.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Siapa yang approve tergantung posisinya:</strong> operator di satu blok punya supervisor yang berbeda dengan analis di laboratorium, dan beberapa jabatan tidak punya supervisor sama sekali.</li>
+            <li><strong>Manajer ditanya terlalu cepat:</strong> manajer bisa menerima proposal yang belum dilihat supervisornya.</li>
+            <li><strong>Karyawan tidak tahu proposalnya sudah sampai mana:</strong> setelah dikirim, satu-satunya cara tahu adalah bertanya ke sana kemari.</li>
+            <li><strong>Orang berpindah jabatan:</strong> daftar nama approver langsung kedaluwarsa begitu ada mutasi atau promosi.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Route by Position, Not by Name:</strong> the approval chain is set on the position. Whoever holds that position at the time of submission becomes the approver, so a transfer does not break anything.</li>
+            <li><strong>Build the Chart From the HR List:</strong> the org chart was imported from the HR spreadsheet with each employee's direct superior. The script works out each person's supervisor and manager, and gives roles from the job title: a title with "Manajer" becomes a manager, "Supervisor" becomes a supervisor, and the HR sub-department becomes the committee.</li>
+            <li><strong>One Step at a Time:</strong> a proposal starts at step 1. Approvers at step 2 do not see it until step 1 is done, so the manager's list only holds proposals that are ready for them.</li>
+            <li><strong>Everyone at a Step Must Agree:</strong> a step can include more than one position. The proposal moves on only when every approver in that step has approved, and after the last step it becomes approved and goes to the jury.</li>
+            <li><strong>Show Progress With Names:</strong> the Approval column has one badge per approver, green with a tick when done and grey with a clock while waiting, on every list: the employee's, the approver's and the committee's.</li>
+            <li><strong>Who Can Submit Is Also a Setting:</strong> each position has a tick box for whether its holders can send proposals. Managers, for example, approve instead of competing.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Rute Berdasarkan Jabatan, Bukan Nama:</strong> rantai approval dipasang di jabatan. Siapa pun yang memegang jabatan itu saat proposal dikirim menjadi approver-nya, jadi mutasi tidak merusak apa-apa.</li>
+            <li><strong>Struktur Diambil dari Data SDM:</strong> struktur organisasi diimpor dari spreadsheet SDM yang berisi atasan langsung tiap karyawan. Skripnya menentukan supervisor dan manajer tiap orang, lalu memberi peran dari nama jabatannya: jabatan berisi "Manajer" menjadi manajer, "Supervisor" menjadi supervisor, dan sub-bidang SDM menjadi panitia.</li>
+            <li><strong>Satu Tahap demi Satu Tahap:</strong> proposal mulai dari tahap 1. Approver di tahap 2 belum melihatnya sampai tahap 1 selesai, jadi daftar manajer hanya berisi proposal yang memang sudah siap untuk mereka.</li>
+            <li><strong>Semua di Satu Tahap Harus Setuju:</strong> satu tahap bisa berisi lebih dari satu jabatan. Proposal baru naik tahap kalau semua approver di tahap itu sudah approve, dan setelah tahap terakhir statusnya menjadi approved lalu masuk ke juri.</li>
+            <li><strong>Progres Ditampilkan dengan Nama:</strong> kolom Approval berisi satu badge per approver, hijau dengan centang kalau sudah dan abu-abu dengan jam kalau masih menunggu, di semua daftar: milik karyawan, approver, dan panitia.</li>
+            <li><strong>Siapa yang Boleh Mengirim Juga Diatur:</strong> setiap jabatan punya kotak centang apakah pemegangnya boleh mengirim proposal. Manajer, misalnya, bertugas meng-approve, bukan ikut berlomba.</li>
+          </ul>
+
+          <!-- Table -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+              <span data-lang="en">Who is asked, and in what order</span>
+              <span data-lang="id">Siapa yang ditanya, dan urutannya</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">submit → step 1 → step 2 → </span><span data-lang="id">kirim → tahap 1 → tahap 2 → </span><span class="text-teal-700 dark:text-teal-400"><span data-lang="en">jury</span><span data-lang="id">juri</span></span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Submitted by</span><span data-lang="id">Dikirim oleh</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Step 1</span><span data-lang="id">Tahap 1</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">Step 2</span><span data-lang="id">Tahap 2</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">Junior Analyst Kimia &amp; Laboratorium</td>
+                    <td class="py-2.5 pr-4">Supervisor Senior Kimia &amp; Laboratorium</td>
+                    <td class="py-2.5">Manajer Operasi</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">Operator Produksi PLTGU Blok I E</td>
+                    <td class="py-2.5 pr-4">Supervisor Senior Produksi PLTGU Blok I E</td>
+                    <td class="py-2.5">Manajer Operasi</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">Engineer System Owner</td>
+                    <td class="py-2.5 pr-4">Manajer Enjiniring &amp; Quality Assurance</td>
+                    <td class="py-2.5"><span data-lang="en">— (one step only)</span><span data-lang="id">— (hanya satu tahap)</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure class="">
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">What the Employee Sees</span>
+                <span data-lang="id">Yang Dilihat Karyawan</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Employee's Proposal List</span>
+                    <span data-lang="id">Aplikasi Web · Daftar Proposal Karyawan</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/02-employee-progress-CowFOibN.jpg" width="1440" height="520" loading="lazy" alt="An employee's Proposal Listing with one proposal, Penyesuaian Dosing Kimia Air Umpan Berdasarkan Tren Konduktivitas. The Approval column shows a green badge with a tick for the supervisor and a grey badge with a clock for the manager, and the status is pending (demo data, fictitious names)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The employee's own list. The supervisor has approved (green), the manager has not yet (grey), so the proposal is still pending. No need to ask anyone where it is.</span>
+                <span data-lang="id">Daftar milik karyawan sendiri. Supervisor sudah approve (hijau), manajer belum (abu-abu), jadi proposalnya masih pending. Tidak perlu bertanya ke siapa pun proposalnya sudah sampai mana.</span>
+              </figcaption>
+            </figure>
+            <figure class="">
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Approving Asks Once More</span>
+                <span data-lang="id">Approve Selalu Dikonfirmasi</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Approve Confirmation</span>
+                    <span data-lang="id">Aplikasi Web · Konfirmasi Approve</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/03-approve-confirm-DxXux2Bw.jpg" width="1440" height="700" loading="lazy" alt="A supervisor's Proposal Listing dimmed behind a dialog titled Konfirmasi Tindakan asking Apa anda yakin ingin approve proposal ini? with OK and Cancel buttons. Behind it, two pending rows show Approve and Return buttons and one approved row shows only Read (demo data, fictitious names)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">A supervisor clicks Approve and is asked to confirm. Once confirmed, their badge turns green. If they were the last one needed at this step, the proposal moves on to the manager.</span>
+                <span data-lang="id">Supervisor menekan Approve dan diminta konfirmasi. Setelah dikonfirmasi, badge-nya berubah hijau. Kalau dia orang terakhir yang dibutuhkan di tahap ini, proposal langsung naik ke manajer.</span>
+              </figcaption>
+            </figure>
+            <figure class="max-w-4xl mx-auto ">
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Approval Chains on the Org Chart</span>
+                <span data-lang="id">Rantai Approval di Struktur Organisasi</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Admin Page · Approval Setup per Position</span>
+                    <span data-lang="id">Halaman Admin · Pengaturan Approval per Jabatan</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/04-approval-setup-IGuSaQlw.jpg" width="1000" height="900" loading="lazy" alt="A colour-coded tree of positions, indented by level: General Manager at the top, managers in green, supervisors in blue with the word SUPERVISOR in red, and staff positions in light green. Each row has a tick box for whether the position can submit proposals, a text box with the approval chain such as 2, 10,2, 17,15 or 19,15, and a save button (fictitious organisation data)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The setup page shows the org chart as an indented tree. The box on each row is the approval chain: "19,15" means step 1 is position 19 (the supervisor) and step 2 is position 15 (the manager). Separating positions with "|" puts more than one position in the same step. The tick box decides who can submit.</span>
+                <span data-lang="id">Halaman pengaturan menampilkan struktur organisasi sebagai pohon bertingkat. Kotak di setiap baris adalah rantai approval-nya: "19,15" artinya tahap 1 adalah jabatan 19 (supervisor) dan tahap 2 adalah jabatan 15 (manajer). Memisahkan jabatan dengan "|" memasukkan lebih dari satu jabatan ke tahap yang sama. Kotak centang menentukan siapa yang boleh mengirim proposal.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Org Chart Import:</strong> a script reads the HR spreadsheet (employee number, name, position, department, sub-department, direct superior), builds the positions and their reporting lines, and sets each person's role from their title.</li>
+            <li><strong>Approval Chain per Position:</strong> an ordered list of steps, where each step names one or more positions.</li>
+            <li><strong>Approvers Created on Submit:</strong> when a proposal is sent, the system finds every employee in the positions of each step and creates one approval per person.</li>
+            <li><strong>Step Gate:</strong> each approver's list only includes proposals that have reached their step. Earlier steps stay visible to them afterwards so they can follow the outcome.</li>
+            <li><strong>Moving to the Next Step:</strong> approving stamps the date and time. When nobody at the current step is still pending, the proposal goes to the next step, or becomes approved after the last one.</li>
+            <li><strong>Approve and Return Buttons:</strong> shown only while the logged-in approver still has to act. Approve asks for confirmation. Return asks for a note.</li>
+            <li><strong>Approval Badges Everywhere:</strong> the same name badges appear on the employee's list, the supervisor's and manager's lists, and the committee's overview.</li>
+            <li><strong>Setup Page:</strong> an indented, colour-coded tree of all positions to edit the approval chain and the "can submit" setting row by row.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Impor Struktur Organisasi:</strong> skrip membaca spreadsheet SDM (NIK, nama, jabatan, bidang, sub-bidang, atasan langsung), membangun daftar jabatan beserta garis atasannya, dan menentukan peran setiap orang dari nama jabatannya.</li>
+            <li><strong>Rantai Approval per Jabatan:</strong> daftar tahap yang berurutan, dan setiap tahap berisi satu atau beberapa jabatan.</li>
+            <li><strong>Approver Dibuat Saat Proposal Dikirim:</strong> saat proposal dikirim, sistem mencari semua karyawan di jabatan-jabatan pada setiap tahap dan membuat satu approval untuk tiap orang.</li>
+            <li><strong>Gerbang per Tahap:</strong> daftar setiap approver hanya berisi proposal yang sudah sampai di tahapnya. Setelah lewat, proposal tetap terlihat olehnya supaya hasil akhirnya bisa diikuti.</li>
+            <li><strong>Naik ke Tahap Berikutnya:</strong> approve mencatat tanggal dan jamnya. Kalau tidak ada lagi approver di tahap itu yang belum approve, proposal naik ke tahap berikutnya, atau menjadi approved setelah tahap terakhir.</li>
+            <li><strong>Tombol Approve dan Return:</strong> hanya muncul selama approver yang login masih perlu bertindak. Approve meminta konfirmasi. Return meminta catatan.</li>
+            <li><strong>Badge Approval di Semua Daftar:</strong> badge nama yang sama muncul di daftar karyawan, daftar supervisor dan manajer, serta rekap panitia.</li>
+            <li><strong>Halaman Pengaturan:</strong> pohon semua jabatan yang bertingkat dan berwarna, untuk mengubah rantai approval dan pengaturan "boleh mengirim" per baris.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Every proposal finds its approvers on its own</span>
+                <span data-lang="id">Setiap proposal menemukan approver-nya sendiri</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The employee does not choose anyone and the committee does not route anything. The org chart decides, for all 165 positions.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karyawan tidak perlu memilih siapa pun dan panitia tidak perlu meneruskan apa pun. Struktur organisasi yang menentukan, untuk ke-165 jabatan.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Managers only see what is ready for them</span>
+                <span data-lang="id">Manajer hanya melihat yang sudah siap untuknya</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">A proposal reaches the manager after the supervisor has said yes, so the manager's list is short and every item in it needs a decision.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Proposal baru sampai ke manajer setelah supervisor setuju, jadi daftar manajer pendek dan setiap isinya memang perlu diputuskan.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Progress is visible to everyone, by name</span>
+                <span data-lang="id">Progresnya terlihat oleh semua orang, lengkap dengan nama</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The employee, the approvers and the committee see the same green and grey badges, so it is always clear who the proposal is waiting for.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karyawan, approver, dan panitia melihat badge hijau dan abu-abu yang sama, jadi selalu jelas proposal sedang menunggu siapa.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="org-chart-driven-proposal-approval"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

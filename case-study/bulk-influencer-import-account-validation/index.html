@@ -47,9 +47,9 @@
         "about": "Influencer Marketing Agency (Digital Advertising / Influencer Marketing)"
       }
     </script>
-    <script type="module" crossorigin src="/assets/styles-tOgtL-1V.js"></script>
-    <script type="module" crossorigin src="/assets/CtaBand-BCO5Wa_Y.js"></script>
-    <script type="module" crossorigin src="/assets/case-study-html-Bq6hhCyy.js"></script>
+    <script type="module" crossorigin src="/assets/styles-CsIFO3q0.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-DUiq_FZo.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-YjKeGquc.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/styles-UMArt2z6.css">
   </head>
 
@@ -326,7 +326,6 @@
             <li><strong>Selective Submit in One Transaction:</strong> "Submit N Influencers" counts the ticked rows and sends only those. The server saves them in a single database transaction and rolls back if any row throws an error. Imported rows then leave the table, so what remains is what still needs attention.</li>
             <li><strong>Update Instead of Duplicate:</strong> an existing influencer is looked up by Instagram username, then Twitter username, then YouTube channel. A match is updated, otherwise a new influencer is created. Platform accounts are saved with the profile.</li>
             <li><strong>Clean Values on the Way In:</strong> categories are matched to the existing category list by name, prices are stripped to digits (so "Rp 1.500.000" becomes a plain number), keep-posting periods are stored as a list, and a missing tier defaults to 3.</li>
-            <li><strong>Stack:</strong> Laravel 5.5 with the Admin module, a Vue.js single-page app with JWT authentication, js-xlsx, Guzzle for the profile requests and a YouTube Data API client, on MySQL.</li>
           </ul>
           <ul data-lang="id">
             <li><strong>Pembacaan Excel di Sisi Browser:</strong> js-xlsx membaca sheet pertama dari file .xlsx. Hanya baris yang kolom pertamanya berupa angka yang diambil sebagai influencer, sehingga judul dan baris header template dilewati.</li>
@@ -337,7 +336,6 @@
             <li><strong>Submit Selektif dalam Satu Transaksi:</strong> "Submit N Influencers" menghitung baris yang tercentang dan hanya mengirim itu. Server menyimpannya dalam satu transaksi database dan membatalkan semuanya jika ada baris yang error. Baris yang sudah diimpor lalu keluar dari tabel, sehingga yang tersisa adalah yang masih perlu perhatian.</li>
             <li><strong>Perbarui, Bukan Gandakan:</strong> influencer yang sudah ada dicari lewat username Instagram, lalu username Twitter, lalu channel YouTube. Bila cocok maka diperbarui, bila tidak maka dibuat influencer baru. Akun platform disimpan bersama profilnya.</li>
             <li><strong>Nilai Dibersihkan saat Masuk:</strong> kategori dicocokkan dengan daftar kategori yang ada berdasarkan nama, harga dibersihkan menjadi angka saja (sehingga "Rp 1.500.000" menjadi angka polos), periode keep posting disimpan sebagai daftar, dan tier yang kosong menjadi 3.</li>
-            <li><strong>Stack:</strong> Laravel 5.5 dengan modul Admin, aplikasi Vue.js single-page dengan autentikasi JWT, js-xlsx, Guzzle untuk permintaan profil, dan klien YouTube Data API, di atas MySQL.</li>
           </ul>
 
           <!-- Operational impact -->

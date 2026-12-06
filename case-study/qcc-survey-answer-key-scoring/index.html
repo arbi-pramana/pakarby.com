@@ -47,9 +47,9 @@
         "about": "Automotive Manufacturer (Manufacturing / Quality Management)"
       }
     </script>
-    <script type="module" crossorigin src="/assets/styles-tOgtL-1V.js"></script>
-    <script type="module" crossorigin src="/assets/CtaBand-BCO5Wa_Y.js"></script>
-    <script type="module" crossorigin src="/assets/case-study-html-Bq6hhCyy.js"></script>
+    <script type="module" crossorigin src="/assets/styles-CsIFO3q0.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-DUiq_FZo.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-YjKeGquc.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/styles-UMArt2z6.css">
   </head>
 
@@ -415,7 +415,6 @@
             <li><strong>Sectioned Survey Form:</strong> one form per set, split into one section per question type. The browser checks that every question in a section is answered before moving on, and checks the whole set again before sending.</li>
             <li><strong>Scoring on Save:</strong> sent answers are written in one database transaction. Each answer is compared with the key, ignoring letter case, and stored with a score of 5 or 1. An existing answer from the same employee to the same question is updated instead of duplicated. After saving, the employee sees "Jawaban telah disimpan" (answers saved).</li>
             <li><strong>Feeds the Reports:</strong> the stored scores are averaged per question type for the <a href="/case-study/competency-quadrant-zone-mapping/">two-axis competency mapping</a> per employee and per circle.</li>
-            <li><strong>Stack:</strong> Laravel 5.5 with Blade views and MySQL. The admin panel was scaffolded from YAML table definitions with a code generator and uses the AdminBSB Material admin template; the survey form uses jQuery. Admins and the QCC hierarchy roles sign in to the admin panel at <code>/admin/auth/login</code>, also by registration number.</li>
           </ul>
           <ul data-lang="id">
             <li><strong>Set Survei dengan Kunci:</strong> setiap set punya kode (<em>Kode Soal</em>) dan status Lock Open atau Closed. Set yang tertutup tidak menampilkan tombol "Isi" di daftar karyawan, dan halaman formulirnya mengembalikan 403.</li>
@@ -425,7 +424,6 @@
             <li><strong>Formulir Survei Bertahap:</strong> satu formulir per set, dibagi menjadi satu bagian per jenis soal. Browser memastikan semua soal di satu bagian sudah dijawab sebelum lanjut, lalu memeriksa seluruh set sekali lagi sebelum dikirim.</li>
             <li><strong>Penilaian Saat Disimpan:</strong> jawaban yang dikirim ditulis dalam satu transaksi database. Setiap jawaban dibandingkan dengan kunci tanpa membedakan huruf besar-kecil, lalu disimpan dengan nilai 5 atau 1. Jawaban yang sudah ada dari karyawan yang sama untuk soal yang sama diperbarui, bukan digandakan. Setelah tersimpan, karyawan melihat pesan "Jawaban telah disimpan".</li>
             <li><strong>Menjadi Bahan Laporan:</strong> nilai yang tersimpan dirata-ratakan per jenis soal untuk <a href="/case-study/competency-quadrant-zone-mapping/">pemetaan kompetensi dua sumbu</a> per karyawan dan per circle.</li>
-            <li><strong>Stack:</strong> Laravel 5.5 dengan view Blade dan MySQL. Panel admin di-scaffold dari definisi tabel YAML dengan code generator dan memakai template admin AdminBSB Material; formulir survei memakai jQuery. Admin dan peran hierarki QCC masuk ke panel admin di <code>/admin/auth/login</code>, juga dengan nomor registrasi.</li>
           </ul>
 
           <!-- Operational impact -->

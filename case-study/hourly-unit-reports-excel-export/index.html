@@ -47,9 +47,9 @@
         "about": "Power Generation (Steam Power Plant)"
       }
     </script>
-    <script type="module" crossorigin src="/assets/styles-tOgtL-1V.js"></script>
-    <script type="module" crossorigin src="/assets/CtaBand-BCO5Wa_Y.js"></script>
-    <script type="module" crossorigin src="/assets/case-study-html-Bq6hhCyy.js"></script>
+    <script type="module" crossorigin src="/assets/styles-CsIFO3q0.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-DUiq_FZo.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-YjKeGquc.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/styles-UMArt2z6.css">
   </head>
 
@@ -395,7 +395,6 @@
             <li><strong>AVG, MAX and MIN:</strong> each parameter gets three closing columns calculated from every stored value in the chosen dates. They do not change when a single hour is selected.</li>
             <li><strong>Excel Export:</strong> the Export button downloads an .xlsx file named like <code>[LGD] Unit 4 - BOILER (2018-03-06_2018-03-06).xlsx</code>, with the report type, unit, machine (or ALL) and dates. The sheet has a bold header, thin borders, fixed column widths and a frozen pane. It uses the same hour choice as the screen.</li>
             <li><strong>GC File Export:</strong> the same Export button also downloads the GC File report for a unit and dates, as <code>Unit 4 (dates).xlsx</code>. It is covered in its own case study.</li>
-            <li><strong>Stack:</strong> Laravel 5.5, Blade views with Bootstrap and a small Vue 2 form, MySQL, and maatwebsite/excel on PhpSpreadsheet for the export.</li>
           </ul>
           <ul data-lang="id">
             <li><strong>Tab Unit:</strong> Unit 4 dan Unit 5 adalah tab di halaman laporan. Setiap tab membaca data unitnya sendiri.</li>
@@ -405,7 +404,6 @@
             <li><strong>AVG, MAX, dan MIN:</strong> tiap parameter punya tiga kolom penutup yang dihitung dari semua nilai tersimpan di tanggal yang dipilih. Nilainya tidak berubah saat satu jam dipilih.</li>
             <li><strong>Ekspor Excel:</strong> tombol Export mengunduh file .xlsx dengan nama seperti <code>[LGD] Unit 4 - BOILER (2018-03-06_2018-03-06).xlsx</code>, berisi jenis laporan, unit, mesin (atau ALL), dan tanggal. Sheet-nya punya header tebal, garis tipis, lebar kolom tetap, dan frozen pane. Pilihan jamnya sama dengan di layar.</li>
             <li><strong>Ekspor GC File:</strong> tombol Export yang sama juga mengunduh laporan GC File untuk satu unit dan tanggal, sebagai <code>Unit 4 (tanggal).xlsx</code>. Dibahas di studi kasus tersendiri.</li>
-            <li><strong>Stack:</strong> Laravel 5.5, view Blade dengan Bootstrap dan formulir Vue 2 kecil, MySQL, serta maatwebsite/excel di atas PhpSpreadsheet untuk ekspor.</li>
           </ul>
 
           <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
@@ -414,27 +412,27 @@
           <div class="not-prose grid grid-cols-1 gap-4">
             <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
               <div class="font-display font-bold text-slate-900 dark:text-white">
-                <span data-lang="en">One parameter takes a few clicks</span>
-                <span data-lang="id">Satu parameter cukup beberapa klik</span>
+                <span data-lang="en">Finding a parameter takes just a few clicks</span>
+                <span data-lang="id">Cari satu parameter cukup beberapa klik</span>
               </div>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Choose the unit, the machine and the day. The row is on screen with its tag and limit next to it. There is no daily file to open and search.</p>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Pilih unit, mesin, dan harinya. Barisnya langsung tampil dengan tag dan batasnya di sebelahnya. Tidak perlu membuka dan mencari di file harian.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Just pick the unit, machine and day, and the data shows up right away with its tag and limit beside it. No more opening daily files one by one to hunt for it.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Tinggal pilih unit, mesin, dan harinya, datanya langsung muncul lengkap dengan tag dan batasnya. Tidak perlu lagi membuka file harian satu per satu untuk mencarinya.</p>
             </div>
             <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
               <div class="font-display font-bold text-slate-900 dark:text-white">
-                <span data-lang="en">Gaps are visible, not hidden</span>
-                <span data-lang="id">Celah terlihat, tidak disembunyikan</span>
+                <span data-lang="en">Missing data is easy to spot</span>
+                <span data-lang="id">Data yang kosong langsung kelihatan</span>
               </div>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">When a file did not cover an hour, the cell shows a dash. An engineer reading the LPD page can see at once which hours have data and which do not.</p>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Kalau sebuah file tidak mencakup suatu jam, selnya diberi strip. Engineer yang membaca halaman LPD langsung tahu jam mana yang punya data dan mana yang tidak.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">If a file doesn't cover a certain hour, that cell shows a dash. Engineers reading the LPD page can tell at a glance which hours have data and which don't.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Kalau ada jam yang tidak tercakup di file, selnya ditandai strip. Jadi saat membuka halaman LPD, engineer langsung tahu jam mana yang ada datanya dan mana yang kosong.</p>
             </div>
             <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
               <div class="font-display font-bold text-slate-900 dark:text-white">
-                <span data-lang="en">What is on the screen is what is in the file</span>
-                <span data-lang="id">Yang di layar sama dengan yang di file</span>
+                <span data-lang="en">What you see on screen is what you get in the file</span>
+                <span data-lang="id">Angka di layar sama persis dengan di file</span>
               </div>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because the web table and the Excel export share one data source, a number an engineer saw on the page is the number in the file they hand over.</p>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena tabel web dan ekspor Excel memakai satu sumber data, angka yang dilihat engineer di halaman adalah angka yang ada di file yang diserahkan.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The web table and the Excel export pull from the same data, so the numbers engineers see on the page are exactly the numbers in the file they hand over. No need to double-check.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Tabel di web dan file Excel mengambil data dari sumber yang sama, jadi angka yang dilihat engineer di layar sama persis dengan yang ada di file yang mereka serahkan. Tidak perlu dicocokkan ulang.</p>
             </div>
           </div>
         </article>

@@ -47,9 +47,9 @@
         "about": "Power Generation (Steam Power Plant)"
       }
     </script>
-    <script type="module" crossorigin src="/assets/styles-tOgtL-1V.js"></script>
-    <script type="module" crossorigin src="/assets/CtaBand-BCO5Wa_Y.js"></script>
-    <script type="module" crossorigin src="/assets/case-study-html-Bq6hhCyy.js"></script>
+    <script type="module" crossorigin src="/assets/styles-CsIFO3q0.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-DUiq_FZo.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-YjKeGquc.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/styles-UMArt2z6.css">
   </head>
 
@@ -370,7 +370,6 @@
             <li><strong>Safe Re-Runs:</strong> the importers load the hours already stored for the unit and insert only the missing ones. An LGD report is found by unit, date and machine, so the same daily file maps to one report.</li>
             <li><strong>Import Log:</strong> every file creates a record with type (LGD, LPD or EVT), unit and file name, a start time, a finish time and a JSON summary. Scheduled runs also append their output to a log file per command.</li>
             <li><strong>Admin Panel to Inspect:</strong> behind a login, the admin panel lists LGD and LPD reports, report details and machine parameters, with search, edit and delete.</li>
-            <li><strong>Stack:</strong> Laravel 5.5 with the Laravel scheduler and artisan commands, PHP with PhpSpreadsheet for Excel and CSV, and MySQL.</li>
           </ul>
           <ul data-lang="id">
             <li><strong>Satu Folder per Unit:</strong> Unit 4 dan Unit 5 masing-masing punya disk penyimpanan sendiri, diatur lewat path di konfigurasi environment, dengan sub-folder LGD, LPD, dan EVT.</li>
@@ -382,7 +381,6 @@
             <li><strong>Aman Dijalankan Ulang:</strong> importer memuat jam yang sudah tersimpan untuk unit itu dan hanya memasukkan yang kurang. Laporan LGD dicari lewat unit, tanggal, dan mesin, jadi file harian yang sama menjadi satu laporan.</li>
             <li><strong>Log Impor:</strong> setiap file membuat catatan berisi tipe (LGD, LPD, atau EVT), unit, nama file, waktu mulai, waktu selesai, dan ringkasan JSON. Run terjadwal juga menambahkan outputnya ke file log per command.</li>
             <li><strong>Panel Admin untuk Memeriksa:</strong> di balik login, panel admin menampilkan daftar laporan LGD dan LPD, detail laporan, dan parameter mesin, lengkap dengan pencarian, edit, dan hapus.</li>
-            <li><strong>Stack:</strong> Laravel 5.5 dengan Laravel scheduler dan command artisan, PHP dengan PhpSpreadsheet untuk Excel dan CSV, serta MySQL.</li>
           </ul>
 
           <!-- Operational impact -->
@@ -392,27 +390,27 @@
           <div class="not-prose grid grid-cols-1 gap-4">
             <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
               <div class="font-display font-bold text-slate-900 dark:text-white">
-                <span data-lang="en">Files become one queryable record</span>
-                <span data-lang="id">File menjadi satu data yang bisa ditanyakan</span>
+                <span data-lang="en">Scattered files become one set of data</span>
+                <span data-lang="id">File yang tercecer jadi satu data yang rapi</span>
               </div>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Values from both units, both formats and every machine end up in the same tables, keyed by unit, parameter and hour. That is what makes reports, charts and logsheets possible without opening a single file.</p>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Nilai dari kedua unit, kedua format, dan semua mesin berakhir di tabel yang sama, dengan kunci unit, parameter, dan jam. Itu yang membuat laporan, grafik, dan logsheet bisa dibuat tanpa membuka satu file pun.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Data from both units, both file formats and every machine is gathered into the same tables, organised by unit, parameter and hour. That's why reports, charts and logsheets can be made without opening a single file.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Data dari kedua unit, kedua format file, dan semua mesin terkumpul di tabel yang sama, tersusun per unit, parameter, dan jam. Karena itulah laporan, grafik, dan logsheet bisa dibuat tanpa harus membuka satu file pun.</p>
             </div>
             <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
               <div class="font-display font-bold text-slate-900 dark:text-white">
-                <span data-lang="en">No one copies files in</span>
-                <span data-lang="id">Tidak ada yang menyalin file manual</span>
+                <span data-lang="en">No more copying files by hand</span>
+                <span data-lang="id">Tidak perlu lagi menyalin file manual</span>
               </div>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Once the control system drops a file in the folder, the next scheduled run finds it. A new tag in the file shows up in the parameter list on its own, so the system keeps working when signals are added.</p>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Begitu sistem kontrol menaruh file di folder, run terjadwal berikutnya menemukannya. Tag baru di file muncul sendiri di daftar parameter, jadi sistem tetap jalan saat sinyal ditambah.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">As soon as the control system saves a file to the folder, the next scheduled run picks it up automatically. If a new tag appears in the file, it's added to the parameter list on its own, so nothing breaks when new signals are added.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Begitu sistem kontrol menyimpan file di folder, proses terjadwal berikutnya akan langsung mengambilnya. Kalau ada tag baru di file, tag itu otomatis masuk ke daftar parameter, jadi sistem tetap berjalan meski ada sinyal baru.</p>
             </div>
             <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
               <div class="font-display font-bold text-slate-900 dark:text-white">
-                <span data-lang="en">A late or repeated file does no harm</span>
-                <span data-lang="id">File terlambat atau berulang tidak merusak data</span>
+                <span data-lang="en">Late or duplicate files don't mess up the data</span>
+                <span data-lang="id">File telat atau dobel tidak mengacaukan data</span>
               </div>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because only missing hours are inserted, an engineer can re-run an import for a past date range and fill a gap without worrying about duplicates. The import log shows which file was read, for which unit and when.</p>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena hanya jam yang kurang yang dimasukkan, engineer bisa menjalankan ulang impor untuk rentang tanggal lampau dan menutup celah tanpa khawatir data ganda. Log impor menunjukkan file mana yang dibaca, untuk unit apa, dan kapan.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Only the hours that are still missing get added, so engineers can re-run an import for past dates to fill gaps without worrying about duplicate data. The import log also shows which file was read, for which unit, and when.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Sistem hanya menambahkan jam yang belum ada, jadi engineer bisa mengulang impor untuk tanggal-tanggal sebelumnya dan melengkapi data yang bolong tanpa takut datanya jadi dobel. Di log impor juga terlihat file mana yang sudah dibaca, untuk unit apa, dan kapan.</p>
             </div>
           </div>
         </article>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Revision Snapshots that Reset the Approval Chain — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: an approver can send a proposal back with a note, the employee revises it in a pre-filled form, the old version is saved as a snapshot, and every earlier approval is cleared so the new version is approved from step one." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/proposal-revision-snapshots-approval-reset/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Revision Snapshots that Reset the Approval Chain — Case Study" />
+    <meta property="og:description" content="A proposal sent back always comes with a reason. When it is revised, the old version is kept as a snapshot and the approval starts over, so nobody's earlier yes is carried over to content they never saw." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/proposal-revision-snapshots-approval-reset/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Revision Snapshots that Reset the Approval Chain — Case Study" />
+    <meta name="twitter:description" content="A proposal sent back always comes with a reason. When it is revised, the old version is kept as a snapshot and the approval starts over, so nobody's earlier yes is carried over to content they never saw." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Revision Snapshots that Reset the Approval Chain",
+        "url": "https://www.pakarby.com/case-study/proposal-revision-snapshots-approval-reset/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": { "@type": "Person", "name": "Arby Pramana", "url": "https://www.pakarby.com/" },
+        "about": "Internal Innovation Programme (Power Generation)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-CsIFO3q0.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-DUiq_FZo.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-YjKeGquc.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-UMArt2z6.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the application with demo proposals entered for two
+      teams under one operations manager (Nov 2026). All employee names and employee numbers
+      were replaced with fictitious ones, and the organisation's name and logo are removed from
+      the header. The return dialog was photographed, not submitted.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-teal-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-teal-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #104</span>
+                <span data-lang="id">Studi Kasus #104</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Revision Snapshots that Reset the Approval Chain</span>
+              <span data-lang="id">Riwayat Revisi Proposal dengan Reset Approval Otomatis</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">A Proposal Sent Back Always Comes With a Reason, and a Revised One Is Approved Again From the Start</span>
+              <span data-lang="id">Proposal yang Dikembalikan Selalu Disertai Alasan, dan Proposal yang Direvisi Di-approve Ulang dari Awal</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Power Generation Unit — Energy (Internal Innovation Programme)</span>
+                <span data-lang="id">Unit Pembangkit Listrik — Energi (Program Inovasi Internal)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer &amp; System Architect</span>
+                <span data-lang="id">Fullstack Engineer &amp; System Architect</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Return With a Note, Saved Versions &amp; Approval Integrity</span>
+                <span data-lang="id">Kembalikan dengan Catatan, Versi Tersimpan &amp; Keabsahan Approval</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Return dialog with a note, returned status on every list, pre-filled edit form, snapshot of the previous version and its evidence files, and an approval reset back to step one in a single database transaction</span>
+                <span data-lang="id">Dialog return dengan catatan, status returned di semua daftar, form edit yang sudah terisi, snapshot versi sebelumnya beserta file evidence-nya, dan reset approval kembali ke tahap satu dalam satu transaksi database</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Web App · Return Dialog (Supervisor)</span>
+                  <span data-lang="id">Aplikasi Web · Dialog Return (Supervisor)</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-white">
+                <img
+                  src="/assets/01-return-dialog-D2lQTLFo.jpg"
+                  width="1440"
+                  height="700"
+                  alt="A supervisor's Proposal Listing dimmed behind a dialog titled Konfirmasi Return with a note: Tambahkan hasil pengukuran suhu panel selama uji coba dan foto ventilasi berfilter di sisi bawah penutup, and Batal and Return buttons (demo data, fictitious names)"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">A supervisor sends a proposal back. The dialog asks for a note, here to add the panel temperature readings from the trial and a photo of the filtered vent, and asks for confirmation before anything changes.</span>
+              <span data-lang="id">Supervisor mengembalikan proposal. Dialognya meminta catatan, di sini agar karyawan menambahkan hasil pengukuran suhu panel selama uji coba dan foto ventilasi berfilter, lalu meminta konfirmasi sebelum ada yang berubah.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-teal-700 dark:prose-a:text-teal-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            Not every proposal is ready the first time. Sometimes a number is missing, or a photo, or the risk is not thought
+            through. Instead of a flat no, an approver can <strong>return</strong> the proposal with a <strong>note</strong> that
+            says what is missing. The employee sees the note on their list, opens a form that is already filled in, fixes what
+            was asked and sends it again. Two things happen quietly at that moment: the version before the change is saved as a
+            <strong>snapshot</strong>, and every approval given so far is <strong>cleared</strong>, so the new version goes through
+            the chain again from step one. Nobody's earlier "yes" is ever carried over to content they have not seen.
+          </p>
+          <p data-lang="id">
+            Tidak semua proposal langsung siap di kiriman pertama. Kadang ada angka yang kurang, foto yang belum ada, atau risikonya
+            belum dipikirkan matang. Alih-alih langsung menolak, approver bisa <strong>mengembalikan (return)</strong> proposal dengan
+            <strong>catatan</strong> yang menjelaskan apa yang kurang. Karyawan melihat catatan itu di daftarnya, membuka form yang
+            sudah terisi, memperbaiki yang diminta, lalu mengirim lagi. Pada saat itu ada dua hal yang terjadi di belakang layar:
+            versi sebelum perubahan disimpan sebagai <strong>snapshot</strong>, dan semua approval yang sudah diberikan
+            <strong>dihapus</strong>, sehingga versi baru melewati rantai approval lagi dari tahap satu. "Ya" yang pernah diberikan
+            seseorang tidak pernah terbawa ke isi yang belum dia lihat.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>A rejection without a reason helps nobody:</strong> the employee has to guess what to change, and often guesses wrong.</li>
+            <li><strong>Starting over is discouraging:</strong> retyping a long proposal because one paragraph was missing makes people give up.</li>
+            <li><strong>Old approvals can hide new content:</strong> if a supervisor approved version one, that approval says nothing about version two. Carrying it over would let changes slip through unseen.</li>
+            <li><strong>"What did it say before?" comes up:</strong> when a score or a decision is questioned, the committee needs to see what the proposal looked like at the time.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Penolakan tanpa alasan tidak membantu siapa pun:</strong> karyawan harus menebak apa yang perlu diubah, dan sering tebakannya salah.</li>
+            <li><strong>Mengulang dari nol bikin malas:</strong> mengetik ulang proposal panjang hanya karena satu paragraf kurang membuat orang menyerah.</li>
+            <li><strong>Approval lama bisa menutupi isi baru:</strong> kalau supervisor meng-approve versi pertama, approval itu tidak berlaku untuk versi kedua. Kalau terbawa, perubahan bisa lolos tanpa dilihat siapa pun.</li>
+            <li><strong>Pertanyaan "dulu isinya apa?" pasti muncul:</strong> saat sebuah nilai atau keputusan dipertanyakan, panitia perlu melihat isi proposal pada saat itu.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Return, Not Reject:</strong> there is no dead end. A returned proposal can always be fixed and sent again.</li>
+            <li><strong>The Note Travels With the Proposal:</strong> the approver's note is saved on the proposal and shown in the Note Proposal column of every list, and it stays there after the resubmission so the approver can check that it was addressed.</li>
+            <li><strong>Edit, Don't Retype:</strong> the edit form opens with everything already filled in. Files only need to be chosen again if they are being replaced.</li>
+            <li><strong>Save the Old Version First:</strong> before the change is written, the current proposal and its evidence files are copied into a history table with a revision number and a timestamp.</li>
+            <li><strong>Any Edit Restarts the Approval:</strong> after an edit the proposal is pending again at step one, and every approval date is cleared. This applies to any edit, even of a proposal that was already approved.</li>
+            <li><strong>All or Nothing:</strong> the snapshot, the update and the reset run in one database transaction. If something fails, nothing is half saved and any newly uploaded files are removed again.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Kembalikan, Bukan Tolak:</strong> tidak ada jalan buntu. Proposal yang dikembalikan selalu bisa diperbaiki dan dikirim lagi.</li>
+            <li><strong>Catatan Menempel di Proposal:</strong> catatan approver disimpan di proposal dan tampil di kolom Note Proposal di semua daftar, dan tetap ada setelah proposal dikirim ulang supaya approver bisa mengecek apakah sudah diperbaiki.</li>
+            <li><strong>Edit, Bukan Ketik Ulang:</strong> form edit terbuka dengan semua isian yang sudah ada. File hanya perlu dipilih lagi kalau memang mau diganti.</li>
+            <li><strong>Simpan Versi Lama Dulu:</strong> sebelum perubahan ditulis, isi proposal saat ini beserta file evidence-nya disalin ke tabel riwayat dengan nomor revisi dan waktu.</li>
+            <li><strong>Setiap Edit Mengulang Approval:</strong> setelah diedit, proposal kembali pending di tahap satu dan semua tanggal approval dihapus. Ini berlaku untuk setiap edit, termasuk proposal yang sudah approved.</li>
+            <li><strong>Semua atau Tidak Sama Sekali:</strong> snapshot, perubahan, dan reset dijalankan dalam satu transaksi database. Kalau ada yang gagal, tidak ada yang tersimpan setengah jalan dan file yang baru diunggah dihapus lagi.</li>
+          </ul>
+
+          <!-- Table -->
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+              <span data-lang="en">What changes at each moment</span>
+              <span data-lang="id">Apa yang berubah di setiap momen</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">return → revise → </span><span data-lang="id">kembalikan → revisi → </span><span class="text-teal-700 dark:text-teal-400"><span data-lang="en">approve again from step 1</span><span data-lang="id">approve ulang dari tahap 1</span></span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Approver returns it</span><span data-lang="id">Approver mengembalikan</span></th>
+                    <th class="py-2 font-bold"><span data-lang="en">Employee saves an edit</span><span data-lang="id">Karyawan menyimpan edit</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Status</td>
+                    <td class="py-2.5 pr-4">returned</td>
+                    <td class="py-2.5">pending</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Approval step</span><span data-lang="id">Tahap approval</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Back to 1, all approval dates cleared</span><span data-lang="id">Kembali ke 1, semua tanggal approval dihapus</span></td>
+                    <td class="py-2.5"><span data-lang="en">Back to 1, any approval dates cleared</span><span data-lang="id">Kembali ke 1, tanggal approval yang ada dihapus</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">Note</span><span data-lang="id">Catatan</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Saved on the proposal</span><span data-lang="id">Disimpan di proposal</span></td>
+                    <td class="py-2.5"><span data-lang="en">Kept, so the approver can check the fix</span><span data-lang="id">Tetap ada, supaya approver bisa mengecek perbaikannya</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap"><span data-lang="en">History</span><span data-lang="id">Riwayat</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Nothing yet</span><span data-lang="id">Belum ada</span></td>
+                    <td class="py-2.5"><span data-lang="en">Old version and its evidence list saved with a revision number and time</span><span data-lang="id">Versi lama dan daftar evidence-nya disimpan dengan nomor revisi dan waktu</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure class="">
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Employee Sees Why</span>
+                <span data-lang="id">Karyawan Melihat Alasannya</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Employee's Proposal List (Returned)</span>
+                    <span data-lang="id">Aplikasi Web · Daftar Proposal Karyawan (Returned)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/02-returned-list-CzZey0qk.jpg" width="1440" height="520" loading="lazy" alt="An employee's Proposal Listing with one proposal, Label Warna Botol Sampel Air per Titik Sampling, with grey approval badges for the supervisor and the manager, a red returned status, the note Lampirkan foto contoh label dan daftar warna untuk tiap titik sampling, and Read, Edit and Delete buttons (demo data, fictitious names)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The status is red and says returned, both approval badges are back to grey, and the note says exactly what to add: a photo of the label and the list of colours per sampling point.</span>
+                <span data-lang="id">Statusnya merah dan bertuliskan returned, kedua badge approval kembali abu-abu, dan catatannya menyebutkan persis apa yang perlu ditambahkan: foto contoh label dan daftar warna untuk tiap titik sampling.</span>
+              </figcaption>
+            </figure>
+            <figure class="">
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A Form That Is Already Filled In</span>
+                <span data-lang="id">Form yang Sudah Terisi</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Edit Proposal Idea</span>
+                    <span data-lang="id">Aplikasi Web · Edit Proposal Idea</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/03-edit-form--dheZtGN.jpg" width="1440" height="900" loading="lazy" alt="Edit Proposal Idea form with the title, Rencana Implementasi set to dibawah 6 bulan, Kategori Brilliant Idea: Kategori Technical Supporting, an Analisa RCFA field with a link icon to the current file and a file chooser, and Metodologi, Deskripsi Inovasi, Implementasi Inovasi and Risiko Sebelum Perubahan already filled in (demo data, fictitious names)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The edit form starts from the current version. The RCFA field links to the file already on record, and a new file is only needed if it should be replaced.</span>
+                <span data-lang="id">Form edit dimulai dari versi saat ini. Kolom RCFA menautkan ke file yang sudah tersimpan, dan file baru hanya perlu dipilih kalau memang mau diganti.</span>
+              </figcaption>
+            </figure>
+            <figure class="">
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Sent Again, Approved Again From Step One</span>
+                <span data-lang="id">Dikirim Lagi, Di-approve Lagi dari Tahap Satu</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[11px] font-medium text-slate-400">
+                    <span data-lang="en">Web App · Employee's Proposal List (Resubmitted)</span>
+                    <span data-lang="id">Aplikasi Web · Daftar Proposal Karyawan (Dikirim Ulang)</span>
+                  </span>
+                </div>
+                <div class="overflow-x-auto bg-white">
+                  <img src="/assets/04-resubmitted-BTzsRwjD.jpg" width="1440" height="520" loading="lazy" alt="An employee's Proposal Listing with Checklist Patroli Operator Berbasis QR Code, status pending, two grey approval badges for the supervisor and the manager, and the earlier note Tambahkan berapa titik QR yang dipasang dan rencana kalau ponsel operator rusak di lapangan still shown (demo data, fictitious names)" class="w-full h-auto block" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Another proposal after its revision. It is pending again, both approvers are grey, and the original note stays visible so the supervisor can check that the number of QR points and the backup plan were added. The previous version is saved in the history table.</span>
+                <span data-lang="id">Proposal lain setelah direvisi. Statusnya kembali pending, kedua approver abu-abu, dan catatan awalnya tetap terlihat supaya supervisor bisa mengecek apakah jumlah titik QR dan rencana cadangannya sudah ditambahkan. Versi sebelumnya tersimpan di tabel riwayat.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Return Button:</strong> available to an approver while they still have to act on the proposal. It opens a dialog with a note box and asks for confirmation.</li>
+            <li><strong>Returned Status:</strong> marks the proposal returned, saves the note, sets the step back to 1 and clears every approval date.</li>
+            <li><strong>Note Column:</strong> the note appears in Note Proposal on the employee's, the approvers' and the committee's lists.</li>
+            <li><strong>Pre-Filled Edit Form:</strong> every field, the team members, the chosen category and links to the files already uploaded. Kept files are reused when no new file is chosen.</li>
+            <li><strong>Snapshot Before Saving:</strong> the full proposal row is copied to a history table with a revision number and timestamp, and its evidence files are copied to a matching history table before the new list is written.</li>
+            <li><strong>Approval Reset on Edit:</strong> the edited proposal is pending at step 1 and every approval that had a date is cleared, so the approvers see it again in order.</li>
+            <li><strong>Transaction With Clean-Up:</strong> the whole save runs in one transaction. On an error it is rolled back, newly moved files are removed, and the employee sees the reason.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tombol Return:</strong> tersedia bagi approver selama dia masih perlu bertindak atas proposal itu. Tombolnya membuka dialog dengan kotak catatan dan meminta konfirmasi.</li>
+            <li><strong>Status Returned:</strong> menandai proposal sebagai returned, menyimpan catatannya, mengembalikan tahapnya ke 1, dan menghapus semua tanggal approval.</li>
+            <li><strong>Kolom Catatan:</strong> catatan tampil di kolom Note Proposal pada daftar karyawan, approver, dan panitia.</li>
+            <li><strong>Form Edit Terisi:</strong> semua isian, anggota tim, kategori yang dipilih, dan link ke file yang sudah diunggah. File lama dipakai lagi kalau tidak ada file baru yang dipilih.</li>
+            <li><strong>Snapshot Sebelum Disimpan:</strong> seluruh baris proposal disalin ke tabel riwayat dengan nomor revisi dan waktu, dan file evidence-nya disalin ke tabel riwayat pasangannya sebelum daftar yang baru ditulis.</li>
+            <li><strong>Reset Approval Saat Diedit:</strong> proposal yang diedit kembali pending di tahap 1 dan semua approval yang sudah bertanggal dihapus, jadi approver melihatnya lagi sesuai urutan.</li>
+            <li><strong>Transaksi dengan Pembersihan:</strong> seluruh proses simpan berjalan dalam satu transaksi. Kalau terjadi error, semuanya dibatalkan, file yang baru dipindahkan dihapus, dan karyawan melihat penyebabnya.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A "not yet" turns into a to-do list</span>
+                <span data-lang="id">"Belum" berubah menjadi daftar perbaikan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Employees know exactly what to add, fix it in a few minutes in a form that is already filled in, and send it again without starting over.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karyawan tahu persis apa yang perlu ditambahkan, memperbaikinya dalam beberapa menit di form yang sudah terisi, lalu mengirim lagi tanpa mulai dari nol.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Every approval matches what was actually approved</span>
+                <span data-lang="id">Setiap approval sesuai dengan isi yang benar-benar di-approve</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because any edit clears earlier approvals, a green badge always refers to the version that is on screen now.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena setiap edit menghapus approval sebelumnya, badge hijau selalu merujuk ke versi yang sedang tampil sekarang.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Earlier versions can still be found</span>
+                <span data-lang="id">Versi sebelumnya tetap bisa ditelusuri</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Each snapshot is stored with its time and evidence list. There is no screen for it yet, but when a decision is questioned the committee can pull out what the proposal said at that moment.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Setiap snapshot tersimpan bersama waktu dan daftar evidence-nya. Belum ada layar khusus untuk melihatnya, tapi saat sebuah keputusan dipertanyakan, panitia bisa menarik isi proposal pada saat itu.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="proposal-revision-snapshots-approval-reset"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

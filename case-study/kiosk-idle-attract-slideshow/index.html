@@ -47,9 +47,9 @@
         "about": "International School (K-12 Education)"
       }
     </script>
-    <script type="module" crossorigin src="/assets/styles-tOgtL-1V.js"></script>
-    <script type="module" crossorigin src="/assets/CtaBand-BCO5Wa_Y.js"></script>
-    <script type="module" crossorigin src="/assets/case-study-html-Bq6hhCyy.js"></script>
+    <script type="module" crossorigin src="/assets/styles-CsIFO3q0.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-DUiq_FZo.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-YjKeGquc.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/styles-UMArt2z6.css">
   </head>
 
@@ -411,23 +411,6 @@
             <li><strong>"Durasi Per Slide":</strong> 4, 6 (disarankan, bawaan), atau 10 detik per slide.</li>
             <li><strong>"Mode Interaksi Perangkat TV":</strong> "Touchscreen Interactive" atau "Scheduled Auto-Slideshow". Pilihannya disimpan dan tampil di kartu "Mode Standing TV" di bagian atas panel admin. Di versi sekarang, pilihan ini belum mengubah perilaku kiosk: timer idle dan slideshow bekerja sama persis di kedua mode.</li>
             <li><strong>Kapan pengaturan berlaku:</strong> waktu idle dibaca setiap kali hitungan mundur dimulai ulang, termasuk saat tampilan Standing TV dibuka lagi, dan durasi slide dibaca setiap kali slideshow dimulai.</li>
-          </ul>
-
-          <!-- Tech stack -->
-          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
-          <h2 data-lang="en">Tech Stack</h2>
-          <h2 data-lang="id">Tech Stack</h2>
-          <ul data-lang="en">
-            <li><strong>Kiosk front end:</strong> HTML and Tailwind CSS for the overlay and its gradient, vanilla JavaScript for the logic, and Lucide icons for the hand and play symbols.</li>
-            <li><strong>Idle watcher:</strong> document-level listeners for <code>pointerdown</code>, <code>touchstart</code> and <code>keydown</code>, registered once as passive listeners, so they never slow down scrolling or block a tap. A single <code>setTimeout</code> holds the countdown and is cleared on every input.</li>
-            <li><strong>Slide loop:</strong> one <code>setInterval</code> that moves an index through the archive and wraps around at the end. Stopping it always clears the interval, so two slideshows can never run at once.</li>
-            <li><strong>Admin:</strong> a Laravel application that stores the archive, alumni profiles, menu pillars and TV settings. The kiosk displays that content and follows those settings.</li>
-          </ul>
-          <ul data-lang="id">
-            <li><strong>Front end kiosk:</strong> HTML dan Tailwind CSS untuk overlay dan gradasinya, vanilla JavaScript untuk logikanya, dan ikon Lucide untuk simbol tangan dan play.</li>
-            <li><strong>Pemantau idle:</strong> listener di level dokumen untuk <code>pointerdown</code>, <code>touchstart</code>, dan <code>keydown</code>, dipasang sekali sebagai listener pasif, jadi tidak memperlambat scroll atau menahan sentuhan. Satu <code>setTimeout</code> menyimpan hitungan mundur dan dihapus setiap ada input.</li>
-            <li><strong>Putaran slide:</strong> satu <code>setInterval</code> yang menggeser indeks melewati arsip dan kembali ke awal di ujungnya. Menghentikannya selalu menghapus interval, jadi tidak mungkin ada dua slideshow yang jalan bersamaan.</li>
-            <li><strong>Admin:</strong> aplikasi Laravel yang menyimpan arsip, profil alumni, pilar menu, dan pengaturan TV. Kiosk menampilkan konten itu dan mengikuti pengaturan tersebut.</li>
           </ul>
 
           <!-- Operational impact -->

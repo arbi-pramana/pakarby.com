@@ -47,9 +47,9 @@
         "about": "Food & Beverage Business (Online Ordering)"
       }
     </script>
-    <script type="module" crossorigin src="/assets/styles-tOgtL-1V.js"></script>
-    <script type="module" crossorigin src="/assets/CtaBand-BCO5Wa_Y.js"></script>
-    <script type="module" crossorigin src="/assets/case-study-html-Bq6hhCyy.js"></script>
+    <script type="module" crossorigin src="/assets/styles-CsIFO3q0.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-DUiq_FZo.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-YjKeGquc.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/styles-UMArt2z6.css">
   </head>
 
@@ -407,7 +407,6 @@
             <li><strong>Discount Shown on the Order:</strong> the order stores the voucher code and the discount amount. The detail page shows Diskon as its own line, and a cancelled order keeps both.</li>
             <li><strong>Product Discounts:</strong> a percentage on one product between two dates. The list shows the old price struck through and the new one. The menu, the product page and the cart use the discounted price, toppings included. Because the voucher applies to the items subtotal, a product discount and a voucher stack.</li>
             <li><strong>Audit Trail:</strong> creating, editing and deleting a voucher is written to the activity log with the voucher's data.</li>
-            <li><strong>Stack:</strong> Laravel 5.3, MySQL with the voucher rules in a JSON column, Blade views with Vue on the admin pages and Vue with jQuery on the storefront.</li>
           </ul>
           <ul data-lang="id">
             <li><strong>Daftar Voucher:</strong> kode, keterangan, potongan, tanggal mulai dan expired, serta hitungan terpakai dari yang diizinkan. Filter Status mempersempit daftar ke kode aktif, nonaktif, atau expired. Kalau sebuah kode sudah dipakai, angkanya bisa diklik untuk melihat pesanan selesai yang memakainya.</li>
@@ -419,7 +418,6 @@
             <li><strong>Diskon Tampil di Pesanan:</strong> pesanan menyimpan kode voucher dan nominal diskonnya. Halaman detail menampilkan Diskon sebagai baris sendiri, dan pesanan yang dibatalkan tetap menyimpan keduanya.</li>
             <li><strong>Diskon Produk:</strong> persentase untuk satu produk di antara dua tanggal. Daftarnya menampilkan harga lama dicoret dan harga baru. Menu, halaman produk, dan keranjang memakai harga diskon, termasuk topping. Karena voucher dipakai pada subtotal item, diskon produk dan voucher bisa bertumpuk.</li>
             <li><strong>Jejak Audit:</strong> membuat, mengubah, dan menghapus voucher dicatat di log aktivitas beserta datanya.</li>
-            <li><strong>Stack:</strong> Laravel 5.3, MySQL dengan aturan voucher di kolom JSON, view Blade dengan Vue di halaman admin dan Vue dengan jQuery di toko online.</li>
           </ul>
 
           <!-- Operational impact -->
@@ -429,27 +427,27 @@
           <div class="not-prose grid grid-cols-1 gap-4">
             <div class="p-5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70">
               <div class="font-display font-bold text-slate-900 dark:text-white">
-                <span data-lang="en">A promo has a start and an end</span>
-                <span data-lang="id">Promo punya awal dan akhir</span>
+                <span data-lang="en">Promos start and end on their own</span>
+                <span data-lang="id">Promo mulai dan berakhir dengan sendirinya</span>
               </div>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The owner sets the dates once. The sale price appears when the period starts and the old price returns when it ends, without anyone editing the product.</p>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Pemilik mengatur tanggalnya sekali. Harga promo muncul saat periode mulai dan harga lama kembali saat periode berakhir, tanpa ada yang mengubah produknya.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The owner only needs to set the dates once. The promo price shows up when the period starts and goes back to normal when it ends, so nobody has to remember to change the product price by hand.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Pemilik cukup mengatur tanggalnya sekali. Harga promo otomatis tampil saat periodenya dimulai dan kembali normal saat berakhir, jadi tidak ada yang perlu ingat untuk mengubah harga produk secara manual.</p>
             </div>
             <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
               <div class="font-display font-bold text-slate-900 dark:text-white">
-                <span data-lang="en">A gift for one person stays with that person</span>
-                <span data-lang="id">Hadiah untuk satu orang tetap milik orang itu</span>
+                <span data-lang="en">A personal voucher can only be used by its owner</span>
+                <span data-lang="id">Voucher pribadi hanya bisa dipakai pemiliknya</span>
               </div>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">A customer-specific code is tied to one account. If the code is shared, it is rejected for everyone else.</p>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Kode khusus pelanggan terikat ke satu akun. Kalau kodenya dibagikan, kode itu ditolak untuk orang lain.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">A voucher made for a specific customer is tied to their account. Even if the code gets shared around, nobody else can use it.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Voucher yang dibuat khusus untuk satu pelanggan terkunci ke akunnya. Meski kodenya disebar ke orang lain, kode itu tetap tidak bisa mereka pakai.</p>
             </div>
             <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
               <div class="font-display font-bold text-slate-900 dark:text-white">
-                <span data-lang="en">The limits are in the code, not in a reminder</span>
-                <span data-lang="id">Batasnya ada di kode, bukan di pengingat</span>
+                <span data-lang="en">The rules are checked automatically</span>
+                <span data-lang="id">Aturan voucher dicek otomatis</span>
               </div>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Dates, a use limit, one use per customer and a minimum or maximum basket are all enforced at checkout. Staff can see on the voucher list how many times each code has been used.</p>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Tanggal, batas pemakaian, satu kali per pelanggan, dan minimal atau maksimal belanja semuanya ditegakkan saat checkout. Staf bisa melihat di daftar voucher berapa kali tiap kode sudah dipakai.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Validity dates, usage limits, one use per customer and minimum or maximum spend are all checked by the system at checkout, so staff don't have to watch over them. The voucher list also shows how many times each code has been used.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Masa berlaku, batas pemakaian, satu kali per pelanggan, serta minimal atau maksimal belanja semuanya dicek sistem saat checkout, jadi staf tidak perlu mengawasinya satu per satu. Di daftar voucher juga terlihat berapa kali setiap kode sudah dipakai.</p>
             </div>
           </div>
         </article>

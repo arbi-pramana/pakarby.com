@@ -47,9 +47,9 @@
         "about": "Power Generation (Steam Power Plant)"
       }
     </script>
-    <script type="module" crossorigin src="/assets/styles-tOgtL-1V.js"></script>
-    <script type="module" crossorigin src="/assets/CtaBand-BCO5Wa_Y.js"></script>
-    <script type="module" crossorigin src="/assets/case-study-html-Bq6hhCyy.js"></script>
+    <script type="module" crossorigin src="/assets/styles-CsIFO3q0.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-DUiq_FZo.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-YjKeGquc.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/styles-UMArt2z6.css">
   </head>
 
@@ -369,7 +369,6 @@
             <li><strong>Import Log:</strong> every imported file is recorded with its type, unit, file name and start and finish time. The scheduled importers each write their own log file under storage.</li>
             <li><strong>Retention:</strong> <code>remove-old-data</code> accepts a relative time such as <code>30day</code> and deletes LGD reports and details, LPD reports and details, and GC logsheet rows older than that. The scheduler runs it daily at 01:00 with 30 days. EVT rows and the import log are not part of this job.</li>
             <li><strong>Admin CRUD:</strong> behind a login, engineers manage EVT reports, LGD and LPD machine parameters (LGD ones carry a management value and an L Idol field), LGD and LPD reports and their hourly details.</li>
-            <li><strong>Stack:</strong> Laravel 5.5, MySQL, artisan commands under the Laravel scheduler, and a generated Blade admin panel.</li>
           </ul>
           <ul data-lang="id">
             <li><strong>Import EVT:</strong> <code>dump:evt</code> menelusuri folder EVT tiap unit, membaca setiap CSV, dan menyimpan outbreak time, milidetik, tag, pesan, OID, status, group, code, level, region, dan nama station, beserta unit dan file asalnya. File yang sudah tercatat di log import dilewati. Dijalankan manual, tidak ada di scheduler.</li>
@@ -378,7 +377,6 @@
             <li><strong>Log Import:</strong> setiap file yang diimpor dicatat dengan tipe, unit, nama file, serta waktu mulai dan selesai. Importer terjadwal masing-masing menulis file log sendiri di storage.</li>
             <li><strong>Retensi:</strong> <code>remove-old-data</code> menerima waktu relatif seperti <code>30day</code> dan menghapus laporan beserta detail LGD, laporan beserta detail LPD, dan baris logsheet GC yang lebih lama dari itu. Scheduler menjalankannya setiap hari pukul 01:00 dengan 30 hari. Baris EVT dan log import tidak ikut job ini.</li>
             <li><strong>CRUD Admin:</strong> di balik login, engineer mengelola EVT report, parameter mesin LGD dan LPD (yang LGD punya management value dan kolom L Idol), laporan LGD dan LPD beserta detail per jamnya.</li>
-            <li><strong>Stack:</strong> Laravel 5.5, MySQL, command artisan di bawah Laravel scheduler, dan admin panel Blade hasil generate.</li>
           </ul>
 
           <!-- Operational impact -->

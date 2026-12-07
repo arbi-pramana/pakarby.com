@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Production Signs Off Maintenance Work, and Can Ask the Technician a Question — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a web page where the production team checks every maintenance work order (SPK) sent from the field, approves one or a whole week at once, and sends a note that lands on the technician’s phone. 17,830 of 17,960 SPKs were approved this way." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/production-sign-off-maintenance-notes/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Production Signs Off Maintenance Work, and Can Ask the Technician a Question — Case Study" />
+    <meta property="og:description" content="Check the readings, approve one SPK or a whole week, or send the technician a question. 99.3% of 17,960 SPKs approved." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/production-sign-off-maintenance-notes/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Production Signs Off Maintenance Work, and Can Ask the Technician a Question — Case Study" />
+    <meta name="twitter:description" content="Check the readings, approve one SPK or a whole week, or send the technician a question. 99.3% of 17,960 SPKs approved." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Production Signs Off Maintenance Work, and Can Ask the Technician a Question",
+        "url": "https://www.pakarby.com/case-study/production-sign-off-maintenance-notes/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Arby Pramana",
+          "url": "https://www.pakarby.com/"
+        },
+        "about": "Power Generation (Combined-Cycle & Steam Power Plant) — Preventive Maintenance"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-UFYazYsQ.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BGZaoSUD.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-_e_la-fT.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-Q1vLI0qJ.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the production code (Laravel back office + the Android app, version 2.0.0), run
+    •   against a fresh demo database with fictional people, equipment and work orders. No client data is shown.
+    •   The client logo is removed from every screen and the login logo area is painted over.
+    • Usage numbers (17,960 SPKs, 38 technicians, etc.) are counted from a database snapshot dated 28 December 2023.
+    • Production screens were captured 1440 px wide at 2x and scaled down. The SPK detail is the content area only,
+    •   cropped to the checklist and the note. The phone images use the same Android app setup as Case Study #119.
+    • The broken profile picture in the side menu of the first phone image is painted over.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #120</span>
+                <span data-lang="id">Studi Kasus #120</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Production Signs Off Maintenance Work, and Can Ask the Technician a Question</span>
+              <span data-lang="id">Produksi Menyetujui Pekerjaan Pemeliharaan, dan Bisa Bertanya ke Teknisi</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Check, Approve, or Ask, All from One Screen</span>
+              <span data-lang="id">Cek, Setujui, atau Bertanya, Semua dari Satu Layar</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Combined-Cycle &amp; Steam Power Generation Unit — Power Generation (2 Combined-Cycle Blocks + 2 Steam Units)</span>
+                <span data-lang="id">Unit Pembangkitan PLTGU &amp; PLTU — Pembangkitan (2 Blok PLTGU + 2 Unit PLTU)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer (part of a small development team)</span>
+                <span data-lang="id">Fullstack Engineer (part of a small development team)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">A Clear Hand-Over Between Maintenance and Production, Bulk Approval &amp; Questions on the Record</span>
+                <span data-lang="id">Serah Terima yang Jelas antara Pemeliharaan dan Produksi, Persetujuan Massal &amp; Pertanyaan Tercatat</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">A Production page with every SPK waiting for approval, a detail view with every checklist answer and reading, Approve for one SPK, Approve all for a date range and workgroup, one note per SPK that goes to the technician’s phone, and a reply from the phone</span>
+                <span data-lang="id">Halaman Produksi berisi semua SPK yang menunggu persetujuan, tampilan detail dengan semua jawaban checklist dan angka pengukuran, tombol Approve per SPK, Approve all untuk rentang tanggal dan workgroup, satu catatan per SPK yang dikirim ke HP teknisi, dan balasan dari HP</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Production · Work Order</span>
+                  <span data-lang="id">Produksi · Work Order</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/waiting-list-CEwgzI6M.jpg" width="1440" height="900" alt="Production page List of Work Order with a green Approve all button, Plan Date, Finish Date and WorkGroup filters, and six SPKs waiting, such as 00412540 XPA21A by Budi Santoso in MECH2, each with a blue View and a green Approve button (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">What the production supervisor sees: six SPKs sent from the field and not yet approved. Each one can be opened with View or approved straight away, and the green button at the top approves everything in the filter.</span>
+              <span data-lang="id">Yang dilihat supervisor produksi: enam SPK yang dikirim dari lapangan dan belum disetujui. Masing-masing bisa dibuka lewat View atau langsung di-Approve, dan tombol hijau di atas menyetujui semua yang ada di filter.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            In a power plant, maintenance does the work but <strong>production runs the machines</strong>. Before a pump goes back to normal service, someone from production should look at what was done and say “OK”.
+          </p>
+          <p data-lang="id">
+            Di pembangkit, tim pemeliharaan yang mengerjakan, tapi <strong>tim produksi yang menjalankan mesin</strong>. Sebelum pompa kembali beroperasi normal, seseorang dari produksi perlu melihat apa yang sudah dikerjakan dan bilang “OK”.
+          </p>
+          <p data-lang="en">
+            This page gives production that “OK” button. Every SPK sent from a phone shows up here with <strong>all its checklist answers and readings</strong>. The supervisor can <strong>approve one</strong>, <strong>approve a whole week at once</strong>, or <strong>send a short note</strong> that appears on the technician’s phone, and the technician can answer from there.
+          </p>
+          <p data-lang="id">
+            Halaman ini memberi tombol “OK” itu kepada produksi. Setiap SPK yang dikirim dari HP muncul di sini lengkap dengan <strong>semua jawaban checklist dan angka pengukurannya</strong>. Supervisor bisa <strong>menyetujui satu per satu</strong>, <strong>menyetujui satu minggu sekaligus</strong>, atau <strong>mengirim catatan singkat</strong> yang muncul di HP teknisi, dan teknisi bisa menjawab dari sana.
+          </p>
+          <p data-lang="en">
+            By the end of 2023, <strong>17,830 of 17,960 SPKs (99.3%)</strong> had been approved by 13 people from production.
+          </p>
+          <p data-lang="id">
+            Sampai akhir 2023, <strong>17.830 dari 17.960 SPK (99,3%)</strong> sudah disetujui oleh 13 orang dari produksi.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Signatures on paper get lost:</strong> a paper SPK has to travel from the workshop to the control room and back. Some never come back.</li>
+            <li><strong>Approving one by one does not scale:</strong> about a thousand SPKs a month. Opening and signing each one is a job in itself.</li>
+            <li><strong>Questions get lost in chat:</strong> when a reading looks wrong, the question usually goes by phone or chat, and the answer never ends up next to the SPK.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tanda tangan di kertas bisa hilang:</strong> SPK kertas harus berpindah dari bengkel ke ruang kontrol lalu kembali lagi. Ada yang tidak pernah kembali.</li>
+            <li><strong>Menyetujui satu per satu tidak sanggup:</strong> sekitar seribu SPK per bulan. Membuka dan menandatangani satu per satu sudah jadi pekerjaan tersendiri.</li>
+            <li><strong>Pertanyaan hilang di chat:</strong> kalau ada angka yang terlihat janggal, pertanyaannya biasanya lewat telepon atau chat, dan jawabannya tidak pernah tersimpan bersama SPK.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>One List of “Waiting for Me”:</strong> production sees only SPKs that are sent and not yet approved. When the list is empty, the job is done.</li>
+            <li><strong>Approve All, but Only What You Filtered:</strong> pick a plan date range and a workgroup, check the list, then press Approve all. Only what is on the screen gets approved.</li>
+            <li><strong>The Note Travels with the SPK:</strong> a note is saved on the SPK itself and sent to the technician’s phone, so the question and the answer stay with the job.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satu Daftar “Menunggu Saya”:</strong> produksi hanya melihat SPK yang sudah dikirim dan belum disetujui. Kalau daftarnya kosong, tugasnya selesai.</li>
+            <li><strong>Approve All, tapi Hanya yang Difilter:</strong> pilih rentang tanggal rencana dan workgroup, cek daftarnya, lalu tekan Approve all. Hanya yang tampil di layar yang disetujui.</li>
+            <li><strong>Catatan Ikut Bersama SPK:</strong> catatan disimpan di SPK itu sendiri dan dikirim ke HP teknisi, jadi pertanyaan dan jawabannya tetap menempel pada pekerjaannya.</li>
+          </ul>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8 items-start">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Everything the Technician Wrote, Plus a Note</span>
+                <span data-lang="id">Semua yang Ditulis Teknisi, Plus Catatan</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Production · SPK 00412540</span>
+                  <span data-lang="id">Produksi · SPK 00412540</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/spk-detail-note-B-nG9EGm.jpg" width="1200" height="1314" loading="lazy" alt="SPK detail for 00412540 showing the checklist for the circulating water pump: POMPA lines with ticked A boxes and readings 5.0, 67 and 2.4, MOTOR lines with 62 and 88, AKHIR PEKERJAAN, and at the bottom a Note box reading Vibrasi 5.0 mm/s sudah dua minggu di atas batas. Mohon konfirmasi: apakah pengecekan alignment sudah dijadwalkan sebelum pompa kembali jalan penuh? with Back, Approve and Next buttons (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The supervisor opens SPK 00412540 and sees the pump vibration at 5.0 mm/s, above its 4.5 limit again. Instead of approving, they write a note: “Has the alignment check been scheduled before the pump goes back to full load?”</span>
+                <span data-lang="id">Supervisor membuka SPK 00412540 dan melihat getaran pompa 5,0 mm/s, kembali di atas batas 4,5. Daripada langsung menyetujui, dia menulis catatan: “Apakah pengecekan alignment sudah dijadwalkan sebelum pompa kembali jalan penuh?”</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Approve a Whole Week in One Go</span>
+                <span data-lang="id">Menyetujui Satu Minggu Sekaligus</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Production · filtered by plan date</span>
+                  <span data-lang="id">Produksi · difilter per tanggal rencana</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/approve-all-week-CraozXDP.jpg" width="1440" height="900" loading="lazy" alt="Production page filtered to plan dates 23/11/2026 to 27/11/2026 showing five SPKs, 00412530 to 00412534, from MECH2 and ELEC2, with the green Approve all button above (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The week of 23–27 November, five SPKs. After a quick look, one press of Approve all (and one confirmation) approves all five, and the list empties.</span>
+                <span data-lang="id">Minggu 23–27 November, lima SPK. Setelah dicek sekilas, satu kali tekan Approve all (dan satu konfirmasi) menyetujui kelimanya, dan daftarnya jadi kosong.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Note Reaches the Technician’s Phone</span>
+                <span data-lang="id">Catatan Sampai ke HP Teknisi</span>
+              </div>
+              <div class="rounded-2xl overflow-hidden shadow-lg bg-slate-900">
+              <img src="/assets/note-reply-flow-BtsI6Vez.jpg" width="2400" height="1560" loading="lazy" alt="Three phone screens on a dark background labelled 1 A new note arrives (side menu with Notifikasi and the note Vibrasi 5.0 mm/s sudah dua ... dated 7 Desember 2026), 2 Read the question (SPK 00412540 PM 1 MINGGUAN CIRC WATER PUMP NO.1 with the Message and an empty Reply field) and 3 Reply from the phone (the same screen with a typed reply ending in pemantauan vibrasi tiap shift.) (fictional demo data, client brand removed)" class="w-full h-auto block" />
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">On the technician’s phone the bell shows a red badge. They open the note, read the question and type a reply next to it, then press the arrow to send.</span>
+                <span data-lang="id">Di HP teknisi, ikon lonceng menampilkan tanda merah. Teknisi membuka catatan, membaca pertanyaannya, mengetik balasan di bawahnya, lalu menekan panah untuk mengirim.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Waiting List with Filters:</strong> SPKs not yet approved, filtered by plan date and workgroup.</li>
+            <li><strong>Full SPK View:</strong> every checklist line, tick, note and reading the technician sent, on one page.</li>
+            <li><strong>Approve or Approve All:</strong> one SPK at a time, or everything in the current filter after one confirmation.</li>
+            <li><strong>Note to the Technician:</strong> a short note saved on the SPK that shows up under the bell on the technician’s phone.</li>
+            <li><strong>Reply from the Phone:</strong> the technician answers under the note, and the reply is saved on the same SPK.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Daftar Tunggu dengan Filter:</strong> SPK yang belum disetujui, bisa difilter berdasarkan tanggal rencana dan workgroup.</li>
+            <li><strong>Tampilan SPK Lengkap:</strong> setiap baris checklist, centang, catatan, dan angka yang dikirim teknisi, dalam satu halaman.</li>
+            <li><strong>Approve atau Approve All:</strong> satu SPK sekali tekan, atau semua yang ada di filter setelah satu konfirmasi.</li>
+            <li><strong>Catatan ke Teknisi:</strong> catatan singkat yang disimpan di SPK dan muncul di ikon lonceng HP teknisi.</li>
+            <li><strong>Balasan dari HP:</strong> teknisi menjawab di bawah catatan, dan balasannya tersimpan di SPK yang sama.</li>
+          </ul>
+
+          <!-- Usage from the 28 Dec 2023 snapshot -->
+          <h2 data-lang="en">What the Data Shows</h2>
+          <h2 data-lang="id">Yang Terlihat dari Data Selama Sistem Berjalan</h2>
+          <ul data-lang="en">
+            <li><strong>Approval became routine:</strong> 17,830 SPKs approved and only 130 still waiting on the day of the snapshot.</li>
+            <li><strong>Notes were hardly used:</strong> only 5 notes were ever sent, and 1 was answered. Production mostly approved, and questions still went by phone or in person.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Persetujuan jadi rutinitas:</strong> 17.830 SPK disetujui dan hanya 130 yang masih menunggu pada hari data diambil.</li>
+            <li><strong>Catatan hampir tidak dipakai:</strong> hanya 5 catatan yang pernah dikirim, dan 1 yang dibalas. Produksi kebanyakan langsung menyetujui, dan pertanyaan tetap lewat telepon atau tatap muka.</li>
+          </ul>
+
+          <!-- Honest limits -->
+          <h2 data-lang="en">Limits Worth Knowing</h2>
+          <h2 data-lang="id">Batasan yang Perlu Diketahui</h2>
+          <ul data-lang="en">
+            <li><strong>Replying also approves:</strong> when the technician replies to a note, the SPK is marked “Disetujui oleh Produksi” (approved by production) automatically. Production does not get to read the answer first and then decide.</li>
+            <li><strong>Production cannot see the reply:</strong> the reply is saved, but it shows up only in the admin’s work order list, not on the production page that asked the question.</li>
+            <li><strong>One note per SPK:</strong> after a note is sent the box becomes read-only, so a follow-up question needs another channel.</li>
+            <li><strong>A confusing message:</strong> sending a note shows “Approved”, even though the SPK is not approved yet.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Membalas berarti menyetujui:</strong> begitu teknisi membalas catatan, SPK otomatis berstatus “Disetujui oleh Produksi”. Produksi tidak sempat membaca jawabannya dulu baru memutuskan.</li>
+            <li><strong>Produksi tidak melihat balasannya:</strong> balasan tersimpan, tapi hanya tampil di daftar work order milik admin, bukan di halaman produksi yang bertanya.</li>
+            <li><strong>Satu catatan per SPK:</strong> setelah catatan dikirim, kotaknya tidak bisa diisi lagi, jadi pertanyaan lanjutan harus lewat jalur lain.</li>
+            <li><strong>Pesan yang membingungkan:</strong> mengirim catatan memunculkan pesan “Approved”, padahal SPK-nya belum disetujui.</li>
+          </ul>
+          <p data-lang="en">
+            Because notes were so rarely used, these limits did not hurt day-to-day work. They matter if the plant wants notes to become a real question-and-answer step.
+          </p>
+          <p data-lang="id">
+            Karena catatan sangat jarang dipakai, batasan ini tidak mengganggu pekerjaan sehari-hari. Batasan ini baru penting kalau pembangkit ingin catatan menjadi langkah tanya-jawab yang sungguhan.
+          </p>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">99.3% of SPKs signed off</span>
+                <span data-lang="id">99,3% SPK disetujui</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">17,830 of 17,960 SPKs approved by production, with no paper going back and forth.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">17.830 dari 17.960 SPK disetujui produksi, tanpa kertas yang bolak-balik.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A week approved in one press</span>
+                <span data-lang="id">Satu minggu disetujui sekali tekan</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Filter by date and workgroup, check, then Approve all.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Filter berdasarkan tanggal dan workgroup, cek, lalu Approve all.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Readings in front of the approver</span>
+                <span data-lang="id">Angka pengukuran ada di depan penyetuju</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">A reading above its limit can be seen, and questioned, before the job is closed.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Angka yang melewati batas bisa terlihat, dan ditanyakan, sebelum pekerjaan ditutup.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="production-sign-off-maintenance-notes"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>One Button Turns the Daily Workbook into Three Dashboards — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: an admin page with a single Upload Excel button. The app checks that the three required sheets are there, reads 118 values from fixed cells, saves them as one package with who uploaded it and when, and every dashboard shows the latest package." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/one-button-excel-upload-snapshot/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="One Button Turns the Daily Workbook into Three Dashboards — Case Study" />
+    <meta property="og:description" content="Pick the daily Excel file and you are done: three sheets checked, 118 values read, one package saved, every dashboard updated." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/one-button-excel-upload-snapshot/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="One Button Turns the Daily Workbook into Three Dashboards — Case Study" />
+    <meta name="twitter:description" content="Pick the daily Excel file and you are done: three sheets checked, 118 values read, one package saved, every dashboard updated." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "One Button Turns the Daily Workbook into Three Dashboards",
+        "url": "https://www.pakarby.com/case-study/one-button-excel-upload-snapshot/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Arby Pramana",
+          "url": "https://www.pakarby.com/"
+        },
+        "about": "Power Generation (Combined-Cycle & Steam Power Plant)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-UFYazYsQ.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BGZaoSUD.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-_e_la-fT.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-Q1vLI0qJ.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the application (an Excel-fed dashboard for the commercial team, built in
+      October 2019), loaded with the sample workbook that ships with the project and uploaded through the app's own
+      Upload Excel button. The workbook's date cells use =TODAY(); for these screenshots they were fixed to the report
+      date, 29 September 2019, so the cumulative numbers match the report. The operator's name and logo are hidden, and
+      so is the vendor credit in the footer. The dashboards print the server's date and year; they are set to the report
+      date here. The scrolling status line is frozen at the start of its text.
+    • Dashboards were captured 1600 px wide at 2x and scaled down. Workbook images are the same file rendered to HTML
+      with PhpSpreadsheet.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #116</span>
+                <span data-lang="id">Studi Kasus #116</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">One Button Turns the Daily Workbook into Three Dashboards</span>
+              <span data-lang="id">Satu Tombol untuk Mengubah Workbook Harian Jadi Tiga Dashboard</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Pick the File, and Every Screen Updates</span>
+              <span data-lang="id">Pilih Filenya, Semua Layar Langsung Berubah</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Combined-Cycle &amp; Steam Power Generation Unit — Power Generation (2 Combined-Cycle Blocks + 2 Steam Units)</span>
+                <span data-lang="id">Unit Pembangkitan PLTGU &amp; PLTU — Pembangkitan (2 Blok PLTGU + 2 Unit PLTU)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer &amp; System Architect</span>
+                <span data-lang="id">Fullstack Engineer &amp; System Architect</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">No Retyping, Wrong Files Rejected Before Saving &amp; Every Upload Kept</span>
+                <span data-lang="id">Tanpa Ketik Ulang, File Salah Ditolak Sebelum Disimpan &amp; Setiap Upload Tersimpan</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">An admin page with one Upload Excel button, a check for the three required sheets, a cell map per sheet that reads 118 values, one saved package per upload with who and when, and dashboards that always show the latest package</span>
+                <span data-lang="id">Halaman admin dengan satu tombol Upload Excel, pengecekan tiga sheet wajib, peta sel per sheet yang membaca 118 nilai, satu paket data per upload lengkap dengan siapa dan kapan, serta dashboard yang selalu menampilkan paket terbaru</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Excel workbook · sheet PLTGU BLOK 2</span>
+                  <span data-lang="id">Workbook Excel · sheet PLTGU BLOK 2</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/workbook-pltgu-blok-2-CKIBG9Pf.jpg" width="1440" height="1273" alt="Dark Excel sheet PLTGU BLOK 2 dated Sunday, September 29, 2019. Five rows for GTG 2.1, GTG 2.2, STG 2.1, STG 2.2 and STG 2.3, each with OPERASI NORMAL, EOH, JUMLAH START 2019 and OH BERIKUTNYA. Below: seven KPI boxes such as EAF realisasi 75.62, target 89.00, pencapaian 84.96%. At the bottom a green sentence: BIAYA BAHAN BAKAR KEMARIN : Rp 967,75 / kWh. Pemakaian Gas : 81394 MMBTU (sample data, operator logo removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The PLTGU BLOK 2 sheet from the daily workbook, dated 29 September 2019: the status of five machines at the top, seven KPI boxes in the middle and the fuel cost sentence at the bottom. Everything on the Block 2 dashboard comes from this sheet.</span>
+              <span data-lang="id">Sheet PLTGU BLOK 2 dari workbook harian, tanggal 29 September 2019. Status lima mesin di atas, tujuh kotak KPI di tengah, dan kalimat biaya bahan bakar di bawah. Semua yang tampil di dashboard Blok 2 berasal dari sheet ini.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            The performance team already keeps a daily Excel workbook with machine status, KPIs and fuel for three blocks. Instead of retyping it into another system, the admin <strong>presses one button, picks that file, and is done</strong>. No form to fill in, no extra save button.
+          </p>
+          <p data-lang="id">
+            Tim kinerja sudah punya workbook Excel harian berisi status mesin, KPI, dan bahan bakar untuk tiga blok. Daripada mengetik ulang isinya ke sistem lain, admin cukup <strong>menekan satu tombol, memilih file itu, dan selesai</strong>. Tidak ada formulir yang harus diisi, tidak ada tombol simpan tambahan.
+          </p>
+          <p data-lang="en">
+            As soon as the file is picked, the app <strong>checks that the three required sheets are there</strong>, then reads <strong>118 values</strong> from cells it already knows. Everything is saved as <strong>one package</strong>, together with who uploaded it and when. The dashboards always show the newest package.
+          </p>
+          <p data-lang="id">
+            Begitu file dipilih, aplikasi <strong>mengecek apakah tiga sheet yang dibutuhkan ada</strong>, lalu membaca <strong>118 nilai</strong> dari sel-sel yang sudah dipetakan. Semua hasilnya disimpan sebagai <strong>satu paket data</strong>, lengkap dengan siapa yang meng-upload dan kapan. Dashboard selalu menampilkan paket yang paling baru.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Retyping is slow and error-prone:</strong> more than a hundred values every day, and one typo is enough to make a dashboard misleading.</li>
+            <li><strong>The report format is a habit:</strong> the team does not want to change how they work in Excel just to feed a dashboard.</li>
+            <li><strong>Every sheet has its own layout:</strong> Block 2 has five machines, Block 1 has four, PLTU has two. So the KPI boxes move down a few rows from sheet to sheet.</li>
+            <li><strong>A wrong file must not break the screens:</strong> if someone uploads something that is not the report, the dashboards should not change at all.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Mengetik ulang itu lambat dan rawan salah:</strong> lebih dari seratus nilai setiap hari, dan satu salah ketik sudah cukup membuat dashboard menyesatkan.</li>
+            <li><strong>Format laporan sudah jadi kebiasaan:</strong> tim tidak mau mengubah cara mereka bekerja di Excel hanya demi dashboard.</li>
+            <li><strong>Setiap sheet punya susunan sendiri:</strong> Blok 2 punya lima mesin, Blok 1 empat, PLTU dua. Akibatnya letak kotak KPI turun beberapa baris di setiap sheet.</li>
+            <li><strong>File yang salah tidak boleh merusak layar:</strong> kalau yang di-upload bukan workbook laporan, dashboard tidak boleh ikut berubah.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>The Workbook as It Is:</strong> the app adapts to the Excel file, not the other way round. The team keeps working the way it always has.</li>
+            <li><strong>A Cell Map per Sheet:</strong> each sheet has a simple list such as “EAF actual is in C9”. If a cell moves, only this list needs to change.</li>
+            <li><strong>One Upload, One Package:</strong> what is read from the three sheets is saved together as one package. There is no database table for every single number, so adding a new value later does not mean changing the database.</li>
+            <li><strong>Check First, Save Second:</strong> the file must be .xlsx and must contain the sheets PLTU 45, PLTGU BLOK 1 and PLTGU BLOK 2. If one is missing, the upload is refused with a message that names the missing sheet.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Workbook Apa Adanya:</strong> aplikasi yang menyesuaikan diri dengan file Excel, bukan sebaliknya. Tim tetap bekerja seperti biasa.</li>
+            <li><strong>Peta Sel per Sheet:</strong> setiap sheet punya daftar sederhana, misalnya “realisasi EAF ada di C9”. Kalau letak sel berubah, cukup daftar ini yang diubah.</li>
+            <li><strong>Satu Upload, Satu Paket:</strong> hasil bacaan tiga sheet disimpan bersama dalam satu paket. Tidak ada tabel database untuk setiap angka, jadi menambah nilai baru nanti tidak perlu mengubah database.</li>
+            <li><strong>Cek Dulu, Baru Simpan:</strong> file harus berformat .xlsx dan harus punya sheet PLTU 45, PLTGU BLOK 1, dan PLTGU BLOK 2. Kalau salah satu tidak ada, upload ditolak dengan pesan yang menyebut sheet mana yang hilang.</li>
+          </ul>
+
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+              <span data-lang="en">The cell map</span>
+              <span data-lang="id">Peta sel</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">Same value, different place on every sheet</span><span data-lang="id">Nilai yang sama, letaknya berbeda di setiap sheet</span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Value</span><span data-lang="id">Nilai</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">PLTU 45</span><span data-lang="id">PLTU 45</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">PLTGU BLOK 1</span><span data-lang="id">PLTGU BLOK 1</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">PLTGU BLOK 2</span><span data-lang="id">PLTGU BLOK 2</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">EAF actual</span><span data-lang="id">Realisasi EAF</span></td>
+                    <td class="py-2.5 pr-4">C9</td>
+                    <td class="py-2.5 pr-4">C12</td>
+                    <td class="py-2.5 pr-4">C13</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">EAF target</span><span data-lang="id">Target EAF</span></td>
+                    <td class="py-2.5 pr-4">C11</td>
+                    <td class="py-2.5 pr-4">C14</td>
+                    <td class="py-2.5 pr-4">C15</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">EAF achievement</span><span data-lang="id">Pencapaian EAF</span></td>
+                    <td class="py-2.5 pr-4">C13</td>
+                    <td class="py-2.5 pr-4">C16</td>
+                    <td class="py-2.5 pr-4">C17</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Status of the first machine</span><span data-lang="id">Status mesin pertama</span></td>
+                    <td class="py-2.5 pr-4">D4</td>
+                    <td class="py-2.5 pr-4">D5</td>
+                    <td class="py-2.5 pr-4">D5</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Fuel stock</span><span data-lang="id">Stok BBM</span></td>
+                    <td class="py-2.5 pr-4">T24 – T28</td>
+                    <td class="py-2.5 pr-4">T28 – T30</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">none</span><span data-lang="id">tidak ada</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Fuel cost sentence</span><span data-lang="id">Kalimat biaya bahan bakar</span></td>
+                    <td class="py-2.5 pr-4">B31</td>
+                    <td class="py-2.5 pr-4">B34</td>
+                    <td class="py-2.5 pr-4">B41</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Values read</span><span data-lang="id">Jumlah nilai dibaca</span></td>
+                    <td class="py-2.5 pr-4">34</td>
+                    <td class="py-2.5 pr-4">41</td>
+                    <td class="py-2.5 pr-4">43</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">More machines at the top of a sheet push everything below it down. The cell map simply remembers the right place on each sheet, so the importer never has to guess.</span>
+              <span data-lang="id">Makin banyak mesin di bagian atas sheet, makin jauh semua kotak di bawahnya bergeser. Peta sel cukup mengingat letak yang benar di setiap sheet, jadi aplikasi tidak perlu menebak.</span>
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Admin Page: Just One Button</span>
+                <span data-lang="id">Halaman Admin: Hanya Satu Tombol</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin · home</span>
+                  <span data-lang="id">Admin · beranda</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/admin-upload-button-iKQyiSJP.jpg" width="1440" height="230" loading="lazy" alt="Admin page with a blue bar reading DASHBOARD NIAGA and Admin, and a single green button UPLOAD EXCEL with an upload icon (operator name removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">After signing in with their employee number and password, the admin sees one green button. Press it, pick the file, and the upload starts by itself. When it is done, a “Upload berhasil” (upload successful) message appears and the page reloads.</span>
+                <span data-lang="id">Setelah login dengan NIK dan password, admin hanya melihat satu tombol hijau. Tekan, pilih file, dan upload langsung berjalan sendiri. Setelah selesai muncul pesan “Upload berhasil” dan halaman dimuat ulang.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Result: the Block 2 Dashboard</span>
+                <span data-lang="id">Hasilnya: Dashboard PLTGU Blok 2</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Dashboard · Combined-Cycle Block 2</span>
+                  <span data-lang="id">Dashboard · PLTGU Blok 2</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-slate-900">
+                <img src="/assets/dashboard-pltgu-blok-2-DwpYhDmT.jpg" width="1440" height="810" loading="lazy" alt="Dashboard KINERJA OPERASI PLTGU BLOK 2 dated Sunday 29 September 2019 with a status line for GTG 2.1 and GTG 2.2, two line charts, and the top of the KPI table starting with EAF 75.62 against Target 2019 89.00 at 84.96% (sample data, operator logo removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">A few seconds after the upload, the Block 2 dashboard shows the numbers from the sheet above: the status of GTG 2.1 and 2.2 in the moving line, and the KPI table with EAF at 75.62 against a target of 89.00. The two charts at the top still use example data in this version.</span>
+                <span data-lang="id">Beberapa detik setelah upload, dashboard Blok 2 menampilkan angka dari sheet di atas: status GTG 2.1 dan 2.2 di running text, dan tabel KPI dengan EAF 75.62 dari target 89.00. Dua grafik di bagian atas masih memakai data contoh di versi ini.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>One-Click Upload:</strong> picking the file sends it straight away, without a separate save button.</li>
+            <li><strong>Sheet Check:</strong> the three required sheets are checked before anything is read, with messages in Indonesian.</li>
+            <li><strong>Cell Map for Three Sheets:</strong> 118 values read from known places, with Excel formulas worked out during the upload.</li>
+            <li><strong>Upload History:</strong> every upload is saved as a new package with who uploaded it and when. Old packages are never overwritten.</li>
+            <li><strong>Dashboards Always Current:</strong> every block page reads the most recent package.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Upload Sekali Klik:</strong> begitu file dipilih langsung terkirim, tanpa tombol simpan terpisah.</li>
+            <li><strong>Pengecekan Sheet:</strong> tiga sheet wajib dicek sebelum isinya dibaca, dengan pesan berbahasa Indonesia.</li>
+            <li><strong>Peta Sel untuk Tiga Sheet:</strong> 118 nilai dibaca dari letak yang sudah ditentukan, dan rumus Excel ikut dihitung saat upload.</li>
+            <li><strong>Riwayat Upload:</strong> setiap upload disimpan sebagai paket baru beserta siapa yang meng-upload dan kapan. Paket lama tidak pernah ditimpa.</li>
+            <li><strong>Dashboard Selalu Terbaru:</strong> semua halaman blok membaca paket paling akhir.</li>
+          </ul>
+
+          <!-- Running the sample -->
+          <h2 data-lang="en">What We Found When Running the Sample</h2>
+          <h2 data-lang="id">Temuan Saat Menjalankan Data Sampel</h2>
+          <ul data-lang="en">
+            <li><strong>The report date is a TODAY() formula:</strong> the date cell in the workbook says “today”, and cumulative numbers such as EAF are calculated from it. So the file has to be uploaded on the day of the report. When the sample was opened years later, EAF for PLTU 4-5 dropped from 83.17% to 7.78% just because the date had moved. For the screenshots on this page the date was fixed to 29 September 2019.</li>
+            <li><strong>Formulas that point to other files still work:</strong> a few cells, such as the operating hours, take their number from another workbook. Excel keeps the last result inside the file, and that saved result is what the upload reads.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tanggal laporan memakai rumus TODAY():</strong> sel tanggal di workbook berisi rumus “hari ini”, dan angka kumulatif seperti EAF dihitung dari tanggal itu. Artinya file harus di-upload di hari yang sama dengan laporannya. Saat sampel dibuka bertahun-tahun kemudian, EAF PLTU 4-5 turun dari 83.17% menjadi 7.78% hanya karena tanggalnya bergeser. Untuk screenshot di halaman ini, tanggal dikunci ke 29 September 2019.</li>
+            <li><strong>Rumus yang merujuk file lain tetap terbaca:</strong> beberapa sel, misalnya jam operasi, mengambil angka dari workbook lain. Excel menyimpan hasil terakhirnya di dalam file, dan hasil itulah yang dibaca saat upload.</li>
+          </ul>
+
+          <!-- Honest limits -->
+          <h2 data-lang="en">Limits Worth Knowing</h2>
+          <h2 data-lang="id">Batasan yang Perlu Diketahui</h2>
+          <ul data-lang="en">
+            <li><strong>No history screen and no undo button:</strong> old packages are kept, but they cannot be viewed or restored from the admin page. To fix a wrong upload, the admin uploads the correct file again.</li>
+            <li><strong>A layout change in Excel needs a code change:</strong> adding a row above the KPI boxes moves every cell below it, and the cell map has to be updated.</li>
+            <li><strong>Cell contents are not checked:</strong> the app makes sure the sheets exist, but not that the values inside make sense. An empty cell simply shows up empty.</li>
+            <li><strong>Nothing to show before the first upload:</strong> until at least one workbook has been uploaded, the dashboard pages show an error instead of a friendly “no data yet” message.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Belum ada halaman riwayat atau tombol batal:</strong> paket lama tersimpan, tapi tidak bisa dilihat atau dipulihkan dari halaman admin. Untuk memperbaiki upload yang salah, admin meng-upload file yang benar sekali lagi.</li>
+            <li><strong>Perubahan susunan Excel butuh perubahan kode:</strong> menambah satu baris di atas kotak KPI akan menggeser semua sel di bawahnya, dan peta selnya harus diperbarui.</li>
+            <li><strong>Isi sel tidak diperiksa:</strong> aplikasi memastikan sheet-nya ada, tapi tidak memeriksa apakah isinya masuk akal. Sel yang kosong akan tampil kosong.</li>
+            <li><strong>Belum ada tampilan sebelum upload pertama:</strong> sebelum ada workbook yang di-upload, halaman dashboard menampilkan error, bukan pesan ramah seperti “belum ada data”.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">From file to screen in seconds</span>
+                <span data-lang="id">Dari file ke layar dalam hitungan detik</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The admin only picks a file. No retyping, no typos.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Admin cukup memilih file. Tidak ada ketik ulang, tidak ada salah ketik.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The team keeps working in Excel</span>
+                <span data-lang="id">Tim tetap bekerja di Excel</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The report format stays the same. The dashboard is the one that adapts.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Format laporan tidak berubah. Dashboard yang menyesuaikan diri.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Every upload is on record</span>
+                <span data-lang="id">Setiap upload tercatat</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Who uploaded and when is saved together with the data.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Siapa yang meng-upload dan kapan tersimpan bersama datanya.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="one-button-excel-upload-snapshot"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

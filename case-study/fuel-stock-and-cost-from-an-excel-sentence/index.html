@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fuel Stock and Yesterday’s Fuel Cost, Pulled from a Sentence in Excel — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: fuel panels next to the KPIs that show oil and diesel stock with days of operation left, plus yesterday’s fuel cost per kWh and gas use, taken from a single sentence in the Excel report without changing its format." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/fuel-stock-and-cost-from-an-excel-sentence/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Fuel Stock and Yesterday’s Fuel Cost, Pulled from a Sentence in Excel — Case Study" />
+    <meta property="og:description" content="How many days of fuel are left and what yesterday’s electricity cost in fuel, read straight from a sentence in the daily report." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/fuel-stock-and-cost-from-an-excel-sentence/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fuel Stock and Yesterday’s Fuel Cost, Pulled from a Sentence in Excel — Case Study" />
+    <meta name="twitter:description" content="How many days of fuel are left and what yesterday’s electricity cost in fuel, read straight from a sentence in the daily report." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Fuel Stock and Yesterday’s Fuel Cost, Pulled from a Sentence in Excel",
+        "url": "https://www.pakarby.com/case-study/fuel-stock-and-cost-from-an-excel-sentence/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Arby Pramana",
+          "url": "https://www.pakarby.com/"
+        },
+        "about": "Power Generation (Combined-Cycle & Steam Power Plant)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-UFYazYsQ.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BGZaoSUD.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-_e_la-fT.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-Q1vLI0qJ.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the application (an Excel-fed dashboard for the commercial team, built in
+      October 2019), loaded with the sample workbook that ships with the project and uploaded through the app's own
+      Upload Excel button. The workbook's date cells use =TODAY(); for these screenshots they were fixed to the report
+      date, 29 September 2019, so the cumulative numbers match the report. The operator's name and logo are hidden, and
+      so is the vendor credit in the footer. The dashboards print the server's date and year; they are set to the report
+      date here. The scrolling status line is frozen at the start of its text.
+    • Dashboards were captured 1600 px wide at 2x and scaled down. Workbook images are the same file rendered to HTML
+      with PhpSpreadsheet.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #118</span>
+                <span data-lang="id">Studi Kasus #118</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Fuel Stock and Yesterday’s Fuel Cost, Pulled from a Sentence in Excel</span>
+              <span data-lang="id">Stok BBM dan Biaya Bahan Bakar Kemarin, Diambil dari Kalimat di Excel</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">The Report Stays the Same, the App Just Reads It Smarter</span>
+              <span data-lang="id">Laporannya Tidak Perlu Diubah, Cukup Cara Membacanya yang Lebih Pintar</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Combined-Cycle &amp; Steam Power Generation Unit — Power Generation (2 Combined-Cycle Blocks + 2 Steam Units)</span>
+                <span data-lang="id">Unit Pembangkitan PLTGU &amp; PLTU — Pembangkitan (2 Blok PLTGU + 2 Unit PLTU)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer &amp; System Architect</span>
+                <span data-lang="id">Fullstack Engineer &amp; System Architect</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fuel at a Glance, Report Format Unchanged &amp; Numbers Taken from Plain Text</span>
+                <span data-lang="id">Bahan Bakar dalam Sekali Lihat, Format Laporan Tetap &amp; Angka Diambil dari Teks Biasa</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fuel panels on the PLTU 4-5 and Block 1 dashboards: fuel oil (MFO) and diesel (HSD) stock with days of operation left, plus yesterday’s fuel cost per kWh and gas use, read from one sentence on each of the three sheets</span>
+                <span data-lang="id">Panel bahan bakar di dashboard PLTU 4-5 dan PLTGU Blok 1: stok MFO dan HSD beserta sisa hari operasi, serta biaya bahan bakar kemarin per kWh dan pemakaian gas, dibaca dari satu kalimat di setiap sheet</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Dashboards · fuel panels · PLTU 4-5 (left) and Block 1 (right)</span>
+                  <span data-lang="id">Dashboard · panel bahan bakar · PLTU 4-5 (kiri) dan Blok 1 (kanan)</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-slate-900">
+                <img src="/assets/fuel-panels-BYd4Qz9u.jpg" width="1440" height="683" alt="Two dark dashboard panels. Left, PLTU 4-5: PERSEDIAAN BBM with MFO 15564 kL, 8.6 hari operasi and HSD 3 kali start; BIAYA BAHAN BAKAR KEMARIN 1210,62 / kWh; Pemakaian Gas 49183 MMBTU. Right, PLTGU Blok 1: PERSEDIAAN BBM with HSD 31086 kL and 14.7 hari operasi (sample data)" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">Left: the panel on the PLTU 4-5 dashboard, with fuel oil (MFO) stock, diesel (HSD) stock, yesterday’s fuel cost and gas use. Right: the panel on the Block 1 dashboard, with diesel stock and how many days of operation it covers.</span>
+              <span data-lang="id">Kiri: panel di dashboard PLTU 4-5, berisi stok MFO, stok HSD, biaya bahan bakar kemarin, dan pemakaian gas. Kanan: panel di dashboard PLTGU Blok 1, berisi stok HSD dan cukup untuk berapa hari operasi.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            Besides the KPIs, two questions come up all the time: <strong>how many days of fuel do we have left</strong>, and <strong>how much did fuel cost yesterday for every kWh we produced</strong>. Both answers are already in the daily workbook. The dashboard shows them in <strong>small panels on the right</strong>, next to the KPIs.
+          </p>
+          <p data-lang="id">
+            Selain KPI, ada dua pertanyaan yang sering muncul: <strong>bahan bakar kita cukup untuk berapa hari lagi</strong>, dan <strong>berapa biaya bahan bakar kemarin untuk setiap kWh listrik</strong>. Keduanya sudah ada di workbook harian. Dashboard menampilkannya di <strong>panel kecil di sebelah kanan</strong>, dekat dengan KPI.
+          </p>
+          <p data-lang="en">
+            The interesting part: in Excel the fuel cost is not in a number cell of its own. It is written as <strong>one sentence</strong>: “BIAYA BAHAN BAKAR KEMARIN : Rp 1210,62 / kWh. Pemakaian Gas : 49183 MMBTU”. Instead of asking the team to split that sentence into columns, the app <strong>looks for a pattern inside the sentence</strong>: the number after “Rp”, and the text after “Pemakaian Gas :”. The report does not change at all.
+          </p>
+          <p data-lang="id">
+            Yang menarik, biaya bahan bakar di Excel tidak ditulis di sel angka sendiri, melainkan dalam <strong>satu kalimat</strong>: “BIAYA BAHAN BAKAR KEMARIN : Rp 1210,62 / kWh. Pemakaian Gas : 49183 MMBTU”. Daripada meminta tim memecah kalimat itu ke beberapa kolom, aplikasi <strong>mencari pola di dalam kalimat</strong>: angka setelah “Rp” dan teks setelah “Pemakaian Gas :”. Laporannya tidak perlu diubah sama sekali.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Fuel stock decides how long the plant can run:</strong> this number matters, but it sits in the right-hand corner of an Excel sheet.</li>
+            <li><strong>Each plant counts its fuel differently:</strong> for the steam units the report gives fuel oil (MFO) in kilolitres and days of operation, and diesel (HSD) as a number of start-ups. For combined-cycle Block 1 it gives diesel in kilolitres and days of operation.</li>
+            <li><strong>The cost is hidden inside a sentence:</strong> the cost per kWh and the gas use are written as one sentence at the bottom of the report, not in number cells.</li>
+            <li><strong>Nobody wants to change the template:</strong> adding new columns means changing a report the team uses every day.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Stok bahan bakar menentukan berapa lama pembangkit bisa jalan:</strong> angka ini penting, tapi letaknya di pojok kanan sheet Excel.</li>
+            <li><strong>Setiap pembangkit menghitung bahan bakarnya dengan cara berbeda:</strong> untuk PLTU, laporan mencatat minyak bakar (MFO) dalam kiloliter dan hari operasi, serta solar (HSD) dalam jumlah start. Untuk PLTGU Blok 1, laporan mencatat HSD dalam kiloliter dan hari operasi.</li>
+            <li><strong>Angka biaya tersembunyi di dalam kalimat:</strong> biaya per kWh dan pemakaian gas ditulis sebagai satu kalimat di bagian bawah laporan, bukan di sel angka.</li>
+            <li><strong>Tidak ada yang mau mengubah template:</strong> menambah kolom baru berarti mengubah laporan yang dipakai tim setiap hari.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Read the Sentence, Do Not Change the Report:</strong> two simple patterns pick the cost and the gas use out of the sentence that is already there.</li>
+            <li><strong>Stock Shown Exactly as in Excel:</strong> “15564 kL, 8.6 hari operasi” appears just like in the report, units included.</li>
+            <li><strong>One Panel per Topic:</strong> fuel stock, yesterday’s fuel cost and gas use each get their own box with a green title.</li>
+            <li><strong>Saved for Every Block:</strong> cost and gas use are read from all three sheets at upload time, so the data is ready if other blocks get a panel later.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Baca Kalimatnya, Jangan Ubah Laporannya:</strong> dua pola sederhana mengambil angka biaya dan pemakaian gas dari kalimat yang sudah ada.</li>
+            <li><strong>Stok Tampil Persis Seperti di Excel:</strong> “15564 kL, 8.6 hari operasi” tampil sama seperti di laporan, lengkap dengan satuannya.</li>
+            <li><strong>Satu Panel per Topik:</strong> stok BBM, biaya bahan bakar kemarin, dan pemakaian gas masing-masing punya kotak sendiri dengan judul hijau.</li>
+            <li><strong>Disimpan untuk Semua Blok:</strong> biaya dan pemakaian gas dibaca dari ketiga sheet saat upload, jadi datanya sudah siap kalau blok lain nanti diberi panel.</li>
+          </ul>
+
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+              <span data-lang="en">One sentence, two numbers</span>
+              <span data-lang="id">Satu kalimat, dua angka</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">How the sentence is read</span><span data-lang="id">Cara kalimatnya dibaca</span>
+            </p>
+            <p class="mt-3 px-4 py-3 rounded-xl bg-slate-900 text-emerald-300 font-mono text-xs sm:text-sm leading-relaxed">BIAYA BAHAN BAKAR KEMARIN : Rp 1210,62 / kWh. Pemakaian Gas : 49183 MMBTU</p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Sheet</span><span data-lang="id">Sheet</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Cost per kWh (number after “Rp”)</span><span data-lang="id">Biaya per kWh (angka setelah “Rp”)</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Gas use (text after “Pemakaian Gas :”)</span><span data-lang="id">Pemakaian gas (teks setelah “Pemakaian Gas :”)</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">PLTU 45</td>
+                    <td class="py-2.5 pr-4">1210,62 / kWh</td>
+                    <td class="py-2.5 pr-4">49183 MMBTU</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">PLTGU BLOK 1</td>
+                    <td class="py-2.5 pr-4">1690,05 / kWh</td>
+                    <td class="py-2.5 pr-4">29271 MMBTU</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">PLTGU BLOK 2</td>
+                    <td class="py-2.5 pr-4">967,75 / kWh</td>
+                    <td class="py-2.5 pr-4">81394 MMBTU</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">MMBTU is the usual unit for gas: one million British thermal units. kL is kilolitres. The comma in 1210,62 is the Indonesian decimal mark, and the pattern keeps it as written.</span>
+              <span data-lang="id">MMBTU adalah satuan yang biasa dipakai untuk gas: satu juta British thermal unit. kL adalah kiloliter. Koma di 1210,62 adalah tanda desimal, dan polanya mempertahankan tulisan itu apa adanya.</span>
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Where It Comes From: the PLTU 45 Sheet</span>
+                <span data-lang="id">Asal Datanya: Sheet PLTU 45</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Excel workbook · sheet PLTU 45 · fuel box and bottom line</span>
+                  <span data-lang="id">Workbook Excel · sheet PLTU 45 · kotak BBM dan baris terbawah</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/workbook-pltu-45-fuel-B2DGT2KN.jpg" width="1440" height="355" loading="lazy" alt="Lower part of the dark Excel sheet PLTU 45: on the right a box PERSEDIAAN BBM with MFO 15564 kL, 8.6 hari operasi, HSD 3 kali start; along the bottom a green sentence BIAYA BAHAN BAKAR KEMARIN : Rp 1210,62 / kWh. Pemakaian Gas : 49183 MMBTU (sample data)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The PERSEDIAAN BBM (fuel stock) box on the right holds the fuel oil stock in kilolitres, how many days of operation that covers, and the diesel stock counted in start-ups. The green line below it is the sentence that the fuel cost and gas use are read from.</span>
+                <span data-lang="id">Kotak PERSEDIAAN BBM di kanan berisi stok MFO dalam kiloliter, cukup untuk berapa hari operasi, dan stok HSD yang dihitung dalam jumlah start. Baris hijau di bawahnya adalah kalimat yang dibaca untuk biaya bahan bakar dan pemakaian gas.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Fuel Stock Panel:</strong> fuel oil and diesel stock with days of operation left for PLTU 4-5, and diesel stock for Block 1.</li>
+            <li><strong>Yesterday’s Fuel Cost:</strong> the cost per kWh, taken from the report sentence.</li>
+            <li><strong>Gas Use:</strong> yesterday’s total gas in MMBTU, from the same sentence.</li>
+            <li><strong>Read for All Three Blocks:</strong> cost and gas use are saved for PLTU 4-5, Block 1 and Block 2 on every upload.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Panel Persediaan BBM:</strong> stok MFO dan HSD beserta sisa hari operasi untuk PLTU 4-5, dan stok HSD untuk PLTGU Blok 1.</li>
+            <li><strong>Biaya Bahan Bakar Kemarin:</strong> biaya per kWh, diambil dari kalimat di laporan.</li>
+            <li><strong>Pemakaian Gas:</strong> total gas kemarin dalam MMBTU, dari kalimat yang sama.</li>
+            <li><strong>Dibaca untuk Tiga Blok:</strong> biaya dan pemakaian gas tersimpan untuk PLTU 4-5, Blok 1, dan Blok 2 di setiap upload.</li>
+          </ul>
+
+          <!-- Honest limits -->
+          <h2 data-lang="en">Limits Worth Knowing</h2>
+          <h2 data-lang="id">Batasan yang Perlu Diketahui</h2>
+          <ul data-lang="en">
+            <li><strong>“Rp” disappears on screen:</strong> the pattern only keeps what comes after “Rp”, so the panel says “1210,62 / kWh” without the currency.</li>
+            <li><strong>It depends on the exact wording:</strong> if the sentence is written slightly differently, for example “Pemakaian gas” in lower case or without the space before the colon, the value comes out empty without any warning.</li>
+            <li><strong>Only shown on PLTU 4-5 so far:</strong> the cost and gas use for Block 1 and Block 2 are saved but have no panel yet, and Block 2 has no fuel stock panel either.</li>
+            <li><strong>Days left are calculated in Excel:</strong> the app only shows the result, so if the Excel formula is off, the number on screen is off too.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tulisan “Rp” hilang di layar:</strong> pola hanya mengambil yang ada setelah “Rp”, jadi panel menampilkan “1210,62 / kWh” tanpa mata uangnya.</li>
+            <li><strong>Bergantung pada susunan kalimat:</strong> kalau kalimatnya ditulis sedikit berbeda, misalnya “Pemakaian gas” dengan huruf kecil atau tanpa spasi sebelum titik dua, nilainya akan kosong tanpa peringatan.</li>
+            <li><strong>Baru tampil di PLTU 4-5:</strong> biaya dan pemakaian gas Blok 1 dan Blok 2 sudah tersimpan, tapi belum ada panelnya. Blok 2 juga belum punya panel stok BBM.</li>
+            <li><strong>Sisa hari operasi dihitung di Excel:</strong> aplikasi hanya menampilkan hasilnya, jadi kalau rumus di Excel keliru, angka di layar ikut keliru.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Days of fuel left, right there</span>
+                <span data-lang="id">Sisa hari bahan bakar langsung terlihat</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Stock and days of operation are on the same screen as the KPIs.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Stok dan sisa hari operasi ada di layar yang sama dengan KPI.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Yesterday’s cost without opening a file</span>
+                <span data-lang="id">Biaya kemarin tanpa membuka file</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The fuel cost per kWh is visible to anyone looking at the dashboard.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Biaya bahan bakar per kWh terlihat oleh siapa pun yang melihat dashboard.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The report template stays the same</span>
+                <span data-lang="id">Template laporan tetap sama</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The team keeps writing the same sentence as always. The app is the one that adapts.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Tim tetap menulis kalimat yang sama seperti biasa. Aplikasi yang menyesuaikan diri.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="fuel-stock-and-cost-from-an-excel-sentence"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

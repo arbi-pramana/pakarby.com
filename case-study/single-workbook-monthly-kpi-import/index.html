@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>One Excel Upload Feeds Every Dashboard — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: the performance team keeps working in its own evaluation workbook. One upload reads it with nine importers for five units, takes the report date from the file, turns #VALUE! cells into empty values and skips days that are already stored." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/single-workbook-monthly-kpi-import/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="One Excel Upload Feeds Every Dashboard — Case Study" />
+    <meta property="og:description" content="The team keeps its evaluation workbook. One upload runs nine importers for five units, takes the date from the file and skips days already stored." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/single-workbook-monthly-kpi-import/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="One Excel Upload Feeds Every Dashboard — Case Study" />
+    <meta name="twitter:description" content="The team keeps its evaluation workbook. One upload runs nine importers for five units, takes the date from the file and skips days already stored." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "One Excel Upload Feeds Every Dashboard",
+        "url": "https://www.pakarby.com/case-study/single-workbook-monthly-kpi-import/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Arby Pramana",
+          "url": "https://www.pakarby.com/"
+        },
+        "about": "Power Generation (Combined-Cycle & Steam Power Plant)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-UFYazYsQ.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BGZaoSUD.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-_e_la-fT.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-Q1vLI0qJ.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • The workbook screenshots are the sample evaluation workbook that ships with the project (public/excel/evaluasi.xlsx),
+      rendered to HTML with PhpSpreadsheet. Admin screenshots come from a local copy of the application: the workbook
+      was uploaded through the app's own form, starting from empty tables. The operator's name, logo and unit code are
+      hidden (the unit-total code is shown as "UNIT TOTAL"). Locally the upload needed a higher PHP memory limit than
+      the 128 MB default, see "What We Found When Running the Sample".
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #110</span>
+                <span data-lang="id">Studi Kasus #110</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">One Excel Upload Feeds Every Dashboard</span>
+              <span data-lang="id">Satu Kali Upload Excel untuk Mengisi Semua Dashboard</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">The Team Keeps Its Workbook, and the System Reads It</span>
+              <span data-lang="id">Tim Tetap Memakai Workbook-nya, Sistem yang Membacanya</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Combined-Cycle &amp; Steam Power Generation Unit — Power Generation (3 Combined-Cycle Blocks + 2 Steam Units)</span>
+                <span data-lang="id">Unit Pembangkitan PLTGU &amp; PLTU — Pembangkitan (3 Blok PLTGU + 2 Unit PLTU)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer &amp; System Architect</span>
+                <span data-lang="id">Fullstack Engineer &amp; System Architect</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">No Retyping, the Workbook Stays the Source &amp; Safe Daily Data</span>
+                <span data-lang="id">Tanpa Ketik Ulang, Workbook Tetap Jadi Sumber &amp; Data Harian yang Aman</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">One upload form, 9 importers for 5 units, a fixed cell map per sheet, the report date read from the file, #VALUE! stored as empty, days already stored skipped, and an import log that sets the dashboard date</span>
+                <span data-lang="id">Satu form upload, 9 importer untuk 5 unit, peta sel tetap per sheet, tanggal laporan dibaca dari file, #VALUE! disimpan kosong, hari yang sudah tersimpan dilewati, dan log impor yang menentukan tanggal dashboard</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Sample workbook · "Evaluasi Harian" sheet · May 2020</span>
+                  <span data-lang="id">Workbook sampel · Sheet "Evaluasi Harian" · Mei 2020</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/workbook-daily-sheet-DFeTiAqt.jpg" width="1440" height="1167" alt="Excel sheet with four blocks: EAF HARIAN/MINGGUAN and EFOR HARIAN/MINGGUAN on the left, NPHR HARIAN/MINGGUAN and CF HARIAN/MINGGUAN on the right. Each block has a TANGGAL column with days 1 to 31 and one column per unit, such as PLTU 4, PLTU 5, PLTU 45, GTG 1.1, PLTGU BLOK 1, UNIT TOTAL and PLTGU BLOK 2. EAF shows 100.00 for most units up to day 19 and 0.00 from day 20. Several NPHR cells show #VALUE! and #DIV/0! (sample data, unit code hidden)" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">This is the workbook the performance team already keeps. One sheet has a block per KPI, one row per day and one column per unit. The importers read fixed columns from it. Some cells hold Excel errors such as #VALUE! and #DIV/0! (in the NPHR block); those are stored as empty instead of breaking the upload. Days after the report date (20 to 31 May) are still zero. The frame scrolls.</span>
+              <span data-lang="id">Inilah workbook yang sudah dipakai tim kinerja. Satu sheet punya satu blok per KPI, satu baris per hari, dan satu kolom per unit. Importer membaca kolom-kolom tetap dari sini. Beberapa sel berisi error Excel seperti #VALUE! dan #DIV/0! (di blok NPHR); sel seperti itu disimpan kosong, bukan membuat upload gagal. Hari setelah tanggal laporan (20 sampai 31 Mei) masih bernilai nol. Frame bisa digulir.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            The plant's performance team already maintains a <strong>monthly evaluation workbook</strong>: daily KPIs for every unit, a summary sheet per block, gas and fuel figures, outage hours and the status of each generator. Rather than asking anyone to type those numbers into a new system, the admin <strong>uploads the same workbook once</strong>.
+          </p>
+          <p data-lang="id">
+            Tim kinerja pembangkit sudah mengelola <strong>workbook evaluasi bulanan</strong>: KPI harian setiap unit, sheet ringkasan per blok, angka gas dan BBM, jam outage, dan status setiap generator. Daripada meminta orang mengetik ulang angka-angka itu ke sistem baru, admin cukup <strong>mengunggah workbook yang sama sekali saja</strong>.
+          </p>
+          <p data-lang="en">
+            One button runs <strong>nine importers</strong>, each reading its own part of the file for <strong>five units</strong>. The <strong>report date comes from the file itself</strong>, Excel errors become empty values, and <strong>days that are already stored are skipped</strong>, so pressing upload twice does not double the daily data. When the upload finishes, every dashboard shows the new date.
+          </p>
+          <p data-lang="id">
+            Satu tombol menjalankan <strong>sembilan importer</strong>, masing-masing membaca bagiannya sendiri dari file untuk <strong>lima unit</strong>. <strong>Tanggal laporan diambil dari file itu sendiri</strong>, error Excel menjadi nilai kosong, dan <strong>hari yang sudah tersimpan dilewati</strong>, jadi menekan upload dua kali tidak menggandakan data harian. Begitu upload selesai, semua dashboard menampilkan tanggal yang baru.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>The data already exists:</strong> the numbers are in a workbook the team trusts and updates. A system that asks them to enter it again will be ignored or fall behind.</li>
+            <li><strong>A lot of numbers:</strong> five units, up to 31 days, six daily KPIs, plus summaries, gas, fuel and outage figures. Typing that by hand every month invites mistakes.</li>
+            <li><strong>The workbook is not clean:</strong> it is full of formulas, and some cells end up as #VALUE! or #DIV/0!.</li>
+            <li><strong>Which day is this report for?:</strong> the dashboards need to know the report date, and it should not depend on someone picking it correctly in a form.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Datanya sudah ada:</strong> angka-angkanya ada di workbook yang dipercaya dan diperbarui tim. Sistem yang meminta mereka memasukkan ulang akan diabaikan atau tertinggal.</li>
+            <li><strong>Angkanya banyak:</strong> lima unit, sampai 31 hari, enam KPI harian, ditambah ringkasan, gas, BBM, dan outage. Mengetik semua itu setiap bulan rawan salah.</li>
+            <li><strong>Workbook-nya tidak bersih:</strong> penuh rumus, dan beberapa sel berakhir sebagai #VALUE! atau #DIV/0!.</li>
+            <li><strong>Laporan ini untuk tanggal berapa?:</strong> dashboard perlu tahu tanggal laporan, dan itu sebaiknya tidak bergantung pada orang yang memilihnya dengan benar di form.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Keep Their Workbook:</strong> the system adapts to the file, not the other way round. The only rules for the team: no merged cells in the read areas, and paste values instead of formulas before uploading.</li>
+            <li><strong>A Fixed Map of Cells:</strong> each importer knows where its numbers are: a block of rows and a column per unit on the daily sheet, or fixed cells such as C9 (actual) and C11 (target) on a unit sheet.</li>
+            <li><strong>Date from the File:</strong> the report date is read from cell A1 of the cumulative sheet, stored there as an Excel date number and converted. There is no date field to fill in.</li>
+            <li><strong>Skip What Is Already There:</strong> before saving a daily value, the importer checks whether that unit and day already exist. If they do, it leaves them alone.</li>
+            <li><strong>Errors Become Empty:</strong> a cell that says #VALUE! or #DIV/0! is stored as an empty value, so one broken formula does not stop the whole upload.</li>
+            <li><strong>An Import Log Sets the Date:</strong> each upload writes its report date to a small log. The dashboards read the latest entry to decide which seven days to show.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Pakai Workbook Mereka:</strong> sistem yang menyesuaikan diri dengan file, bukan sebaliknya. Aturan untuk tim hanya dua: tidak ada sel yang di-merge di area yang dibaca, dan paste sebagai nilai (bukan rumus) sebelum upload.</li>
+            <li><strong>Peta Sel yang Tetap:</strong> setiap importer tahu letak angkanya: satu blok baris dan satu kolom per unit di sheet harian, atau sel tetap seperti C9 (realisasi) dan C11 (target) di sheet unit.</li>
+            <li><strong>Tanggal dari File:</strong> tanggal laporan dibaca dari sel A1 di sheet kumulatif, yang tersimpan sebagai angka tanggal Excel lalu dikonversi. Tidak ada kolom tanggal yang perlu diisi.</li>
+            <li><strong>Lewati yang Sudah Ada:</strong> sebelum menyimpan nilai harian, importer mengecek apakah unit dan hari itu sudah ada. Kalau sudah, dibiarkan.</li>
+            <li><strong>Error Jadi Kosong:</strong> sel yang berisi #VALUE! atau #DIV/0! disimpan sebagai nilai kosong, jadi satu rumus yang rusak tidak menghentikan seluruh upload.</li>
+            <li><strong>Log Impor Menentukan Tanggal:</strong> setiap upload mencatat tanggal laporannya di log kecil. Dashboard membaca entri terbaru untuk menentukan tujuh hari mana yang ditampilkan.</li>
+          </ul>
+
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+              <span data-lang="en">One upload, nine importers</span>
+              <span data-lang="id">Satu upload, sembilan importer</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">Workbook → importer → </span><span data-lang="id">Workbook → importer → </span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">What</span><span data-lang="id">Apa</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Where in the workbook</span><span data-lang="id">Letaknya di workbook</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Stored as</span><span data-lang="id">Disimpan sebagai</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">EAF &amp; CF</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">"Evaluasi Harian": a block of 31 rows, one column per unit</span><span data-lang="id">"Evaluasi Harian": blok 31 baris, satu kolom per unit</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">One value per unit and day</span><span data-lang="id">Satu nilai per unit dan hari</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">EFOR, SOF &amp; PSST</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">"Evaluasi Harian": three more blocks</span><span data-lang="id">"Evaluasi Harian": tiga blok lainnya</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">One value per unit and day</span><span data-lang="id">Satu nilai per unit dan hari</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">NPHR</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">"Evaluasi Harian": actual and target columns per unit</span><span data-lang="id">"Evaluasi Harian": kolom realisasi dan target per unit</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Actual and target per unit and day</span><span data-lang="id">Realisasi dan target per unit dan hari</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">KPI summary</span><span data-lang="id">Ringkasan KPI</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Each unit sheet: fixed cells for the 7 KPIs and their targets</span><span data-lang="id">Setiap sheet unit: sel tetap untuk 7 KPI dan targetnya</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">One row per unit and report date</span><span data-lang="id">Satu baris per unit dan tanggal laporan</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Gas daily &amp; cumulative</span><span data-lang="id">Gas harian &amp; kumulatif</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">"Evaluasi Kumulatif": share per supplier</span><span data-lang="id">"Evaluasi Kumulatif": porsi per pemasok</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Whole percentages per unit and date</span><span data-lang="id">Persen bulat per unit dan tanggal</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Fuel stock</span><span data-lang="id">Stok BBM</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Each unit sheet: HSD and MFO text</span><span data-lang="id">Setiap sheet unit: teks HSD dan MFO</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Text per unit and date</span><span data-lang="id">Teks per unit dan tanggal</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Outage hours</span><span data-lang="id">Jam outage</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">"Evaluasi Kumulatif": allocated and remaining hours</span><span data-lang="id">"Evaluasi Kumulatif": jam jatah dan sisa</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">POH, MOH, FOH, FO1 per unit and date</span><span data-lang="id">POH, MOH, FOH, FO1 per unit dan tanggal</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Status ticker</span><span data-lang="id">Running text status</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Each unit sheet: status rows per generator</span><span data-lang="id">Setiap sheet unit: baris status per generator</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">A list of lines per unit and date</span><span data-lang="id">Daftar baris per unit dan tanggal</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A Unit Sheet: the KPI Summary</span>
+                <span data-lang="id">Sheet Unit: Ringkasan KPI</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Sample workbook · "PLTU 45" sheet</span>
+                  <span data-lang="id">Workbook sampel · Sheet "PLTU 45"</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/workbook-unit-sheet-C1s0gH14.jpg" width="1440" height="900" loading="lazy" alt="Dark Excel sheet for PLTU 45 dated 19-May-20. Top rows: PLTU 4 and PLTU 5 RESERVE SHUTDOWN with EOH 7204.18 and 16322.45, JUMLAH START 2020 and OH BERIKUTNYA dates. Below: boxes for EAF (%), EFOR (%), SOF (%), NPHR (kCal/kWh), SdOF (kali/unit), PSST (%) and CF (%), each with REALISASI, TARGET SEMESTER 1 and PENCAPAIAN, for example EAF 78.88, 99.55, 79.23%. Right: PERSEDIAAN BBM with MFO 12942 kL 7.2 hari operasi and HSD 4 kali start (sample data)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Each block has a sheet like this one for the steam units. The KPI summary importer reads the actual and target cells of each box, the status rows at the top become the scrolling ticker, and the fuel box becomes the fuel stock panel. Note that the workbook already computes its own achievement; the dashboard computes it again from actual and target.</span>
+                <span data-lang="id">Setiap blok punya sheet seperti ini, contohnya untuk unit PLTU. Importer ringkasan KPI membaca sel realisasi dan target di setiap kotak, baris status di atas menjadi running text, dan kotak BBM menjadi panel stok BBM. Perhatikan bahwa workbook sudah menghitung pencapaiannya sendiri; dashboard menghitungnya lagi dari realisasi dan target.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Upload: One File, One Button</span>
+                <span data-lang="id">Upload: Satu File, Satu Tombol</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin · Dashboard · evaluasi.xlsx chosen</span>
+                  <span data-lang="id">Admin · Dashboard · evaluasi.xlsx dipilih</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/admin-import-chosen-BnZhgt4O.jpg" width="1440" height="900" loading="lazy" alt="Admin dashboard with two cards: Import Excel with a file input showing evaluasi.xlsx and a Submit button, and Rollback Database with Tanggal Awal and Tanggal Akhir date fields and a Rollback button (sample data)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The whole import is one file input and a Submit button on the admin dashboard. There is no form to fill in, because everything the importers need, including the date, is in the file.</span>
+                <span data-lang="id">Seluruh proses impor hanyalah satu input file dan tombol Submit di dashboard admin. Tidak ada form yang perlu diisi, karena semua yang dibutuhkan importer, termasuk tanggalnya, ada di dalam file.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Done: "Data Telah Tersimpan"</span>
+                <span data-lang="id">Selesai: "Data Telah Tersimpan"</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin · Dashboard · after the upload</span>
+                  <span data-lang="id">Admin · Dashboard · setelah upload</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/admin-import-saved-DpgsGtXL.jpg" width="1440" height="900" loading="lazy" alt="Admin dashboard with a green message Data Telah Tersimpan above the Import Excel and Rollback Database cards (sample data)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">After a few seconds the page comes back with "Data Telah Tersimpan" (data saved). In this run, starting from empty tables, the upload stored 155 daily EAF rows (5 units × 31 days), 5 KPI summary rows and the outage, fuel, gas and ticker rows for 19 May 2020.</span>
+                <span data-lang="id">Setelah beberapa detik, halaman kembali dengan pesan "Data Telah Tersimpan". Pada percobaan ini, mulai dari tabel kosong, upload menyimpan 155 baris EAF harian (5 unit × 31 hari), 5 baris ringkasan KPI, serta baris outage, BBM, gas, dan running text untuk 19 Mei 2020.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Result: One Row per Unit and Day</span>
+                <span data-lang="id">Hasilnya: Satu Baris per Unit dan Hari</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin · EAF Harian Mingguan</span>
+                  <span data-lang="id">Admin · EAF Harian Mingguan</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/admin-eaf-daily-BeeNVNyL.jpg" width="1440" height="970" loading="lazy" alt="Admin list titled EAF Harian Mingguan with columns Tanggal, Blok, Value and Action, listing rows such as 2020-05-01 PLTU 45 100 (sample data)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Each daily value lands as its own row with date, unit and value. These rows feed the seven-day charts on the dashboards.</span>
+                <span data-lang="id">Setiap nilai harian masuk sebagai baris tersendiri dengan tanggal, unit, dan nilai. Baris-baris inilah yang mengisi grafik tujuh hari di dashboard.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>One Upload Form:</strong> a single file input on the admin dashboard runs every importer in a fixed order: outage, fuel, EAF and CF, EFOR/SOF/PSST, gas daily and cumulative, NPHR, KPI summary and ticker.</li>
+            <li><strong>Five Units per Importer:</strong> each importer reads the same part of the file for PLTU 4-5, Blocks 1, 2 and 3 and the unit total, where that unit has data.</li>
+            <li><strong>Excel Dates Converted:</strong> Excel stores dates as a day count. The importer turns that number into a calendar date, and builds each daily row's date from the month plus the row number.</li>
+            <li><strong>Duplicate Check for Daily Data:</strong> for daily tables, a unit and day that already exist are skipped. Uploading the same file twice leaves the daily data unchanged.</li>
+            <li><strong>Errors Handled:</strong> #VALUE! and #DIV/0! cells become empty values. Percentages written as text, such as "22%", are converted to numbers.</li>
+            <li><strong>Import Log:</strong> every upload records its report date, which the dashboards use to pick their seven-day window.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satu Form Upload:</strong> satu input file di dashboard admin menjalankan semua importer dengan urutan tetap: outage, BBM, EAF dan CF, EFOR/SOF/PSST, gas harian dan kumulatif, NPHR, ringkasan KPI, dan running text.</li>
+            <li><strong>Lima Unit per Importer:</strong> setiap importer membaca bagian file yang sama untuk PLTU 4-5, Blok 1, 2, dan 3, serta total unit, jika unit itu punya datanya.</li>
+            <li><strong>Tanggal Excel Dikonversi:</strong> Excel menyimpan tanggal sebagai jumlah hari. Importer mengubah angka itu menjadi tanggal kalender, lalu menyusun tanggal tiap baris harian dari bulan ditambah nomor barisnya.</li>
+            <li><strong>Cek Duplikat untuk Data Harian:</strong> untuk tabel harian, unit dan hari yang sudah ada dilewati. Mengunggah file yang sama dua kali tidak mengubah data harian.</li>
+            <li><strong>Error Ditangani:</strong> sel #VALUE! dan #DIV/0! menjadi nilai kosong. Persentase yang ditulis sebagai teks, seperti "22%", diubah menjadi angka.</li>
+            <li><strong>Log Impor:</strong> setiap upload mencatat tanggal laporannya, yang dipakai dashboard untuk menentukan rentang tujuh harinya.</li>
+          </ul>
+
+          <!-- Honest limits -->
+          <h2 data-lang="en">What We Found When Running the Sample</h2>
+          <h2 data-lang="id">Temuan Saat Menjalankan Data Sampel</h2>
+          <ul data-lang="en">
+            <li><strong>CF reads the EFOR block:</strong> in the sample workbook the daily CF block sits on the right half of the sheet, but the CF importer reads rows 38 to 68 of each unit's column on the left, which is the EFOR block. The stored daily CF is therefore identical to EFOR, which is why the CF line on the dashboards stays near zero. The fix is to point the CF importer at the CF block.</li>
+            <li><strong>Future days are stored as zero:</strong> the sheet has rows for all 31 days. Days after the report date hold 0.00 and are stored as 0. Because existing days are skipped, a later upload in the same month cannot replace those zeros. The way out is a <a href="/case-study/date-range-import-rollback/">rollback of the month</a> before uploading again.</li>
+            <li><strong>The KPI summary is not checked for duplicates:</strong> unlike the daily tables, the KPI summary importer always adds a row. Uploading the same file twice gives two rows per unit for that date. The rollback case study shows this happening.</li>
+            <li><strong>The file is opened 45 times:</strong> every importer opens the workbook again for every unit. Locally, the upload ran out of PHP's default 128 MB of memory and only worked with a higher limit. Opening the file once and passing the sheets to each importer would fix both speed and memory.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>CF membaca blok EFOR:</strong> di workbook sampel, blok CF harian ada di separuh kanan sheet, tetapi importer CF membaca baris 38 sampai 68 dari kolom tiap unit di sebelah kiri, yaitu blok EFOR. Akibatnya CF harian yang tersimpan sama persis dengan EFOR, dan itulah sebabnya garis CF di dashboard tetap dekat nol. Perbaikannya adalah mengarahkan importer CF ke blok CF.</li>
+            <li><strong>Hari yang belum lewat tersimpan sebagai nol:</strong> sheet punya baris untuk 31 hari. Hari setelah tanggal laporan bernilai 0,00 dan tersimpan sebagai 0. Karena hari yang sudah ada dilewati, upload berikutnya di bulan yang sama tidak bisa mengganti nol tersebut. Jalan keluarnya adalah <a href="/case-study/date-range-import-rollback/">rollback bulan itu</a> sebelum upload ulang.</li>
+            <li><strong>Ringkasan KPI tidak dicek duplikatnya:</strong> berbeda dengan tabel harian, importer ringkasan KPI selalu menambah baris. Mengunggah file yang sama dua kali menghasilkan dua baris per unit untuk tanggal itu. Studi kasus rollback menunjukkan kejadian ini.</li>
+            <li><strong>File dibuka 45 kali:</strong> setiap importer membuka workbook lagi untuk setiap unit. Di lokal, upload kehabisan memori PHP bawaan 128 MB dan baru berhasil dengan batas yang lebih tinggi. Membuka file sekali lalu meneruskan sheet-nya ke setiap importer akan memperbaiki kecepatan sekaligus pemakaian memori.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">No retyping</span>
+                <span data-lang="id">Tanpa ketik ulang</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">A month of daily KPIs for five units, plus summaries, gas, fuel, outage hours and status lines, goes in with one upload instead of hours of data entry.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Satu bulan KPI harian untuk lima unit, ditambah ringkasan, gas, BBM, jam outage, dan baris status, masuk dengan satu kali upload, bukan berjam-jam input data.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The workbook stays the source</span>
+                <span data-lang="id">Workbook tetap jadi sumber</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The team keeps working the way it already does. The system follows the workbook, so the two never tell different stories.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Tim tetap bekerja seperti biasa. Sistem mengikuti workbook, jadi keduanya tidak pernah menunjukkan angka yang berbeda.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Daily data is safe to re-upload</span>
+                <span data-lang="id">Data harian aman di-upload ulang</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Days that are already stored are skipped, so an accidental second upload does not double the charts.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Hari yang sudah tersimpan dilewati, jadi upload kedua yang tidak sengaja tidak menggandakan grafik.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="single-workbook-monthly-kpi-import"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>From the ERP Schedule to the Technician’s Phone with One Excel File — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: the planner exports the preventive maintenance plan from the ERP to Excel and uploads it. Work orders already in the system are skipped, each row is linked to its checklist and workgroup, the jobs appear on the technicians’ phones, and a dashboard shows planned against done each week. 18,685 scheduled jobs were imported since the system went live." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/erp-work-order-schedule-to-phone/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="From the ERP Schedule to the Technician’s Phone with One Excel File — Case Study" />
+    <meta property="og:description" content="Export the plan from the ERP, upload the Excel file, and the jobs reach the right phones with the right checklist. 18,685 jobs imported, 17,355 done." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/erp-work-order-schedule-to-phone/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="From the ERP Schedule to the Technician’s Phone with One Excel File — Case Study" />
+    <meta name="twitter:description" content="Export the plan from the ERP, upload the Excel file, and the jobs reach the right phones with the right checklist. 18,685 jobs imported, 17,355 done." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "From the ERP Schedule to the Technician’s Phone with One Excel File",
+        "url": "https://www.pakarby.com/case-study/erp-work-order-schedule-to-phone/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Arby Pramana",
+          "url": "https://www.pakarby.com/"
+        },
+        "about": "Power Generation (Combined-Cycle & Steam Power Plant) — Preventive Maintenance"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-UFYazYsQ.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BGZaoSUD.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-_e_la-fT.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-Q1vLI0qJ.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the production code (Laravel back office + the Android app, version 2.0.0), run
+    •   against a fresh demo database with fictional people, equipment and work orders. No client data is shown.
+    •   The client logo is removed from every screen and the login logo area is painted over.
+    • Usage numbers (17,960 SPKs, 38 technicians, etc.) are counted from a database snapshot dated 28 December 2023.
+    • The two workbooks are samples made for this page: 42 work orders (00412501–00412542, 3 Aug – 7 Dec 2026) and a
+    •   10-row checklist for a condensate pump. Their column headers are written for readability; the importer reads columns
+    •   by position, not by header. Both were uploaded through the app’s own Import buttons and rendered to HTML with
+    •   PhpSpreadsheet for the images.
+    • The dashboard chart animation was turned off before capture so the bars are drawn in full.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #122</span>
+                <span data-lang="id">Studi Kasus #122</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">From the ERP Schedule to the Technician’s Phone with One Excel File</span>
+              <span data-lang="id">Dari Jadwal ERP ke HP Teknisi Cukup dengan Satu File Excel</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Upload the Plan, Link the Checklist, Watch Planned Against Done</span>
+              <span data-lang="id">Upload Rencana, Hubungkan Checklist, Pantau Rencana vs Selesai</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Combined-Cycle &amp; Steam Power Generation Unit — Power Generation (2 Combined-Cycle Blocks + 2 Steam Units)</span>
+                <span data-lang="id">Unit Pembangkitan PLTGU &amp; PLTU — Pembangkitan (2 Blok PLTGU + 2 Unit PLTU)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer (part of a small development team)</span>
+                <span data-lang="id">Fullstack Engineer (part of a small development team)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">No Retyping of the ERP Plan, Safe Re-Uploads &amp; One Number for “Done This Week”</span>
+                <span data-lang="id">Tanpa Ketik Ulang Rencana dari ERP, Upload Ulang Aman &amp; Satu Angka untuk “Selesai Minggu Ini”</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">An Import button for the work order plan exported from the ERP (rows already in the system are skipped, and a failed file changes nothing), an Import button for checklists, task numbers that tie a checklist to a piece of equipment, and a dashboard with planned, done and not done per week plus the jobs that are due</span>
+                <span data-lang="id">Tombol Import untuk rencana work order yang diekspor dari ERP (baris yang sudah ada dilewati, dan file yang gagal tidak mengubah apa pun), tombol Import untuk checklist, task number yang menghubungkan checklist dengan peralatan, dan dashboard berisi rencana, selesai, dan belum selesai per minggu serta daftar pekerjaan yang jatuh tempo</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin · Work Order dashboard</span>
+                  <span data-lang="id">Admin · Dashboard Work Order</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/plan-vs-done-B6rs4wut.jpg" width="1440" height="1385" alt="Work Order dashboard for 02/11/2026 to 11/12/2026, all workgroups: a bar chart per week with Belum Dikerjakan (not done, red), Sudah Dikerjakan (done, green) and Total Work Orders (blue); every job done in the first four weeks, 4 not done in the week of 30 November and 3 not done with 1 done in the week of 7 December. Below, a pie chart and a Work Order Due Date list starting with 00412539 PM 1 MINGGUAN CIRC WATER PUMP NO.2 due 07 December 2026 (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">Six weeks of the imported plan. Green is done, red is not done yet, blue is the total. The list on the right shows the jobs that are still open, newest due date first, so the planner knows who to call.</span>
+              <span data-lang="id">Enam minggu dari rencana yang di-import. Hijau sudah dikerjakan, merah belum, biru totalnya. Daftar di kanan menampilkan pekerjaan yang masih terbuka, dari jatuh tempo terbaru, jadi perencana tahu siapa yang perlu dihubungi.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            The plant plans its preventive maintenance in an ERP system. That plan is where every SPK starts. Typing it again into the maintenance app, job by job, would take hours every month and invite mistakes.
+          </p>
+          <p data-lang="id">
+            Pembangkit menyusun rencana pemeliharaan rutin di sistem ERP. Dari rencana itulah setiap SPK berawal. Mengetik ulang rencana itu ke aplikasi pemeliharaan, satu per satu, akan makan waktu berjam-jam setiap bulan dan rawan salah.
+          </p>
+          <p data-lang="en">
+            So the planner <strong>exports the plan to Excel and uploads it</strong>. The app <strong>skips work orders it already has</strong>, links each job to <strong>the right checklist and workgroup</strong>, and the jobs appear on the technicians’ phones. A dashboard then shows, week by week, <strong>how much of the plan is done</strong>.
+          </p>
+          <p data-lang="id">
+            Karena itu perencana cukup <strong>mengekspor rencana ke Excel lalu meng-upload-nya</strong>. Aplikasi <strong>melewati work order yang sudah ada</strong>, menghubungkan setiap pekerjaan dengan <strong>checklist dan workgroup yang tepat</strong>, dan pekerjaannya muncul di HP teknisi. Dashboard lalu menampilkan, minggu demi minggu, <strong>berapa banyak rencana yang sudah selesai</strong>.
+          </p>
+          <p data-lang="en">
+            By the end of 2023, <strong>18,685 scheduled jobs</strong> had come in this way, and <strong>17,355 (92.9%)</strong> were marked done.
+          </p>
+          <p data-lang="id">
+            Sampai akhir 2023, <strong>18.685 jadwal pekerjaan</strong> masuk dengan cara ini, dan <strong>17.355 (92,9%)</strong> tercatat selesai.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>The plan already exists:</strong> the ERP holds every work order with its dates, equipment and workgroup. Retyping it is wasted work.</li>
+            <li><strong>Exports overlap:</strong> this week’s export still contains last week’s jobs. Uploading it must not create the same job twice.</li>
+            <li><strong>A work order alone is not a checklist:</strong> the ERP says “weekly check of pump 1”. The technician needs the actual lines to check, in the right order, with units.</li>
+            <li><strong>“How are we doing this week?”:</strong> without a count of planned against done, the answer means walking around and asking.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Rencananya sudah ada:</strong> ERP sudah menyimpan setiap work order lengkap dengan tanggal, peralatan, dan workgroup. Mengetik ulang hanya buang tenaga.</li>
+            <li><strong>Hasil ekspor saling tumpang tindih:</strong> ekspor minggu ini masih berisi pekerjaan minggu lalu. Meng-upload-nya tidak boleh membuat pekerjaan yang sama dua kali.</li>
+            <li><strong>Work order saja bukan checklist:</strong> ERP hanya menyebut “pengecekan mingguan pompa 1”. Teknisi butuh baris-baris pengecekan yang sebenarnya, berurutan, lengkap dengan satuan.</li>
+            <li><strong>“Minggu ini sudah sampai mana?”:</strong> tanpa hitungan rencana dibanding selesai, jawabannya harus dicari dengan berkeliling dan bertanya.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Use the ERP Export as It Is:</strong> no new template for the planner. The importer reads the columns the export already has.</li>
+            <li><strong>The Work Order Number Is the Key:</strong> if a work order number is already in the system, that row is skipped. The same file can be uploaded twice without harm.</li>
+            <li><strong>All or Nothing:</strong> the whole file is saved in one go. If one row fails, nothing from that file is saved, so there is never a half-imported plan.</li>
+            <li><strong>A Code Links the Job to Its Checklist:</strong> each row carries a standard job code such as XPA21A. The same code names the checklist and the equipment it belongs to (the “task number”).</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Pakai Hasil Ekspor ERP Apa Adanya:</strong> tidak ada template baru untuk perencana. Aplikasi membaca kolom yang memang sudah ada di hasil ekspor.</li>
+            <li><strong>Nomor Work Order Jadi Kunci:</strong> kalau nomor work order sudah ada di sistem, baris itu dilewati. File yang sama bisa di-upload dua kali tanpa masalah.</li>
+            <li><strong>Semua atau Tidak Sama Sekali:</strong> seluruh file disimpan sekaligus. Kalau satu baris gagal, tidak ada isi file itu yang tersimpan, jadi tidak pernah ada rencana yang setengah masuk.</li>
+            <li><strong>Kode Menghubungkan Pekerjaan dengan Checklist:</strong> setiap baris membawa kode standard job seperti XPA21A. Kode yang sama menjadi nama checklist dan peralatannya (disebut “task number”).</li>
+          </ul>
+
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+              <span data-lang="en">How one row becomes a job on a phone</span>
+              <span data-lang="id">Bagaimana satu baris menjadi pekerjaan di HP</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">Four columns do most of the work</span><span data-lang="id">Empat kolom yang paling menentukan</span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Column in the export</span><span data-lang="id">Kolom di hasil ekspor</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Example</span><span data-lang="id">Contoh</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">What the app does with it</span><span data-lang="id">Yang dilakukan aplikasi</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Work order</span><span data-lang="id">Work order</span></td>
+                    <td class="py-2.5 pr-4">00412501</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Skips the row if this number is already in the system</span><span data-lang="id">Melewati baris kalau nomor ini sudah ada di sistem</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Standard job</span><span data-lang="id">Standard job</span></td>
+                    <td class="py-2.5 pr-4">XPA21A</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Finds the task number, and with it the equipment and the checklist</span><span data-lang="id">Mencari task number, dan dari situ peralatan serta checklist-nya</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Work group</span><span data-lang="id">Work group</span></td>
+                    <td class="py-2.5 pr-4">MECH2</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Decides whose phones the job appears on</span><span data-lang="id">Menentukan di HP siapa pekerjaan ini muncul</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Originator</span><span data-lang="id">Originator</span></td>
+                    <td class="py-2.5 pr-4">8800211</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Links the job to the person who raised it, by employee number</span><span data-lang="id">Menghubungkan pekerjaan dengan pembuatnya, lewat NIK</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">Plan start and finish dates, the description and the raised date are copied as they are.</span>
+              <span data-lang="id">Tanggal mulai dan selesai rencana, deskripsi, dan tanggal dibuat disalin apa adanya.</span>
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8 items-start">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">1. The Plan, Exported from the ERP</span>
+                <span data-lang="id">1. Rencana, Hasil Ekspor dari ERP</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Excel · sample work order plan</span>
+                  <span data-lang="id">Excel · contoh rencana work order</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/wo-plan-workbook-B6mQm9gY.jpg" width="2000" height="430" loading="lazy" alt="Excel sheet with columns Description, Work Order, Equipment No, Equipment Desc, Equipment Ref, WO Type, Originator, Plan Start, Plan Finish, Priority, Raised Date, Std Job, Maint Type, Status and Work Group; rows such as PM 1 MINGGUAN CIRC WATER PUMP NO.1, 00412501, MC21451, CIRC WATER SYS. PUMP NO.1 BLOK 2, MC21PAC10AP001, PM, 8800211, 2026-08-03, 2026-08-07, XPA21A, MECH2, and 29 more rows (fictional demo data, column names written for this sample)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">A sample of 42 work orders from August to December. The planner uploads the file as it comes out of the ERP.</span>
+                <span data-lang="id">Contoh 42 work order dari Agustus sampai Desember. Perencana meng-upload file seperti apa adanya dari ERP.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">2. Imported, Linked and Ready</span>
+                <span data-lang="id">2. Sudah Masuk, Terhubung, dan Siap</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin · Standard Job</span>
+                  <span data-lang="id">Admin · Standard Job</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/imported-schedule-CR4Z9Q-s.jpg" width="1440" height="922" loading="lazy" alt="List of Standard Job with Export and Import buttons, filters for plan date and workgroup, and rows with task number id, a See Detail link, the description, work order numbers 00412501 to 00412507, standard job numbers XPA21A and XMV21A and workgroup MECH2 (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">After the upload each row has its task number. “See Detail” opens the checklist that will appear on the phone. Uploading the same file again still leaves 42 jobs.</span>
+                <span data-lang="id">Setelah upload, setiap baris punya task number. “See Detail” membuka checklist yang akan muncul di HP. Meng-upload file yang sama sekali lagi tetap menghasilkan 42 pekerjaan.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">3. Checklists Can Come from Excel Too</span>
+                <span data-lang="id">3. Checklist Juga Bisa dari Excel</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Excel · sample checklist</span>
+                  <span data-lang="id">Excel · contoh checklist</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/checklist-workbook-BRh0QR4s.jpg" width="1600" height="427" loading="lazy" alt="Excel sheet with columns instruction_name, value_type, instruction_type, standard_job_number and parameter; rows for XCP21A such as TOOL: heading, CONDENSATE PUMP heading, 1. PERIKSA KEBOCORAN MECHANICAL SEAL text instruction, and number instructions for vibration (VIBRATION), bearing temperature (TEMPERATURE), discharge pressure (PRESSURE) and motor current (CURRENT) (fictional demo data)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">One row per line: headings, text checks and number checks with their unit. The unit name is matched to the unit list during import.</span>
+                <span data-lang="id">Satu baris untuk setiap baris checklist: judul, pengecekan teks, dan pengecekan angka beserta satuannya. Nama satuan dicocokkan dengan daftar satuan saat import.</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-2 gap-8 items-start">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">4. The Checklist Behind a Task Number</span>
+                <span data-lang="id">4. Checklist di Balik Task Number</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin · Task Number detail</span>
+                  <span data-lang="id">Admin · Detail Task Number</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/task-number-detail-DRhlFMbg.jpg" width="1200" height="999" loading="lazy" alt="Task Number Detail for equipment MC21451 listing the job instructions: TOOL, KUNCI PAS 17 &amp; 19 MM, VIBRATION METER, THERMOGUN, MATERIAL, MAJUN, SARUNG TANGAN, GREASE, POMPA and the first checks for the pump (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The task number ties checklist XPA21A to the circulating water pump. This is the exact list the technician will see.</span>
+                <span data-lang="id">Task number menghubungkan checklist XPA21A dengan pompa air pendingin. Inilah daftar yang nanti dilihat teknisi.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">5. On the Phone</span>
+                <span data-lang="id">5. Sampai di HP</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/phone-list-DlZiNx1u.jpg" width="585" height="1266" loading="lazy" alt="Phone screen Temukan data E-PM with a Date Range field, a Temukan Data button and saved SPKs with Pending badges such as XLA21A No. WO 00412536 and XPA21A No. WO 00412537 (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The imported jobs reach the technicians of that workgroup.</span>
+                <span data-lang="id">Pekerjaan yang di-import sampai ke teknisi di workgroup tersebut.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Work Order Import:</strong> one button for the ERP export, with duplicates skipped and an all-or-nothing save.</li>
+            <li><strong>Checklist Import:</strong> headings, text lines and number lines with units, all from one sheet.</li>
+            <li><strong>Task Numbers:</strong> one checklist tied to one piece of equipment.</li>
+            <li><strong>Planned Against Done:</strong> a weekly bar chart, a summary pie and a list of jobs that are due, filtered by date and workgroup.</li>
+            <li><strong>Excel Export:</strong> the job list can be exported back to Excel for reports.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Import Work Order:</strong> satu tombol untuk hasil ekspor ERP, dengan duplikat dilewati dan penyimpanan semua-atau-tidak-sama-sekali.</li>
+            <li><strong>Import Checklist:</strong> judul, baris teks, dan baris angka beserta satuan, semuanya dari satu sheet.</li>
+            <li><strong>Task Number:</strong> satu checklist terhubung ke satu peralatan.</li>
+            <li><strong>Rencana vs Selesai:</strong> grafik batang per minggu, pie ringkasan, dan daftar pekerjaan yang jatuh tempo, bisa difilter per tanggal dan workgroup.</li>
+            <li><strong>Ekspor Excel:</strong> daftar pekerjaan bisa diekspor kembali ke Excel untuk laporan.</li>
+          </ul>
+
+          <!-- Usage from the 28 Dec 2023 snapshot -->
+          <h2 data-lang="en">What the Data Shows</h2>
+          <h2 data-lang="id">Yang Terlihat dari Data Selama Sistem Berjalan</h2>
+          <ul data-lang="en">
+            <li><strong>A large library, built once:</strong> 451 checklists with 9,493 lines, and 509 task numbers covering 208 pieces of equipment.</li>
+            <li><strong>Most of the plan got done:</strong> 17,355 of 18,685 imported jobs were marked done through the phone app.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Pustaka besar, dibuat sekali:</strong> 451 checklist dengan 9.493 baris, dan 509 task number yang mencakup 208 peralatan.</li>
+            <li><strong>Sebagian besar rencana terlaksana:</strong> 17.355 dari 18.685 pekerjaan yang di-import tercatat selesai lewat aplikasi HP.</li>
+          </ul>
+
+          <!-- Honest limits -->
+          <h2 data-lang="en">Limits Worth Knowing</h2>
+          <h2 data-lang="id">Batasan yang Perlu Diketahui</h2>
+          <ul data-lang="en">
+            <li><strong>Columns are read by position:</strong> the importer reads “the second column”, not “the column called Work Order”. If the ERP export moves a column, the import goes wrong.</li>
+            <li><strong>A missing checklist is silent:</strong> if a row’s standard job code has no task number yet, the job is imported without a checklist and never reaches a phone. No warning is shown.</li>
+            <li><strong>Watch the date format:</strong> in an older version of the importer we tested, dates stored as real Excel dates (not text) came in empty while the page still said “Import Success”. The production data has proper dates, but it is the first thing to check with a new export.</li>
+            <li><strong>The pie counts the total as a slice:</strong> the summary pie draws “Total” next to “done” and “not done”, so the total always fills half of the circle.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Kolom dibaca berdasarkan urutan:</strong> aplikasi membaca “kolom kedua”, bukan “kolom bernama Work Order”. Kalau ekspor ERP menggeser satu kolom, import jadi salah.</li>
+            <li><strong>Checklist yang belum ada tidak memberi tanda:</strong> kalau kode standard job di sebuah baris belum punya task number, pekerjaannya tetap masuk tanpa checklist dan tidak pernah sampai ke HP. Tidak ada peringatan.</li>
+            <li><strong>Perhatikan format tanggal:</strong> di versi importer yang lebih lama yang kami uji, tanggal yang tersimpan sebagai tanggal Excel asli (bukan teks) masuk dalam keadaan kosong, padahal halamannya tetap bilang “Import Success”. Data produksi punya tanggal yang benar, tapi ini hal pertama yang perlu dicek kalau format ekspornya baru.</li>
+            <li><strong>Pie menghitung total sebagai irisan:</strong> pie ringkasan menggambar “Total” di samping “sudah” dan “belum”, jadi total selalu memenuhi setengah lingkaran.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">18,685 jobs, zero retyping</span>
+                <span data-lang="id">18.685 pekerjaan, tanpa ketik ulang</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Since the system went live, the ERP plan has reached the field through Excel uploads.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Selama sistem ini berjalan, rencana ERP sampai ke lapangan lewat upload Excel.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Safe to upload again</span>
+                <span data-lang="id">Aman di-upload ulang</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Overlapping exports never create the same job twice.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Ekspor yang tumpang tindih tidak pernah membuat pekerjaan yang sama dua kali.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">92.9% of the plan done, and visible</span>
+                <span data-lang="id">92,9% rencana selesai, dan terlihat</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Planned against done per week, with the open jobs listed by due date.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Rencana dibanding selesai per minggu, dengan pekerjaan yang masih terbuka diurutkan per jatuh tempo.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="erp-work-order-schedule-to-phone"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

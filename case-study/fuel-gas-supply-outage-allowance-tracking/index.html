@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fuel, Gas Supply and Outage Hours on the Same Screen as the KPIs — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: dashboard panels that show the gas mix per supplier for the day and cumulatively, fuel stock in kilolitres and days of operation, yesterday’s fuel cost per kWh, outage hours allocated versus left, and the daily heat rate against its target." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/fuel-gas-supply-outage-allowance-tracking/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Fuel, Gas Supply and Outage Hours on the Same Screen as the KPIs — Case Study" />
+    <meta property="og:description" content="Gas mix per supplier, fuel stock in days of operation, outage hours left and the daily heat rate, next to the KPIs on the same screen." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/fuel-gas-supply-outage-allowance-tracking/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fuel, Gas Supply and Outage Hours on the Same Screen as the KPIs — Case Study" />
+    <meta name="twitter:description" content="Gas mix per supplier, fuel stock in days of operation, outage hours left and the daily heat rate, next to the KPIs on the same screen." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Fuel, Gas Supply and Outage Hours on the Same Screen as the KPIs",
+        "url": "https://www.pakarby.com/case-study/fuel-gas-supply-outage-allowance-tracking/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Arby Pramana",
+          "url": "https://www.pakarby.com/"
+        },
+        "about": "Power Generation (Combined-Cycle & Steam Power Plant)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-UFYazYsQ.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BGZaoSUD.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-_e_la-fT.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-Q1vLI0qJ.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the application, loaded with the evaluation workbook that ships
+      with the project (report date 19 May 2020) and uploaded through the app's own import form. The operator's
+      name, logo and unit code are hidden (the unit-total code is shown as "UNIT TOTAL"), and the vendor credit in
+      the footer is hidden. The dashboards print today's date in their header; it is set to the report date here.
+      The dashboards are built for a large control-room TV and were captured at 2560 × 1440, then scaled down.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #114</span>
+                <span data-lang="id">Studi Kasus #114</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Fuel, Gas Supply and Outage Hours on the Same Screen as the KPIs</span>
+              <span data-lang="id">BBM, Pasokan Gas, dan Jam Outage di Layar yang Sama dengan KPI</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">The Panels That Show What Is Coming, Not Only How Yesterday Went</span>
+              <span data-lang="id">Panel yang Menunjukkan Apa yang Akan Datang, Bukan Hanya Hasil Kemarin</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Combined-Cycle &amp; Steam Power Generation Unit — Power Generation (3 Combined-Cycle Blocks + 2 Steam Units)</span>
+                <span data-lang="id">Unit Pembangkitan PLTGU &amp; PLTU — Pembangkitan (3 Blok PLTGU + 2 Unit PLTU)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer &amp; System Architect</span>
+                <span data-lang="id">Fullstack Engineer &amp; System Architect</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Stock in Days, Outage Budget in Hours &amp; Everything from the Same Upload</span>
+                <span data-lang="id">Stok dalam Hari, Jatah Outage dalam Jam &amp; Semuanya dari Upload yang Sama</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Gas use per supplier for the day and cumulative, HSD and MFO stock with days of operation, yesterday's fuel cost per kWh and gas use in MMBTU, outage hours allocated versus left (POH, MOH, FOH, FO1), and daily NPHR against target</span>
+                <span data-lang="id">Pemakaian gas per pemasok untuk hari ini dan kumulatif, stok HSD dan MFO beserta hari operasinya, biaya bahan bakar kemarin per kWh dan pemakaian gas dalam MMBTU, jatah jam outage dibanding sisanya (POH, MOH, FOH, FO1), dan NPHR harian terhadap target</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Dashboard · Unit Total · right column</span>
+                  <span data-lang="id">Dashboard · Total Unit · kolom kanan</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-slate-900">
+                <img src="/assets/gas-supply-fuel-cost-DBTaXhS6.jpg" width="850" height="1100" alt="Right column of the unit-total dashboard. BIAYA BAHAN BAKAR KEMARIN &amp; PEMAKAIAN GAS: Rp 1108.59 / kWh, Pemakaian Gas 57497 MMBTU. PEMAKAIAN BAHAN BAKAR GAS HARIAN pie chart: PHE 22%, NR 8%, PGN 70%. PEMAKAIAN BAHAN BAKAR GAS KUMULATIF pie chart: PHE 25%, NR 18%, PGN 57% (sample data)" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The right column of the unit-total screen. Yesterday's fuel cost was Rp 1,108.59 per kWh with 57,497 MMBTU of gas. The two pies split gas use between the three suppliers: PGN supplied 70% that day and 57% of the cumulative total, so the day leaned more on PGN than the running mix.</span>
+              <span data-lang="id">Kolom kanan layar total unit. Biaya bahan bakar kemarin Rp 1.108,59 per kWh dengan pemakaian gas 57.497 MMBTU. Dua diagram lingkaran membagi pemakaian gas di antara tiga pemasok: PGN memasok 70% hari itu dan 57% dari total kumulatif, jadi hari itu lebih banyak bergantung pada PGN dibanding komposisi kumulatifnya.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            The KPI table tells you how the plant did. The panels next to it tell you <strong>what to watch</strong>: whether the <strong>gas mix</strong> is shifting between suppliers, how many <strong>days of fuel</strong> are left in the tanks, how many <strong>outage hours</strong> are still in this year's budget, and whether the daily <strong>heat rate</strong> is drifting away from target.
+          </p>
+          <p data-lang="id">
+            Tabel KPI menunjukkan bagaimana kinerja pembangkit. Panel di sebelahnya menunjukkan <strong>apa yang perlu diwaspadai</strong>: apakah <strong>komposisi gas</strong> bergeser antar pemasok, berapa <strong>hari BBM</strong> yang tersisa di tangki, berapa <strong>jam outage</strong> yang masih ada di jatah tahun ini, dan apakah <strong>heat rate</strong> harian mulai menjauh dari target.
+          </p>
+          <p data-lang="en">
+            All of it comes from the <a href="/case-study/single-workbook-monthly-kpi-import/">same workbook upload</a> and sits on the <strong>same screen</strong> as the KPIs, so nobody needs to open another sheet to see it.
+          </p>
+          <p data-lang="id">
+            Semuanya berasal dari <a href="/case-study/single-workbook-monthly-kpi-import/">upload workbook yang sama</a> dan tampil di <strong>layar yang sama</strong> dengan KPI, jadi tidak ada yang perlu membuka sheet lain untuk melihatnya.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Looking back is not enough:</strong> a KPI shows last month's result. Running out of fuel or blowing the maintenance budget is about what happens next.</li>
+            <li><strong>The numbers are in different places:</strong> gas shares, fuel stock, fuel cost and outage hours are on different sheets of the workbook.</li>
+            <li><strong>Kilolitres mean little on their own:</strong> 12,942 kL of MFO is only useful once you know it is about 7 days of operation.</li>
+            <li><strong>Outage hours are a budget:</strong> each year has an allowance of planned, maintenance and forced outage hours. Without a running balance, it is easy to overspend.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Melihat ke belakang saja tidak cukup:</strong> KPI menunjukkan hasil bulan lalu. Kehabisan BBM atau jatah pemeliharaan yang terlampaui adalah soal apa yang terjadi berikutnya.</li>
+            <li><strong>Angkanya di tempat berbeda:</strong> porsi gas, stok BBM, biaya bahan bakar, dan jam outage ada di sheet yang berbeda-beda di workbook.</li>
+            <li><strong>Kiloliter saja kurang bermakna:</strong> 12.942 kL MFO baru berguna setelah tahu itu cukup untuk sekitar 7 hari operasi.</li>
+            <li><strong>Jam outage itu anggaran:</strong> setiap tahun ada jatah jam outage terencana, pemeliharaan, dan gangguan. Tanpa saldo berjalan, jatah itu mudah terlampaui.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Next to the KPIs, Not Somewhere Else:</strong> the panels live in the right column and along the bottom of every block dashboard, so they are seen every time the KPIs are.</li>
+            <li><strong>Pies for the Mix:</strong> one pie for the day, one cumulative, both split by supplier, with the percentages written next to them.</li>
+            <li><strong>Stock in Days:</strong> the fuel panel shows the stock and what it means in practice: days of operation, or for start-up fuel, the number of starts left.</li>
+            <li><strong>Allocated Next to Left:</strong> a bar chart puts each outage type's yearly allowance next to the hours still left, so the gap is obvious.</li>
+            <li><strong>Heat Rate Against Target:</strong> a daily line for NPHR with its target line, for the same seven days as the other charts.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Di Samping KPI, Bukan di Tempat Lain:</strong> panel-panel ini ada di kolom kanan dan bagian bawah setiap dashboard blok, jadi selalu terlihat setiap kali KPI dilihat.</li>
+            <li><strong>Diagram Lingkaran untuk Komposisi:</strong> satu untuk hari ini, satu kumulatif, keduanya dibagi per pemasok, dengan persentase tertulis di sampingnya.</li>
+            <li><strong>Stok dalam Hari:</strong> panel BBM menampilkan stok dan artinya dalam praktik: berapa hari operasi, atau untuk BBM start-up, berapa kali start lagi.</li>
+            <li><strong>Jatah di Samping Sisa:</strong> grafik batang menaruh jatah tahunan setiap jenis outage di samping jam yang masih tersisa, jadi selisihnya langsung terlihat.</li>
+            <li><strong>Heat Rate Terhadap Target:</strong> garis harian NPHR beserta garis targetnya, untuk tujuh hari yang sama dengan grafik lainnya.</li>
+          </ul>
+
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+              <span data-lang="en">Five panels</span>
+              <span data-lang="id">Lima panel</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">What each panel answers</span><span data-lang="id">Pertanyaan yang dijawab setiap panel</span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Panel</span><span data-lang="id">Panel</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Question it answers</span><span data-lang="id">Pertanyaan yang dijawab</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Example from the sample</span><span data-lang="id">Contoh dari data sampel</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Gas mix</span><span data-lang="id">Komposisi gas</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Which supplier did our gas come from, today and in total?</span><span data-lang="id">Gas kita berasal dari pemasok mana, hari ini dan secara kumulatif?</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Unit total: PGN 70% today, 57% cumulative</span><span data-lang="id">Total unit: PGN 70% hari ini, 57% kumulatif</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Fuel stock</span><span data-lang="id">Stok BBM</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">How long will the fuel in the tanks last?</span><span data-lang="id">Berapa lama BBM di tangki akan bertahan?</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Block 1: HSD 31,086 kL, 14.4 days</span><span data-lang="id">Blok 1: HSD 31.086 kL, 14,4 hari</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Fuel cost</span><span data-lang="id">Biaya bahan bakar</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">What did a kWh cost in fuel yesterday?</span><span data-lang="id">Berapa biaya bahan bakar per kWh kemarin?</span></td>
+                    <td class="py-2.5 pr-4">Rp 1,108.59 / kWh · 57,497 MMBTU</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Outage hours</span><span data-lang="id">Jam outage</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">How much of this year's outage allowance is left?</span><span data-lang="id">Berapa sisa jatah outage tahun ini?</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Unit total: MOH 113.3 h allocated, 80.6 h left</span><span data-lang="id">Total unit: MOH 113,3 jam jatah, 80,6 jam sisa</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Daily NPHR</span><span data-lang="id">NPHR harian</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Is fuel efficiency drifting from target day by day?</span><span data-lang="id">Apakah efisiensi bahan bakar menjauh dari target dari hari ke hari?</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Seven days, actual vs target</span><span data-lang="id">Tujuh hari, realisasi vs target</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Fuel Stock for the Steam Units</span>
+                <span data-lang="id">Stok BBM untuk Unit PLTU</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Dashboard · PLTU 4-5 · fuel stock</span>
+                  <span data-lang="id">Dashboard · PLTU 4-5 · stok BBM</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-slate-900">
+                <img src="/assets/fuel-stock-pltu-Dt2QTefW.jpg" width="850" height="250" loading="lazy" alt="PERSEDIAAN BBM panel: MFO 12942 kL, 7.2 hari operasi; HSD 4 kali start (sample data)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">For the steam units, the main fuel is MFO: 12,942 kL, enough for 7.2 days of operation. HSD is used to start the units, so its stock is expressed as starts left: 4.</span>
+                <span data-lang="id">Untuk unit PLTU, bahan bakar utamanya MFO: 12.942 kL, cukup untuk 7,2 hari operasi. HSD dipakai untuk menyalakan unit, jadi stoknya dinyatakan dalam jumlah start yang tersisa: 4 kali.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Fuel Stock for a Combined-Cycle Block</span>
+                <span data-lang="id">Stok BBM untuk Blok PLTGU</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Dashboard · Block 1 · fuel stock</span>
+                  <span data-lang="id">Dashboard · Blok 1 · stok BBM</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-slate-900">
+                <img src="/assets/fuel-stock-blok1-Bx4gDoYG.jpg" width="850" height="190" loading="lazy" alt="PERSEDIAAN BBM panel: HSD 31086 kL, 14.4 hari operasi (sample data)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Block 1 keeps HSD as backup fuel: 31,086 kL, or 14.4 days of operation.</span>
+                <span data-lang="id">Blok 1 menyimpan HSD sebagai bahan bakar cadangan: 31.086 kL, atau 14,4 hari operasi.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Heat Rate and Outage Budget</span>
+                <span data-lang="id">Heat Rate dan Jatah Outage</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Dashboard · Unit Total · bottom row</span>
+                  <span data-lang="id">Dashboard · Total Unit · baris bawah</span>
+                </span>
+              </div>
+              <div class="overflow-x-auto bg-slate-900">
+                <img src="/assets/nphr-outage-charts-DxdUSylx.jpg" width="1440" height="219" loading="lazy" alt="Two charts. NPHR HARIAN: Realisasi and Target lines from 13 to 19 May, both near 2,300. ALOKASI OUTAGE (JAM): pairs of Alokasi and Sisa bars for POH 251.604 and 251.604, MOH 113.336 and 80.5942, FOH 77.1822 and 73.5341, FO1 17 and a smaller bar (sample data)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Left: the daily heat rate stays just under its target line for the week. Right: the outage budget for the unit. None of the planned outage hours (POH, about 252) have been used yet; of the maintenance hours (MOH) 113.3 were allocated and 80.6 are left; of the forced outage hours (FOH) 77.2 were allocated and 73.5 are left.</span>
+                <span data-lang="id">Kiri: heat rate harian tetap sedikit di bawah garis targetnya sepanjang minggu. Kanan: jatah outage untuk unit. Jam outage terencana (POH, sekitar 252) belum terpakai sama sekali; jam pemeliharaan (MOH) dijatah 113,3 dan tersisa 80,6; jam gangguan (FOH) dijatah 77,2 dan tersisa 73,5.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Outage Numbers per Block</span>
+                <span data-lang="id">Angka Outage per Blok</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin · Alokasi Outage</span>
+                  <span data-lang="id">Admin · Alokasi Outage</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/admin-outage-allowance-BK2VXmXx.jpg" width="1440" height="970" loading="lazy" alt="Admin AlokasiOutage list with columns Tanggal, Blok, Sisa Poh, Sisa Moh, Sisa Foh, Sisa Fo1, Alokasi Poh, Alokasi Moh, Alokasi Foh, Alokasi Fo1. Rows for 2020-05-19: PLTU 45, PLTGU BLOK 1 (453.386 POH), UNIT TOTAL (251.604 POH), PLTGU BLOK 2 (721.235 POH) and PLTGU BLOK 3 empty (sample data)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Every block has its own allowance and balance, stored with each upload. Block 2 has the biggest planned outage budget (721 hours) and has not used any of it yet.</span>
+                <span data-lang="id">Setiap blok punya jatah dan sisanya sendiri, tersimpan bersama setiap upload. Blok 2 punya jatah outage terencana terbesar (721 jam) dan belum memakainya sama sekali.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Gas Shares per Block</span>
+                <span data-lang="id">Porsi Gas per Blok</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin · Harian</span>
+                  <span data-lang="id">Admin · Harian</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/admin-gas-daily-BYPBLpyk.jpg" width="1440" height="863" loading="lazy" alt="Admin Harian list with columns Tanggal, Blok, Phe, Nr, Pgn and Action, with rows for 2020-05-19 per block (sample data)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The daily gas shares per block, stored as whole percentages. A matching list holds the cumulative shares.</span>
+                <span data-lang="id">Porsi gas harian per blok, disimpan sebagai persen bulat. Daftar serupa menyimpan porsi kumulatifnya.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Gas Mix, Day and Year:</strong> two pie charts per block with the share of PHE, NR and PGN, plus the percentages in large type.</li>
+            <li><strong>Fuel Stock with Meaning:</strong> HSD and MFO in kilolitres, with days of operation or starts left, taken straight from the workbook.</li>
+            <li><strong>Fuel Cost and Gas Volume:</strong> yesterday's fuel cost per kWh and gas use in MMBTU on the unit-total screen.</li>
+            <li><strong>Outage Budget:</strong> allocated and remaining POH, MOH, FOH and FO1 per block, as paired bars with the values printed on them.</li>
+            <li><strong>Daily Heat Rate:</strong> NPHR per day against its daily target for the seven-day window.</li>
+            <li><strong>Admin Lists:</strong> outage allocation, fuel stock, daily gas and cumulative gas each have their own list for checking or correcting.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Komposisi Gas, Harian dan Tahunan:</strong> dua diagram lingkaran per blok berisi porsi PHE, NR, dan PGN, ditambah persentasenya dalam huruf besar.</li>
+            <li><strong>Stok BBM yang Bermakna:</strong> HSD dan MFO dalam kiloliter, beserta hari operasi atau jumlah start yang tersisa, diambil langsung dari workbook.</li>
+            <li><strong>Biaya Bahan Bakar dan Volume Gas:</strong> biaya bahan bakar kemarin per kWh dan pemakaian gas dalam MMBTU di layar total unit.</li>
+            <li><strong>Jatah Outage:</strong> jatah dan sisa POH, MOH, FOH, dan FO1 per blok, sebagai pasangan batang dengan nilainya tertulis di atasnya.</li>
+            <li><strong>Heat Rate Harian:</strong> NPHR per hari terhadap target hariannya untuk rentang tujuh hari.</li>
+            <li><strong>Daftar Admin:</strong> jatah outage, stok BBM, gas harian, dan gas kumulatif masing-masing punya daftar sendiri untuk dicek atau dikoreksi.</li>
+          </ul>
+
+          <!-- Honest limits -->
+          <h2 data-lang="en">What the Sample Shows</h2>
+          <h2 data-lang="id">Yang Terlihat dari Data Sampel</h2>
+          <ul data-lang="en">
+            <li><strong>Rounded shares do not always add to 100:</strong> gas shares are stored as whole percentages. For the steam units the cumulative pie reads 24%, 19% and 56%, which adds up to 99%.</li>
+            <li><strong>An empty pie means no gas:</strong> the steam units used no gas on 19 May, so their daily pie is empty and all three shares show 0%.</li>
+            <li><strong>Fuel stock is text:</strong> the stock and days of operation are copied as text from the workbook. The system cannot warn when the days drop below a limit, because it never sees them as a number.</li>
+            <li><strong>Block 3 has no side panels:</strong> in this version the Block 3 page shows only the trend charts, and its outage row is empty in the sample.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Porsi yang dibulatkan tidak selalu berjumlah 100:</strong> porsi gas disimpan sebagai persen bulat. Untuk unit PLTU, diagram kumulatifnya menunjukkan 24%, 19%, dan 56%, yang jumlahnya 99%.</li>
+            <li><strong>Diagram kosong berarti tidak ada gas:</strong> unit PLTU tidak memakai gas pada 19 Mei, jadi diagram hariannya kosong dan ketiga porsinya tampil 0%.</li>
+            <li><strong>Stok BBM berupa teks:</strong> stok dan hari operasi disalin sebagai teks dari workbook. Sistem tidak bisa memberi peringatan saat jumlah hari turun di bawah batas, karena sistem tidak pernah melihatnya sebagai angka.</li>
+            <li><strong>Blok 3 tidak punya panel samping:</strong> di versi ini halaman Blok 3 hanya menampilkan grafik tren, dan baris outage-nya kosong di data sampel.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Fuel days are seen before they run short</span>
+                <span data-lang="id">Hari BBM terlihat sebelum menipis</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Stock shown as days of operation turns a tank reading into a planning number anyone can act on.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Stok yang ditampilkan sebagai hari operasi mengubah angka tangki menjadi angka perencanaan yang bisa langsung ditindaklanjuti siapa pun.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The outage budget is tracked, not remembered</span>
+                <span data-lang="id">Jatah outage dipantau, bukan diingat</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Allocated and remaining hours sit side by side for every block, so overspending shows up early.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Jam jatah dan sisa tampil berdampingan untuk setiap blok, jadi pemakaian berlebih terlihat sejak awal.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">One upload, one screen</span>
+                <span data-lang="id">Satu upload, satu layar</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Gas, fuel, outage and heat rate arrive with the same workbook as the KPIs and appear right next to them.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Gas, BBM, outage, dan heat rate datang bersama workbook yang sama dengan KPI dan tampil tepat di sebelahnya.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="fuel-gas-supply-outage-allowance-tracking"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

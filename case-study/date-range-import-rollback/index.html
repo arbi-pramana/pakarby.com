@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Undo a Wrong Upload with a Date-Range Rollback — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a rollback form that deletes every imported row in a date range across 14 tables, including the import log, so a wrong or repeated upload can be undone and the corrected workbook uploaded again." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/date-range-import-rollback/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Undo a Wrong Upload with a Date-Range Rollback — Case Study" />
+    <meta property="og:description" content="Pick two dates and press Rollback: every imported row in that range is removed from 14 tables, ready for a clean upload." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/date-range-import-rollback/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Undo a Wrong Upload with a Date-Range Rollback — Case Study" />
+    <meta name="twitter:description" content="Pick two dates and press Rollback: every imported row in that range is removed from 14 tables, ready for a clean upload." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Undo a Wrong Upload with a Date-Range Rollback",
+        "url": "https://www.pakarby.com/case-study/date-range-import-rollback/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Arby Pramana",
+          "url": "https://www.pakarby.com/"
+        },
+        "about": "Power Generation (Combined-Cycle & Steam Power Plant)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-UFYazYsQ.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BGZaoSUD.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-_e_la-fT.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-Q1vLI0qJ.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the application. Starting from empty tables, the project's sample workbook
+      (public/excel/evaluasi.xlsx, report date 19 May 2020) was uploaded twice through the app's own form, then May 2020
+      was rolled back, then the workbook was uploaded once more. Row counts in the walkthrough table were read from the
+      database after each step. The unit-total code is shown as "UNIT TOTAL".
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #111</span>
+                <span data-lang="id">Studi Kasus #111</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Undo a Wrong Upload with a Date-Range Rollback</span>
+              <span data-lang="id">Membatalkan Upload yang Salah dengan Rollback per Rentang Tanggal</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Two Dates, One Button, and a Clean Slate for the Next Upload</span>
+              <span data-lang="id">Dua Tanggal, Satu Tombol, dan Kondisi Bersih untuk Upload Berikutnya</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Combined-Cycle &amp; Steam Power Generation Unit — Power Generation (3 Combined-Cycle Blocks + 2 Steam Units)</span>
+                <span data-lang="id">Unit Pembangkitan PLTGU &amp; PLTU — Pembangkitan (3 Blok PLTGU + 2 Unit PLTU)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer &amp; System Architect</span>
+                <span data-lang="id">Fullstack Engineer &amp; System Architect</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Cheap Mistakes, No Hand-Editing &amp; All Tables Kept in Step</span>
+                <span data-lang="id">Salah Itu Murah, Tanpa Edit Manual &amp; Semua Tabel Tetap Sejalan</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">A rollback form with start and end date on the admin dashboard, deleting rows in that range from 13 data tables and the import log, a confirmation message, then a normal re-upload</span>
+                <span data-lang="id">Form rollback dengan tanggal awal dan akhir di dashboard admin, menghapus baris di rentang itu dari 13 tabel data dan log impor, pesan konfirmasi, lalu upload ulang seperti biasa</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin · Parameter · after uploading the same workbook twice</span>
+                  <span data-lang="id">Admin · Parameter · setelah workbook yang sama di-upload dua kali</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/parameter-duplicated-BFCy2YVy.jpg" width="1440" height="863" alt="Admin Parameter list showing five rows on page 1 of 2, all dated 2020-05-19: PLTU 45, PLTGU BLOK 1, UNIT TOTAL, PLTGU BLOK 2 and PLTU 45 again with the same values 78.878, 99.55, 0.229338 and so on (sample data)" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The same workbook uploaded twice. The daily tables are fine, because days that already exist are skipped, but the KPI summary now has PLTU 45 twice for 19 May (rows 1 and 5), and the list runs to a second page. This is exactly the kind of mess the rollback is for.</span>
+              <span data-lang="id">Workbook yang sama di-upload dua kali. Tabel harian aman karena hari yang sudah ada dilewati, tetapi ringkasan KPI sekarang punya PLTU 45 dua kali untuk 19 Mei (baris 1 dan 5), dan daftarnya jadi dua halaman. Kekacauan seperti inilah yang diselesaikan rollback.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            The dashboards are filled by <a href="/case-study/single-workbook-monthly-kpi-import/">one workbook upload</a>. Uploads go wrong in ordinary ways: the wrong file, the same file twice, a number corrected in the workbook after it was uploaded. The importer is careful not to overwrite days that already exist, which keeps daily data safe, but it also means <strong>uploading a corrected file changes nothing</strong> for those days.
+          </p>
+          <p data-lang="id">
+            Dashboard diisi lewat <a href="/case-study/single-workbook-monthly-kpi-import/">satu kali upload workbook</a>. Kesalahan upload itu hal biasa: file yang keliru, file yang sama dua kali, atau angka yang dikoreksi di workbook setelah di-upload. Importer sengaja tidak menimpa hari yang sudah ada, yang membuat data harian aman, tetapi itu juga berarti <strong>mengunggah file yang sudah dikoreksi tidak mengubah apa-apa</strong> untuk hari-hari tersebut.
+          </p>
+          <p data-lang="en">
+            So the fix is not to edit rows one by one. The admin picks a <strong>start and end date</strong> and presses <strong>Rollback</strong>. Every imported row in that range is deleted from <strong>all 14 tables at once</strong>, including the import log, and the corrected workbook goes in as a <strong>clean upload</strong>.
+          </p>
+          <p data-lang="id">
+            Jadi solusinya bukan mengedit baris satu per satu. Admin memilih <strong>tanggal awal dan akhir</strong> lalu menekan <strong>Rollback</strong>. Semua baris hasil impor di rentang itu dihapus dari <strong>14 tabel sekaligus</strong>, termasuk log impornya, lalu workbook yang sudah benar diunggah lagi sebagai <strong>upload bersih</strong>.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>A corrected file is ignored:</strong> the daily importers skip days that already exist, so re-uploading a fixed workbook does not replace the wrong numbers.</li>
+            <li><strong>The summary can double up:</strong> the KPI summary importer adds a row every time. A second upload creates a second row per unit for the same date.</li>
+            <li><strong>Zeros for days still to come:</strong> the workbook has rows for the whole month, and days after the report date are stored as 0. A later upload in the same month cannot fill them in.</li>
+            <li><strong>Thirteen tables to fix by hand:</strong> one upload touches daily KPIs, summaries, gas, fuel, outage and ticker tables. Fixing them row by row is slow and easy to get half right.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>File yang sudah dikoreksi diabaikan:</strong> importer harian melewati hari yang sudah ada, jadi upload ulang workbook yang sudah diperbaiki tidak mengganti angka yang salah.</li>
+            <li><strong>Ringkasan bisa dobel:</strong> importer ringkasan KPI selalu menambah baris. Upload kedua membuat baris kedua per unit untuk tanggal yang sama.</li>
+            <li><strong>Nol untuk hari yang belum lewat:</strong> workbook punya baris untuk sebulan penuh, dan hari setelah tanggal laporan tersimpan sebagai 0. Upload berikutnya di bulan yang sama tidak bisa mengisinya.</li>
+            <li><strong>Tiga belas tabel untuk diperbaiki manual:</strong> satu upload menyentuh tabel KPI harian, ringkasan, gas, BBM, outage, dan running text. Memperbaikinya baris demi baris lambat dan mudah hanya benar separuh.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Delete by Date, Not by Row:</strong> everything an upload creates carries a date. Removing a date range removes that upload's footprint, whatever table it is in.</li>
+            <li><strong>All Tables Together:</strong> the rollback clears the same range in every table in one go, so the daily data, the summaries and the side panels never disagree.</li>
+            <li><strong>Reset the Import Log Too:</strong> the import log entries in the range are removed as well, so the dashboards fall back to the previous upload's date instead of pointing at deleted data.</li>
+            <li><strong>Undo, Then Upload Again:</strong> the rollback does not try to be clever. It empties the range, and the normal upload fills it again from the corrected workbook.</li>
+            <li><strong>Admins Only:</strong> the form sits on the admin dashboard, behind the admin login and role check.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Hapus per Tanggal, Bukan per Baris:</strong> semua yang dibuat oleh upload punya tanggal. Menghapus satu rentang tanggal berarti menghapus jejak upload itu, di tabel mana pun.</li>
+            <li><strong>Semua Tabel Sekaligus:</strong> rollback membersihkan rentang yang sama di semua tabel dalam satu langkah, jadi data harian, ringkasan, dan panel samping tidak pernah saling bertentangan.</li>
+            <li><strong>Log Impor Ikut Direset:</strong> entri log impor di rentang itu juga dihapus, jadi dashboard kembali ke tanggal upload sebelumnya, bukan menunjuk ke data yang sudah dihapus.</li>
+            <li><strong>Batalkan, Lalu Upload Lagi:</strong> rollback tidak mencoba pintar. Rollback mengosongkan rentangnya, dan upload biasa mengisinya lagi dari workbook yang sudah benar.</li>
+            <li><strong>Hanya untuk Admin:</strong> form ini ada di dashboard admin, di balik login dan pengecekan role admin.</li>
+          </ul>
+
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+              <span data-lang="en">A real run, step by step</span>
+              <span data-lang="id">Percobaan nyata, langkah demi langkah</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">Rows in the database after each step</span><span data-lang="id">Jumlah baris di database setelah setiap langkah</span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Step</span><span data-lang="id">Langkah</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Daily EAF</span><span data-lang="id">EAF harian</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">KPI summary</span><span data-lang="id">Ringkasan KPI</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Import log</span><span data-lang="id">Log impor</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">1. Upload the May workbook</span><span data-lang="id">1. Upload workbook Mei</span></td>
+                    <td class="py-2.5 pr-4">155</td>
+                    <td class="py-2.5 pr-4">5</td>
+                    <td class="py-2.5 pr-4">1</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">2. Upload the same file again</span><span data-lang="id">2. Upload file yang sama lagi</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">155 (skipped)</span><span data-lang="id">155 (dilewati)</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">10 (doubled)</span><span data-lang="id">10 (dobel)</span></td>
+                    <td class="py-2.5 pr-4">2</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">3. Roll back 1–31 May 2020</span><span data-lang="id">3. Rollback 1–31 Mei 2020</span></td>
+                    <td class="py-2.5 pr-4">0</td>
+                    <td class="py-2.5 pr-4">0</td>
+                    <td class="py-2.5 pr-4">0</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">4. Upload the workbook once</span><span data-lang="id">4. Upload workbook sekali</span></td>
+                    <td class="py-2.5 pr-4">155</td>
+                    <td class="py-2.5 pr-4">5</td>
+                    <td class="py-2.5 pr-4">1</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Pick the Range</span>
+                <span data-lang="id">Pilih Rentangnya</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin · Dashboard · rollback 01/05/2020 – 31/05/2020</span>
+                  <span data-lang="id">Admin · Dashboard · rollback 01/05/2020 – 31/05/2020</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/rollback-filled-OyJGbS54.jpg" width="1440" height="900" loading="lazy" alt="Admin dashboard with the Rollback Database card filled in: Tanggal Awal 01/05/2020 and Tanggal Akhir 31/05/2020, and a Rollback button (sample data)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The range covers the whole month on purpose. The workbook writes daily rows for every day of the month, not only up to the report date, so rolling back 1 to 31 May clears all of them, the zeros included.</span>
+                <span data-lang="id">Rentangnya sengaja mencakup satu bulan penuh. Workbook menulis baris harian untuk setiap hari dalam bulan itu, bukan hanya sampai tanggal laporan, jadi rollback 1 sampai 31 Mei membersihkan semuanya, termasuk yang bernilai nol.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">One Click Later</span>
+                <span data-lang="id">Satu Klik Kemudian</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin · Dashboard · after the rollback</span>
+                  <span data-lang="id">Admin · Dashboard · setelah rollback</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/rollback-done-CLciAlHp.jpg" width="1440" height="900" loading="lazy" alt="Admin dashboard with a green message Database Telah di Rollback above the Import Excel and Rollback Database cards (sample data)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The page confirms with "Database Telah di Rollback" (database rolled back). In this run that removed 155 EAF rows, all 10 KPI summary rows and both import log entries, along with the other daily, gas, fuel, outage and ticker rows for May.</span>
+                <span data-lang="id">Halaman mengonfirmasi dengan pesan "Database Telah di Rollback". Pada percobaan ini, rollback menghapus 155 baris EAF, semua 10 baris ringkasan KPI, dan kedua entri log impor, bersama baris harian, gas, BBM, outage, dan running text lainnya untuk bulan Mei.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Empty, as Intended</span>
+                <span data-lang="id">Kosong, Sesuai Harapan</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin · Parameter · after the rollback</span>
+                  <span data-lang="id">Admin · Parameter · setelah rollback</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/parameter-after-rollback-y4g-ZLU6.jpg" width="1440" height="863" loading="lazy" alt="Admin Parameter list with column headers and no rows (sample data)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The KPI summary list is empty, duplicates and all.</span>
+                <span data-lang="id">Daftar ringkasan KPI kosong, termasuk baris dobelnya.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Upload Again: One Row per Unit</span>
+                <span data-lang="id">Upload Lagi: Satu Baris per Unit</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin · Parameter · after a clean upload</span>
+                  <span data-lang="id">Admin · Parameter · setelah upload bersih</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/admin-parameter-ohFvbFYt.jpg" width="1440" height="863" loading="lazy" alt="Admin Parameter list with four rows dated 2020-05-19 for PLTU 45, PLTGU BLOK 1, UNIT TOTAL and PLTGU BLOK 2, each appearing once (sample data)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">After one more upload the list is back to one row per unit for 19 May. The same steps work for a corrected workbook: roll back the month, then upload the new file.</span>
+                <span data-lang="id">Setelah satu kali upload lagi, daftar kembali berisi satu baris per unit untuk 19 Mei. Langkah yang sama berlaku untuk workbook yang sudah dikoreksi: rollback bulannya, lalu upload file yang baru.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Rollback Form:</strong> start date, end date and a Rollback button next to the import form on the admin dashboard.</li>
+            <li><strong>14 Tables in One Request:</strong> outage allocation, fuel stock, daily EAF, EFOR, SOF, PSST, CF and NPHR, daily and cumulative gas, the KPI summary, the separate Block 3 summary, the ticker, and the import log.</li>
+            <li><strong>Inclusive Range:</strong> rows on the start date and on the end date are both removed.</li>
+            <li><strong>Clear Confirmation:</strong> the dashboard reloads with a "Database Telah di Rollback" message so the admin knows it worked.</li>
+            <li><strong>Works with the Normal Upload:</strong> no special re-import mode: once the range is empty, the usual upload fills it as if for the first time.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Form Rollback:</strong> tanggal awal, tanggal akhir, dan tombol Rollback di samping form impor di dashboard admin.</li>
+            <li><strong>14 Tabel dalam Satu Request:</strong> jatah outage, stok BBM, EAF, EFOR, SOF, PSST, CF, dan NPHR harian, gas harian dan kumulatif, ringkasan KPI, ringkasan Blok 3 yang terpisah, running text, dan log impor.</li>
+            <li><strong>Rentang Inklusif:</strong> baris di tanggal awal dan di tanggal akhir sama-sama dihapus.</li>
+            <li><strong>Konfirmasi yang Jelas:</strong> dashboard dimuat ulang dengan pesan "Database Telah di Rollback" supaya admin tahu prosesnya berhasil.</li>
+            <li><strong>Bekerja dengan Upload Biasa:</strong> tidak ada mode impor ulang khusus: begitu rentangnya kosong, upload biasa mengisinya seperti pertama kali.</li>
+          </ul>
+
+          <!-- Honest limits -->
+          <h2 data-lang="en">Things to Keep in Mind</h2>
+          <h2 data-lang="id">Hal yang Perlu Diingat</h2>
+          <ul data-lang="en">
+            <li><strong>It is all or nothing:</strong> the rollback clears every unit in the range. There is no option to roll back only one block.</li>
+            <li><strong>No second chance:</strong> there is no "are you sure?" step and no undo for the rollback itself. The workbook is the backup: what was removed can be uploaded again.</li>
+            <li><strong>Mind the import log:</strong> if the range removes the only import log entry, the public dashboards have no date to show and do not load until the next upload. Rolling back and uploading straight after avoids this.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Semua atau tidak sama sekali:</strong> rollback membersihkan semua unit di rentang itu. Tidak ada pilihan untuk rollback satu blok saja.</li>
+            <li><strong>Tidak ada kesempatan kedua:</strong> tidak ada langkah "apakah Anda yakin?" dan tidak ada undo untuk rollback itu sendiri. Workbook-lah cadangannya: apa yang dihapus bisa di-upload lagi.</li>
+            <li><strong>Perhatikan log impor:</strong> kalau rentangnya menghapus satu-satunya entri log impor, dashboard publik tidak punya tanggal untuk ditampilkan dan tidak bisa dibuka sampai upload berikutnya. Rollback lalu langsung upload ulang akan menghindari hal ini.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Mistakes are cheap</span>
+                <span data-lang="id">Kesalahan jadi murah</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">A wrong or doubled upload is fixed in two steps, rollback and upload, in about a minute.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Upload yang salah atau dobel diperbaiki dalam dua langkah, rollback lalu upload, dalam sekitar satu menit.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">No hand-editing</span>
+                <span data-lang="id">Tanpa edit manual</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Nobody has to find and fix rows across thirteen tables, so nothing is left half corrected.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Tidak ada yang perlu mencari dan memperbaiki baris di tiga belas tabel, jadi tidak ada yang terkoreksi setengah-setengah.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The workbook stays in charge</span>
+                <span data-lang="id">Workbook tetap memegang kendali</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Corrections are made where the team already works, in the workbook, and the system simply takes the new version.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Koreksi dilakukan di tempat tim biasa bekerja, yaitu di workbook, dan sistem tinggal mengambil versi barunya.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="date-range-import-rollback"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Generator Output Read Straight from the Power Meters — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a telemetry board that reads the built-in web pages of the power meters on each generator, converts kW and kVAR into MW and MVAR, adds them into total load and reactive power and refreshes every ten seconds, without a SCADA integration project." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/power-meter-telemetry-scraping/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Live Generator Output Read Straight from the Power Meters — Case Study" />
+    <meta property="og:description" content="The power meters already publish live readings on small web pages. The board reads them, converts to MW and MVAR and refreshes every ten seconds." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/power-meter-telemetry-scraping/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Live Generator Output Read Straight from the Power Meters — Case Study" />
+    <meta name="twitter:description" content="The power meters already publish live readings on small web pages. The board reads them, converts to MW and MVAR and refreshes every ten seconds." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Live Generator Output Read Straight from the Power Meters",
+        "url": "https://www.pakarby.com/case-study/power-meter-telemetry-scraping/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Arby Pramana",
+          "url": "https://www.pakarby.com/"
+        },
+        "about": "Power Generation (Combined-Cycle & Steam Power Plant)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-UFYazYsQ.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BGZaoSUD.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-_e_la-fT.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-Q1vLI0qJ.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • The meters are only reachable inside the plant network. The project ships saved copies of 13 meters' pages,
+      captured on 25 August 2020 at about 18:50. For the screenshots, the app's own telemetry controller and view
+      were run locally with each HTTP request answered from those saved pages. Two meters have no saved copy; their
+      requests were answered with another meter's page. One of them only feeds the frequency, which this version does
+      not display, and the other is fetched but not used. The header date is set to the
+      capture date. The owner, site tag and serial number on the meter page are hidden.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #113</span>
+                <span data-lang="id">Studi Kasus #113</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Live Generator Output Read Straight from the Power Meters</span>
+              <span data-lang="id">Beban Generator Real-Time Langsung dari Power Meter</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">No SCADA Project: the Meters Already Publish Their Readings</span>
+              <span data-lang="id">Tanpa Proyek SCADA: Meternya Sudah Menampilkan Pembacaannya Sendiri</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Combined-Cycle &amp; Steam Power Generation Unit — Power Generation (3 Combined-Cycle Blocks + 2 Steam Units)</span>
+                <span data-lang="id">Unit Pembangkitan PLTGU &amp; PLTU — Pembangkitan (3 Blok PLTGU + 2 Unit PLTU)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer &amp; System Architect</span>
+                <span data-lang="id">Fullstack Engineer &amp; System Architect</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Use What the Meters Already Offer, Total Load at a Glance &amp; No New Hardware</span>
+                <span data-lang="id">Pakai yang Sudah Disediakan Meter, Total Beban dalam Sekali Lihat &amp; Tanpa Hardware Baru</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">15 power meters on the plant network, their live-data and identity pages read over HTTP, kW and kVAR converted to MW and MVAR for 13 generators, total load and reactive power, and a 10-second refresh</span>
+                <span data-lang="id">15 power meter di jaringan pembangkit, halaman data real-time dan identitasnya dibaca lewat HTTP, kW dan kVAR diubah menjadi MW dan MVAR untuk 13 generator, total beban dan daya reaktif, serta pembaruan setiap 10 detik</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Telemetry board · readings saved from the meters on 25 Aug 2020, 18:50</span>
+                  <span data-lang="id">Papan telemetri · pembacaan tersimpan dari meter, 25 Agu 2020, 18:50</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-slate-900">
+                <img src="/assets/telemetry-board-Cn7O1_FL.jpg" width="1440" height="915" alt="Dark board titled TELEMETERING SISTEM PEMBANGKIT. Green-headed tables list MW, MVAR and STATUS per generator: PLTU 4 and PLTU 5 at 0; Block 1 GTG 1.1 -1, GTG 1.2 69 MW 8 MVAR, GTG 1.3 69 MW 5 MVAR, STG 1.0 119 MW 4 MVAR; Block 2 GT 2.1 -4, GT 2.2 176 MW 55 MVAR, STG 2.01 54 MW 31 MVAR, STG 2.02 0, STG 2.03 49 MW 25 MVAR; Block 3 GT 3.1 -1, STG 3.0 0. Below: TOTAL BEBAN 529 MW, TOTAL DAYA REAKTIF 123 MVAR and FREKUENSI SISTEM 50.50 (meter readings from saved pages, operator branding removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The board built from real meter readings saved on 25 August 2020. GT 2.2 in Block 2 was producing 176 MW and STG 1.0 in Block 1 119 MW. Units in reserve show 0, and a few show a small negative number, most likely the little power they draw while standing still. Everything adds up to 529 MW of load and 123 MVAR of reactive power. The frequency box is explained below.</span>
+              <span data-lang="id">Papan yang dibangun dari pembacaan meter asli yang tersimpan pada 25 Agustus 2020. GT 2.2 di Blok 2 menghasilkan 176 MW dan STG 1.0 di Blok 1 menghasilkan 119 MW. Unit yang sedang reserve menunjukkan 0, dan beberapa menunjukkan angka negatif kecil, kemungkinan besar daya kecil yang ditarik saat unit sedang berhenti. Semuanya dijumlahkan menjadi beban 529 MW dan daya reaktif 123 MVAR. Kotak frekuensi dijelaskan di bawah.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            The KPI dashboards show yesterday. The control room also wants to know what the plant is producing <strong>right now</strong>. Every generator already has a <strong>digital power meter</strong>, and each meter serves a small <strong>web page with its live readings</strong>: voltage, current, power and frequency.
+          </p>
+          <p data-lang="id">
+            Dashboard KPI menampilkan data kemarin. Control room juga ingin tahu berapa yang sedang diproduksi pembangkit <strong>saat ini</strong>. Setiap generator sudah punya <strong>power meter digital</strong>, dan setiap meter menyediakan <strong>halaman web kecil berisi pembacaan real-time</strong>: tegangan, arus, daya, dan frekuensi.
+          </p>
+          <p data-lang="en">
+            Instead of a SCADA integration project, the telemetry board simply <strong>reads those pages</strong>. It visits the meters, picks the total kW and kVAR, turns them into <strong>MW and MVAR</strong>, lists them per generator under each block and adds them into <strong>total load and total reactive power</strong>. The page <strong>refreshes every ten seconds</strong>.
+          </p>
+          <p data-lang="id">
+            Daripada proyek integrasi SCADA, papan telemetri cukup <strong>membaca halaman-halaman itu</strong>. Papan ini mendatangi setiap meter, mengambil total kW dan kVAR, mengubahnya menjadi <strong>MW dan MVAR</strong>, menampilkannya per generator di bawah setiap blok, lalu menjumlahkannya menjadi <strong>total beban dan total daya reaktif</strong>. Halaman <strong>diperbarui setiap sepuluh detik</strong>.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Live numbers, scattered:</strong> each generator's output is on its own meter page. Seeing the whole plant means opening a dozen browser tabs and adding them up in your head.</li>
+            <li><strong>Integration is expensive:</strong> connecting to the plant control system is a project of its own, with vendors, approvals and time.</li>
+            <li><strong>Daily dashboards are not live:</strong> the KPI screens are filled once a day from a workbook, so they cannot answer "how much are we putting out now?"</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Angka real-time, tapi tersebar:</strong> output setiap generator ada di halaman meter masing-masing. Melihat seluruh pembangkit berarti membuka belasan tab browser dan menjumlahkannya di kepala.</li>
+            <li><strong>Integrasi itu mahal:</strong> menghubungkan ke sistem kontrol pembangkit adalah proyek tersendiri, dengan vendor, persetujuan, dan waktu.</li>
+            <li><strong>Dashboard harian tidak real-time:</strong> layar KPI diisi sekali sehari dari workbook, jadi tidak bisa menjawab "berapa yang kita hasilkan sekarang?"</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Use What the Meters Already Offer:</strong> the meters on the plant network already publish an "Operation" page with live values and an identity page with their tag. Reading those needs nothing new installed.</li>
+            <li><strong>Pick Values by Position:</strong> the readings sit in a table. The board takes the table cells in order and reads kW total from one position and kVAR total from another. The two meter models in use put them in the same places.</li>
+            <li><strong>Convert and Add Up:</strong> kW ÷ 1000 gives MW and kVAR ÷ 1000 gives MVAR. The 13 generator values are added into total load and total reactive power.</li>
+            <li><strong>Group Like the Plant:</strong> PLTU, Block 1, Block 2 and Block 3, each with its own table, in the same dark style as the KPI dashboards.</li>
+            <li><strong>Refresh Often:</strong> the page reloads every ten seconds, which is close enough to live for a control-room overview.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Pakai yang Sudah Disediakan Meter:</strong> meter di jaringan pembangkit sudah menyediakan halaman "Operation" berisi nilai real-time dan halaman identitas berisi tag-nya. Membacanya tidak membutuhkan instalasi baru.</li>
+            <li><strong>Ambil Nilai Berdasarkan Posisi:</strong> pembacaannya ada di sebuah tabel. Papan mengambil sel-sel tabel secara berurutan dan membaca total kW dari satu posisi dan total kVAR dari posisi lain. Dua model meter yang dipakai menaruhnya di tempat yang sama.</li>
+            <li><strong>Konversi lalu Jumlahkan:</strong> kW ÷ 1000 menjadi MW dan kVAR ÷ 1000 menjadi MVAR. Nilai 13 generator dijumlahkan menjadi total beban dan total daya reaktif.</li>
+            <li><strong>Kelompokkan Seperti Pembangkitnya:</strong> PLTU, Blok 1, Blok 2, dan Blok 3, masing-masing dengan tabelnya sendiri, dengan gaya gelap yang sama seperti dashboard KPI.</li>
+            <li><strong>Perbarui Sesering Mungkin:</strong> halaman dimuat ulang setiap sepuluh detik, cukup dekat dengan real-time untuk gambaran umum di control room.</li>
+          </ul>
+
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+              <span data-lang="en">From meter page to board</span>
+              <span data-lang="id">Dari halaman meter ke papan</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">What happens on every refresh</span><span data-lang="id">Yang terjadi setiap kali diperbarui</span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Step</span><span data-lang="id">Langkah</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">What it does</span><span data-lang="id">Fungsinya</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Example: GT 2.2</span><span data-lang="id">Contoh: GT 2.2</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Fetch</span><span data-lang="id">Ambil</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Request the meter's Operation page over the plant network</span><span data-lang="id">Meminta halaman Operation meter lewat jaringan pembangkit</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Live-data page of the GT 2.2 meter</span><span data-lang="id">Halaman data real-time meter GT 2.2</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Read</span><span data-lang="id">Baca</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Take the table cells and pick kW total and kVAR total by position</span><span data-lang="id">Mengambil sel tabel dan memilih total kW dan total kVAR berdasarkan posisi</span></td>
+                    <td class="py-2.5 pr-4">175,646.30 kW · 55,236.70 kVAR</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Convert</span><span data-lang="id">Konversi</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Divide by 1000</span><span data-lang="id">Dibagi 1000</span></td>
+                    <td class="py-2.5 pr-4">176 MW · 55 MVAR</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Add up</span><span data-lang="id">Jumlahkan</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Sum all 13 generators</span><span data-lang="id">Menjumlahkan 13 generator</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">529 MW total load</span><span data-lang="id">Total beban 529 MW</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Meter's Own Page</span>
+                <span data-lang="id">Halaman Milik Meter Itu Sendiri</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Power meter · Operation page · GT 2.2</span>
+                  <span data-lang="id">Power meter · Halaman Operation · GT 2.2</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/meter-operation-pktvTqKM.jpg" width="1350" height="585" loading="lazy" alt="Meter web page titled Operation with three tables. Voltage: Vln avg 86969.42 V, Vll avg 150635.39 V. Current: I avg 706.06 A. Power: kW total 175646.30 kW, kVA total 184126.91 kVA, kVAR total 55236.70 kVAR. Frequency: Freq 50.00 Hz. Power factor about -95% (saved meter page)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">This is what each meter serves on its own, saved from the GT 2.2 meter. The board only needs two cells from it: "kW total" (175,646.30 kW) and "kVAR total" (55,236.70 kVAR). The frequency is on the same page.</span>
+                <span data-lang="id">Inilah halaman yang disediakan setiap meter, disimpan dari meter GT 2.2. Papan hanya butuh dua sel darinya: "kW total" (175.646,30 kW) dan "kVAR total" (55.236,70 kVAR). Frekuensinya ada di halaman yang sama.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Who the Meter Says It Is</span>
+                <span data-lang="id">Identitas yang Ditampilkan Meter</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Power meter · identity page</span>
+                  <span data-lang="id">Power meter · halaman identitas</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/meter-identity-Cr2xHEpz.jpg" width="1350" height="180" loading="lazy" alt="Meter identity page with Owner (hidden), Tag 1 (hidden), Tag 2 GTG 22, Device Time 2020-08-25 18:51:14 GMT +07:00, Meter Type 8600, Firmware Version 8600V332, Template 8600C_FAC_V3.3.0.0.2 and Serial Number (hidden) (saved meter page)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">A second page names the meter: Tag 2 says GTG 22, the meter type is 8600, and the device clock shows when the reading was taken. The board fetches this page too, but labels its rows with fixed names.</span>
+                <span data-lang="id">Halaman kedua menyebutkan identitas meter: Tag 2 berisi GTG 22, tipe meternya 8600, dan jam perangkat menunjukkan kapan pembacaan diambil. Papan juga mengambil halaman ini, tetapi memberi nama baris-barisnya dengan label tetap.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>15 Meters, 13 Generators:</strong> PLTU 4 and 5, GTG 1.1 to 1.3 and STG 1.0, GT 2.1 and 2.2 with STG 2.01 to 2.03, and GT 3.1 with STG 3.0. Roughly thirty page requests per refresh.</li>
+            <li><strong>MW and MVAR per Generator:</strong> live active and reactive power for each machine, grouped by block.</li>
+            <li><strong>Plant Totals:</strong> total load and total reactive power, added from the 13 generators.</li>
+            <li><strong>Ten-Second Refresh:</strong> the board reloads itself, so it can stay open on a screen.</li>
+            <li><strong>No New Equipment:</strong> only HTTP requests to pages the meters already serve on the plant network.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>15 Meter, 13 Generator:</strong> PLTU 4 dan 5, GTG 1.1 sampai 1.3 dan STG 1.0, GT 2.1 dan 2.2 dengan STG 2.01 sampai 2.03, serta GT 3.1 dengan STG 3.0. Sekitar tiga puluh request halaman setiap kali diperbarui.</li>
+            <li><strong>MW dan MVAR per Generator:</strong> daya aktif dan reaktif real-time untuk setiap mesin, dikelompokkan per blok.</li>
+            <li><strong>Total Pembangkit:</strong> total beban dan total daya reaktif, dijumlahkan dari 13 generator.</li>
+            <li><strong>Diperbarui Setiap Sepuluh Detik:</strong> papan memuat ulang dirinya sendiri, jadi bisa dibiarkan terbuka di layar.</li>
+            <li><strong>Tanpa Peralatan Baru:</strong> hanya request HTTP ke halaman yang sudah disediakan meter di jaringan pembangkit.</li>
+          </ul>
+
+          <!-- Honest limits -->
+          <h2 data-lang="en">Limits Found in the Code</h2>
+          <h2 data-lang="id">Batasan yang Ditemukan di Kode</h2>
+          <ul data-lang="en">
+            <li><strong>The frequency is a fixed number:</strong> the frequency box always shows 50.50. The line that would show the value read from the meter is switched off in this version.</li>
+            <li><strong>One slow meter stalls the page:</strong> the meters are asked one after another with no time limit. Outside the plant network the page simply hung until the request timed out. A per-meter timeout and an "offline" state would keep the rest of the board alive. The Status column is always "-".</li>
+            <li><strong>Position-based reading is fragile:</strong> if a firmware update added a row to the meter page, the values would shift without any error. Reading by the label ("kW total") would be safer.</li>
+            <li><strong>A meter tag that does not match:</strong> the meter shown as GTG 1.1 calls itself "GTG 3.1" on its identity page. The board uses fixed labels, so nothing flags the mismatch; comparing against Tag 2 would.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Frekuensinya angka tetap:</strong> kotak frekuensi selalu menampilkan 50.50. Baris yang seharusnya menampilkan nilai dari meter dinonaktifkan di versi ini.</li>
+            <li><strong>Satu meter lambat menahan seluruh halaman:</strong> meter ditanya satu per satu tanpa batas waktu. Di luar jaringan pembangkit, halaman hanya menggantung sampai request timeout. Batas waktu per meter dan status "offline" akan membuat bagian lain papan tetap berjalan. Kolom Status selalu "-".</li>
+            <li><strong>Membaca berdasarkan posisi itu rapuh:</strong> kalau update firmware menambah satu baris di halaman meter, nilainya akan bergeser tanpa error apa pun. Membaca berdasarkan label ("kW total") lebih aman.</li>
+            <li><strong>Tag meter yang tidak cocok:</strong> meter yang ditampilkan sebagai GTG 1.1 menyebut dirinya "GTG 3.1" di halaman identitasnya. Papan memakai label tetap, jadi tidak ada yang menandai ketidakcocokan ini; membandingkannya dengan Tag 2 akan menandainya.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Total load at a glance</span>
+                <span data-lang="id">Total beban dalam sekali lihat</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">One screen answers "how much are we producing right now?" for the whole plant, instead of a dozen meter tabs.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Satu layar menjawab "berapa yang kita hasilkan sekarang?" untuk seluruh pembangkit, bukan belasan tab meter.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">No integration project</span>
+                <span data-lang="id">Tanpa proyek integrasi</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The board uses pages the meters already serve, so it could be built without touching the control system.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Papan memakai halaman yang sudah disediakan meter, jadi bisa dibangun tanpa menyentuh sistem kontrol.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Same look as the KPIs</span>
+                <span data-lang="id">Tampilan sama dengan KPI</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Live numbers sit in the same dark, big-type style as the daily dashboards, so the control room reads them the same way.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Angka real-time tampil dengan gaya gelap dan huruf besar yang sama seperti dashboard harian, jadi control room membacanya dengan cara yang sama.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="power-meter-telemetry-scraping"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

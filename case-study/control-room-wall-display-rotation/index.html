@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Wall Screen That Cycles Through Every Block on Its Own — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: a single page for the control-room TV that shows each block dashboard in turn every ten minutes, while each dashboard reloads its data every thirty minutes and scrolls a status line per unit taken from the uploaded workbook." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/control-room-wall-display-rotation/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="A Wall Screen That Cycles Through Every Block on Its Own — Case Study" />
+    <meta property="og:description" content="One page for the control-room TV: a new block every ten minutes, fresh data every thirty, and a scrolling status line per unit." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/control-room-wall-display-rotation/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="A Wall Screen That Cycles Through Every Block on Its Own — Case Study" />
+    <meta name="twitter:description" content="One page for the control-room TV: a new block every ten minutes, fresh data every thirty, and a scrolling status line per unit." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "A Wall Screen That Cycles Through Every Block on Its Own",
+        "url": "https://www.pakarby.com/case-study/control-room-wall-display-rotation/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Arby Pramana",
+          "url": "https://www.pakarby.com/"
+        },
+        "about": "Power Generation (Combined-Cycle & Steam Power Plant)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-UFYazYsQ.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BGZaoSUD.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-_e_la-fT.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-Q1vLI0qJ.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the application, loaded with the evaluation workbook that ships
+      with the project (report date 19 May 2020) and uploaded through the app's own import form. The operator's
+      name, logo and unit code are hidden (the unit-total code is shown as "UNIT TOTAL"), and the vendor credit in
+      the footer is hidden. The dashboards print today's date in their header; it is set to the report date here.
+      The dashboards are built for a large control-room TV and were captured at 2560 × 1440, then scaled down.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #112</span>
+                <span data-lang="id">Studi Kasus #112</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">A Wall Screen That Cycles Through Every Block on Its Own</span>
+              <span data-lang="id">Layar Dinding yang Berganti Blok dengan Sendirinya</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Set It Up Once, Then Leave the TV Alone</span>
+              <span data-lang="id">Pasang Sekali, Lalu Biarkan TV Berjalan Sendiri</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Combined-Cycle &amp; Steam Power Generation Unit — Power Generation (3 Combined-Cycle Blocks + 2 Steam Units)</span>
+                <span data-lang="id">Unit Pembangkitan PLTGU &amp; PLTU — Pembangkitan (3 Blok PLTGU + 2 Unit PLTU)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer &amp; System Architect</span>
+                <span data-lang="id">Fullstack Engineer &amp; System Architect</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Hands-Free Display, Fresh Data Without Touching the TV &amp; Status Everyone Can See</span>
+                <span data-lang="id">Layar Tanpa Disentuh, Data Baru Tanpa Mengutak-atik TV &amp; Status yang Terlihat Semua Orang</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">A rotation page with one frame, 5 dashboards switched every 10 minutes, a 30-minute self-reload on each dashboard, a scrolling status ticker per block from the workbook, and layouts sized for a large screen</span>
+                <span data-lang="id">Halaman rotasi dengan satu frame, 5 dashboard berganti setiap 10 menit, muat ulang otomatis 30 menit di setiap dashboard, running text status per blok dari workbook, dan tata letak untuk layar besar</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Wall display · rotation page · showing PLTU 4-5</span>
+                  <span data-lang="id">Layar dinding · halaman rotasi · menampilkan PLTU 4-5</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-slate-900">
+                <img src="/assets/wall-display-B1lY09_f.jpg" width="1440" height="810" alt="Wall display at 2560 by 1440 showing the PLTU 45 dashboard inside a frame: KPI table with EAF 99.55 / 78.88 / 79.23% red and the rest green, EAF/CF and EFOR/SOF/PSST charts, a PERSEDIAAN BBM panel with MFO 12942 kL 7.2 hari operasi and HSD 4 kali start, gas pie charts, and a ticker at the top right starting PLTU 4: RESERVE SH (sample data, operator branding removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">What the TV shows when the rotation page opens: the PLTU 4-5 dashboard. Ten minutes later it moves on to Block 1, then Block 2, the unit total and Block 3, and back. The line at the top right is the ticker, scrolling each generator's status.</span>
+              <span data-lang="id">Yang tampil di TV saat halaman rotasi dibuka: dashboard PLTU 4-5. Sepuluh menit kemudian pindah ke Blok 1, lalu Blok 2, total unit, dan Blok 3, lalu kembali lagi. Baris di kanan atas adalah running text yang menampilkan status setiap generator.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            The KPI dashboards were made to be seen, not clicked. A large TV in the control room is the natural place, but nobody wants to walk up to it with a mouse every few minutes to switch blocks. So there is <strong>one page for the TV</strong>. It shows a dashboard in a frame and <strong>moves to the next block every ten minutes</strong>, on its own, all day.
+          </p>
+          <p data-lang="id">
+            Dashboard KPI dibuat untuk dilihat, bukan diklik. TV besar di control room adalah tempat yang paling pas, tapi tidak ada yang mau mendatanginya dengan mouse setiap beberapa menit untuk berganti blok. Jadi ada <strong>satu halaman khusus untuk TV</strong>. Halaman ini menampilkan dashboard di dalam frame dan <strong>berpindah ke blok berikutnya setiap sepuluh menit</strong>, dengan sendirinya, sepanjang hari.
+          </p>
+          <p data-lang="en">
+            Each dashboard <strong>reloads itself every thirty minutes</strong>, so a new workbook upload reaches the TV without anyone touching it. Along the top, a <strong>ticker scrolls the status of each generator</strong> (reserve shutdown or normal operation, running hours, starts this year and the next overhaul), read from the same workbook.
+          </p>
+          <p data-lang="id">
+            Setiap dashboard <strong>memuat ulang dirinya setiap tiga puluh menit</strong>, jadi upload workbook yang baru sampai ke TV tanpa ada yang menyentuhnya. Di bagian atas, <strong>running text menampilkan status setiap generator</strong> (reserve shutdown atau operasi normal, jam operasi, jumlah start tahun ini, dan jadwal overhaul berikutnya), dibaca dari workbook yang sama.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Nobody operates the TV:</strong> the screen is on a wall, connected to a PC without a keyboard nearby.</li>
+            <li><strong>Five dashboards, one screen:</strong> each block has its own dashboard, and they do not fit on one screen at a readable size.</li>
+            <li><strong>Data changes after uploads:</strong> new numbers arrive when the workbook is uploaded. A page opened in the morning would still show yesterday's numbers in the afternoon.</li>
+            <li><strong>Status is spread out:</strong> whether a generator is in reserve, running or heading for an overhaul is in the workbook, not on the screen people walk past.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tidak ada yang mengoperasikan TV:</strong> layarnya di dinding, terhubung ke PC tanpa keyboard di dekatnya.</li>
+            <li><strong>Lima dashboard, satu layar:</strong> setiap blok punya dashboard sendiri, dan semuanya tidak muat di satu layar dengan ukuran yang masih terbaca.</li>
+            <li><strong>Data berubah setelah upload:</strong> angka baru datang saat workbook di-upload. Halaman yang dibuka pagi hari akan tetap menampilkan angka kemarin di sore hari.</li>
+            <li><strong>Status tersebar:</strong> apakah generator sedang reserve, beroperasi, atau menuju overhaul ada di workbook, bukan di layar yang dilewati orang.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>One Page, One Frame:</strong> the rotation page holds a single frame and a list of five dashboard addresses. A timer swaps the address every ten minutes. Simple enough to never break.</li>
+            <li><strong>Each Dashboard Refreshes Itself:</strong> a dashboard reloads every thirty minutes, so new uploads show up on the TV within half an hour.</li>
+            <li><strong>Status from the Workbook:</strong> the status rows on each unit sheet are stored with the upload and joined into one scrolling line per block.</li>
+            <li><strong>Built for the Big Screen:</strong> large type, a dark background and red section headers, laid out for a wide TV rather than a laptop.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satu Halaman, Satu Frame:</strong> halaman rotasi hanya berisi satu frame dan daftar lima alamat dashboard. Timer mengganti alamatnya setiap sepuluh menit. Cukup sederhana sehingga hampir tidak mungkin rusak.</li>
+            <li><strong>Setiap Dashboard Memperbarui Dirinya:</strong> dashboard memuat ulang setiap tiga puluh menit, jadi upload baru muncul di TV paling lambat setengah jam kemudian.</li>
+            <li><strong>Status dari Workbook:</strong> baris status di setiap sheet unit disimpan saat upload dan digabung menjadi satu baris berjalan per blok.</li>
+            <li><strong>Dibuat untuk Layar Besar:</strong> huruf besar, latar gelap, dan judul bagian berwarna merah, disusun untuk TV lebar, bukan laptop.</li>
+          </ul>
+
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+              <span data-lang="en">The rotation</span>
+              <span data-lang="id">Urutan rotasi</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">A full cycle takes 50 minutes</span><span data-lang="id">Satu putaran penuh butuh 50 menit</span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Minute</span><span data-lang="id">Menit</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">On screen</span><span data-lang="id">Tampil di layar</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Ticker</span><span data-lang="id">Running text</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">0–10</td>
+                    <td class="py-2.5 pr-4">PLTU 4-5</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">PLTU 4 and 5 status</span><span data-lang="id">Status PLTU 4 dan 5</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">10–20</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Combined-cycle Block 1</span><span data-lang="id">PLTGU Blok 1</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">GTG 1.1, 1.2, 1.3 and STG 1.0</span><span data-lang="id">GTG 1.1, 1.2, 1.3, dan STG 1.0</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">20–30</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Combined-cycle Block 2</span><span data-lang="id">PLTGU Blok 2</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Block 2 generators</span><span data-lang="id">Generator Blok 2</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">30–40</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Unit total</span><span data-lang="id">Total unit</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">none</span><span data-lang="id">tidak ada</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">40–50</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Combined-cycle Block 3</span><span data-lang="id">PLTGU Blok 3</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">GTG 3.1</span><span data-lang="id">GTG 3.1</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">50→</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Back to PLTU 4-5</span><span data-lang="id">Kembali ke PLTU 4-5</span></td>
+                    <td class="py-2.5 pr-4">…</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Twenty Minutes In: Block 2</span>
+                <span data-lang="id">Menit Kedua Puluh: Blok 2</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Wall display · Combined-Cycle Block 2</span>
+                  <span data-lang="id">Layar dinding · PLTGU Blok 2</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-slate-900">
+                <img src="/assets/dashboard-pltgu-blok-2-CwO4lpKh.jpg" width="1440" height="954" loading="lazy" alt="Dashboard for PLTGU BLOK 2 with the KPI table, EAF/CF and EFOR/SOF/PSST charts, fuel and gas panels, NPHR and outage charts, and a ticker at the top right (sample data, operator branding removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Every block screen has the same structure, so people glancing at the TV always know where to look, whichever block happens to be up.</span>
+                <span data-lang="id">Setiap layar blok punya struktur yang sama, jadi orang yang melirik TV selalu tahu harus melihat ke mana, blok mana pun yang sedang tampil.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Where the Ticker Comes From</span>
+                <span data-lang="id">Asal Running Text</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin · Marquee</span>
+                  <span data-lang="id">Admin · Marquee</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/admin-marquee-cuYeOo61.jpg" width="1440" height="863" loading="lazy" alt="Admin Marquee list with rows dated 2020-05-19 for PLTGU BLOK 2, PLTGU BLOK 3, PLTU 45 and PLTGU BLOK 1. The Meta Value column holds text such as GTG 1.1: RESERVE SHUTDOWN, EOH :6430.08, JUMLAH START 2020 :7, OH BERIKUTNYA :MI+ 21 September s.d 19 November 2020 (sample data)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Each upload stores the status lines per block, for example "GTG 1.1: RESERVE SHUTDOWN", "EOH: 6430.08" (equivalent operating hours), "JUMLAH START 2020: 7" and "OH BERIKUTNYA: 21 September to 19 November 2020" (next overhaul). The dashboard joins them with a separator and scrolls them along the top.</span>
+                <span data-lang="id">Setiap upload menyimpan baris status per blok, misalnya "GTG 1.1: RESERVE SHUTDOWN", "EOH: 6430.08" (equivalent operating hours), "JUMLAH START 2020: 7", dan "OH BERIKUTNYA: 21 September s.d 19 November 2020" (overhaul berikutnya). Dashboard menggabungkannya dengan pemisah dan menjalankannya di bagian atas.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Rotation Page:</strong> one address to open on the TV. It starts on PLTU 4-5 and advances every ten minutes through Block 1, Block 2, the unit total and Block 3.</li>
+            <li><strong>Self-Reload:</strong> each dashboard reloads every thirty minutes. The rotation page itself never needs reloading.</li>
+            <li><strong>Status Ticker:</strong> a scrolling line per block with each generator's state, equivalent operating hours, starts this year and next overhaul window.</li>
+            <li><strong>TV Layout:</strong> type and charts sized for a wide control-room screen, in a dark theme that stays readable from a distance.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Halaman Rotasi:</strong> satu alamat untuk dibuka di TV. Dimulai dari PLTU 4-5 lalu berganti setiap sepuluh menit ke Blok 1, Blok 2, total unit, dan Blok 3.</li>
+            <li><strong>Muat Ulang Otomatis:</strong> setiap dashboard memuat ulang setiap tiga puluh menit. Halaman rotasinya sendiri tidak perlu dimuat ulang.</li>
+            <li><strong>Running Text Status:</strong> satu baris berjalan per blok berisi kondisi setiap generator, equivalent operating hours, jumlah start tahun ini, dan jadwal overhaul berikutnya.</li>
+            <li><strong>Tata Letak TV:</strong> huruf dan grafik berukuran untuk layar lebar control room, dengan tema gelap yang tetap terbaca dari jauh.</li>
+          </ul>
+
+          <!-- Honest limits -->
+          <h2 data-lang="en">Limits Worth Knowing</h2>
+          <h2 data-lang="id">Batasan yang Perlu Diketahui</h2>
+          <ul data-lang="en">
+            <li><strong>Made for one screen size:</strong> on a laptop-sized window the KPI table and the charts overlap. The screenshots here were taken at 2560 × 1440, the size the layout expects.</li>
+            <li><strong>As fresh as the last upload:</strong> the TV refreshes on its own, but the numbers only change when someone uploads the workbook, normally once a day.</li>
+            <li><strong>Not every screen rotates:</strong> the unit-total page has no ticker in this version, and the live <a href="/case-study/power-meter-telemetry-scraping/">telemetry board</a> is not part of the rotation.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Dibuat untuk satu ukuran layar:</strong> di jendela seukuran laptop, tabel KPI dan grafik saling bertumpuk. Screenshot di sini diambil di 2560 × 1440, ukuran yang diharapkan tata letaknya.</li>
+            <li><strong>Sebaru upload terakhir:</strong> TV memperbarui dirinya sendiri, tetapi angkanya baru berubah saat ada yang meng-upload workbook, biasanya sekali sehari.</li>
+            <li><strong>Tidak semua layar ikut berputar:</strong> halaman total unit tidak punya running text di versi ini, dan <a href="/case-study/power-meter-telemetry-scraping/">papan telemetri</a> real-time tidak termasuk dalam rotasi.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Nobody touches the TV</span>
+                <span data-lang="id">Tidak ada yang menyentuh TV</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Open one address once, and the screen runs through every block all day.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Buka satu alamat sekali, dan layar menampilkan semua blok bergantian sepanjang hari.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Every block gets airtime</span>
+                <span data-lang="id">Setiap blok mendapat giliran</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Each block is on screen for ten minutes in every fifty, so no block is forgotten on a hidden tab.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Setiap blok tampil sepuluh menit dalam setiap lima puluh menit, jadi tidak ada blok yang terlupakan di tab tersembunyi.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Status without a meeting</span>
+                <span data-lang="id">Status tanpa rapat</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Who is in reserve, who is running and when the next overhaul starts scroll past everyone in the room.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Unit mana yang reserve, mana yang beroperasi, dan kapan overhaul berikutnya berjalan di depan semua orang di ruangan.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="control-room-wall-display-rotation"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

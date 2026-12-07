@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checklist Readings Become a Trend Chart — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: number lines in the maintenance checklist carry a fixed unit, every reading is saved with its SPK, and an admin Trending page turns one checklist into a chart over weeks, so a pump that is slowly getting worse can be seen early. 67,751 readings were recorded since the system went live." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/checklist-readings-trend-chart/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Checklist Readings Become a Trend Chart — Case Study" />
+    <meta property="og:description" content="Every vibration, temperature and pressure reading from the field, drawn as a line over the weeks. 67,751 readings since the system went live." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/checklist-readings-trend-chart/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Checklist Readings Become a Trend Chart — Case Study" />
+    <meta name="twitter:description" content="Every vibration, temperature and pressure reading from the field, drawn as a line over the weeks. 67,751 readings since the system went live." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Checklist Readings Become a Trend Chart",
+        "url": "https://www.pakarby.com/case-study/checklist-readings-trend-chart/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Arby Pramana",
+          "url": "https://www.pakarby.com/"
+        },
+        "about": "Power Generation (Combined-Cycle & Steam Power Plant) — Preventive Maintenance"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-UFYazYsQ.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BGZaoSUD.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-_e_la-fT.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-Q1vLI0qJ.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the production code (Laravel back office + the Android app, version 2.0.0), run
+    •   against a fresh demo database with fictional people, equipment and work orders. No client data is shown.
+    •   The client logo is removed from every screen and the login logo area is painted over.
+    • Usage numbers (17,960 SPKs, 38 technicians, etc.) are counted from a database snapshot dated 28 December 2023.
+    • The demo history is 18 weekly SPKs for circulating water pump no. 1 (3 Aug – 7 Dec 2026), sent through the app’s own API.
+    •   Vibration was made to rise from 2.1 to 5.1 mm/s and pump bearing temperature from 52 to 68 °C, so the trend is visible.
+    • The chart animation was turned off before capture (headless Chrome stops it half-way). Nothing else on the chart was changed:
+    •   the rounded numbers, the shared 0–100 axis and the “&lt;” in the legend are how the page really looks.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #121</span>
+                <span data-lang="id">Studi Kasus #121</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Checklist Readings Become a Trend Chart</span>
+              <span data-lang="id">Angka di Checklist Berubah Jadi Grafik Tren</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">See a Pump Getting Worse Week by Week, Before It Breaks</span>
+              <span data-lang="id">Melihat Kondisi Pompa Memburuk dari Minggu ke Minggu, Sebelum Rusak</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Combined-Cycle &amp; Steam Power Generation Unit — Power Generation (2 Combined-Cycle Blocks + 2 Steam Units)</span>
+                <span data-lang="id">Unit Pembangkitan PLTGU &amp; PLTU — Pembangkitan (2 Blok PLTGU + 2 Unit PLTU)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer (part of a small development team)</span>
+                <span data-lang="id">Fullstack Engineer (part of a small development team)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Readings Typed Once, Used Again &amp; Early Warning from Routine Checks</span>
+                <span data-lang="id">Angka Ditulis Sekali, Dipakai Lagi &amp; Tanda Awal dari Pengecekan Rutin</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Number lines in the checklist with a fixed unit (16 units such as vibration, temperature, pressure and current), readings saved with every SPK, and an admin Trending page: pick a workgroup, a checklist and a date range, and every number line becomes a line on one chart</span>
+                <span data-lang="id">Baris angka di checklist dengan satuan tetap (16 satuan seperti getaran, suhu, tekanan, dan arus), angka tersimpan di setiap SPK, dan halaman Trending untuk admin: pilih workgroup, checklist, dan rentang tanggal, lalu setiap baris angka menjadi satu garis di grafik</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin · Trending</span>
+                  <span data-lang="id">Admin · Trending</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/trend-chart-CK-uZn_5.jpg" width="1440" height="863" alt="Trending page with filters WorkGroup MECH2, Standard Job XPA21A, Start Date 01/08/2026 and Finish Date 11/12/2026, and a line chart titled PM 1 MINGGUAN CIRC WATER PUMP NO.1 with dates from 2026-08-03 to 2026-12-07: motor current around 82 to 88, two temperature lines between 52 and 68, and vibration and pressure lines near the bottom rising from 2 to 5. The legend lists five readings with their units (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">Eighteen weekly checks of circulating water pump no. 1 on one chart. The pump bearing temperature (green) climbs from 52 to 68 °C, and the vibration line at the bottom (pink) slowly rises from 2 to 5. Nobody had to make this chart; it comes from the numbers the technicians already typed.</span>
+              <span data-lang="id">Delapan belas pengecekan mingguan pompa air pendingin no. 1 dalam satu grafik. Suhu bearing pompa (hijau) naik dari 52 ke 68 °C, dan garis getaran di bawah (merah muda) pelan-pelan naik dari 2 ke 5. Tidak ada yang perlu membuat grafik ini; semuanya berasal dari angka yang sudah diketik teknisi.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            Every week a technician writes down the same few numbers for the same pump: vibration, bearing temperature, pressure, motor current. One number on its own says little. <strong>Many weeks of it in a row tell you whether the pump is getting worse.</strong>
+          </p>
+          <p data-lang="id">
+            Setiap minggu teknisi mencatat beberapa angka yang sama untuk pompa yang sama: getaran, suhu bearing, tekanan, arus motor. Satu angka saja tidak banyak bercerita. <strong>Angka dari minggu ke minggu bisa menunjukkan apakah pompanya makin memburuk.</strong>
+          </p>
+          <p data-lang="en">
+            So every number line in a checklist has a <strong>fixed unit</strong>, every reading is <strong>saved with its SPK</strong>, and the admin has a <strong>Trending page</strong>: pick the checklist and the dates, and each reading becomes a line on one chart.
+          </p>
+          <p data-lang="id">
+            Karena itu setiap baris angka di checklist punya <strong>satuan tetap</strong>, setiap angka <strong>tersimpan bersama SPK-nya</strong>, dan admin punya <strong>halaman Trending</strong>: pilih checklist dan tanggalnya, lalu setiap angka menjadi satu garis di grafik.
+          </p>
+          <p data-lang="en">
+            Since the system went live, the plant has recorded <strong>67,751 readings</strong> in <strong>14,115 SPKs</strong>. The chart still has rough edges, and they are listed honestly below.
+          </p>
+          <p data-lang="id">
+            Selama sistem ini berjalan, pembangkit mencatat <strong>67.751 angka pengukuran</strong> di <strong>14.115 SPK</strong>. Grafiknya masih punya kekurangan, dan semuanya ditulis terus terang di bawah.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Numbers end up in a drawer:</strong> a reading on a paper checklist is filed away. To see a trend, someone has to copy weeks of sheets into Excel.</li>
+            <li><strong>A slow change is easy to miss:</strong> going from 4.2 to 4.4 to 4.6 mm/s looks fine week by week. Only a line shows it is heading past the limit.</li>
+            <li><strong>Free text cannot be charted:</strong> if one person writes “4.8”, another “4,8 mm/s” and another “ok”, no chart can use it.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Angka berakhir di laci:</strong> angka di checklist kertas disimpan di map. Untuk melihat tren, seseorang harus menyalin lembar-lembar dari banyak minggu ke Excel.</li>
+            <li><strong>Perubahan pelan mudah terlewat:</strong> dari 4,2 ke 4,4 lalu 4,6 mm/s terlihat wajar dari minggu ke minggu. Hanya garis yang menunjukkan angkanya sedang menuju batas.</li>
+            <li><strong>Teks bebas tidak bisa dibuat grafik:</strong> kalau satu orang menulis “4.8”, yang lain “4,8 mm/s”, dan yang lain lagi “ok”, tidak ada grafik yang bisa memakainya.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Decide the Unit When the Checklist Is Made:</strong> each checklist line is either text or a number. A number line gets a unit from a short list, and the phone shows that unit next to the box.</li>
+            <li><strong>The Chart Comes for Free:</strong> no extra form for trending. The chart reads the same answers that were sent for approval.</li>
+            <li><strong>One Checklist, One Chart:</strong> the admin picks a workgroup and a checklist (for example XPA21A, the weekly check of circulating water pump no. 1), and every number line on it becomes a line.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satuan Ditentukan Saat Checklist Dibuat:</strong> setiap baris checklist berupa teks atau angka. Baris angka diberi satuan dari daftar pendek, dan HP menampilkan satuan itu di samping kotak isian.</li>
+            <li><strong>Grafik Tanpa Kerja Tambahan:</strong> tidak ada form tambahan untuk tren. Grafik membaca jawaban yang sama dengan yang dikirim untuk disetujui.</li>
+            <li><strong>Satu Checklist, Satu Grafik:</strong> admin memilih workgroup dan checklist (misalnya XPA21A, pengecekan mingguan pompa air pendingin no. 1), dan setiap baris angka di dalamnya menjadi satu garis.</li>
+          </ul>
+
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+              <span data-lang="en">The readings behind the chart</span>
+              <span data-lang="id">Angka di balik grafik</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">Circulating water pump no. 1, first week and highest week</span><span data-lang="id">Pompa air pendingin no. 1, minggu pertama dan minggu tertinggi</span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Reading</span><span data-lang="id">Pengukuran</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Normal</span><span data-lang="id">Normal</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">3 Aug</span><span data-lang="id">3 Agu</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">23 Nov</span><span data-lang="id">23 Nov</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Pump bearing vibration (DE)</span><span data-lang="id">Getaran bearing pompa (DE)</span></td>
+                    <td class="py-2.5 pr-4">&lt; 4.5 mm/s</td>
+                    <td class="py-2.5 pr-4">2.1</td>
+                    <td class="py-2.5 pr-4">5.1</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Pump bearing temperature</span><span data-lang="id">Suhu bearing pompa</span></td>
+                    <td class="py-2.5 pr-4">&lt; 70 °C</td>
+                    <td class="py-2.5 pr-4">52</td>
+                    <td class="py-2.5 pr-4">68</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Discharge pressure</span><span data-lang="id">Tekanan discharge</span></td>
+                    <td class="py-2.5 pr-4">2 – 3 bar</td>
+                    <td class="py-2.5 pr-4">2.4</td>
+                    <td class="py-2.5 pr-4">2.4</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Motor current</span><span data-lang="id">Arus motor</span></td>
+                    <td class="py-2.5 pr-4">&lt; 95 A</td>
+                    <td class="py-2.5 pr-4">82</td>
+                    <td class="py-2.5 pr-4">87</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">Vibration went over its 4.5 limit from 9 November, and the bearing temperature got close to 70. The weekly SPK showed each number; the chart shows where they are going.</span>
+              <span data-lang="id">Getaran melewati batas 4,5 sejak 9 November, dan suhu bearing mendekati 70. SPK mingguan menampilkan setiap angka; grafik menunjukkan arahnya.</span>
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-2 gap-8 items-start">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Typed on the Phone, with Its Unit</span>
+                <span data-lang="id">Diketik di HP, Lengkap dengan Satuan</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/readings-on-phone-BaAJxP28.jpg" width="585" height="1266" loading="lazy" alt="Checklist XPA21A on the phone with ticked A boxes and number fields 4.8 with unit VIBRATION, 66 with TEMPERATURE and 2.4 with PRESSURE (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The technician types only the number. The unit is already there.</span>
+                <span data-lang="id">Teknisi cukup mengetik angkanya. Satuannya sudah ada.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">16 Units to Choose From</span>
+                <span data-lang="id">16 Satuan yang Bisa Dipilih</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin · Unit Parameter</span>
+                  <span data-lang="id">Admin · Unit Parameter</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/units-S7y7voj5.jpg" width="1200" height="769" loading="lazy" alt="List of Unit Parameter with CURRENT, DURATION, CONCENTRATION, OHM, PERCENTAGE, PRESSURE and TEMPERATURE, each with View, Edit and Delete buttons (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">A short, shared list keeps units the same across every checklist.</span>
+                <span data-lang="id">Daftar pendek yang dipakai bersama membuat satuan seragam di semua checklist.</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8 items-start">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Same Numbers in the SPK</span>
+                <span data-lang="id">Angka yang Sama di SPK</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Production · SPK 00412540</span>
+                  <span data-lang="id">Produksi · SPK 00412540</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/readings-in-spk-BTvjoXfI.jpg" width="1200" height="840" loading="lazy" alt="SPK detail with checklist lines and readings: vibration 5.0, pump bearing temperature 67, discharge pressure 2.4, motor bearing temperature 62 and motor current 88 (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The readings production checks before approving are the same ones the chart draws.</span>
+                <span data-lang="id">Angka yang dicek produksi sebelum menyetujui adalah angka yang sama yang digambar grafik.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Text or Number per Line:</strong> each checklist line is marked as text or number when the checklist is made.</li>
+            <li><strong>Unit List:</strong> a shared list of 16 units that the admin can extend.</li>
+            <li><strong>Trending Page:</strong> workgroup, checklist and date range in; one line per reading out, with dates along the bottom.</li>
+            <li><strong>Limits in the Legend:</strong> the normal range written in the checklist line (for example “normal &lt; 4.5 mm/s”) appears in the legend, so the reader knows what “too high” means.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Teks atau Angka per Baris:</strong> setiap baris checklist ditandai sebagai teks atau angka saat checklist dibuat.</li>
+            <li><strong>Daftar Satuan:</strong> daftar 16 satuan yang dipakai bersama dan bisa ditambah oleh admin.</li>
+            <li><strong>Halaman Trending:</strong> masukkan workgroup, checklist, dan rentang tanggal; keluar satu garis per pengukuran, dengan tanggal di sumbu bawah.</li>
+            <li><strong>Batas Normal di Legenda:</strong> batas normal yang tertulis di baris checklist (misalnya “normal &lt; 4.5 mm/s”) muncul di legenda, jadi pembaca tahu batas “terlalu tinggi”.</li>
+          </ul>
+
+          <!-- Usage from the 28 Dec 2023 snapshot -->
+          <h2 data-lang="en">What the Data Shows</h2>
+          <h2 data-lang="id">Yang Terlihat dari Data Selama Sistem Berjalan</h2>
+          <ul data-lang="en">
+            <li><strong>Plenty of numbers to work with:</strong> 2,134 checklist lines ask for a number, and 1,628 of them have a unit. Together they produced 67,751 readings.</li>
+            <li><strong>Most readings are clean:</strong> about 53,400 readings are plain numbers a chart can use directly. The rest contain something else, such as a dash or extra text.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Banyak angka untuk diolah:</strong> 2.134 baris checklist meminta angka, dan 1.628 di antaranya punya satuan. Semuanya menghasilkan 67.751 angka pengukuran.</li>
+            <li><strong>Sebagian besar angka bersih:</strong> sekitar 53.400 angka berupa angka biasa yang bisa langsung dipakai grafik. Sisanya berisi hal lain, seperti tanda strip atau teks tambahan.</li>
+          </ul>
+
+          <!-- Honest limits -->
+          <h2 data-lang="en">Limits Worth Knowing</h2>
+          <h2 data-lang="id">Batasan yang Perlu Diketahui</h2>
+          <ul data-lang="en">
+            <li><strong>Decimals are dropped:</strong> the chart turns every reading into a whole number, so 4.8 mm/s is drawn as 4. For vibration, where the limit is 4.5, that is a real loss.</li>
+            <li><strong>One scale for everything:</strong> current (around 85 A) and vibration (2 to 5 mm/s) share the same 0–100 axis, so small readings hug the bottom of the chart.</li>
+            <li><strong>The legend text is a little off:</strong> “&lt;” shows up as the code “&amp;lt;”, and “4.5” loses its “4.” and becomes “5”.</li>
+            <li><strong>No limit line, random colours:</strong> the normal limit is only in the legend, not drawn on the chart, and line colours change every time the page loads.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Angka desimal hilang:</strong> grafik membulatkan setiap angka ke bawah, jadi 4,8 mm/s digambar sebagai 4. Untuk getaran yang batasnya 4,5, ini kehilangan yang berarti.</li>
+            <li><strong>Satu skala untuk semua:</strong> arus (sekitar 85 A) dan getaran (2 sampai 5 mm/s) memakai sumbu 0–100 yang sama, jadi angka kecil menempel di dasar grafik.</li>
+            <li><strong>Teks legenda sedikit keliru:</strong> tanda “&lt;” tampil sebagai kode “&amp;lt;”, dan “4.5” kehilangan “4.”-nya sehingga menjadi “5”.</li>
+            <li><strong>Tidak ada garis batas, warna acak:</strong> batas normal hanya ada di legenda, tidak digambar di grafik, dan warna garis berubah setiap halaman dibuka.</li>
+          </ul>
+          <p data-lang="en">
+            None of these touch the saved data: the readings are stored exactly as typed. They are display problems, and they are the first things to fix to make the chart a real early-warning tool.
+          </p>
+          <p data-lang="id">
+            Semua ini tidak menyentuh data yang tersimpan: angka disimpan persis seperti yang diketik. Ini masalah tampilan, dan inilah hal pertama yang perlu diperbaiki supaya grafiknya benar-benar jadi alat peringatan dini.
+          </p>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">67,751 readings ready to chart</span>
+                <span data-lang="id">67.751 angka siap dibuat grafik</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Every field measurement since the system went live, saved with its unit and its SPK.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Semua hasil pengukuran lapangan selama sistem ini berjalan, tersimpan bersama satuan dan SPK-nya.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A trend in a few clicks</span>
+                <span data-lang="id">Tren dalam beberapa klik</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Pick a checklist and the dates. No copying sheets into Excel.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Pilih checklist dan tanggalnya. Tidak perlu menyalin lembar ke Excel.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Problems seen before they stop a machine</span>
+                <span data-lang="id">Masalah terlihat sebelum mesin berhenti</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">A reading creeping toward its limit shows up as a line going up.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Angka yang pelan-pelan mendekati batas terlihat sebagai garis yang naik.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="checklist-readings-trend-chart"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

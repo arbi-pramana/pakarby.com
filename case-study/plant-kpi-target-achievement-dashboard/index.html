@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Power Plant KPI Dashboard: Target, Actual and Achievement at a Glance — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: one screen per generating block that shows seven operating KPIs as target, actual and achievement, scores &quot;lower is better&quot; KPIs the right way round and colours each result green, yellow or red." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/plant-kpi-target-achievement-dashboard/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Power Plant KPI Dashboard: Target, Actual and Achievement at a Glance — Case Study" />
+    <meta property="og:description" content="Seven operating KPIs per block as target, actual and achievement. Lower-is-better KPIs are scored the right way round, and every result is green, yellow or red." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/plant-kpi-target-achievement-dashboard/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Power Plant KPI Dashboard: Target, Actual and Achievement at a Glance — Case Study" />
+    <meta name="twitter:description" content="Seven operating KPIs per block as target, actual and achievement. Lower-is-better KPIs are scored the right way round, and every result is green, yellow or red." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Power Plant KPI Dashboard: Target, Actual and Achievement at a Glance",
+        "url": "https://www.pakarby.com/case-study/plant-kpi-target-achievement-dashboard/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Arby Pramana",
+          "url": "https://www.pakarby.com/"
+        },
+        "about": "Power Generation (Combined-Cycle & Steam Power Plant)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-UFYazYsQ.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BGZaoSUD.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-_e_la-fT.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-Q1vLI0qJ.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the application, loaded with the evaluation workbook that ships
+      with the project (report date 19 May 2020) and uploaded through the app's own import form. The operator's
+      name, logo and unit code are hidden (the unit-total code is shown as "UNIT TOTAL"), and the vendor credit in
+      the footer is hidden. The dashboards print today's date in their header; it is set to the report date here.
+      The dashboards are built for a large control-room TV and were captured at 2560 × 1440, then scaled down.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #109</span>
+                <span data-lang="id">Studi Kasus #109</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Power Plant KPI Dashboard: Target, Actual and Achievement at a Glance</span>
+              <span data-lang="id">Dashboard KPI Pembangkit: Target, Realisasi, dan Pencapaian dalam Sekali Lihat</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Seven Numbers, One Screen per Block, and a Score That Reads the Same Way for Every KPI</span>
+              <span data-lang="id">Tujuh Angka, Satu Layar per Blok, dan Skor yang Dibaca dengan Cara yang Sama untuk Semua KPI</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Combined-Cycle &amp; Steam Power Generation Unit — Power Generation (3 Combined-Cycle Blocks + 2 Steam Units)</span>
+                <span data-lang="id">Unit Pembangkitan PLTGU &amp; PLTU — Pembangkitan (3 Blok PLTGU + 2 Unit PLTU)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer &amp; System Architect</span>
+                <span data-lang="id">Fullstack Engineer &amp; System Architect</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">One Screen per Block, Scores That Know Which Way Is Better &amp; Readable from Across the Room</span>
+                <span data-lang="id">Satu Layar per Blok, Skor yang Tahu Arah Baiknya &amp; Terbaca dari Ujung Ruangan</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">5 dashboards (unit total, PLTU 4-5, combined-cycle Blocks 1, 2 and 3), 7 KPIs with target, actual and achievement, 7-day trend charts, and an admin list of KPI values per block and date</span>
+                <span data-lang="id">5 dashboard (total unit, PLTU 4-5, PLTGU Blok 1, 2, dan 3), 7 KPI dengan target, realisasi, dan pencapaian, grafik tren 7 hari, dan daftar admin nilai KPI per blok dan tanggal</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Dashboard · Unit Total · 19 May 2020</span>
+                  <span data-lang="id">Dashboard · Total Unit · 19 Mei 2020</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-slate-900">
+                <img src="/assets/dashboard-unit-total-BZ84hFDe.jpg" width="1440" height="944" alt="Dark dashboard titled DASHBOARD KINERJA OPERASI dated Tuesday, 19 May 2020. Left: a table with PARAMETER, TARGET 2020, REALISASI and PENCAPAIAN for EAF 96.21 / 77.93 / 81.00% in red, EFOR 2.48 / 0.21 / 191.58% in green, SOF, NPHR 2,344.81 / 2,400.87 / 97.61% in yellow, SdOF, PSST and CF. Middle: EAF/CF and EFOR/SOF/PSST line charts for 13 to 19 May. Right: fuel cost and gas panels with two pie charts. Bottom: daily NPHR chart and outage hours bar chart (sample data, operator branding removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The unit-total dashboard for 19 May 2020. The table on the left answers the main question: for each KPI, what was the target, what did we reach, and how far are we. EAF at 81% shows in red, NPHR at 97.61% in yellow, and EFOR, SOF and SdOF, which all beat their targets, in green. The charts in the middle show the last seven days behind those numbers.</span>
+              <span data-lang="id">Dashboard total unit untuk 19 Mei 2020. Tabel di kiri menjawab pertanyaan utama: untuk setiap KPI, berapa targetnya, berapa yang tercapai, dan seberapa jauh posisinya. EAF di 81% tampil merah, NPHR di 97,61% kuning, sedangkan EFOR, SOF, dan SdOF yang melampaui target tampil hijau. Grafik di tengah menunjukkan tujuh hari terakhir di balik angka-angka itu.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            A power plant is judged on a handful of numbers: how often it was <strong>available</strong>, how often it <strong>broke down</strong>, how much <strong>fuel</strong> it needed per kWh, how much power it <strong>used itself</strong>, and how much it actually <strong>produced</strong>. These numbers used to live in a large evaluation workbook. This dashboard puts <strong>seven KPIs</strong> on one screen per block, each as <strong>target, actual and achievement</strong>.
+          </p>
+          <p data-lang="id">
+            Kinerja pembangkit dinilai dari beberapa angka saja: seberapa sering pembangkit <strong>siap beroperasi</strong>, seberapa sering <strong>mengalami gangguan</strong>, berapa banyak <strong>bahan bakar</strong> yang dibutuhkan per kWh, berapa banyak listrik yang <strong>dipakai sendiri</strong>, dan berapa yang benar-benar <strong>diproduksi</strong>. Dulu angka-angka ini ada di workbook evaluasi yang besar. Dashboard ini menaruh <strong>tujuh KPI</strong> di satu layar per blok, masing-masing sebagai <strong>target, realisasi, dan pencapaian</strong>.
+          </p>
+          <p data-lang="en">
+            The trick is in the achievement column. For some KPIs a higher number is better, for others a lower one. The dashboard <strong>turns the formula around</strong> for the "lower is better" KPIs, so <strong>beating the target always shows above 100%</strong>, and a simple <strong>green, yellow and red</strong> code works the same way for every row.
+          </p>
+          <p data-lang="id">
+            Kuncinya ada di kolom pencapaian. Untuk sebagian KPI, angka yang lebih besar lebih baik, untuk yang lain justru lebih kecil. Dashboard <strong>membalik rumusnya</strong> untuk KPI yang "makin kecil makin baik", jadi <strong>melampaui target selalu tampil di atas 100%</strong>, dan kode warna <strong>hijau, kuning, dan merah</strong> berlaku sama untuk setiap baris.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>The numbers sit in a big workbook:</strong> the evaluation file has a sheet per block plus daily and cumulative sheets. To see whether one block is on target, someone has to find the right sheet and the right cells.</li>
+            <li><strong>"Good" points in different directions:</strong> an EAF of 77.93 against a target of 96.21 is behind. An EFOR of 0.21 against a target of 2.48 is far ahead. A plain "actual divided by target" would show the second one as 8%, which reads as a disaster when it is the opposite.</li>
+            <li><strong>Five blocks, five reports:</strong> the unit total, the steam units and three combined-cycle blocks are reported separately, and managers want to compare them in the same format.</li>
+            <li><strong>A number alone has no story:</strong> a monthly figure does not show whether the last few days went up or down.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Angkanya ada di workbook besar:</strong> file evaluasi punya satu sheet per blok, ditambah sheet harian dan kumulatif. Untuk tahu apakah satu blok sudah sesuai target, seseorang harus mencari sheet dan sel yang tepat.</li>
+            <li><strong>Arti "baik" berbeda-beda:</strong> EAF 77,93 dengan target 96,21 artinya tertinggal. EFOR 0,21 dengan target 2,48 artinya jauh lebih baik dari target. Kalau dihitung "realisasi dibagi target" begitu saja, yang kedua akan tampil 8%, terlihat seperti bencana padahal kebalikannya.</li>
+            <li><strong>Lima blok, lima laporan:</strong> total unit, unit PLTU, dan tiga blok PLTGU dilaporkan terpisah, sementara manajemen ingin membandingkannya dalam format yang sama.</li>
+            <li><strong>Satu angka tidak bercerita:</strong> angka bulanan tidak menunjukkan apakah beberapa hari terakhir naik atau turun.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Same Layout for Every Block:</strong> every dashboard has the same table, the same charts and the same colours, so moving from Block 1 to Block 2 means reading the same places on the screen.</li>
+            <li><strong>Target, Actual, Achievement:</strong> three columns per KPI. The achievement column is the one people look at first.</li>
+            <li><strong>Turn the Score Around Where Lower Is Better:</strong> for EAF and CF the score is actual ÷ target × 100. For EFOR, SOF, NPHR, SdOF and PSST it is (2 − actual ÷ target) × 100. Hitting the target is 100% either way, and doing better is always above it.</li>
+            <li><strong>An Arrow for the Direction:</strong> a small up or down arrow next to each KPI tells the reader which way is better, so the score is never a mystery.</li>
+            <li><strong>Three Colours, Fixed Thresholds:</strong> 100% or more is green, 95 to 99.99% is yellow, below 95% is red.</li>
+            <li><strong>Recent Days Next to the Total:</strong> line charts show the last seven days of EAF and CF, and of EFOR, SOF and PSST, ending on the date of the latest upload.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tata Letak Sama untuk Semua Blok:</strong> setiap dashboard punya tabel, grafik, dan warna yang sama, jadi pindah dari Blok 1 ke Blok 2 berarti membaca bagian layar yang sama.</li>
+            <li><strong>Target, Realisasi, Pencapaian:</strong> tiga kolom per KPI. Kolom pencapaian adalah yang pertama kali dilihat orang.</li>
+            <li><strong>Rumus Dibalik untuk yang Makin Kecil Makin Baik:</strong> untuk EAF dan CF, skornya realisasi ÷ target × 100. Untuk EFOR, SOF, NPHR, SdOF, dan PSST, skornya (2 − realisasi ÷ target) × 100. Tepat di target berarti 100% untuk keduanya, dan lebih baik dari target selalu di atasnya.</li>
+            <li><strong>Panah untuk Arah:</strong> panah kecil ke atas atau ke bawah di samping setiap KPI memberi tahu pembaca arah mana yang lebih baik, jadi skornya tidak membingungkan.</li>
+            <li><strong>Tiga Warna, Batas Tetap:</strong> 100% ke atas hijau, 95 sampai 99,99% kuning, di bawah 95% merah.</li>
+            <li><strong>Hari-hari Terakhir di Samping Totalnya:</strong> grafik garis menampilkan tujuh hari terakhir untuk EAF dan CF, serta EFOR, SOF, dan PSST, berakhir di tanggal upload terbaru.</li>
+          </ul>
+
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+              <span data-lang="en">Seven KPIs in plain words</span>
+              <span data-lang="id">Tujuh KPI dalam bahasa sederhana</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">What each number means, and which way is better</span><span data-lang="id">Arti setiap angka, dan arah mana yang lebih baik</span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">KPI</span><span data-lang="id">KPI</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">In plain words</span><span data-lang="id">Artinya</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Better when</span><span data-lang="id">Lebih baik kalau</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Unit total, 19 May 2020</span><span data-lang="id">Total unit, 19 Mei 2020</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">EAF</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Share of time the plant could run at full power</span><span data-lang="id">Persentase waktu pembangkit siap beroperasi penuh</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">higher</span><span data-lang="id">lebih besar</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">77.93 vs 96.21 → 81.00% (red)</span><span data-lang="id">77,93 vs 96,21 → 81,00% (merah)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">EFOR</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Share of time lost to unplanned breakdowns</span><span data-lang="id">Persentase waktu hilang karena gangguan tak terencana</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">lower</span><span data-lang="id">lebih kecil</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">0.21 vs 2.48 → 191.58% (green)</span><span data-lang="id">0,21 vs 2,48 → 191,58% (hijau)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">SOF</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Share of time down for planned maintenance</span><span data-lang="id">Persentase waktu berhenti untuk pemeliharaan terencana</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">lower</span><span data-lang="id">lebih kecil</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">0.98 vs 2.28 → 156.95% (green)</span><span data-lang="id">0,98 vs 2,28 → 156,95% (hijau)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">NPHR</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Fuel heat needed to send out one kWh (kCal/kWh)</span><span data-lang="id">Panas bahan bakar untuk menghasilkan satu kWh (kCal/kWh)</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">lower</span><span data-lang="id">lebih kecil</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">2,400.87 vs 2,344.81 → 97.61% (yellow)</span><span data-lang="id">2.400,87 vs 2.344,81 → 97,61% (kuning)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">SdOF</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Number of sudden trips per unit</span><span data-lang="id">Jumlah trip mendadak per unit</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">lower</span><span data-lang="id">lebih kecil</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">0.33 vs 2.00 → 183.33% (green)</span><span data-lang="id">0,33 vs 2,00 → 183,33% (hijau)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">PSST</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Share of generated power the plant uses itself</span><span data-lang="id">Persentase listrik yang dipakai sendiri oleh pembangkit</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">lower</span><span data-lang="id">lebih kecil</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">4.30 vs 4.08 → 94.71% (red)</span><span data-lang="id">4,30 vs 4,08 → 94,71% (merah)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">CF</td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Energy produced compared with the maximum possible</span><span data-lang="id">Energi yang diproduksi dibanding kemampuan maksimal</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">higher</span><span data-lang="id">lebih besar</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">26.92 vs 37.75 → 71.31% (red)</span><span data-lang="id">26,92 vs 37,75 → 71,31% (merah)</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The KPI Table Up Close</span>
+                <span data-lang="id">Tabel KPI dari Dekat</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Dashboard · KPI table · Unit Total</span>
+                  <span data-lang="id">Dashboard · Tabel KPI · Total Unit</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-slate-900">
+                <img src="/assets/kpi-table-BIiG0GRc.jpg" width="860" height="880" loading="lazy" alt="Close-up of the KPI table with columns PARAMETER, TARGET 2020, REALISASI and PENCAPAIAN. Rows: EAF with an up arrow 96.21, 77.93, 81.00% in red; EFOR with a down arrow 2.48, 0.21, 191.58% in green; SOF 2.28, 0.98, 156.95% green; NPHR 2,344.81, 2,400.87, 97.61% yellow; SdOF 2.00, 0.33, 183.33% green; PSST 4.08, 4.30, 94.71% red; CF with an up arrow 37.75, 26.92, 71.31% red (sample data)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">The arrows say which way is better: up for EAF and CF, down for the rest. EFOR is 0.21 against a target of 2.48, so it is far better than planned and shows 191.58% in green. PSST is just above its target (4.30 against 4.08), which here means slightly worse, so it shows 94.71% in red.</span>
+                <span data-lang="id">Panah menunjukkan arah yang lebih baik: ke atas untuk EAF dan CF, ke bawah untuk sisanya. EFOR 0,21 dengan target 2,48, jadi jauh lebih baik dari rencana dan tampil 191,58% hijau. PSST sedikit di atas targetnya (4,30 dibanding 4,08), yang di sini berarti sedikit lebih buruk, jadi tampil 94,71% merah.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">The Same Screen for a Single Block</span>
+                <span data-lang="id">Layar yang Sama untuk Satu Blok</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Dashboard · Combined-Cycle Block 1 · 19 May 2020</span>
+                  <span data-lang="id">Dashboard · PLTGU Blok 1 · 19 Mei 2020</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-slate-900">
+                <img src="/assets/dashboard-pltgu-blok-1-ClNjJDuv.jpg" width="1440" height="954" loading="lazy" alt="Dashboard for KINERJA OPERASI PLTGU BLOK 1 with the same KPI table (EAF 93.53 / 77.17 / 82.51% red, EFOR 2.72 / 0.19 / 192.93% green, NPHR 2,283.94 / 2,285.02 / 99.95% yellow, CF 59.68 / 31.38 / 52.57% red), the same charts, an HSD fuel stock panel of 31086 kL and 14.4 days of operation, gas pie charts and an outage hours chart (sample data, operator branding removed)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Block 1 uses exactly the same layout, with its own targets. NPHR is 2,285.02 against 2,283.94, a hair over target, so the score lands at 99.95% and shows yellow, not red. The right column changes per block: here it shows the HSD fuel stock.</span>
+                <span data-lang="id">Blok 1 memakai tata letak yang persis sama, dengan targetnya sendiri. NPHR 2.285,02 dibanding 2.283,94, hanya sedikit di atas target, jadi skornya 99,95% dan tampil kuning, bukan merah. Kolom kanan berbeda per blok: di sini menampilkan stok BBM HSD.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Where the Numbers Are Kept</span>
+                <span data-lang="id">Tempat Angka-angkanya Disimpan</span>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400">
+                  <span data-lang="en">Admin · Parameter</span>
+                  <span data-lang="id">Admin · Parameter</span>
+                </span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/admin-parameter-ohFvbFYt.jpg" width="1440" height="863" loading="lazy" alt="Admin list titled Parameter with columns Tanggal, Blok, Eaf, Eaf Target, Efor, Efor Target, Sof, Sof Target, Nphr, Nphr Target, Sdof, Sdof Target, Psst, Psst Target, Cf, Cf Target and Action. Four rows dated 2020-05-19 for PLTU 45, PLTGU BLOK 1, UNIT TOTAL and PLTGU BLOK 2 (sample data)" class="w-full h-auto block" />
+              </div>
+            </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Behind the dashboard is one row per block and date with each KPI and its target. These rows come from the workbook upload, and admins can view or correct a row here. The dashboard always reads the row for the latest upload date.</span>
+                <span data-lang="id">Di balik dashboard ada satu baris per blok dan tanggal, berisi setiap KPI dan targetnya. Baris-baris ini berasal dari upload workbook, dan admin bisa melihat atau mengoreksinya di sini. Dashboard selalu membaca baris untuk tanggal upload terbaru.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Five Dashboards:</strong> one each for the unit total, PLTU 4-5 and combined-cycle Blocks 1 and 2, all with the full KPI table. Block 3 has its own page with the trend charts.</li>
+            <li><strong>Direction-Aware Score:</strong> the score formula is chosen per KPI, so 100% always means "on target" and more always means "better".</li>
+            <li><strong>Colour Rules:</strong> the same thresholds for every KPI and block: green from 100%, yellow from 95%, red below.</li>
+            <li><strong>Seven-Day Trends:</strong> EAF and CF in one chart, EFOR, SOF and PSST in another, for the seven days up to the latest upload.</li>
+            <li><strong>Date from the Latest Upload:</strong> the dashboard does not guess the period. It takes the report date of the most recent upload and shows that day and the six before it.</li>
+            <li><strong>Admin Lists:</strong> every value on the screen has a matching admin list, so a wrong number can be traced to its row.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Lima Dashboard:</strong> masing-masing untuk total unit, PLTU 4-5, serta PLTGU Blok 1 dan 2, semuanya dengan tabel KPI lengkap. Blok 3 punya halaman sendiri dengan grafik tren.</li>
+            <li><strong>Skor yang Tahu Arah Baiknya:</strong> rumus skor dipilih per KPI, jadi 100% selalu berarti "sesuai target" dan lebih dari itu selalu berarti "lebih baik".</li>
+            <li><strong>Aturan Warna:</strong> batas yang sama untuk setiap KPI dan blok: hijau mulai 100%, kuning mulai 95%, merah di bawahnya.</li>
+            <li><strong>Tren Tujuh Hari:</strong> EAF dan CF di satu grafik, EFOR, SOF, dan PSST di grafik lain, untuk tujuh hari sampai upload terbaru.</li>
+            <li><strong>Tanggal dari Upload Terbaru:</strong> dashboard tidak menebak periodenya. Dashboard mengambil tanggal laporan dari upload terakhir dan menampilkan hari itu beserta enam hari sebelumnya.</li>
+            <li><strong>Daftar Admin:</strong> setiap nilai di layar punya daftar admin yang sesuai, jadi angka yang salah bisa dilacak ke barisnya.</li>
+          </ul>
+
+          <!-- Honest limits -->
+          <h2 data-lang="en">What the Sample Shows</h2>
+          <h2 data-lang="id">Yang Terlihat dari Data Sampel</h2>
+          <ul data-lang="en">
+            <li><strong>The score has a ceiling and no floor:</strong> with the turned-around formula, a perfect zero gives 200%. The steam units had no sudden trips, so their SdOF shows exactly 200%. A result more than twice as bad as the target would go below 0%.</li>
+            <li><strong>The CF line is flat:</strong> in the EAF/CF chart the CF line stays near zero while the table shows CF at 26.92%. The daily CF values were read from the wrong block of the workbook. The <a href="/case-study/single-workbook-monthly-kpi-import/">import case study</a> explains how.</li>
+            <li><strong>Block 3 shows less:</strong> in this version the Block 3 page has the trend charts but its KPI table is switched off.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Skornya punya batas atas, tapi tidak punya batas bawah:</strong> dengan rumus yang dibalik, angka nol yang sempurna menghasilkan 200%. Unit PLTU tidak mengalami trip mendadak, jadi SdOF-nya tampil tepat 200%. Hasil yang lebih dari dua kali lebih buruk dari target akan tampil di bawah 0%.</li>
+            <li><strong>Garis CF datar:</strong> di grafik EAF/CF, garis CF tetap dekat nol padahal tabel menunjukkan CF 26,92%. Nilai CF harian ternyata dibaca dari blok workbook yang salah. <a href="/case-study/single-workbook-monthly-kpi-import/">Studi kasus import</a> menjelaskan penyebabnya.</li>
+            <li><strong>Blok 3 lebih sedikit isinya:</strong> di versi ini halaman Blok 3 menampilkan grafik tren, tetapi tabel KPI-nya dinonaktifkan.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">One question, one place</span>
+                <span data-lang="id">Satu pertanyaan, satu tempat</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">"Are we on target?" is answered by one column on one screen per block, without opening the workbook.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">"Apakah kita sesuai target?" dijawab oleh satu kolom di satu layar per blok, tanpa membuka workbook.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Better is always above 100</span>
+                <span data-lang="id">Lebih baik selalu di atas 100</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Because the score is turned around where lower is better, nobody has to remember which KPI goes which way to read the colour.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Karena skornya dibalik untuk KPI yang makin kecil makin baik, tidak ada yang perlu mengingat arah tiap KPI untuk membaca warnanya.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Same layout everywhere</span>
+                <span data-lang="id">Tata letak sama di mana-mana</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Blocks can be compared side by side because every screen puts the same numbers in the same places.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Blok-blok bisa dibandingkan karena setiap layar menaruh angka yang sama di tempat yang sama.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="plant-kpi-target-achievement-dashboard"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

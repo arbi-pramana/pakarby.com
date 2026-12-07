@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preventive Maintenance Work Orders on the Technician’s Phone, Even Without Signal — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: an Android app that puts the preventive maintenance work order (SPK) on the technician’s phone. The SPK list is downloaded once, the checklist is filled in next to the machine without signal, saved as a draft and sent later. 17,960 SPKs were sent this way since the system went live." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/preventive-maintenance-spk-on-the-phone/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Preventive Maintenance Work Orders on the Technician’s Phone, Even Without Signal — Case Study" />
+    <meta property="og:description" content="Download the SPK list once, fill in the checklist next to the machine, send when there is signal. 17,960 SPKs sent from phones since the system went live." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/preventive-maintenance-spk-on-the-phone/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Preventive Maintenance Work Orders on the Technician’s Phone, Even Without Signal — Case Study" />
+    <meta name="twitter:description" content="Download the SPK list once, fill in the checklist next to the machine, send when there is signal. 17,960 SPKs sent from phones since the system went live." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Preventive Maintenance Work Orders on the Technician’s Phone, Even Without Signal",
+        "url": "https://www.pakarby.com/case-study/preventive-maintenance-spk-on-the-phone/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Arby Pramana",
+          "url": "https://www.pakarby.com/"
+        },
+        "about": "Power Generation (Combined-Cycle & Steam Power Plant) — Preventive Maintenance"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-UFYazYsQ.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BGZaoSUD.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-_e_la-fT.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-Q1vLI0qJ.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    ─────────────────────────────
+    • data-page="custom" → `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: put data-lang="en" / data-lang="id" on elements. Only the active
+      language (EN/ID switch in the navbar) is shown. Elements without data-lang always show.
+    • Screenshots come from a local copy of the production code (Laravel back office + the Android app, version 2.0.0), run
+    •   against a fresh demo database with fictional people, equipment and work orders. No client data is shown.
+    •   The client logo is removed from every screen and the login logo area is painted over.
+    • Usage numbers (17,960 SPKs, 38 technicians, etc.) are counted from a database snapshot dated 28 December 2023.
+    • The Android app is a web app inside a Cordova shell. For the screenshots its www folder was served in a desktop browser
+    •   at phone size (390 x 844, 3x) with the Cordova bridge stubbed out and the server address pointing to the local copy.
+    • Phone screenshots were scaled to 585 px wide. The hero image puts three of them on one dark background.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span>
+            <span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold">
+                <span data-lang="en">Case Study #119</span>
+                <span data-lang="id">Studi Kasus #119</span>
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <span data-lang="en">Preventive Maintenance Work Orders on the Technician’s Phone, Even Without Signal</span>
+              <span data-lang="id">SPK Pemeliharaan Rutin di HP Teknisi, Tetap Jalan Tanpa Sinyal</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span data-lang="en">Download Once, Fill In Next to the Machine, Send When Ready</span>
+              <span data-lang="id">Unduh Sekali, Isi di Samping Mesin, Kirim Saat Siap</span>
+            </p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Combined-Cycle &amp; Steam Power Generation Unit — Power Generation (2 Combined-Cycle Blocks + 2 Steam Units)</span>
+                <span data-lang="id">Unit Pembangkitan PLTGU &amp; PLTU — Pembangkitan (2 Blok PLTGU + 2 Unit PLTU)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">Fullstack Engineer (part of a small development team)</span>
+                <span data-lang="id">Fullstack Engineer (part of a small development team)</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">A Paperless SPK, Work Without Signal &amp; Readings Typed Once</span>
+                <span data-lang="id">SPK Tanpa Kertas, Tetap Bisa Kerja Tanpa Sinyal &amp; Angka Cukup Ditulis Sekali</span>
+              </dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <span data-lang="en">An Android app for maintenance technicians: sign in, download the SPK list for your workgroup, fill in a three-step form (SPK details, checklist, work done) with a 30-minute timer, keep it as a draft on the phone, and send it when you are ready. Sending marks the job as done on the server</span>
+                <span data-lang="id">Aplikasi Android untuk teknisi pemeliharaan: login, unduh daftar SPK sesuai workgroup, isi form tiga langkah (data SPK, checklist, pekerjaan yang dilakukan) dengan timer 30 menit, simpan sebagai draft di HP, lalu kirim saat siap. Begitu terkirim, pekerjaan tercatat selesai di server</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Main screenshot -->
+          <figure class="mt-10">
+            <div class="rounded-2xl overflow-hidden shadow-2xl bg-slate-900">
+              <img src="/assets/spk-flow--10YzA_8.jpg" width="2400" height="1560" alt="Three phone screens of the maintenance app side by side on a dark background, labelled 1 Download the SPK list (a list of saved SPKs with yellow Pending badges, such as XLA21A No. WO 00412536 PM 1 MINGGUAN BOILER FEED), 2 Fill the checklist (form XPA21A with a 29:55 timer, ticked A boxes and readings 4.8 VIBRATION, 66 TEMPERATURE and 2.4 PRESSURE) and 3 Save, send later (home screen with a PEKERJAAN SELESAI button and the saved SPK XPA21A No. WO 00412537) (fictional demo data, client brand removed)" class="w-full h-auto block" />
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">The whole job on one phone: the SPK list comes down once, the checklist is filled in next to the pump (the timer in the corner counts down 30 minutes), and the finished form waits on the phone until the technician presses Send.</span>
+              <span data-lang="id">Seluruh pekerjaan dalam satu HP: daftar SPK diunduh sekali, checklist diisi di samping pompa (timer di pojok menghitung mundur 30 menit), dan form yang sudah selesai menunggu di HP sampai teknisi menekan Kirim.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-li:my-1.5">
+
+          <!-- Executive summary -->
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">
+            A power plant has hundreds of pumps, motors and switchgear that need a check every week or every month. Each check comes with an <strong>SPK</strong> (<em>Surat Perintah Kerja</em>, a work order) and a checklist: look for leaks, listen for odd noise, write down the vibration, the temperature, the pressure.
+          </p>
+          <p data-lang="id">
+            Sebuah pembangkit punya ratusan pompa, motor, dan switchgear yang harus dicek setiap minggu atau setiap bulan. Setiap pengecekan datang dengan <strong>SPK</strong> (Surat Perintah Kerja) dan checklist: cek kebocoran, dengarkan suara aneh, catat getaran, suhu, dan tekanan.
+          </p>
+          <p data-lang="en">
+            This app puts that SPK on the technician’s phone. The list is <strong>downloaded once</strong>, the checklist is <strong>filled in next to the machine even without signal</strong>, and the result is <strong>sent when the technician is ready</strong>. Name, date and units are filled in by the app, so the technician only writes what they actually see.
+          </p>
+          <p data-lang="id">
+            Aplikasi ini memindahkan SPK itu ke HP teknisi. Daftarnya <strong>diunduh sekali</strong>, checklist <strong>diisi di samping mesin walau tanpa sinyal</strong>, dan hasilnya <strong>dikirim saat teknisi siap</strong>. Nama, tanggal, dan satuan diisi oleh aplikasi, jadi teknisi cukup menulis apa yang benar-benar dia lihat.
+          </p>
+          <p data-lang="en">
+            Between December 2021 and December 2023, technicians sent <strong>17,960 SPKs</strong> from their phones. In 2023 alone that was <strong>11,733</strong>, about <strong>978 a month</strong>.
+          </p>
+          <p data-lang="id">
+            Dari Desember 2021 sampai Desember 2023, teknisi mengirim <strong>17.960 SPK</strong> dari HP mereka. Di tahun 2023 saja ada <strong>11.733</strong>, sekitar <strong>978 per bulan</strong>.
+          </p>
+
+          <!-- The business friction -->
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>No signal where the work is:</strong> pumps sit in basements and next to thick concrete walls. An app that needs the internet on every tap does not work there.</li>
+            <li><strong>Paper gets typed twice:</strong> a checklist written on paper still has to be typed into a computer later. Numbers get lost or mistyped on the way.</li>
+            <li><strong>Readings without units are guesses:</strong> a plain “4.8” could be millimetres per second or degrees. A reading needs its unit to be useful later.</li>
+            <li><strong>Many jobs, many people:</strong> five workgroups (electrical, mechanical, instrument, predictive and civil) each need to see only their own jobs.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tidak ada sinyal di tempat kerja:</strong> pompa ada di ruang bawah tanah dan di balik dinding beton tebal. Aplikasi yang butuh internet di setiap ketukan tidak akan jalan di sana.</li>
+            <li><strong>Kertas diketik dua kali:</strong> checklist yang ditulis di kertas tetap harus diketik ulang ke komputer. Di tengah jalan, angka bisa hilang atau salah ketik.</li>
+            <li><strong>Angka tanpa satuan hanya tebakan:</strong> angka “4.8” saja bisa berarti milimeter per detik atau derajat. Sebuah angka butuh satuannya supaya berguna nanti.</li>
+            <li><strong>Banyak pekerjaan, banyak orang:</strong> lima workgroup (listrik, mekanik, instrumen, prediktif, dan sipil) masing-masing hanya perlu melihat pekerjaannya sendiri.</li>
+          </ul>
+
+          <!-- The strategic bet -->
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Download First, Work Offline:</strong> the SPK list is downloaded to the phone when the technician signs in. After that, searching by date and opening a form happens on the phone, without the server.</li>
+            <li><strong>Save and Send Are Two Buttons:</strong> “Simpan Data” (save) keeps the form on the phone as a draft. “Kirim Data” (send) uploads it. The technician can finish the work first and send it later from a place with signal.</li>
+            <li><strong>Every Step Is Kept:</strong> the form has three steps, and each step is saved on the phone as soon as the technician moves on. A dropped connection does not wipe out the work.</li>
+            <li><strong>The App Fills In What It Already Knows:</strong> “Diuji Oleh” (tested by), “Pelaksana” (done by) and the date come from the signed-in account and cannot be changed. Number fields show their unit next to the box.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Unduh Dulu, Kerja Offline:</strong> daftar SPK diunduh ke HP saat teknisi login. Setelah itu, mencari berdasarkan tanggal dan membuka form dilakukan di HP, tanpa server.</li>
+            <li><strong>Simpan dan Kirim Dua Tombol Berbeda:</strong> “Simpan Data” menyimpan form di HP sebagai draft. “Kirim Data” mengunggahnya. Teknisi bisa menyelesaikan pekerjaan dulu, lalu mengirim belakangan dari tempat yang ada sinyal.</li>
+            <li><strong>Setiap Langkah Tersimpan:</strong> form punya tiga langkah, dan setiap langkah langsung tersimpan di HP begitu teknisi lanjut. Koneksi yang putus tidak menghapus pekerjaan.</li>
+            <li><strong>Aplikasi Mengisi yang Sudah Diketahui:</strong> “Diuji Oleh”, “Pelaksana”, dan tanggal diambil dari akun yang login dan tidak bisa diubah. Kolom angka menampilkan satuannya di samping kotak.</li>
+          </ul>
+
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+              <span data-lang="en">The three steps of one SPK</span>
+              <span data-lang="id">Tiga langkah dalam satu SPK</span>
+            </div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+              <span data-lang="en">What the technician sees, in order</span><span data-lang="id">Yang dilihat teknisi, berurutan</span>
+            </p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Step</span><span data-lang="id">Langkah</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">What is on the screen</span><span data-lang="id">Isi layar</span></th>
+                    <th class="py-2 pr-4 font-bold"><span data-lang="en">Who fills it in</span><span data-lang="id">Siapa yang mengisi</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">1. SPK details</span><span data-lang="id">1. Data SPK</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">SPK number, issued by, date, equipment number and name</span><span data-lang="id">Nomor SPK, diterbitkan oleh, tanggal, nomor dan nama peralatan</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">The app (from the schedule)</span><span data-lang="id">Aplikasi (dari jadwal)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">2. Schedule and team</span><span data-lang="id">2. Jadwal dan tim</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Approver, schedule, workgroup, safety and the people on the job</span><span data-lang="id">Penyetuju, jadwal, workgroup, keselamatan kerja, dan tenaga kerja</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">The technician, with names and date filled in</span><span data-lang="id">Teknisi, dengan nama dan tanggal terisi otomatis</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">3. Checklist and report</span><span data-lang="id">3. Checklist dan laporan</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">Tools, materials and every check line (A–D boxes, a note, and a number with its unit where needed), then what was broken, why, and what was done</span><span data-lang="id">Alat, material, dan semua baris pengecekan (kotak A–D, catatan, dan angka beserta satuannya bila perlu), lalu kerusakan yang terjadi, penyebab, dan pekerjaan yang dilakukan</span></td>
+                    <td class="py-2.5 pr-4"><span data-lang="en">The technician, against the 30-minute timer</span><span data-lang="id">Teknisi, dengan timer 30 menit</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <span data-lang="en">A checklist has 18 or 19 lines on average; the longest one used in the plant had 104.</span>
+              <span data-lang="id">Rata-rata satu checklist berisi 18–19 baris; yang paling panjang di pembangkit ini berisi 104 baris.</span>
+            </p>
+          </div>
+
+          <!-- Supporting visuals -->
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-2 sm:grid-cols-3 gap-8 items-start">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Sign In Once</span>
+                <span data-lang="id">Login Sekali</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/login-BRzfeMsP.jpg" width="585" height="1266" loading="lazy" alt="Login screen of the E-Preventive Maintenance app with fields NIK, Password and Workgroup, a LOGIN button and the server address shown underneath (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Employee number, password and workgroup. The server address is set in the app and shown under the button.</span>
+                <span data-lang="id">NIK, password, dan workgroup. Alamat server diatur di aplikasi dan tampil di bawah tombol.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Step 1: Filled In for You</span>
+                <span data-lang="id">Langkah 1: Sudah Terisi</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/spk-info-DnnjwFrh.jpg" width="585" height="1266" loading="lazy" alt="Step 1 of the SPK form for XPA21A: No. SPK 00412537, issued by Andi Pratama, date 2026-11-30, equipment MC21451, equipment name MC21PAC10AP001 and a SELANJUTNYA (next) button (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">SPK number, equipment and the person who issued it come from the schedule. The technician only presses Next.</span>
+                <span data-lang="id">Nomor SPK, peralatan, dan penerbitnya berasal dari jadwal. Teknisi cukup menekan Selanjutnya.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">A 30-Minute Window</span>
+                <span data-lang="id">Waktu 30 Menit</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/timer-DcOvehDD.jpg" width="585" height="1266" loading="lazy" alt="Dialog titled Preventive Maintenance saying Lanjutkan pengisian Form Preventive Maintenance dalam waktu 30 Menit with a LANJUTKAN button (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Before the checklist opens, the app says the form must be finished within 30 minutes. A small timer stays on screen.</span>
+                <span data-lang="id">Sebelum checklist terbuka, aplikasi mengingatkan form harus selesai dalam 30 menit. Timer kecil tetap tampil di layar.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Save on the Phone</span>
+                <span data-lang="id">Simpan di HP</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/save-draft-kFlXNf41.jpg" width="585" height="1266" loading="lazy" alt="Dialog XPA21A saying Data form akan tersimpan terlebih dahulu sebelum terkirim, with a Preview link and the buttons BATALKAN and SIMPAN DATA (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">“The form will be saved first, before it is sent.” Saving works with or without signal.</span>
+                <span data-lang="id">“Data form akan tersimpan terlebih dahulu sebelum terkirim.” Menyimpan bisa dilakukan dengan atau tanpa sinyal.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Send When Ready</span>
+                <span data-lang="id">Kirim Saat Siap</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/send-confirm-Bohjmjgd.jpg" width="585" height="1266" loading="lazy" alt="Dialog XPA21A asking Kirim data form XPA21A? with the buttons BATALKAN and KIRIM DATA over the saved checklist (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Later, the technician opens the saved draft, checks it once more and presses Kirim Data (send).</span>
+                <span data-lang="id">Belakangan, teknisi membuka draft yang tersimpan, memeriksanya sekali lagi, lalu menekan Kirim Data.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Done, and on Record</span>
+                <span data-lang="id">Selesai dan Tercatat</span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white">
+                <img src="/assets/job-done-E-caTlJ3.jpg" width="585" height="1266" loading="lazy" alt="Pekerjaan Selesai (finished work) screen listing XPA21A dated 2026-12-07 (fictional demo data, client brand removed)" class="w-full h-auto block" />
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span data-lang="en">Sent SPKs move to “Pekerjaan Selesai” (finished work), and the job is marked done in the schedule.</span>
+                <span data-lang="id">SPK yang terkirim pindah ke “Pekerjaan Selesai”, dan pekerjaannya tercatat selesai di jadwal.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Key capabilities -->
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Sign-In by Workgroup:</strong> each technician signs in with their employee number and sees only their workgroup’s jobs.</li>
+            <li><strong>Offline SPK List:</strong> the list is stored on the phone and can be searched by date range without signal.</li>
+            <li><strong>Three-Step Form with Drafts:</strong> each step is kept on the phone; a finished form waits as a “Pending” draft until it is sent.</li>
+            <li><strong>Readings with Units:</strong> number lines show their unit (vibration, temperature, pressure, current and so on), so a value is never sent without one.</li>
+            <li><strong>Job Closed on Send:</strong> sending the SPK marks the scheduled job as done, which is what the planners’ dashboard counts.</li>
+            <li><strong>Notifications:</strong> a bell shows notes from the production team, and the technician can reply from the phone (see the next case study).</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Login per Workgroup:</strong> setiap teknisi login dengan NIK dan hanya melihat pekerjaan workgroup-nya.</li>
+            <li><strong>Daftar SPK Offline:</strong> daftar tersimpan di HP dan bisa dicari berdasarkan rentang tanggal tanpa sinyal.</li>
+            <li><strong>Form Tiga Langkah dengan Draft:</strong> setiap langkah tersimpan di HP; form yang selesai menunggu sebagai draft “Pending” sampai dikirim.</li>
+            <li><strong>Angka dengan Satuan:</strong> baris angka menampilkan satuannya (getaran, suhu, tekanan, arus, dan lainnya), jadi angka tidak pernah terkirim tanpa satuan.</li>
+            <li><strong>Pekerjaan Tertutup Saat Dikirim:</strong> mengirim SPK langsung menandai jadwalnya selesai, dan itulah yang dihitung dashboard perencana.</li>
+            <li><strong>Notifikasi:</strong> ikon lonceng menampilkan catatan dari tim produksi, dan teknisi bisa membalas dari HP (lihat studi kasus berikutnya).</li>
+          </ul>
+
+          <!-- Usage from the 28 Dec 2023 snapshot -->
+          <h2 data-lang="en">What the Data Shows</h2>
+          <h2 data-lang="id">Yang Terlihat dari Data Selama Sistem Berjalan</h2>
+          <ul data-lang="en">
+            <li><strong>Steady, daily use:</strong> in 2023 the plant sent between 850 and 1,105 SPKs every month. 38 technicians sent at least one.</li>
+            <li><strong>All five workgroups use it:</strong> electrical 7,245 SPKs, mechanical 6,481, instrument 3,280, predictive maintenance 571 and civil 383.</li>
+            <li><strong>A lot of lines, written once:</strong> 331,184 checklist lines were saved, including 67,751 typed readings. None of them had to be retyped from paper.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Dipakai rutin setiap hari:</strong> sepanjang 2023, pembangkit mengirim antara 850 sampai 1.105 SPK setiap bulan. 38 teknisi pernah mengirim minimal satu SPK.</li>
+            <li><strong>Kelima workgroup memakainya:</strong> listrik 7.245 SPK, mekanik 6.481, instrumen 3.280, pemeliharaan prediktif 571, dan sipil 383.</li>
+            <li><strong>Banyak baris, ditulis sekali:</strong> 331.184 baris checklist tersimpan, termasuk 67.751 angka hasil pengukuran. Tidak ada satu pun yang perlu diketik ulang dari kertas.</li>
+          </ul>
+
+          <!-- Honest limits -->
+          <h2 data-lang="en">Limits Worth Knowing</h2>
+          <h2 data-lang="id">Batasan yang Perlu Diketahui</h2>
+          <ul data-lang="en">
+            <li><strong>The 30-minute timer is strict:</strong> if time runs out before the form is saved, the form starts over. It keeps people honest about doing the check on the spot, but a long checklist on a slow day can be lost.</li>
+            <li><strong>A draft lives on one phone:</strong> until it is sent, the draft exists only on that phone. Clearing the app’s data or losing the phone loses the draft.</li>
+            <li><strong>Photos were not really used:</strong> the form can attach proof photos, but when several are sent in the same second they get the same file name and only one is kept. In practice photos were added to just 3 SPKs out of almost 18,000.</li>
+            <li><strong>The server address is set per phone:</strong> each phone needs the server address typed in once. A new server means updating every phone.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Timer 30 menit itu ketat:</strong> kalau waktu habis sebelum form disimpan, form diulang dari awal. Ini mendorong teknisi benar-benar mengisi di tempat, tapi checklist yang panjang di hari yang sibuk bisa hilang.</li>
+            <li><strong>Draft hanya ada di satu HP:</strong> sampai dikirim, draft hanya ada di HP itu. Kalau data aplikasi dihapus atau HP hilang, draftnya ikut hilang.</li>
+            <li><strong>Foto belum benar-benar dipakai:</strong> form bisa melampirkan foto bukti, tapi kalau beberapa foto terkirim di detik yang sama, namanya sama dan hanya satu yang tersimpan. Dalam praktiknya foto hanya ada di 3 SPK dari hampir 18.000.</li>
+            <li><strong>Alamat server diatur di setiap HP:</strong> setiap HP perlu diisi alamat server sekali. Kalau servernya pindah, semua HP harus diperbarui.</li>
+          </ul>
+
+          <!-- Operational impact -->
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">17,960 SPKs sent from phones</span>
+                <span data-lang="id">17.960 SPK dikirim dari HP</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">Not a single checklist retyped from paper for as long as the system has been running.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Selama sistem ini berjalan, tidak ada satu pun checklist pemeliharaan rutin yang diketik ulang dari kertas.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Around 978 SPKs a month in 2023</span>
+                <span data-lang="id">Sekitar 978 SPK per bulan di 2023</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">38 technicians across five workgroups used it as their normal way of working.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">38 teknisi di lima workgroup memakainya sebagai cara kerja sehari-hari.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white">
+                <span data-lang="en">Work does not wait for signal</span>
+                <span data-lang="id">Pekerjaan tidak menunggu sinyal</span>
+              </div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="en">The check is done next to the machine; sending can happen later.</p>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-lang="id">Pengecekan dilakukan di samping mesin; pengiriman bisa belakangan.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="preventive-maintenance-spk-on-the-phone"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

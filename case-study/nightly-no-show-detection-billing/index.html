@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catching No-Shows and Billing Them Every Night — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: Every night the system finds past appointments nobody dealt with, marks them as no-shows, and records the fee, invoice and payment." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/nightly-no-show-detection-billing/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Catching No-Shows and Billing Them Every Night — Case Study" />
+    <meta property="og:description" content="Every night the system finds past appointments nobody dealt with, marks them as no-shows, and records the fee, invoice and payment." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/nightly-no-show-detection-billing/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Catching No-Shows and Billing Them Every Night — Case Study" />
+    <meta name="twitter:description" content="Every night the system finds past appointments nobody dealt with, marks them as no-shows, and records the fee, invoice and payment." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Catching No-Shows and Billing Them Every Night",
+        "url": "https://www.pakarby.com/case-study/nightly-no-show-detection-billing/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Arby Pramana",
+          "url": "https://www.pakarby.com/"
+        },
+        "about": "SaaS (Appointment Booking for Service Businesses)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-B_u3m146.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-B8Sr9pt0.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-CM1mbFF7.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-Q1vLI0qJ.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    • data-page="custom": `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: data-lang="en" / data-lang="id". Only the active language is shown.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span><span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold"><span data-lang="en">Case Study #125</span><span data-lang="id">Studi Kasus #125</span></span>
+            </div>
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]"><span data-lang="en">Catching No-Shows and Billing Them Every Night</span><span data-lang="id">Janji yang Terlewat Ditandai dan Ditagih Otomatis Tiap Malam</span></h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed"><span data-lang="en">A Midnight Job That Tidies Up What the Day Left Open</span><span data-lang="id">Proses Tengah Malam yang Merapikan Janji yang Tertinggal</span></p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Appointment Booking SaaS for Service Businesses</span><span data-lang="id">SaaS Booking Janji Temu untuk Usaha Jasa</span></dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Fullstack Engineer &amp; System Architect</span><span data-lang="id">Fullstack Engineer &amp; System Architect</span></dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">A Tidy Appointment List Every Morning &amp; Fees Applied Consistently</span><span data-lang="id">Daftar Janji yang Rapi Tiap Pagi &amp; Denda yang Konsisten</span></dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">A nightly check for past appointments, an automatic no-show status, a charge to the saved card, an invoice and payment record, and a manual option where the provider chooses whether to charge</span><span data-lang="id">Pengecekan janji yang sudah lewat setiap malam, status tidak hadir otomatis, penagihan ke kartu tersimpan, invoice dan catatan pembayaran, serta opsi manual dengan pilihan menagih atau tidak</span></dd>
+            </div>
+          </dl>
+
+          <!-- Main visual -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400"><span data-lang="en">Appointment list, next morning</span><span data-lang="id">Daftar janji, pagi berikutnya</span></span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/appointments-after-night-job-CDMP_Kqx.jpg" width="1700" height="849" alt="Appointment list for January 11 to 15 with two rows marked No Show, two Completed, one Confirmed and one Requested" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">The next morning, January 14: missed appointments are already marked, and today’s request is still waiting.</span><span data-lang="id">Pagi harinya, 14 Januari: janji yang terlewat sudah ditandai, sementara permintaan hari ini masih menunggu.</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-li:my-1.5">
+
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">A client doesn’t show up, the next one is already waiting, and nobody gets around to updating the list. A week later, old appointments still look open and the no-show fee was never charged.</p>
+          <p data-lang="id">Pelanggan tidak datang, pelanggan berikutnya sudah menunggu, dan tidak ada yang sempat memperbarui daftar. Seminggu kemudian, janji lama masih kelihatan terbuka dan denda tidak hadirnya tidak pernah ditagih.</p>
+          <p data-lang="en">The fix is a job that runs <strong>every night at midnight</strong>. It looks for appointments whose <strong>date has passed but are still waiting</strong>, marks them as a <strong>no-show</strong>, charges the agreed fee to the saved card, and creates the invoice and payment record.</p>
+          <p data-lang="id">Solusinya, ada proses yang berjalan <strong>setiap tengah malam</strong>. Proses ini mencari janji yang <strong>tanggalnya sudah lewat tapi statusnya masih menunggu</strong>, menandainya <strong>tidak hadir</strong>, menagih denda yang sudah disepakati ke kartu tersimpan, lalu membuat invoice dan catatan pembayarannya.</p>
+
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Nobody has time during the day:</strong> updating a missed appointment is the first thing to slip.</li>
+            <li><strong>Open items pile up:</strong> past and upcoming appointments end up mixed in one list.</li>
+            <li><strong>Fees depend on the mood of the day:</strong> some clients get charged, others don’t.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Siang hari tidak ada yang sempat:</strong> memperbarui janji yang terlewat jadi pekerjaan pertama yang terlupakan.</li>
+            <li><strong>Janji yang menggantung menumpuk:</strong> janji lama dan yang akan datang bercampur jadi satu daftar.</li>
+            <li><strong>Denda tergantung suasana hati:</strong> ada pelanggan yang ditagih, ada yang tidak.</li>
+          </ul>
+
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Let the Date Decide:</strong> if an appointment from yesterday or earlier is still waiting, it counts as missed.</li>
+            <li><strong>Use the Fee Already Agreed:</strong> the job charges the amount saved on the appointment at booking time.</li>
+            <li><strong>One Path for Every Fee:</strong> late cancellations and no-shows produce the same kind of invoice and payment.</li>
+            <li><strong>Keep a Manual Option:</strong> the provider can mark a no-show at any time and choose not to charge.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Tanggal yang Menentukan:</strong> janji dari kemarin atau sebelumnya yang statusnya masih menunggu dianggap terlewat.</li>
+            <li><strong>Pakai Denda yang Sudah Disepakati:</strong> proses ini memakai nominal yang tersimpan di janji saat booking.</li>
+            <li><strong>Satu Jalur untuk Semua Denda:</strong> batal terlambat dan tidak hadir sama-sama menghasilkan invoice dan pembayaran dengan bentuk yang sama.</li>
+            <li><strong>Tetap Bisa Manual:</strong> penyedia jasa bisa menandai tidak hadir kapan saja dan memilih untuk tidak menagih.</li>
+          </ul>
+
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">What the job does</span><span data-lang="id">Apa yang dikerjakan proses ini</span></div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white"><span data-lang="en">Four steps for each missed appointment</span><span data-lang="id">Empat langkah untuk tiap janji yang terlewat</span></p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr><th class="py-2 pr-4 font-bold"><span data-lang="en">Step</span><span data-lang="id">Langkah</span></th><th class="py-2 pr-4 font-bold"><span data-lang="en">Action</span><span data-lang="id">Tindakan</span></th><th class="py-2 pr-4 font-bold"><span data-lang="en">Result</span><span data-lang="id">Hasil</span></th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr><td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">1</td><td class="py-2.5 pr-4"><span data-lang="en">Find past appointments still waiting</span><span data-lang="id">Cari janji yang sudah lewat tapi masih menunggu</span></td><td class="py-2.5 pr-4"><span data-lang="en">A short list, often empty</span><span data-lang="id">Daftarnya pendek, sering malah kosong</span></td></tr>
+                  <tr><td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">2</td><td class="py-2.5 pr-4"><span data-lang="en">Charge the saved card</span><span data-lang="id">Tagih ke kartu tersimpan</span></td><td class="py-2.5 pr-4"><span data-lang="en">The fee agreed at booking</span><span data-lang="id">Sebesar denda yang disepakati saat booking</span></td></tr>
+                  <tr><td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">3</td><td class="py-2.5 pr-4"><span data-lang="en">Create the invoice</span><span data-lang="id">Buat invoice</span></td><td class="py-2.5 pr-4"><span data-lang="en">Marked as paid</span><span data-lang="id">Langsung berstatus lunas</span></td></tr>
+                  <tr><td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">4</td><td class="py-2.5 pr-4"><span data-lang="en">Record the payment and status</span><span data-lang="id">Catat pembayaran dan statusnya</span></td><td class="py-2.5 pr-4"><span data-lang="en">The appointment shows No Show</span><span data-lang="id">Janji berstatus Tidak Hadir</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">Confirmed and completed appointments are left alone.</span><span data-lang="id">Janji yang sudah dikonfirmasi atau sudah selesai tidak disentuh.</span></p>
+          </div>
+
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8 items-start">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">1. The Provider Can Decide Too</span><span data-lang="id">1. Penyedia Jasa Juga Bisa Menentukan</span></div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400"><span data-lang="en">Edit appointment</span><span data-lang="id">Edit janji</span></span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/manual-no-show-choice-B2Kvf8p8.jpg" width="1125" height="776" loading="lazy" alt="Edit Appointment window with status No Show and a choice between charging and not charging a no-show fee" class="w-full h-auto block" />
+              </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">When a no-show is set by hand, the system asks whether to charge the fee.</span><span data-lang="id">Kalau status tidak hadir diubah manual, sistem akan bertanya dulu apakah dendanya ditagih.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">2. An Invoice That’s Already Paid</span><span data-lang="id">2. Invoice yang Langsung Lunas</span></div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400"><span data-lang="en">Invoice</span><span data-lang="id">Invoice</span></span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/fee-invoice-CBXZnsG8.jpg" width="1250" height="605" loading="lazy" alt="Paid invoice of $25 for a late cancellation fee on appointment 1045, balance due zero" class="w-full h-auto block" />
+              </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">Created overnight, and it names the appointment it belongs to.</span><span data-lang="id">Dibuat saat malam hari, lengkap dengan janji yang terkait.</span></figcaption>
+            </figure>
+          </div>
+
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Nightly Check:</strong> runs on its own, and can also be started by hand.</li>
+            <li><strong>Automatic Status:</strong> missed appointments drop off the waiting list.</li>
+            <li><strong>Fee, Invoice, Payment:</strong> created together for each case.</li>
+            <li><strong>Manual No-Show:</strong> with a clear yes or no on the fee.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Pengecekan Malam:</strong> berjalan sendiri, tapi bisa juga dijalankan manual.</li>
+            <li><strong>Status Otomatis:</strong> janji yang terlewat keluar dari daftar tunggu.</li>
+            <li><strong>Denda, Invoice, Pembayaran:</strong> dibuat sekaligus untuk setiap kasus.</li>
+            <li><strong>Tidak Hadir Manual:</strong> dengan pilihan jelas: tagih denda atau tidak.</li>
+          </ul>
+
+          <h2 data-lang="en">Limits Worth Knowing</h2>
+          <h2 data-lang="id">Batasan yang Perlu Diketahui</h2>
+          <ul data-lang="en">
+            <li><strong>Confirming bookings matters:</strong> the job only picks up bookings that were never confirmed or closed. If a client did turn up, they need to be marked the same day, or they could be charged.</li>
+            <li><strong>Confirmed no-shows are still manual:</strong> if a confirmed client doesn’t come, the provider changes the status.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Konfirmasi booking itu penting:</strong> proses ini hanya mengambil booking yang tidak pernah dikonfirmasi atau ditutup. Kalau pelanggan ternyata datang, statusnya harus diubah di hari yang sama, kalau tidak ia bisa ikut ditagih.</li>
+            <li><strong>Tidak hadir setelah dikonfirmasi masih manual:</strong> kalau pelanggan yang sudah dikonfirmasi tidak datang, penyedia jasa yang mengubah statusnya.</li>
+          </ul>
+
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">An up-to-date list every morning</span><span data-lang="id">Daftar selalu terbaru setiap pagi</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">Old requests no longer sit next to new ones.</span><span data-lang="id">Permintaan lama tidak lagi bercampur dengan yang baru.</span></p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">The same rule for everyone</span><span data-lang="id">Aturan yang sama untuk semua</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">The fee follows the policy, not how busy the day was.</span><span data-lang="id">Denda mengikuti aturan, bukan seberapa sibuk hari itu.</span></p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">One less job at the end of the day</span><span data-lang="id">Satu pekerjaan berkurang di akhir hari</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">Closing missed bookings no longer depends on someone remembering.</span><span data-lang="id">Menutup booking yang terlewat tidak lagi bergantung pada ingatan seseorang.</span></p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="nightly-no-show-detection-billing"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

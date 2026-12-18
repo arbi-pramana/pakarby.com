@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Monitoring Background Processes and Emails — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: Much of the platform’s work happens out of sight: contracts are sent to the AI server and emails are sent in the background. The admin portal shows what is queued, what failed and why, how the AI server responded and which emails were sent." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/background-jobs-email-monitoring/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Monitoring Background Processes and Emails — Case Study" />
+    <meta property="og:description" content="Much of the platform’s work happens out of sight: contracts are sent to the AI server and emails are sent in the background. The admin portal shows what is queued, what failed and why, how the AI server responded and which emails were sent." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/background-jobs-email-monitoring/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Monitoring Background Processes and Emails — Case Study" />
+    <meta name="twitter:description" content="Much of the platform’s work happens out of sight: contracts are sent to the AI server and emails are sent in the background. The admin portal shows what is queued, what failed and why, how the AI server responded and which emails were sent." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Monitoring Background Processes and Emails",
+        "url": "https://www.pakarby.com/case-study/background-jobs-email-monitoring/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Arby Pramana",
+          "url": "https://www.pakarby.com/"
+        },
+        "about": "SaaS (Construction Contract Analysis)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-a43lNMgc.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-DXTS3QOc.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-C9w9F6Jn.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-CC-utw_-.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    • data-page="custom": `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: data-lang="en" / data-lang="id". Only the active language is shown.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span><span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold"><span data-lang="en">Case Study #164</span><span data-lang="id">Studi Kasus #164</span></span>
+            </div>
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]"><span data-lang="en">Monitoring Background Processes and Emails</span><span data-lang="id">Pemantauan Proses Latar Belakang dan Email</span></h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed"><span data-lang="en">When a Process Fails Without Warning, the Admin Can See What Happened and Why</span><span data-lang="id">Saat Sebuah Proses Gagal Tanpa Pemberitahuan, Admin Dapat Melihat Apa yang Terjadi dan Penyebabnya</span></p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Construction Contract Analysis SaaS</span><span data-lang="id">SaaS Analisis Kontrak Konstruksi</span></dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Fullstack Engineer &amp; System Architect</span><span data-lang="id">Fullstack Engineer &amp; System Architect</span></dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Finding the Cause of a Problem Without Searching the Server</span><span data-lang="id">Menemukan Penyebab Masalah Tanpa Harus Menelusuri Server</span></dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Admin pages for queued jobs, failed jobs and their errors, the separate email queue, responses from the AI server and a log of every email the system sends, plus a nightly check that marks stalled contract uploads as failed</span><span data-lang="id">Halaman admin untuk proses yang sedang mengantre, proses yang gagal beserta pesan errornya, antrean email terpisah, respons dari server AI, dan catatan setiap email yang dikirim sistem, ditambah pengecekan setiap malam yang menandai unggahan kontrak yang tertahan sebagai gagal</span></dd>
+            </div>
+          </dl>
+
+          <!-- Main visual -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400"><span data-lang="en">Admin · Failed jobs</span><span data-lang="id">Admin · Proses gagal</span></span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/failed-jobs-BLTVkxwA.jpg" width="1750" height="965" alt="Failed jobs table with ID, connection, queue, job name, exception message, failed time and a Detail button" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">Each failed job shows its queue, the job name and the error that stopped it. The detail page shows the full error and the data being processed.</span><span data-lang="id">Setiap proses yang gagal menampilkan nama antrean, nama proses, dan error yang menghentikannya. Halaman detail menampilkan error lengkap beserta data yang sedang diproses.</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-li:my-1.5">
+
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">Most of the work on this platform happens while the customer is not watching. A contract is sent to the AI server, the results return later, and emails for registration, sign-in codes and completed contracts are sent in the background. If one of these steps fails, the customer simply sees that nothing has happened.</p>
+          <p data-lang="id">Sebagian besar pekerjaan di platform ini berjalan tanpa terlihat oleh pelanggan. Kontrak dikirim ke server AI, hasilnya kembali beberapa saat kemudian, dan email pendaftaran, kode login, serta pemberitahuan kontrak selesai dikirim di latar belakang. Jika salah satu langkah ini gagal, pelanggan hanya melihat bahwa prosesnya tidak berjalan.</p>
+          <p data-lang="en">The admin portal therefore includes a <strong>Monitoring</strong> section. It lists <strong>queued jobs</strong>, <strong>failed jobs</strong> with their full error message, the <strong>email queue</strong>, and every <strong>response from the AI server</strong> along with the data that was sent. An <strong>email log</strong> records every email the system sends. Every night, contract uploads that have been processing for more than a day are <strong>marked as failed</strong>.</p>
+          <p data-lang="id">Karena itu, portal admin dilengkapi bagian <strong>Monitoring</strong>. Bagian ini menampilkan <strong>proses yang sedang mengantre</strong>, <strong>proses yang gagal</strong> beserta pesan error lengkapnya, <strong>antrean email</strong>, dan setiap <strong>respons dari server AI</strong> bersama data yang dikirim. <strong>Catatan email</strong> merekam setiap email yang dikirim sistem. Setiap malam, unggahan kontrak yang sudah lebih dari sehari berstatus diproses <strong>ditandai gagal</strong>.</p>
+
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Background failures go unnoticed:</strong> a process that fails overnight does not show a message to anyone.</li>
+            <li><strong>Two very different types of work:</strong> reading a contract can take a long time, while a sign-in code needs to arrive within minutes.</li>
+            <li><strong>The AI server is a separate system:</strong> when it returns an error, the cause may lie in the file, the network or the server itself.</li>
+            <li><strong>Customers report missing emails:</strong> the support team needs a way to check whether the system actually attempted to send them.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Kegagalan di latar belakang tidak terlihat:</strong> proses yang gagal pada malam hari tidak memunculkan pemberitahuan kepada siapa pun.</li>
+            <li><strong>Dua jenis pekerjaan yang sangat berbeda:</strong> pembacaan kontrak bisa memakan waktu lama, sedangkan kode login harus diterima dalam hitungan menit.</li>
+            <li><strong>Server AI adalah sistem terpisah:</strong> saat server AI mengembalikan error, penyebabnya bisa berasal dari file, jaringan, atau server itu sendiri.</li>
+            <li><strong>Pelanggan melaporkan email yang tidak diterima:</strong> tim support memerlukan cara untuk memastikan apakah sistem benar-benar sudah mencoba mengirimnya.</li>
+          </ul>
+
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>A dedicated email queue:</strong> emails are processed in a separate queue, and urgent ones such as sign-in codes are given priority, so they do not wait for long contract processing.</li>
+            <li><strong>Store the error, not just the status:</strong> each failed job is saved with its full error message and the data it was processing.</li>
+            <li><strong>Both sides of every AI request:</strong> each response from the AI server is saved with the project, the status code, the reply and the data that was sent.</li>
+            <li><strong>No upload stays in processing indefinitely:</strong> every night at 01:00, uploads that have been processing for more than a day are marked as failed.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Antrean khusus untuk email:</strong> email diproses di antrean terpisah, dan email penting seperti kode login diprioritaskan, sehingga tidak perlu menunggu proses pembacaan kontrak yang lama.</li>
+            <li><strong>Simpan pesan errornya, bukan hanya statusnya:</strong> setiap proses yang gagal disimpan bersama pesan error lengkap dan data yang sedang diprosesnya.</li>
+            <li><strong>Permintaan dan jawaban AI tersimpan lengkap:</strong> setiap respons dari server AI disimpan bersama proyeknya, kode status, isi balasan, dan data yang dikirim.</li>
+            <li><strong>Tidak ada unggahan yang tertahan tanpa batas:</strong> setiap malam pukul 01.00, unggahan yang sudah lebih dari sehari berstatus diproses ditandai gagal.</li>
+          </ul>
+
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Where to look when something goes wrong</span><span data-lang="id">Halaman yang perlu dibuka saat terjadi masalah</span></div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white"><span data-lang="en">Common support questions and where to find the answer</span><span data-lang="id">Pertanyaan yang sering diterima support dan tempat menemukan jawabannya</span></p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr><th class="py-2 pr-4 font-bold"><span data-lang="en">Question</span><span data-lang="id">Pertanyaan</span></th><th class="py-2 pr-4 font-bold"><span data-lang="en">Page</span><span data-lang="id">Halaman</span></th><th class="py-2 pr-4 font-bold"><span data-lang="en">What it shows</span><span data-lang="id">Yang ditampilkan</span></th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr><td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">“My contract has been processing since yesterday.”</span><span data-lang="id">“Kontrak saya masih diproses sejak kemarin.”</span></td><td class="py-2.5 pr-4"><span data-lang="en">ML response logs</span><span data-lang="id">Log respons ML</span></td><td class="py-2.5 pr-4"><span data-lang="en">What was sent to the AI server and how it responded</span><span data-lang="id">Data yang dikirim ke server AI dan respons yang diterima</span></td></tr>
+                  <tr><td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">“Nothing happened after my upload.”</span><span data-lang="id">“Tidak ada perubahan setelah saya mengunggah.”</span></td><td class="py-2.5 pr-4"><span data-lang="en">Jobs / Failed jobs</span><span data-lang="id">Proses / Proses gagal</span></td><td class="py-2.5 pr-4"><span data-lang="en">Whether the job is still queued, or the error that stopped it</span><span data-lang="id">Apakah proses masih mengantre, atau error yang menghentikannya</span></td></tr>
+                  <tr><td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">“I didn’t receive my sign-in code.”</span><span data-lang="id">“Saya tidak menerima kode login.”</span></td><td class="py-2.5 pr-4"><span data-lang="en">Mail jobs / Mail logs</span><span data-lang="id">Antrean email / Catatan email</span></td><td class="py-2.5 pr-4"><span data-lang="en">Whether the email is still queued and when it was handed over for sending</span><span data-lang="id">Apakah email masih dalam antrean dan kapan email diserahkan untuk dikirim</span></td></tr>
+                  <tr><td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">“My account isn’t active yet.”</span><span data-lang="id">“Akun saya belum aktif.”</span></td><td class="py-2.5 pr-4"><span data-lang="en">Mail logs</span><span data-lang="id">Catatan email</span></td><td class="py-2.5 pr-4"><span data-lang="en">When the registration and activation emails were sent</span><span data-lang="id">Kapan email pendaftaran dan aktivasi dikirim</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">Every table can be searched and sorted directly on the page, which keeps long lists manageable.</span><span data-lang="id">Setiap tabel dapat dicari dan diurutkan langsung di halaman, sehingga daftar yang panjang tetap mudah ditelusuri.</span></p>
+          </div>
+
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8 items-start">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">1. How the AI Server Responded</span><span data-lang="id">1. Respons dari Server AI</span></div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400"><span data-lang="en">Admin · ML response logs</span><span data-lang="id">Admin · Log respons ML</span></span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/ml-response-log-NFG0uhq-.jpg" width="1650" height="965" loading="lazy" alt="ML response log list with project, status code and content, next to the detail of one log showing what was sent and the error that came back" class="w-full h-auto block" />
+              </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">Every response from the AI server is stored with its project and the exact data that was sent, so a failed contract can be traced.</span><span data-lang="id">Setiap respons dari server AI disimpan bersama proyeknya dan data yang dikirim, sehingga kontrak yang gagal dapat ditelusuri.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">2. Every Email on Record</span><span data-lang="id">2. Setiap Email Tercatat</span></div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400"><span data-lang="en">Admin · Settings</span><span data-lang="id">Admin · Pengaturan</span></span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/mail-log-tofSKl-Y.jpg" width="1650" height="965" loading="lazy" alt="Settings page with the Mail Logs tab open, listing email address, log type, remark and date" class="w-full h-auto block" />
+              </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">The email log lists every email the system sends: registrations, activations, sign-in codes and new-contract notifications.</span><span data-lang="id">Catatan email memuat setiap email yang dikirim sistem: pendaftaran, aktivasi, kode login, dan pemberitahuan kontrak baru.</span></figcaption>
+            </figure>
+          </div>
+
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Jobs:</strong> what is waiting in the queue, how many attempts have been made and when it can run.</li>
+            <li><strong>Failed jobs:</strong> the connection, queue, data and full error message of every job that failed.</li>
+            <li><strong>Mail jobs:</strong> the separate email queue, with priority for urgent messages.</li>
+            <li><strong>ML response logs:</strong> project, status code, response and the request sent to the AI server.</li>
+            <li><strong>Mail logs:</strong> the address, type and time of every email the system sends.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Proses:</strong> daftar proses yang sedang mengantre, jumlah percobaan, dan kapan proses dapat dijalankan.</li>
+            <li><strong>Proses gagal:</strong> koneksi, antrean, data, dan pesan error lengkap dari setiap proses yang gagal.</li>
+            <li><strong>Antrean email:</strong> antrean khusus untuk email, dengan prioritas bagi email yang mendesak.</li>
+            <li><strong>Log respons ML:</strong> proyek, kode status, isi respons, dan permintaan yang dikirim ke server AI.</li>
+            <li><strong>Catatan email:</strong> alamat, jenis, dan waktu setiap email yang dikirim sistem.</li>
+          </ul>
+
+          <h2 data-lang="en">Limits Worth Knowing</h2>
+          <h2 data-lang="id">Batasan yang Perlu Diketahui</h2>
+          <ul data-lang="en">
+            <li><strong>View only, no retry yet:</strong> failed jobs can be reviewed in full, but they cannot yet be rerun from the portal.</li>
+            <li><strong>“Sent” means handed over:</strong> the email log is written when an email is dispatched, so it does not confirm that the email reached the inbox.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Dapat dilihat, belum dapat diulang:</strong> proses yang gagal dapat ditinjau secara lengkap, tetapi belum dapat dijalankan ulang dari portal.</li>
+            <li><strong>“Terkirim” berarti sudah diserahkan:</strong> catatan email dibuat saat email mulai dikirim, sehingga belum memastikan email tersebut sampai ke kotak masuk.</li>
+          </ul>
+
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">The cause of a problem is quick to find</span><span data-lang="id">Penyebab gangguan bisa ditemukan dengan cepat</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">When a contract is not completing or an email has not arrived, the admin opens the Monitoring pages to see the actual error, such as a PDF that could not be read. The team does not need to sign in to the server and search through log files one by one.</span><span data-lang="id">Saat kontrak tidak kunjung selesai atau email tidak sampai, admin cukup membuka halaman Monitoring untuk melihat pesan error yang sebenarnya, misalnya file PDF yang tidak bisa dibaca. Tim tidak perlu masuk ke server dan menelusuri file log satu per satu.</span></p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">Important emails are not held up</span><span data-lang="id">Email penting tidak ikut tertunda</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">Emails are sent through their own priority queue. This way, an admin’s sign-in code or a customer’s activation email does not have to wait while contracts are being processed.</span><span data-lang="id">Email dikirim melalui antrean tersendiri yang diprioritaskan. Dengan begitu, kode login admin atau email aktivasi pelanggan tidak perlu menunggu proses pembacaan kontrak yang sedang berjalan.</span></p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">Customers always see a clear contract status</span><span data-lang="id">Status kontrak selalu jelas bagi pelanggan</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">A contract that has been processing for more than a day is automatically marked as failed during the nightly check. Customers are not left waiting without an answer, and the team knows which uploads to follow up the next morning.</span><span data-lang="id">Kontrak yang sudah lebih dari sehari berstatus diproses otomatis ditandai gagal pada pengecekan setiap malam. Pelanggan tidak dibiarkan menunggu tanpa kepastian, dan tim tahu unggahan mana yang perlu ditindaklanjuti keesokan paginya.</span></p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="background-jobs-email-monitoring"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

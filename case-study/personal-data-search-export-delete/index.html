@@ -51,10 +51,10 @@
         "about": "SaaS (Construction Contract Management)"
       }
     </script>
-    <script type="module" crossorigin src="/assets/styles-CxQJEUkK.js"></script>
-    <script type="module" crossorigin src="/assets/CtaBand-BDb4S67e.js"></script>
-    <script type="module" crossorigin src="/assets/case-study-html-C_YKyIIm.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/styles-Q1vLI0qJ.css">
+    <script type="module" crossorigin src="/assets/styles-a43lNMgc.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-DXTS3QOc.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-C9w9F6Jn.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-CC-utw_-.css">
   </head>
 
   <!--
@@ -81,7 +81,7 @@
               <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold"><span data-lang="en">Case Study #144</span><span data-lang="id">Studi Kasus #144</span></span>
             </div>
             <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]"><span data-lang="en">Finding, Exporting and Deleting One Person’s Data</span><span data-lang="id">Mencari, Mengekspor, dan Menghapus Data Satu Orang</span></h1>
-            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed"><span data-lang="en">Answering Privacy Requests Without Digging Through the Database by Hand</span><span data-lang="id">Menjawab Permintaan Privasi tanpa Menggali Database Satu per Satu</span></p>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed"><span data-lang="en">Answering Privacy Requests Without Hand-Written Database Queries</span><span data-lang="id">Menjawab Permintaan Privasi tanpa Menelusuri Database secara Manual</span></p>
           </div>
 
           <!-- Project facts -->
@@ -127,41 +127,41 @@
           <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
           <h2 data-lang="en">Executive Summary</h2>
           <h2 data-lang="id">Ringkasan Eksekutif</h2>
-          <p data-lang="en">A contract platform collects a lot of personal data without anyone really deciding to: names in emails, people in meeting minutes, text read from scanned documents, questions typed into the AI chat. When someone asked “what do you have about me?”, answering meant a series of database queries written by hand. Some places, like the AI search index, could not be checked that way at all.</p>
-          <p data-lang="id">Platform kontrak mengumpulkan banyak data pribadi tanpa ada yang benar-benar sengaja memutuskannya: nama di email, orang di notulen rapat, teks dari dokumen pindaian, pertanyaan yang diketik di chat AI. Kalau ada yang bertanya “data apa saja yang kalian simpan tentang saya?”, jawabannya harus dicari lewat query database yang ditulis manual satu per satu. Beberapa tempat, seperti indeks pencarian AI, bahkan tidak bisa dicek dengan cara itu.</p>
-          <p data-lang="en">Now an administrator picks an organisation, types a name or email, and gets <strong>one report covering every store</strong>, the AI index and knowledge graph included. Users can <strong>download their own data</strong> as JSON or ZIP. And data the platform has no reason to keep is <strong>removed on a schedule</strong> instead of piling up.</p>
-          <p data-lang="id">Sekarang administrator cukup memilih organisasi, mengetik nama atau email, lalu mendapat <strong>satu laporan dari semua penyimpanan</strong>, termasuk indeks AI dan knowledge graph. Pengguna bisa <strong>mengunduh datanya sendiri</strong> dalam bentuk JSON atau ZIP. Data yang tidak perlu disimpan lagi juga <strong>dihapus secara terjadwal</strong>, tidak dibiarkan menumpuk.</p>
+          <p data-lang="en">A contract platform collects a great deal of personal data along the way: names in emails, attendees in meeting minutes, text read from scanned documents, questions typed into the AI chat. When someone asked what was stored about them, the answer required a series of database queries written by hand, and some places, such as the AI search index, could not be checked that way at all.</p>
+          <p data-lang="id">Platform kontrak menyimpan banyak data pribadi seiring pemakaiannya: nama di email, peserta di notulen rapat, teks dari dokumen hasil scan, hingga pertanyaan yang diketik di chat AI. Ketika seseorang menanyakan data apa saja yang disimpan tentang dirinya, jawabannya harus dicari lewat serangkaian query database yang ditulis manual. Beberapa tempat, seperti indeks pencarian AI, bahkan tidak dapat diperiksa dengan cara itu.</p>
+          <p data-lang="en">Now an administrator selects an organisation, types a name or email address, and receives <strong>one report covering every data store</strong>, including the AI index and knowledge graph. Users can <strong>download their own data</strong> as JSON or ZIP, and data the platform no longer needs is <strong>removed on a schedule</strong>.</p>
+          <p data-lang="id">Kini administrator cukup memilih organisasi, mengetik nama atau alamat email, lalu menerima <strong>satu laporan dari semua tempat penyimpanan data</strong>, termasuk indeks AI dan knowledge graph (peta hubungan antardata). Pengguna dapat <strong>mengunduh datanya sendiri</strong> dalam format JSON atau ZIP, dan data yang tidak lagi diperlukan <strong>dihapus secara terjadwal</strong>.</p>
 
           <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
           <h2 data-lang="en">The Business Friction</h2>
           <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
           <ul data-lang="en">
-            <li><strong>Personal data is everywhere:</strong> emails, attachments, text from scans, contacts, meeting attendees, comments, research chats and the AI index all contain names.</li>
-            <li><strong>Deleting a user still left traces:</strong> their login stayed as plain text in the activity log and in “created by” columns, out of reach of the usual database rules.</li>
-            <li><strong>Deleted documents did not fully disappear:</strong> files, scanned-page images and AI index entries could stay behind after the record pointing to them was gone.</li>
-            <li><strong>Some data just piled up:</strong> mails that never matched a contract, IP addresses in sign-in records and old import logs had no end date.</li>
+            <li><strong>Personal data sits in many places:</strong> emails, attachments, text from scans, contacts, meeting attendees, comments, research chats and the AI index all contain names.</li>
+            <li><strong>Deleted users still left traces:</strong> their login remained as plain text in the activity log and in “created by” fields, beyond the reach of the usual database rules.</li>
+            <li><strong>Deleted documents were not fully removed:</strong> files, scanned-page images and AI index entries could remain after the document record was gone.</li>
+            <li><strong>Some data had no end date:</strong> emails that never matched a contract, IP addresses in sign-in records and old import logs were kept indefinitely.</li>
           </ul>
           <ul data-lang="id">
-            <li><strong>Data pribadi ada di mana-mana:</strong> email, lampiran, teks hasil pindaian, kontak, peserta rapat, komentar, chat riset, dan indeks AI semuanya menyimpan nama.</li>
-            <li><strong>Menghapus pengguna masih meninggalkan jejak:</strong> login-nya tetap tersimpan sebagai teks biasa di log aktivitas dan kolom “dibuat oleh”, di luar jangkauan aturan database yang biasa.</li>
-            <li><strong>Dokumen yang dihapus tidak benar-benar hilang:</strong> file, gambar halaman pindaian, dan isi indeks AI bisa tertinggal setelah datanya sendiri dihapus.</li>
-            <li><strong>Sebagian data menumpuk begitu saja:</strong> email yang tidak pernah cocok dengan kontrak, alamat IP di catatan login, dan log impor lama tidak punya batas waktu simpan.</li>
+            <li><strong>Data pribadi tersebar di banyak tempat:</strong> email, lampiran, teks hasil scan, kontak, peserta rapat, komentar, chat riset, dan indeks AI semuanya menyimpan nama.</li>
+            <li><strong>Pengguna yang dihapus masih meninggalkan jejak:</strong> login-nya tetap tersimpan sebagai teks biasa di log aktivitas dan kolom “dibuat oleh”, di luar jangkauan aturan database yang biasa.</li>
+            <li><strong>Dokumen yang dihapus tidak terhapus sepenuhnya:</strong> file, gambar halaman hasil scan, dan data di indeks AI masih bisa tertinggal setelah catatan dokumennya dihapus.</li>
+            <li><strong>Sebagian data tidak punya batas waktu simpan:</strong> email yang tidak pernah cocok dengan kontrak, alamat IP di catatan login, dan log impor lama disimpan tanpa batas waktu.</li>
           </ul>
 
           <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
           <h2 data-lang="en">The Strategic Bet</h2>
           <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
           <ul data-lang="en">
-            <li><strong>One search, every store:</strong> each store is searched separately, so if one is slow or fails, only that part is marked as an error and the rest of the report still arrives.</li>
-            <li><strong>The name being searched is never logged:</strong> the search term is personal data too, so it is kept out of the activity log and the technical logs.</li>
-            <li><strong>Replace the login, keep the history:</strong> when a user is deleted, every place that stores their login as text gets the same stand-in name. The records stay, but they no longer point to the person.</li>
-            <li><strong>Clean up in the same step:</strong> deleting a document also queues the clean-up of its AI index entries, and the request is retried if the AI service is briefly unreachable.</li>
+            <li><strong>One search across every store:</strong> each store is searched separately, so if one is slow or fails, only that part is marked as an error and the rest of the report is still produced.</li>
+            <li><strong>The searched name is never logged:</strong> the search term is personal data too, so it is kept out of the activity log and the technical logs.</li>
+            <li><strong>Replace the login, keep the history:</strong> when a user is deleted, every place that stores their login as text receives the same stand-in name. The records remain, but no longer identify the person.</li>
+            <li><strong>Clean-up in the same step:</strong> deleting a document also queues the removal of its AI index entries, and the request is retried automatically if the AI service is briefly unavailable.</li>
           </ul>
           <ul data-lang="id">
-            <li><strong>Satu pencarian, semua penyimpanan:</strong> setiap penyimpanan dicari sendiri-sendiri, jadi kalau satu lambat atau gagal, hanya bagian itu yang ditandai error dan sisa laporannya tetap jadi.</li>
-            <li><strong>Nama yang dicari tidak pernah dicatat:</strong> kata kunci pencarian juga termasuk data pribadi, jadi tidak masuk ke log aktivitas maupun log teknis.</li>
-            <li><strong>Ganti login-nya, simpan riwayatnya:</strong> saat pengguna dihapus, semua tempat yang menyimpan login-nya sebagai teks diganti dengan nama pengganti yang sama. Catatannya tetap ada, tapi tidak lagi menunjuk ke orangnya.</li>
-            <li><strong>Bersihkan di langkah yang sama:</strong> saat dokumen dihapus, pembersihan isi indeks AI-nya langsung ikut diantrekan, dan dikirim ulang otomatis kalau layanan AI sedang tidak bisa dihubungi.</li>
+            <li><strong>Satu pencarian untuk semua penyimpanan:</strong> setiap tempat penyimpanan dicari secara terpisah, sehingga jika salah satunya lambat atau gagal, hanya bagian itu yang ditandai error dan laporan selebihnya tetap tersusun.</li>
+            <li><strong>Nama yang dicari tidak pernah dicatat:</strong> kata kunci pencarian juga termasuk data pribadi, sehingga tidak dicatat di log aktivitas maupun log teknis.</li>
+            <li><strong>Ganti login-nya, pertahankan riwayatnya:</strong> saat pengguna dihapus, semua tempat yang menyimpan login-nya sebagai teks diganti dengan nama pengganti yang sama. Catatannya tetap ada, tetapi tidak lagi menunjuk ke orang tersebut.</li>
+            <li><strong>Pembersihan dalam langkah yang sama:</strong> menghapus dokumen sekaligus menjadwalkan penghapusan datanya di indeks AI, dan permintaan itu dikirim ulang otomatis jika layanan AI sedang tidak dapat dihubungi.</li>
           </ul>
 
           <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
@@ -173,20 +173,20 @@
                   <tr><th class="py-2 pr-4 font-bold"><span data-lang="en">Data</span><span data-lang="id">Data</span></th><th class="py-2 pr-4 font-bold"><span data-lang="en">Kept for</span><span data-lang="id">Disimpan selama</span></th><th class="py-2 pr-4 font-bold"><span data-lang="en">What happens next</span><span data-lang="id">Yang terjadi setelahnya</span></th></tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                  <tr><td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Mails stored without a contract</span><span data-lang="id">Email yang tersimpan tanpa kontrak</span></td><td class="py-2.5 pr-4"><span data-lang="en">30 days</span><span data-lang="id">30 hari</span></td><td class="py-2.5 pr-4"><span data-lang="en">Deleted with their attachments, and marked so they are not fetched again</span><span data-lang="id">Dihapus beserta lampirannya, lalu ditandai supaya tidak diambil lagi</span></td></tr>
+                  <tr><td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Mails stored without a contract</span><span data-lang="id">Email yang tersimpan tanpa kontrak</span></td><td class="py-2.5 pr-4"><span data-lang="en">30 days</span><span data-lang="id">30 hari</span></td><td class="py-2.5 pr-4"><span data-lang="en">Deleted with their attachments, and marked so they are not fetched again</span><span data-lang="id">Dihapus beserta lampirannya, lalu ditandai agar tidak diambil kembali</span></td></tr>
                   <tr><td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">IP address and browser in sign-in records</span><span data-lang="id">Alamat IP dan browser di catatan login</span></td><td class="py-2.5 pr-4"><span data-lang="en">90 days</span><span data-lang="id">90 hari</span></td><td class="py-2.5 pr-4"><span data-lang="en">Removed from the record, while the record itself stays</span><span data-lang="id">Dihapus dari catatan, sementara catatannya sendiri tetap ada</span></td></tr>
                   <tr><td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Logs of finished mailbox imports and SharePoint syncs</span><span data-lang="id">Log impor kotak surat dan sinkronisasi SharePoint yang sudah selesai</span></td><td class="py-2.5 pr-4"><span data-lang="en">12 months</span><span data-lang="id">12 bulan</span></td><td class="py-2.5 pr-4"><span data-lang="en">The log goes; the imported mails and synced documents stay</span><span data-lang="id">Log-nya dihapus; email hasil impor dan dokumen yang disinkronkan tetap ada</span></td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">These periods are settings, so they can follow what was agreed with each customer.</span><span data-lang="id">Masa simpan ini berupa pengaturan, jadi bisa disesuaikan dengan kesepakatan dengan setiap pelanggan.</span></p>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">These periods are settings, so they can follow what was agreed with each customer.</span><span data-lang="id">Masa simpan ini dapat diatur, sehingga bisa disesuaikan dengan kesepakatan bersama setiap pelanggan.</span></p>
           </div>
 
           <h2 data-lang="en">Supporting Visual Architecture</h2>
           <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
           <div class="not-prose my-8 grid grid-cols-1 gap-8 items-start">
             <figure>
-              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">1. Exactly Where the Name Appears</span><span data-lang="id">1. Persis di Mana Nama Itu Muncul</span></div>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">1. Exactly Where the Name Appears</span><span data-lang="id">1. Lokasi Persis Nama Tersebut Muncul</span></div>
               <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
               <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
@@ -209,7 +209,7 @@
                 <img src="/assets/download-my-data-BXATA7x0.jpg" width="1200" height="838" loading="lazy" alt="Account settings card titled Download my data with buttons to download as JSON or as ZIP" class="w-full h-auto block" />
               </div>
               </div>
-              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">Users download their profile, roles, sign-in history, research chats and comments. Contract documents and emails belong to the contract owner, so they are not included.</span><span data-lang="id">Pengguna bisa mengunduh profil, peran, riwayat login, chat riset, dan komentarnya. Dokumen kontrak dan email adalah milik pemilik kontrak, jadi tidak ikut diunduh.</span></figcaption>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">Users download their profile, roles, sign-in history, research chats and comments. Contract documents and emails belong to the contract owner, so they are not included.</span><span data-lang="id">Pengguna dapat mengunduh profil, peran, riwayat login, chat riset, dan komentarnya. Dokumen kontrak dan email merupakan milik pemilik kontrak, sehingga tidak ikut diunduh.</span></figcaption>
             </figure>
           </div>
 
@@ -218,28 +218,28 @@
           <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
           <ul data-lang="en">
             <li><strong>Search a whole organisation:</strong> by name or email, from three characters, ignoring upper and lower case, across the organisation and its sub-organisations.</li>
-            <li><strong>The AI side is searched too:</strong> the AI service searches its own index and knowledge graph for the organisation’s contracts.</li>
-            <li><strong>A report to hand over:</strong> CSV with a summary per store, or JSON. Cells a spreadsheet might treat as a formula are made safe first.</li>
+            <li><strong>The AI side is included:</strong> the AI service searches its own index and knowledge graph for the organisation’s contracts.</li>
+            <li><strong>A report ready to hand over:</strong> CSV with a summary per store, or JSON. Cells that a spreadsheet might treat as a formula are made safe first.</li>
             <li><strong>Download my data:</strong> one JSON file, or a ZIP with one file per section.</li>
-            <li><strong>Deleting without leftovers:</strong> deleting a document removes the files, scanned-page images and index entries of every version, and a one-off check found what older deletions had left behind.</li>
+            <li><strong>Deletion without leftovers:</strong> deleting a document removes the files, scanned-page images and index entries of every version, and a one-off check cleared what earlier deletions had left behind.</li>
           </ul>
           <ul data-lang="id">
-            <li><strong>Cari di satu organisasi penuh:</strong> berdasarkan nama atau email, minimal tiga karakter, tanpa membedakan huruf besar-kecil, di organisasi dan semua sub-organisasinya.</li>
-            <li><strong>Bagian AI ikut dicari:</strong> layanan AI mencari di indeks dan knowledge graph miliknya untuk kontrak-kontrak organisasi itu.</li>
-            <li><strong>Laporan yang siap diserahkan:</strong> CSV dengan ringkasan per penyimpanan, atau JSON. Sel yang bisa dianggap rumus oleh spreadsheet diamankan lebih dulu.</li>
-            <li><strong>Download my data:</strong> satu file JSON, atau ZIP berisi satu file untuk setiap bagian.</li>
-            <li><strong>Menghapus tanpa sisa:</strong> menghapus dokumen ikut menghapus file, gambar halaman pindaian, dan isi indeks dari semua versinya, dan pemeriksaan satu kali menemukan sisa-sisa dari penghapusan sebelumnya.</li>
+            <li><strong>Pencarian di seluruh organisasi:</strong> berdasarkan nama atau email, minimal tiga karakter, tanpa membedakan huruf besar dan kecil, di organisasi beserta seluruh sub-organisasinya.</li>
+            <li><strong>Bagian AI ikut diperiksa:</strong> layanan AI mencari di indeks dan knowledge graph miliknya untuk kontrak-kontrak organisasi tersebut.</li>
+            <li><strong>Laporan yang siap diserahkan:</strong> CSV dengan ringkasan per tempat penyimpanan, atau JSON. Sel yang berpotensi dibaca sebagai rumus oleh spreadsheet diamankan terlebih dahulu.</li>
+            <li><strong>Fitur “Download my data”:</strong> satu file JSON, atau file ZIP berisi satu file untuk setiap bagian.</li>
+            <li><strong>Penghapusan tanpa sisa:</strong> menghapus dokumen ikut menghapus file, gambar halaman hasil scan, dan data indeks dari semua versinya. Pemeriksaan satu kali juga membersihkan sisa dari penghapusan sebelumnya.</li>
           </ul>
 
           <h2 data-lang="en">Limits Worth Knowing</h2>
           <h2 data-lang="id">Batasan yang Perlu Diketahui</h2>
           <ul data-lang="en">
-            <li><strong>Only administrators can run the search:</strong> organisation managers cannot search on their own.</li>
-            <li><strong>It matches the name exactly as written:</strong> a nickname or a misspelling has to be searched separately.</li>
+            <li><strong>Only administrators can run the search:</strong> organisation managers cannot run it themselves.</li>
+            <li><strong>Names are matched exactly as written:</strong> a nickname or a misspelling has to be searched separately.</li>
           </ul>
           <ul data-lang="id">
-            <li><strong>Hanya administrator yang bisa mencari:</strong> manajer organisasi tidak bisa menjalankan pencarian ini sendiri.</li>
-            <li><strong>Nama dicocokkan persis seperti tulisannya:</strong> nama panggilan atau salah ketik perlu dicari terpisah.</li>
+            <li><strong>Hanya administrator yang dapat melakukan pencarian:</strong> manajer organisasi tidak dapat menjalankannya sendiri.</li>
+            <li><strong>Nama dicocokkan persis sesuai tulisannya:</strong> nama panggilan atau salah ketik perlu dicari secara terpisah.</li>
           </ul>
 
           <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
@@ -247,16 +247,16 @@
           <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
           <div class="not-prose grid grid-cols-1 gap-4">
             <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
-              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">Privacy requests answered from one screen</span><span data-lang="id">Permintaan privasi dijawab dari satu layar</span></div>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">When someone asks what is stored about them, an administrator runs one search and downloads one report, AI index included. Without it, the same answer meant writing database queries by hand, and some places could not be checked at all.</span><span data-lang="id">Saat seseorang bertanya data apa saja yang disimpan tentang dirinya, administrator cukup menjalankan satu pencarian dan mengunduh satu laporan, termasuk dari indeks AI. Tanpa fitur ini, jawabannya harus dicari lewat query database manual, dan beberapa tempat sama sekali tidak bisa dicek.</span></p>
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">Privacy requests are answered from one screen</span><span data-lang="id">Permintaan privasi dijawab dari satu layar</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">When someone asks what is stored about them, an administrator runs one search and downloads one report, including results from the AI index. Without this feature, the same answer required hand-written database queries, and some locations could not be checked at all.</span><span data-lang="id">Ketika seseorang menanyakan data apa saja yang disimpan tentang dirinya, administrator cukup menjalankan satu pencarian dan mengunduh satu laporan, termasuk hasil dari indeks AI. Tanpa fitur ini, jawabannya harus dicari lewat query database manual, dan beberapa lokasi sama sekali tidak dapat diperiksa.</span></p>
             </div>
             <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">Deleted data is really gone</span><span data-lang="id">Data yang dihapus benar-benar hilang</span></div>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">Files, scanned-page images and AI index entries go together with the document, and a deleted user’s login is replaced by a stand-in name in the history. When a customer asks for proof that their data was removed, the answer holds up.</span><span data-lang="id">File, gambar halaman pindaian, dan isi indeks AI ikut terhapus bersama dokumennya, dan login pengguna yang dihapus diganti nama pengganti di riwayat. Saat pelanggan meminta bukti bahwa datanya sudah dihapus, jawabannya bisa dipertanggungjawabkan.</span></p>
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">Deleted data is fully removed</span><span data-lang="id">Data yang dihapus benar-benar terhapus</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">Files, scanned-page images and AI index entries are deleted together with the document, and a deleted user’s login is replaced by a stand-in name in the history. When a customer asks for confirmation that their data has been removed, the company can answer with confidence.</span><span data-lang="id">File, gambar halaman hasil scan, dan data di indeks AI ikut terhapus bersama dokumennya, sementara login pengguna yang dihapus diganti dengan nama pengganti di riwayat. Ketika pelanggan meminta kepastian bahwa datanya sudah dihapus, perusahaan dapat menjawabnya dengan yakin.</span></p>
             </div>
             <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">Less old data lying around</span><span data-lang="id">Lebih sedikit data lama yang menumpuk</span></div>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">Unassigned mails, sign-in IP addresses and old import logs are cleared on a schedule. Nobody has to remember to tidy up, and data that is no longer stored cannot leak.</span><span data-lang="id">Email tanpa kontrak, alamat IP login, dan log impor lama dibersihkan secara terjadwal. Tidak ada yang perlu ingat untuk merapikannya, dan data yang sudah tidak disimpan tidak mungkin bocor.</span></p>
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">Old data no longer accumulates</span><span data-lang="id">Data lama tidak lagi menumpuk</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">Unassigned emails, sign-in IP addresses and old import logs are cleared on a schedule. Nobody has to remember to tidy up, and data that is no longer stored cannot be exposed.</span><span data-lang="id">Email tanpa kontrak, alamat IP login, dan log impor lama dibersihkan secara terjadwal. Tidak ada yang perlu mengingat untuk merapikannya, dan data yang sudah tidak disimpan tidak mungkin bocor.</span></p>
             </div>
           </div>
         </article>

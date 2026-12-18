@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teaching the AI the Language of Construction Contracts — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: Construction contracts use their own terminology, such as “the Superintendent”, “Practical Completion” and “as-built drawings”. The team maintains these terms in lists they can edit themselves, and the AI service reads them from there." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/contract-vocabulary-for-ai/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Teaching the AI the Language of Construction Contracts — Case Study" />
+    <meta property="og:description" content="Construction contracts use their own terminology, such as “the Superintendent”, “Practical Completion” and “as-built drawings”. The team maintains these terms in lists they can edit themselves, and the AI service reads them from there." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/contract-vocabulary-for-ai/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Teaching the AI the Language of Construction Contracts — Case Study" />
+    <meta name="twitter:description" content="Construction contracts use their own terminology, such as “the Superintendent”, “Practical Completion” and “as-built drawings”. The team maintains these terms in lists they can edit themselves, and the AI service reads them from there." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Teaching the AI the Language of Construction Contracts",
+        "url": "https://www.pakarby.com/case-study/contract-vocabulary-for-ai/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Arby Pramana",
+          "url": "https://www.pakarby.com/"
+        },
+        "about": "SaaS (Construction Contract Analysis)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-a43lNMgc.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-DXTS3QOc.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-C9w9F6Jn.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-CC-utw_-.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    • data-page="custom": `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: data-lang="en" / data-lang="id". Only the active language is shown.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span><span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold"><span data-lang="en">Case Study #159</span><span data-lang="id">Studi Kasus #159</span></span>
+            </div>
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]"><span data-lang="en">Teaching the AI the Language of Construction Contracts</span><span data-lang="id">Mengenalkan Istilah Kontrak Konstruksi kepada AI</span></h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed"><span data-lang="en">Term Lists the Team Can Maintain Without Changing the Code</span><span data-lang="id">Daftar Istilah yang Dapat Dikelola Tim Tanpa Mengubah Kode</span></p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Construction Contract Analysis SaaS</span><span data-lang="id">SaaS Analisis Kontrak Konstruksi</span></dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Fullstack Engineer &amp; System Architect</span><span data-lang="id">Fullstack Engineer &amp; System Architect</span></dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Construction Expertise Managed by the Team &amp; Less Dependence on Developers</span><span data-lang="id">Keahlian Konstruksi Dikelola Tim &amp; Tidak Bergantung pada Developer</span></dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Admin lists for parties, deliverables, key dates, clause titles, obligation terms, word classifications and words to ignore, together with simple data links through which the AI service reads the party, deliverable and key date lists and the reviewed obligations from completed contracts</span><span data-lang="id">Daftar di area admin untuk pihak, serahan, tanggal penting, judul pasal, istilah kewajiban, klasifikasi kata, dan kata yang diabaikan, serta tautan data sederhana yang dipakai layanan AI untuk membaca daftar pihak, serahan, dan tanggal penting, juga kewajiban yang sudah diperiksa dari kontrak yang selesai</span></dd>
+            </div>
+          </dl>
+
+          <!-- Main visual -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400"><span data-lang="en">Who</span><span data-lang="id">Who</span></span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/who-list-DxmdSQAP.jpg" width="1500" height="965" alt="Admin list of party names such as the Contractor, the Principal and the Superintendent with add, edit and delete actions" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">The party list. Adding “the Principal’s Representative” here makes the term available the next time the AI service reads the list.</span><span data-lang="id">Daftar pihak. Menambahkan “the Principal’s Representative” di sini membuat istilah tersebut tersedia saat layanan AI membaca daftar berikutnya.</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-li:my-1.5">
+
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">To turn a contract into a list of obligations, the AI must recognise who is responsible (“the Contractor”, “the Principal”), what must be delivered (“the construction program”, “a bank guarantee”) and by when (“within 14 days”, “before Practical Completion”). Each type of contract phrases these slightly differently, and new terms continue to appear.</p>
+          <p data-lang="id">Untuk mengubah kontrak menjadi daftar kewajiban, AI harus mengenali siapa yang bertanggung jawab (“the Contractor”, “the Principal”), apa yang harus diserahkan (“the construction program”, “a bank guarantee”), dan kapan batas waktunya (“within 14 days”, “before Practical Completion”). Setiap jenis kontrak menuliskannya dengan sedikit berbeda, dan istilah baru terus bermunculan.</p>
+          <p data-lang="en">Rather than writing these terms into the code, the admin area provides <strong>simple lists that the team maintains</strong>: parties, deliverables, key dates, clause titles, obligation terms, word classifications and words to ignore. The <strong>party, deliverable and key date lists</strong> are published as data links that the <strong>AI service reads</strong>, together with the <strong>obligation lists already reviewed by an admin</strong>.</p>
+          <p data-lang="id">Alih-alih ditulis langsung di dalam kode, istilah-istilah ini dikelola lewat <strong>daftar sederhana di area admin</strong>: pihak, serahan, tanggal penting, judul pasal, istilah kewajiban, klasifikasi kata, dan kata yang diabaikan. <strong>Daftar pihak, serahan, dan tanggal penting</strong> disediakan melalui tautan data yang <strong>dibaca oleh layanan AI</strong>, bersama <strong>daftar kewajiban yang sudah diperiksa admin</strong>.</p>
+
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>One role, many names:</strong> “the Superintendent”, “the Principal’s Representative” and “the Project Manager” can refer to similar roles in different contracts.</li>
+            <li><strong>The experts are not programmers:</strong> the people who understand contract wording best should be able to add a term without involving a developer.</li>
+            <li><strong>The AI runs separately:</strong> the AI service is separate from the web application, so it needs a simple way to retrieve the latest lists.</li>
+            <li><strong>Reviewed results are valuable:</strong> every obligation list checked by an admin is a correct example of how a contract should be read.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satu peran, beragam sebutan:</strong> “the Superintendent”, “the Principal’s Representative”, dan “the Project Manager” bisa merujuk pada peran yang serupa di kontrak yang berbeda.</li>
+            <li><strong>Ahli kontrak bukan programmer:</strong> orang yang paling memahami bahasa kontrak seharusnya dapat menambahkan istilah tanpa melibatkan developer.</li>
+            <li><strong>AI berjalan terpisah:</strong> layanan AI terpisah dari aplikasi web, sehingga memerlukan cara sederhana untuk mengambil daftar terbaru.</li>
+            <li><strong>Hasil yang sudah diperiksa itu berharga:</strong> setiap daftar kewajiban yang sudah diperiksa admin merupakan contoh yang benar tentang cara membaca kontrak.</li>
+          </ul>
+
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>One simple list per type of term:</strong> each list holds one word or phrase per row, with add, edit and delete actions.</li>
+            <li><strong>Shared through data links:</strong> the party, deliverable and key date lists are available to the AI service in JSON, a simple data format, whenever it needs them.</li>
+            <li><strong>Reviewed results as reference:</strong> obligations saved after an admin review are also available to the AI service as examples of correct answers.</li>
+            <li><strong>Located in the same admin area:</strong> the lists sit alongside projects and customers, so the people reviewing results can also update the terminology.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Satu daftar sederhana untuk setiap jenis istilah:</strong> setiap daftar berisi satu kata atau frasa per baris, dengan tombol tambah, ubah, dan hapus.</li>
+            <li><strong>Dibagikan melalui tautan data:</strong> daftar pihak, serahan, dan tanggal penting tersedia bagi layanan AI dalam format JSON, yaitu format data yang sederhana, kapan pun dibutuhkan.</li>
+            <li><strong>Hasil pemeriksaan sebagai acuan:</strong> kewajiban yang disimpan setelah diperiksa admin juga tersedia bagi layanan AI sebagai contoh jawaban yang benar.</li>
+            <li><strong>Berada di area admin yang sama:</strong> daftar ini berada di samping menu proyek dan pelanggan, sehingga admin yang memeriksa hasil juga bisa langsung memperbarui istilahnya.</li>
+          </ul>
+
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">The lists and how they are used</span><span data-lang="id">Daftar istilah dan penggunaannya</span></div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white"><span data-lang="en">All lists are maintained in the admin area</span><span data-lang="id">Semua daftar dikelola di area admin</span></p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr><th class="py-2 pr-4 font-bold"><span data-lang="en">List</span><span data-lang="id">Daftar</span></th><th class="py-2 pr-4 font-bold"><span data-lang="en">Example entry</span><span data-lang="id">Contoh isi</span></th><th class="py-2 pr-4 font-bold"><span data-lang="en">Read by the AI service?</span><span data-lang="id">Dibaca layanan AI?</span></th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr><td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Who (parties)</span><span data-lang="id">Who (pihak)</span></td><td class="py-2.5 pr-4"><span data-lang="en">the Superintendent</span><span data-lang="id">the Superintendent</span></td><td class="py-2.5 pr-4"><span data-lang="en">Yes, through a data link</span><span data-lang="id">Ya, melalui tautan data</span></td></tr>
+                  <tr><td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Deliverables</span><span data-lang="id">Serahan</span></td><td class="py-2.5 pr-4"><span data-lang="en">as-built drawings</span><span data-lang="id">as-built drawings</span></td><td class="py-2.5 pr-4"><span data-lang="en">Yes, through a data link</span><span data-lang="id">Ya, melalui tautan data</span></td></tr>
+                  <tr><td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Key dates</span><span data-lang="id">Tanggal penting</span></td><td class="py-2.5 pr-4"><span data-lang="en">within 14 days after</span><span data-lang="id">within 14 days after</span></td><td class="py-2.5 pr-4"><span data-lang="en">Yes, through a data link</span><span data-lang="id">Ya, melalui tautan data</span></td></tr>
+                  <tr><td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Reviewed obligations</span><span data-lang="id">Kewajiban yang sudah diperiksa</span></td><td class="py-2.5 pr-4"><span data-lang="en">Rows saved after review</span><span data-lang="id">Baris yang disimpan setelah diperiksa</span></td><td class="py-2.5 pr-4"><span data-lang="en">Yes, through a data link</span><span data-lang="id">Ya, melalui tautan data</span></td></tr>
+                  <tr><td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Clause titles, obligation terms, classifications, words to ignore</span><span data-lang="id">Judul pasal, istilah kewajiban, klasifikasi, kata yang diabaikan</span></td><td class="py-2.5 pr-4"><span data-lang="en">Insurance of the Works</span><span data-lang="id">Insurance of the Works</span></td><td class="py-2.5 pr-4"><span data-lang="en">Stored and editable, not yet shared</span><span data-lang="id">Tersimpan dan dapat diubah, belum dibagikan</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">The lists contain words and phrases only. How the AI service uses them is determined on the AI side.</span><span data-lang="id">Daftar ini hanya berisi kata dan frasa. Cara penggunaannya ditentukan oleh layanan AI itu sendiri.</span></p>
+          </div>
+
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8 items-start">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">1. Key Dates as Contracts Phrase Them</span><span data-lang="id">1. Tanggal Penting Sesuai Penulisan Kontrak</span></div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400"><span data-lang="en">Key dates</span><span data-lang="id">Tanggal penting</span></span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/key-dates-list-OwjRFqdr.jpg" width="1500" height="965" loading="lazy" alt="Admin list of key date phrases with an Add Key Date form open" class="w-full h-auto block" />
+              </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">Key dates are rarely calendar dates. They are usually phrases such as “within 14 days after” or “prior to Practical Completion”.</span><span data-lang="id">Tanggal penting jarang berupa tanggal kalender. Umumnya berupa frasa seperti “within 14 days after” atau “prior to Practical Completion”.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">2. What Must Be Delivered</span><span data-lang="id">2. Apa yang Harus Diserahkan</span></div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400"><span data-lang="en">Deliverables</span><span data-lang="id">Serahan</span></span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/deliverables-list-2tFG1752.jpg" width="1500" height="965" loading="lazy" alt="Admin list of deliverables such as construction program, security, insurance certificates and as-built drawings" class="w-full h-auto block" />
+              </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">Deliverables are items one party must provide to the other, from a construction program to a bank guarantee.</span><span data-lang="id">Serahan adalah hal yang wajib diberikan satu pihak kepada pihak lain, mulai dari jadwal pelaksanaan hingga bank garansi.</span></figcaption>
+            </figure>
+          </div>
+
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Party list:</strong> the names used for people and organisations in a contract.</li>
+            <li><strong>Deliverables and key dates:</strong> what must be handed over, and the phrases contracts use to express timing.</li>
+            <li><strong>Clause titles and obligation terms:</strong> common clause headings and the words that usually indicate a duty.</li>
+            <li><strong>Classifications and words to ignore:</strong> words with their category, and words that carry no meaning for the analysis.</li>
+            <li><strong>Data links for the AI service:</strong> parties, deliverables, key dates and reviewed obligations, in JSON.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Daftar pihak:</strong> sebutan untuk orang dan organisasi di dalam kontrak.</li>
+            <li><strong>Serahan dan tanggal penting:</strong> apa yang harus diserahkan, serta frasa yang dipakai kontrak untuk menyatakan waktu.</li>
+            <li><strong>Judul pasal dan istilah kewajiban:</strong> judul pasal yang umum serta kata yang biasanya menandakan kewajiban.</li>
+            <li><strong>Klasifikasi dan kata yang diabaikan:</strong> kata beserta kategorinya, serta kata yang tidak berpengaruh dalam analisis.</li>
+            <li><strong>Tautan data untuk layanan AI:</strong> pihak, serahan, tanggal penting, dan kewajiban yang sudah diperiksa, dalam format JSON.</li>
+          </ul>
+
+          <h2 data-lang="en">Limits Worth Knowing</h2>
+          <h2 data-lang="id">Batasan yang Perlu Diketahui</h2>
+          <ul data-lang="en">
+            <li><strong>Not all lists are shared yet:</strong> clause titles, obligation terms, classifications and words to ignore can be edited, but are not yet sent to the AI service.</li>
+            <li><strong>Processed contracts keep their earlier result:</strong> updating a list does not re-read contracts that were already processed; the change applies to contracts processed afterwards.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Belum semua daftar dibagikan:</strong> judul pasal, istilah kewajiban, klasifikasi, dan kata yang diabaikan dapat diubah, tetapi belum dikirim ke layanan AI.</li>
+            <li><strong>Kontrak yang sudah diproses tidak ikut berubah:</strong> memperbarui daftar tidak membuat kontrak yang sudah diproses dibaca ulang; perubahannya berlaku untuk kontrak yang diproses sesudahnya.</li>
+          </ul>
+
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">Contract specialists can add new terms themselves</span><span data-lang="id">Ahli kontrak dapat menambahkan istilah baru sendiri</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">When a new contract uses an unfamiliar name for a party or deliverable, the person who notices it can add it to the list straight away. Without this, every new term would have to wait for a developer to make the change.</span><span data-lang="id">Saat kontrak baru memakai sebutan yang belum dikenal untuk suatu pihak atau serahan, orang yang menemukannya dapat langsung menambahkannya ke daftar. Tanpa fitur ini, setiap istilah baru harus menunggu developer untuk mengubahnya.</span></p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">Construction knowledge stays within the company</span><span data-lang="id">Pengetahuan konstruksi tetap tersimpan di perusahaan</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">The terms the team has collected are kept in one place rather than in individual notes. New team members can see immediately which terms the system already recognises.</span><span data-lang="id">Istilah yang telah dikumpulkan tim tersimpan di satu tempat, bukan di catatan pribadi masing-masing orang. Anggota tim baru dapat langsung melihat istilah apa saja yang sudah dikenali sistem.</span></p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">Each reviewed contract becomes a useful reference</span><span data-lang="id">Setiap kontrak yang diperiksa menjadi acuan yang bermanfaat</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">Obligation lists saved after an admin review remain available to the AI service as examples. The effort spent checking one customer’s contract stays useful after the result has been delivered.</span><span data-lang="id">Daftar kewajiban yang disimpan setelah diperiksa admin tetap tersedia bagi layanan AI sebagai contoh. Upaya memeriksa kontrak seorang pelanggan tetap bermanfaat setelah hasilnya diserahkan.</span></p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="contract-vocabulary-for-ai"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>

@@ -51,9 +51,9 @@
         "about": "SaaS (Appointment Booking for Service Businesses)"
       }
     </script>
-    <script type="module" crossorigin src="/assets/styles-B_u3m146.js"></script>
-    <script type="module" crossorigin src="/assets/CtaBand-B8Sr9pt0.js"></script>
-    <script type="module" crossorigin src="/assets/case-study-html-CM1mbFF7.js"></script>
+    <script type="module" crossorigin src="/assets/styles-CxQJEUkK.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BDb4S67e.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-C_YKyIIm.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/styles-Q1vLI0qJ.css">
   </head>
 
@@ -138,28 +138,28 @@
           <ul data-lang="en">
             <li><strong>“Has this client paid yet?”:</strong> answering that means checking two or three places.</li>
             <li><strong>Totals done on a calculator:</strong> tax and discount are easy to get wrong.</li>
-            <li><strong>The appointment never hears about it:</strong> a finished session can still look open because the bill lives somewhere else.</li>
+            <li><strong>The appointment doesn’t know about the bill:</strong> a finished session can still look open because the payment was recorded somewhere else.</li>
           </ul>
           <ul data-lang="id">
             <li><strong>“Pelanggan ini sudah bayar belum?”:</strong> untuk menjawabnya harus cek di dua atau tiga tempat.</li>
             <li><strong>Total dihitung pakai kalkulator:</strong> pajak dan diskon gampang salah hitung.</li>
-            <li><strong>Janjinya tidak ikut berubah:</strong> sesi yang sudah selesai bisa masih terlihat belum beres karena tagihannya dicatat di tempat lain.</li>
+            <li><strong>Janjinya tidak tahu soal tagihan:</strong> sesi yang sudah selesai bisa tetap terlihat belum beres karena pembayarannya dicatat di tempat lain.</li>
           </ul>
 
           <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
           <h2 data-lang="en">The Strategic Bet</h2>
           <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
           <ul data-lang="en">
-            <li><strong>Every Invoice Belongs to an Appointment:</strong> the client’s name and email come from the booking, guests included.</li>
-            <li><strong>The Server Does the Maths:</strong> totals are recalculated on the server and rounded to two decimal places.</li>
-            <li><strong>The Bill Moves the Status:</strong> sending an invoice sets the appointment to “Awaiting Payment”. Paying in person sets it to “Completed”.</li>
-            <li><strong>Stripe Confirms, Not a Person:</strong> the paid status comes from Stripe itself, not from a screenshot of a transfer.</li>
+            <li><strong>Every invoice belongs to an appointment:</strong> the client’s name and email come from the booking, including guests.</li>
+            <li><strong>The system does the maths:</strong> totals are recalculated on the server and rounded to two decimal places, so nobody needs a calculator.</li>
+            <li><strong>The bill updates the appointment:</strong> sending an invoice sets the appointment to “Awaiting Payment”; paying in person sets it to “Completed”.</li>
+            <li><strong>Stripe confirms the payment, not a person:</strong> Stripe, the card payment service, tells the system when the money arrives, so nobody has to check transfer screenshots.</li>
           </ul>
           <ul data-lang="id">
-            <li><strong>Setiap Invoice Terikat ke Janji:</strong> nama dan email pelanggan diambil dari booking, termasuk tamu.</li>
-            <li><strong>Server yang Menghitung:</strong> total dihitung ulang di server dan dibulatkan ke dua angka desimal.</li>
-            <li><strong>Tagihan yang Mengubah Status:</strong> mengirim invoice mengubah status janji jadi “Awaiting Payment”. Bayar di tempat mengubahnya jadi “Completed”.</li>
-            <li><strong>Stripe yang Mengonfirmasi, Bukan Manusia:</strong> status lunas datang langsung dari Stripe, bukan dari foto bukti transfer.</li>
+            <li><strong>Setiap invoice terikat ke satu janji:</strong> nama dan email pelanggan diambil dari booking, termasuk tamu.</li>
+            <li><strong>Sistem yang menghitung:</strong> total dihitung ulang di server dan dibulatkan ke dua angka desimal, jadi tidak perlu kalkulator.</li>
+            <li><strong>Tagihan ikut mengubah status janji:</strong> mengirim invoice mengubah status janji menjadi “Awaiting Payment”, sedangkan bayar di tempat mengubahnya menjadi “Completed”.</li>
+            <li><strong>Stripe yang memastikan, bukan orang:</strong> Stripe (layanan pembayaran kartu) memberi tahu sistem saat uang masuk, jadi tidak ada yang perlu mengecek foto bukti transfer.</li>
           </ul>
 
           <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
@@ -216,18 +216,18 @@
           <h2 data-lang="en">Key Capabilities Built</h2>
           <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
           <ul data-lang="en">
-            <li><strong>Line Items:</strong> quantity and price, as many lines as needed.</li>
-            <li><strong>Discount and Tax:</strong> as a percentage of the subtotal.</li>
-            <li><strong>Payment Link:</strong> a Stripe checkout page for every invoice.</li>
-            <li><strong>PDF Invoice:</strong> for the client to keep.</li>
-            <li><strong>Payment History:</strong> every payment with its receipt number.</li>
+            <li><strong>Line items:</strong> quantity and price, as many lines as needed.</li>
+            <li><strong>Discount and tax:</strong> as a percentage of the subtotal.</li>
+            <li><strong>Payment link:</strong> a Stripe payment page for every invoice.</li>
+            <li><strong>PDF invoice:</strong> for the client to keep.</li>
+            <li><strong>Payment history:</strong> every payment with its receipt number.</li>
           </ul>
           <ul data-lang="id">
-            <li><strong>Baris Item:</strong> jumlah dan harga, sebanyak yang dibutuhkan.</li>
-            <li><strong>Diskon dan Pajak:</strong> dalam persen dari subtotal.</li>
-            <li><strong>Link Pembayaran:</strong> halaman checkout Stripe untuk setiap invoice.</li>
+            <li><strong>Baris item:</strong> jumlah dan harga, sebanyak yang dibutuhkan.</li>
+            <li><strong>Diskon dan pajak:</strong> dalam persen dari subtotal.</li>
+            <li><strong>Link pembayaran:</strong> halaman pembayaran Stripe untuk setiap invoice.</li>
             <li><strong>Invoice PDF:</strong> untuk disimpan pelanggan.</li>
-            <li><strong>Riwayat Pembayaran:</strong> setiap pembayaran tercatat dengan nomor kuitansinya.</li>
+            <li><strong>Riwayat pembayaran:</strong> setiap pembayaran tercatat dengan nomor kuitansinya.</li>
           </ul>
 
           <h2 data-lang="en">Limits Worth Knowing</h2>
@@ -246,16 +246,16 @@
           <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
           <div class="not-prose grid grid-cols-1 gap-4">
             <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
-              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">One list of who still owes what</span><span data-lang="id">Satu daftar siapa yang belum bayar</span></div>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">Cash and online payments sit side by side.</span><span data-lang="id">Pembayaran tunai dan online ada di satu tempat.</span></p>
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">One list shows who still has to pay</span><span data-lang="id">Satu daftar untuk melihat siapa yang belum bayar</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">Cash payments and online payments end up in the same invoice list. To answer “has this client paid?”, the provider looks in one place instead of a notebook, a banking app and the calendar.</span><span data-lang="id">Pembayaran tunai dan online masuk ke daftar invoice yang sama. Untuk menjawab “pelanggan ini sudah bayar belum?”, penyedia jasa cukup melihat satu tempat, bukan buku catatan, aplikasi bank, dan kalender sekaligus.</span></p>
             </div>
             <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">No more checking for transfers</span><span data-lang="id">Tidak perlu cek mutasi rekening</span></div>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">Online invoices close themselves.</span><span data-lang="id">Invoice online lunas dengan sendirinya.</span></p>
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">No more checking the bank account for transfers</span><span data-lang="id">Tidak perlu lagi mengecek mutasi rekening</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">When a client pays through the link, the invoice turns paid by itself. The provider doesn’t have to wait for a screenshot or check every incoming transfer.</span><span data-lang="id">Begitu pelanggan membayar lewat link, invoice-nya berubah lunas dengan sendirinya. Penyedia jasa tidak perlu menunggu foto bukti transfer atau mengecek setiap uang masuk.</span></p>
             </div>
             <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">Session and bill always agree</span><span data-lang="id">Sesi dan tagihan selalu sinkron</span></div>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">The appointment status follows how the client paid.</span><span data-lang="id">Status janji mengikuti cara pelanggan membayar.</span></p>
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">The schedule shows which sessions are settled</span><span data-lang="id">Jadwal langsung menunjukkan sesi mana yang sudah beres</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">The appointment status changes with the bill: awaiting payment or completed. A glance at the schedule tells the provider which sessions still need follow-up.</span><span data-lang="id">Status janji ikut berubah sesuai tagihannya: menunggu pembayaran atau selesai. Cukup melihat jadwal, penyedia jasa tahu sesi mana yang masih perlu ditindaklanjuti.</span></p>
             </div>
           </div>
         </article>

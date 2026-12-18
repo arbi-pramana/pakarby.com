@@ -51,9 +51,9 @@
         "about": "SaaS (Appointment Booking for Service Businesses)"
       }
     </script>
-    <script type="module" crossorigin src="/assets/styles-B_u3m146.js"></script>
-    <script type="module" crossorigin src="/assets/CtaBand-B8Sr9pt0.js"></script>
-    <script type="module" crossorigin src="/assets/case-study-html-CM1mbFF7.js"></script>
+    <script type="module" crossorigin src="/assets/styles-CxQJEUkK.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BDb4S67e.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-C_YKyIIm.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/styles-Q1vLI0qJ.css">
   </head>
 
@@ -100,7 +100,7 @@
             </div>
             <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
               <dt class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
-              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Message rules based on appointment status or time, offsets in minutes, hours or days, email and SMS, a queue that sends each message at the right moment, and a recorded result for every message</span><span data-lang="id">Aturan pesan berdasarkan status atau waktu janji, jeda dalam menit, jam, atau hari, email dan SMS, antrean yang mengirim tiap pesan tepat waktu, serta hasil yang tercatat untuk setiap pesan</span></dd>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Message rules based on appointment status or time, offsets in minutes, hours or days, email and SMS, a waiting list that sends each message at the right moment, and a recorded result for every message</span><span data-lang="id">Aturan pesan berdasarkan status atau waktu janji, jeda dalam menit, jam, atau hari, email dan SMS, antrean yang mengirim tiap pesan tepat waktu, serta hasil yang tercatat untuk setiap pesan</span></dd>
             </div>
           </dl>
 
@@ -129,8 +129,8 @@
           <h2 data-lang="id">Ringkasan Eksekutif</h2>
           <p data-lang="en">One appointment needs quite a few messages: received, confirmed, a reminder, the invoice, a thank-you. Sent by hand, some go out late and some get forgotten.</p>
           <p data-lang="id">Satu janji ternyata butuh cukup banyak pesan: diterima, dikonfirmasi, pengingat, invoice, ucapan terima kasih. Kalau dikirim manual, ada yang telat dan ada yang terlupa.</p>
-          <p data-lang="en">Instead, the provider sets up <strong>a few simple rules</strong>. “When it’s confirmed, send this.” “Two hours before, send that by SMS.” The system works out <strong>the exact send time</strong>, waits, sends the message, and <strong>notes whether it went through</strong>.</p>
-          <p data-lang="id">Sebagai gantinya, penyedia jasa cukup membuat <strong>beberapa aturan sederhana</strong>. “Kalau sudah dikonfirmasi, kirim ini.” “Dua jam sebelumnya, kirim itu lewat SMS.” Sistem menghitung <strong>kapan persisnya pesan dikirim</strong>, menunggu, mengirimnya, lalu <strong>mencatat berhasil atau tidak</strong>.</p>
+          <p data-lang="en">Instead, the provider sets up <strong>a few simple rules</strong>. “When it’s confirmed, send this.” “Two hours before, send that by SMS.” The system works out <strong>exactly when to send each message</strong>, waits, sends it, and <strong>notes whether it went through</strong>.</p>
+          <p data-lang="id">Sebagai gantinya, penyedia jasa cukup membuat <strong>beberapa aturan sederhana</strong>. “Kalau sudah dikonfirmasi, kirim ini.” “Dua jam sebelumnya, kirim itu lewat SMS.” Sistem menghitung <strong>kapan persisnya tiap pesan dikirim</strong>, menunggu, mengirimnya, lalu <strong>mencatat berhasil atau tidak</strong>.</p>
 
           <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
           <h2 data-lang="en">The Business Friction</h2>
@@ -139,7 +139,7 @@
             <li><strong>Reminders are easy to forget:</strong> and busy days are exactly when they matter most.</li>
             <li><strong>Every business has its own rhythm:</strong> one wants a reminder the day before, another two hours before.</li>
             <li><strong>One channel isn’t enough:</strong> email is good for details, SMS is good for “see you at 10:30”.</li>
-            <li><strong>Failures go unnoticed:</strong> without a record, nobody knows a message didn’t go out.</li>
+            <li><strong>Failed messages go unnoticed:</strong> without a record, nobody knows a message didn’t go out.</li>
           </ul>
           <ul data-lang="id">
             <li><strong>Pengingat gampang terlupa:</strong> padahal justru paling dibutuhkan di hari yang sibuk.</li>
@@ -152,16 +152,16 @@
           <h2 data-lang="en">The Strategic Bet</h2>
           <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
           <ul data-lang="en">
-            <li><strong>Two Kinds of Trigger:</strong> a change of status, or a point in time counted from the appointment.</li>
-            <li><strong>Before or After:</strong> the same kind of rule handles both reminders and follow-ups.</li>
-            <li><strong>A Queue That Waits:</strong> each message gets its own send time and only leaves the queue when that time comes.</li>
-            <li><strong>One Failure Doesn’t Stop the Rest:</strong> if a message fails, the reason is saved and the next one still goes out.</li>
+            <li><strong>Two kinds of trigger:</strong> a change of status, or a moment counted from the appointment time.</li>
+            <li><strong>Before or after:</strong> the same kind of rule handles both reminders and follow-ups.</li>
+            <li><strong>Messages wait for their turn:</strong> each message gets its own send time and only goes out when that time comes.</li>
+            <li><strong>One failure doesn’t stop the rest:</strong> if a message fails, the reason is saved and the next one still goes out.</li>
           </ul>
           <ul data-lang="id">
-            <li><strong>Dua Jenis Pemicu:</strong> perubahan status, atau waktu yang dihitung dari jadwal janji.</li>
-            <li><strong>Sebelum atau Sesudah:</strong> jenis aturan yang sama dipakai untuk pengingat maupun tindak lanjut.</li>
-            <li><strong>Antrean yang Sabar Menunggu:</strong> setiap pesan punya jadwal kirim sendiri dan baru keluar dari antrean saat waktunya tiba.</li>
-            <li><strong>Satu Gagal, yang Lain Tetap Jalan:</strong> kalau satu pesan gagal, alasannya disimpan dan pesan berikutnya tetap dikirim.</li>
+            <li><strong>Dua jenis pemicu:</strong> perubahan status, atau waktu yang dihitung dari jadwal janji.</li>
+            <li><strong>Sebelum atau sesudah:</strong> jenis aturan yang sama dipakai untuk pengingat maupun tindak lanjut.</li>
+            <li><strong>Pesan menunggu gilirannya:</strong> setiap pesan punya jadwal kirim sendiri dan baru dikirim saat waktunya tiba.</li>
+            <li><strong>Satu gagal, yang lain tetap jalan:</strong> kalau satu pesan gagal, alasannya disimpan dan pesan berikutnya tetap dikirim.</li>
           </ul>
 
           <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
@@ -218,26 +218,26 @@
           <h2 data-lang="en">Key Capabilities Built</h2>
           <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
           <ul data-lang="en">
-            <li><strong>Status Triggers:</strong> requested, confirmed, awaiting payment, online meeting created, completed, cancelled, rescheduled and no-show.</li>
-            <li><strong>Time Triggers:</strong> minutes, hours or days, before or after the appointment.</li>
+            <li><strong>Status triggers:</strong> requested, confirmed, awaiting payment, online meeting created, completed, cancelled, rescheduled and no-show.</li>
+            <li><strong>Time triggers:</strong> minutes, hours or days, before or after the appointment.</li>
             <li><strong>Email and SMS:</strong> picked separately for each rule.</li>
-            <li><strong>Send Log:</strong> the time, the result and any error message for every message.</li>
+            <li><strong>Send log:</strong> the time, the result and any error message for every message.</li>
           </ul>
           <ul data-lang="id">
-            <li><strong>Pemicu Status:</strong> diminta, dikonfirmasi, menunggu pembayaran, meeting online dibuat, selesai, dibatalkan, dijadwal ulang, dan tidak hadir.</li>
-            <li><strong>Pemicu Waktu:</strong> dalam menit, jam, atau hari, sebelum atau sesudah janji.</li>
+            <li><strong>Pemicu status:</strong> diminta, dikonfirmasi, menunggu pembayaran, meeting online dibuat, selesai, dibatalkan, dijadwal ulang, dan tidak hadir.</li>
+            <li><strong>Pemicu waktu:</strong> dalam menit, jam, atau hari, sebelum atau sesudah janji.</li>
             <li><strong>Email dan SMS:</strong> dipilih untuk masing-masing aturan.</li>
-            <li><strong>Catatan Pengiriman:</strong> waktu, hasil, dan pesan error (kalau ada) untuk setiap pesan.</li>
+            <li><strong>Catatan pengiriman:</strong> waktu, hasil, dan pesan error (kalau ada) untuk setiap pesan.</li>
           </ul>
 
           <h2 data-lang="en">Limits Worth Knowing</h2>
           <h2 data-lang="id">Batasan yang Perlu Diketahui</h2>
           <ul data-lang="en">
-            <li><strong>The queue lives in memory:</strong> scheduled messages are saved in the database, but the timing is kept by the running app. Reloading them after a restart is the next thing I would build.</li>
+            <li><strong>Waiting messages need the app running:</strong> scheduled messages are saved in the database, but the countdown is kept by the running app. If the app restarts, waiting messages are not picked up again yet. That is the next thing I would build.</li>
             <li><strong>Rules need looking after:</strong> nothing stops a provider from adding two nearly identical reminders.</li>
           </ul>
           <ul data-lang="id">
-            <li><strong>Antreannya ada di memori:</strong> pesan terjadwal tersimpan di database, tapi waktunya dijaga oleh aplikasi yang sedang berjalan. Memuat ulang antrean setelah restart adalah hal berikutnya yang akan saya bangun.</li>
+            <li><strong>Pesan yang menunggu butuh aplikasi tetap berjalan:</strong> pesan terjadwal tersimpan di database, tapi hitung mundurnya dijaga oleh aplikasi yang sedang berjalan. Kalau aplikasi di-restart, pesan yang menunggu belum diambil ulang. Itu hal berikutnya yang akan saya bangun.</li>
             <li><strong>Aturannya perlu dirawat:</strong> tidak ada yang mencegah penyedia jasa membuat dua pengingat yang hampir sama.</li>
           </ul>
 
@@ -246,16 +246,16 @@
           <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
           <div class="not-prose grid grid-cols-1 gap-4">
             <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
-              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">Set once, used for every booking</span><span data-lang="id">Atur sekali, berlaku untuk semua booking</span></div>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">New appointments follow the rules from the very first minute.</span><span data-lang="id">Janji baru langsung mengikuti aturan sejak menit pertama.</span></p>
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">Reminders go out even on busy days</span><span data-lang="id">Pengingat tetap terkirim walau sedang sibuk</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">The provider sets a few simple rules once, for example “send a reminder by SMS two hours before the appointment”. After that, every new booking gets its messages automatically, from the first confirmation to the thank-you after the session. Nobody has to remember to send a reminder between sessions.</span><span data-lang="id">Penyedia jasa cukup membuat beberapa aturan sekali saja, misalnya “kirim pengingat lewat SMS dua jam sebelum jadwal”. Setelah itu, setiap booking baru otomatis mendapat pesannya, mulai dari konfirmasi sampai ucapan terima kasih setelah sesi. Tidak ada yang perlu ingat mengirim pengingat di sela-sela melayani pelanggan.</span></p>
             </div>
             <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">Changes without a developer</span><span data-lang="id">Ubah sendiri tanpa developer</span></div>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">Timing and channel are settings, not code.</span><span data-lang="id">Waktu dan kanal cukup diatur lewat pengaturan, bukan kode.</span></p>
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">The provider can change it themselves</span><span data-lang="id">Penyedia jasa bisa mengubahnya sendiri</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">Want the reminder to go out two hours before instead of a day before, or by SMS instead of email? The provider just changes the setting on screen. There’s no need to ask a programmer.</span><span data-lang="id">Mau pengingat dikirim dua jam sebelumnya, bukan sehari sebelumnya? Atau lewat SMS, bukan email? Penyedia jasa cukup mengubah pengaturannya di layar. Tidak perlu minta tolong programmer.</span></p>
             </div>
             <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">A clear answer to “did it go out?”</span><span data-lang="id">Jawaban pasti untuk “sudah terkirim belum?”</span></div>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">Every message keeps its own result.</span><span data-lang="id">Setiap pesan menyimpan hasilnya sendiri.</span></p>
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">A clear answer when a client says “I never got it”</span><span data-lang="id">Ada jawaban pasti saat pelanggan bilang “saya tidak dapat pesannya”</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">For every message, the system records when it was sent and whether it got through. If it failed, the reason is saved too. So when a client says they never received a reminder, the provider can check what actually happened instead of guessing.</span><span data-lang="id">Untuk setiap pesan, sistem mencatat kapan pesan dikirim dan apakah berhasil sampai. Kalau gagal, alasannya juga disimpan. Jadi saat pelanggan bilang tidak menerima pengingat, penyedia jasa bisa mengecek apa yang sebenarnya terjadi, tanpa menebak-nebak.</span></p>
             </div>
           </div>
         </article>

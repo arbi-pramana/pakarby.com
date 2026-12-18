@@ -51,9 +51,9 @@
         "about": "SaaS (Appointment Booking for Service Businesses)"
       }
     </script>
-    <script type="module" crossorigin src="/assets/styles-B_u3m146.js"></script>
-    <script type="module" crossorigin src="/assets/CtaBand-B8Sr9pt0.js"></script>
-    <script type="module" crossorigin src="/assets/case-study-html-CM1mbFF7.js"></script>
+    <script type="module" crossorigin src="/assets/styles-CxQJEUkK.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BDb4S67e.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-C_YKyIIm.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/styles-Q1vLI0qJ.css">
   </head>
 
@@ -129,8 +129,8 @@
           <h2 data-lang="id">Ringkasan Eksekutif</h2>
           <p data-lang="en">A SaaS product needs more than a pricing page. Something has to start the trial, charge the card on the right day, send out invoices, and cut off access when the payments stop.</p>
           <p data-lang="id">Produk SaaS butuh lebih dari sekadar halaman harga. Harus ada yang memulai masa coba, menagih kartu di hari yang tepat, mengirim invoice, dan menutup akses kalau pembayarannya berhenti.</p>
-          <p data-lang="en">Here the provider <strong>chooses a plan and adds a card</strong> while signing up. Stripe <strong>takes the first payment when the trial ends</strong>, and every one after that. The server <strong>checks the subscription before every scheduling request</strong>, so an inactive account gets locked without anyone having to step in.</p>
-          <p data-lang="id">Di sini penyedia jasa <strong>memilih paket dan memasukkan kartu</strong> saat mendaftar. Stripe <strong>menagih pembayaran pertama saat masa coba habis</strong>, begitu juga tagihan-tagihan berikutnya. Server <strong>memeriksa langganan sebelum setiap permintaan ke fitur jadwal</strong>, jadi akun yang tidak aktif otomatis terkunci tanpa perlu ada yang turun tangan.</p>
+          <p data-lang="en">Here the provider <strong>picks a plan and adds a card</strong> while signing up. Stripe, the payment service, <strong>takes the first payment when the trial ends</strong> and every payment after that. Before every scheduling request, the server <strong>checks whether the subscription is active</strong>, so an inactive account is locked without anyone having to step in.</p>
+          <p data-lang="id">Di sini penyedia jasa <strong>memilih paket dan memasukkan kartu</strong> saat mendaftar. Stripe, layanan pembayarannya, <strong>menagih pembayaran pertama saat masa coba habis</strong>, begitu juga tagihan-tagihan berikutnya. Setiap kali ada permintaan ke fitur jadwal, server <strong>memeriksa dulu apakah langganannya aktif</strong>, jadi akun yang tidak aktif terkunci tanpa perlu ada yang turun tangan.</p>
 
           <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
           <h2 data-lang="en">The Business Friction</h2>
@@ -150,16 +150,16 @@
           <h2 data-lang="en">The Strategic Bet</h2>
           <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
           <ul data-lang="en">
-            <li><strong>Card First, Charge Later:</strong> the trial starts with a saved card, and the first charge is set for the day the trial ends.</li>
-            <li><strong>Same Access on Every Plan:</strong> plans only differ in how often they are billed, which keeps the rules simple.</li>
-            <li><strong>Lock It on the Server:</strong> when the plan is inactive, the API refuses appointment, calendar and availability requests.</li>
-            <li><strong>Leave the Way Back Open:</strong> login, billing and the subscription pages keep working.</li>
+            <li><strong>Card first, charge later:</strong> the trial starts with a saved card, and the first charge is set for the day the trial ends.</li>
+            <li><strong>Every plan gets the same features:</strong> plans only differ in how often they’re billed, which keeps the rules simple.</li>
+            <li><strong>The lock sits on the server:</strong> when the plan is inactive, the server refuses requests for appointments, calendars and availability, even from someone who knows the address.</li>
+            <li><strong>The way back stays open:</strong> login, billing and the subscription pages keep working.</li>
           </ul>
           <ul data-lang="id">
-            <li><strong>Kartu Dulu, Tagih Belakangan:</strong> masa coba dimulai dengan kartu yang tersimpan, dan tagihan pertama dijadwalkan pada hari masa coba berakhir.</li>
-            <li><strong>Akses Sama di Semua Paket:</strong> bedanya hanya di periode tagihan, jadi aturannya tetap sederhana.</li>
-            <li><strong>Kunci di Server:</strong> saat paket tidak aktif, API menolak permintaan untuk janji, kalender, dan ketersediaan.</li>
-            <li><strong>Jalan Kembali Tetap Terbuka:</strong> login, tagihan, dan halaman langganan tetap bisa dipakai.</li>
+            <li><strong>Kartu dulu, tagih belakangan:</strong> masa coba dimulai dengan kartu yang tersimpan, dan tagihan pertama dijadwalkan pada hari masa coba berakhir.</li>
+            <li><strong>Semua paket dapat fitur yang sama:</strong> bedanya hanya seberapa sering ditagih, jadi aturannya tetap sederhana.</li>
+            <li><strong>Kuncinya ada di server:</strong> saat paket tidak aktif, server menolak permintaan untuk janji, kalender, dan ketersediaan, sekalipun dari orang yang tahu alamatnya.</li>
+            <li><strong>Jalan kembali tetap terbuka:</strong> login, tagihan, dan halaman langganan tetap bisa dipakai.</li>
           </ul>
 
           <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
@@ -216,18 +216,18 @@
           <h2 data-lang="en">Key Capabilities Built</h2>
           <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
           <ul data-lang="en">
-            <li><strong>Trial, Monthly, Yearly:</strong> picked when signing up as a provider.</li>
-            <li><strong>Bonus Time:</strong> a plan can come with extra days, months or years.</li>
-            <li><strong>Subscription Invoices:</strong> with payment history and downloads.</li>
-            <li><strong>Daily Expiry Check:</strong> runs on its own every night.</li>
-            <li><strong>Server-Side Lock:</strong> a single rule that guards every scheduling request.</li>
+            <li><strong>Trial, monthly, yearly:</strong> chosen when signing up as a provider.</li>
+            <li><strong>Bonus time:</strong> a plan can come with extra days, months or years.</li>
+            <li><strong>Subscription invoices:</strong> with payment history and downloads.</li>
+            <li><strong>Daily expiry check:</strong> runs by itself every night.</li>
+            <li><strong>Server-side lock:</strong> one rule that guards every scheduling request.</li>
           </ul>
           <ul data-lang="id">
-            <li><strong>Coba, Bulanan, Tahunan:</strong> dipilih saat mendaftar sebagai penyedia jasa.</li>
-            <li><strong>Waktu Bonus:</strong> paket bisa diberi tambahan hari, bulan, atau tahun.</li>
-            <li><strong>Invoice Langganan:</strong> lengkap dengan riwayat pembayaran dan bisa diunduh.</li>
-            <li><strong>Pengecekan Harian:</strong> jalan sendiri setiap malam.</li>
-            <li><strong>Kunci di Sisi Server:</strong> satu aturan yang menjaga semua permintaan ke fitur jadwal.</li>
+            <li><strong>Coba, bulanan, tahunan:</strong> dipilih saat mendaftar sebagai penyedia jasa.</li>
+            <li><strong>Waktu bonus:</strong> paket bisa diberi tambahan hari, bulan, atau tahun.</li>
+            <li><strong>Invoice langganan:</strong> lengkap dengan riwayat pembayaran dan bisa diunduh.</li>
+            <li><strong>Pengecekan harian:</strong> berjalan sendiri setiap malam.</li>
+            <li><strong>Kunci di sisi server:</strong> satu aturan yang menjaga semua permintaan ke fitur jadwal.</li>
           </ul>
 
           <h2 data-lang="en">Limits Worth Knowing</h2>
@@ -246,16 +246,16 @@
           <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
           <div class="not-prose grid grid-cols-1 gap-4">
             <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
-              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">Billing without a monthly chore</span><span data-lang="id">Penagihan tanpa kerja rutin bulanan</span></div>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">Stripe charges the card, the system files the invoice.</span><span data-lang="id">Stripe yang menagih, sistem yang menyimpan invoice-nya.</span></p>
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">Billing runs without a monthly to-do list</span><span data-lang="id">Penagihan berjalan tanpa daftar kerja bulanan</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">Stripe charges the card on the right day and the system keeps the invoice. Nobody has to remember who is due this month or send payment requests one by one.</span><span data-lang="id">Stripe menagih kartu pada hari yang tepat, dan sistem menyimpan invoice-nya. Tidak ada yang perlu mengingat siapa yang jatuh tempo bulan ini atau mengirim tagihan satu per satu.</span></p>
             </div>
             <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">Access follows payment</span><span data-lang="id">Akses mengikuti pembayaran</span></div>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">Nobody has to switch accounts off by hand.</span><span data-lang="id">Tidak ada yang perlu menonaktifkan akun secara manual.</span></p>
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">Access always matches what has been paid</span><span data-lang="id">Akses selalu sesuai dengan pembayaran</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">When a subscription is no longer active, scheduling locks on its own. Without this, someone would have to check accounts and switch them off by hand, and some would easily be missed.</span><span data-lang="id">Kalau langganan sudah tidak aktif, fitur jadwal terkunci dengan sendirinya. Tanpa ini, seseorang harus memeriksa akun satu per satu dan mematikannya manual, dan mudah sekali ada yang terlewat.</span></p>
             </div>
             <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">Easy to come back</span><span data-lang="id">Gampang untuk kembali</span></div>
-              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">Plans can still be chosen while the account is locked.</span><span data-lang="id">Paket tetap bisa dipilih walaupun akun sedang terkunci.</span></p>
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">Coming back only takes a few clicks</span><span data-lang="id">Kembali berlangganan cukup beberapa klik</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">A locked provider can still log in, pick a plan and pay, and all their data is still there. Customers who paused can return easily instead of leaving for good.</span><span data-lang="id">Penyedia jasa yang terkunci tetap bisa login, memilih paket, dan membayar, dan semua datanya masih ada. Pelanggan yang sempat berhenti jadi mudah kembali, bukan pergi untuk selamanya.</span></p>
             </div>
           </div>
         </article>

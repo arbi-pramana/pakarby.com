@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roles and Permissions People Can Actually Understand — Case Study | Arby Pramana</title>
+    <meta name="description" content="Case study: Each role now says in plain words what it allows, based on the permissions it really has. New users are set up in one wizard that goes from account to organisation and contract access, instead of a list of role codes." />
+    <meta name="author" content="Arby Pramana" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://www.pakarby.com/case-study/roles-and-permissions-explained/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arby Pramana" />
+    <meta property="og:title" content="Roles and Permissions People Can Actually Understand — Case Study" />
+    <meta property="og:description" content="Each role now says in plain words what it allows, based on the permissions it really has. New users are set up in one wizard that goes from account to organisation and contract access, instead of a list of role codes." />
+    <meta property="og:url" content="https://www.pakarby.com/case-study/roles-and-permissions-explained/" />
+    <meta property="og:image" content="https://www.pakarby.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Roles and Permissions People Can Actually Understand — Case Study" />
+    <meta name="twitter:description" content="Each role now says in plain words what it allows, based on the permissions it really has. New users are set up in one wizard that goes from account to organisation and contract access, instead of a list of role codes." />
+    <meta name="twitter:image" content="https://www.pakarby.com/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Apply saved theme + language before first paint -->
+    <script>
+      try {
+        if (localStorage.getItem('pakarby_theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('pakarby_lang') === 'id') document.documentElement.lang = 'id'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Roles and Permissions People Can Actually Understand",
+        "url": "https://www.pakarby.com/case-study/roles-and-permissions-explained/",
+        "image": "https://www.pakarby.com/og-image.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Arby Pramana",
+          "url": "https://www.pakarby.com/"
+        },
+        "about": "SaaS (Construction Contract Management)"
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-CxQJEUkK.js"></script>
+    <script type="module" crossorigin src="/assets/CtaBand-BDb4S67e.js"></script>
+    <script type="module" crossorigin src="/assets/case-study-html-C_YKyIIm.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-Q1vLI0qJ.css">
+  </head>
+
+  <!--
+    HAND-WRITTEN CASE STUDY PAGE
+    • data-page="custom": `npm run case-study:pages` will never overwrite this file.
+    • Bilingual: data-lang="en" / data-lang="id". Only the active language is shown.
+    • The navbar, prev/next, CTA and footer are filled in by /src/case-study-html.js.
+  -->
+  <body data-page="custom" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-700 selection:text-white">
+    <div id="site-header"></div>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="absolute inset-0 bg-grid-light opacity-50 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+          <a href="/case-study/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 transition-colors mb-8">
+            <span aria-hidden="true">←</span>
+            <span data-lang="en">All case studies</span><span data-lang="id">Semua studi kasus</span>
+          </a>
+
+          <div class="max-w-4xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold"><span data-lang="en">Case Study #147</span><span data-lang="id">Studi Kasus #147</span></span>
+            </div>
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.15]"><span data-lang="en">Roles and Permissions People Can Actually Understand</span><span data-lang="id">Peran dan Hak Akses yang Mudah Dipahami</span></h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed"><span data-lang="en">Saying Plainly What Each Role Can Do, and Setting Up a User in One Go</span><span data-lang="id">Menjelaskan dengan Jelas Apa yang Bisa Dilakukan Setiap Peran, dan Menyiapkan Pengguna dalam Satu Alur</span></p>
+          </div>
+
+          <!-- Project facts -->
+          <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Client / Sector</span><span data-lang="id">Klien / Sektor</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Construction Contract Management SaaS</span><span data-lang="id">SaaS Manajemen Kontrak Konstruksi</span></dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Role</span><span data-lang="id">Peran</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Fullstack Engineer &amp; System Architect</span><span data-lang="id">Fullstack Engineer &amp; System Architect</span></dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-400"><span data-lang="en">Strategic Focus</span><span data-lang="id">Fokus Strategis</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Fewer Access Mistakes &amp; New Colleagues Ready Sooner</span><span data-lang="id">Lebih Sedikit Salah Akses &amp; Rekan Baru Lebih Cepat Siap</span></dd>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
+              <dt class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">Scope</span><span data-lang="id">Cakupan</span></dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white"><span data-lang="en">Role descriptions taken from the permissions each role really has, a role overview grouped by area of the app, admin-only areas kept away from organisation roles, and a five-step wizard for account, access, organisations, contracts and a final review</span><span data-lang="id">Penjelasan peran yang diambil dari hak akses yang benar-benar dimiliki setiap peran, ringkasan peran yang dikelompokkan per bagian aplikasi, area khusus admin yang dipisahkan dari peran organisasi, dan wizard lima langkah untuk akun, akses, organisasi, kontrak, dan pemeriksaan akhir</span></dd>
+            </div>
+          </dl>
+
+          <!-- Main visual -->
+          <figure class="mt-10">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400"><span data-lang="en">Admin · Roles</span><span data-lang="id">Admin · Peran</span></span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/role-overview-sUw1sKrV.jpg" width="1650" height="975" alt="Roles overview listing system administrator, organisation manager, organisation member and user, each with a summary, a requirement and chips for the feature areas covered" class="w-full h-auto block" />
+              </div>
+            </div>
+            <figcaption class="mt-4 max-w-4xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">Each role with a plain description, how someone gets it, and the parts of the app its permissions cover.</span><span data-lang="id">Setiap peran dengan penjelasan sederhana, cara mendapatkannya, dan bagian aplikasi yang dicakup hak aksesnya.</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <article class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto px-4 sm:px-6 prose-headings:font-display prose-headings:tracking-tight prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-li:my-1.5">
+
+          <a id="summary" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Executive Summary</h2>
+          <h2 data-lang="id">Ringkasan Eksekutif</h2>
+          <p data-lang="en">The admin form used to show a bare list of role codes. Ticking the organisation manager role looked like it did something, but the server decides that role from organisation memberships. A user without a membership quietly lost the role again on saving, and nothing on screen said why.</p>
+          <p data-lang="id">Dulu formulir admin hanya menampilkan daftar kode peran. Mencentang peran manajer organisasi terlihat seperti mengubah sesuatu, padahal server menentukan peran itu dari keanggotaan organisasi. Pengguna yang tidak punya keanggotaan diam-diam kehilangan peran itu lagi saat disimpan, dan tidak ada penjelasan apa pun di layar.</p>
+          <p data-lang="en">The fix was a different flow, not just nicer labels. Every role now shows <strong>what it covers, taken from the permissions it really has</strong>. Organisation roles are no longer ticked by hand: a <strong>wizard</strong> walks through the account, administrator access, <strong>organisations with their role</strong>, contract access and a final review.</p>
+          <p data-lang="id">Perbaikannya berupa alur yang berbeda, bukan sekadar label yang lebih rapi. Setiap peran sekarang menunjukkan <strong>apa saja cakupannya, diambil dari hak akses yang benar-benar dimiliki</strong>. Peran organisasi tidak lagi dicentang manual: sebuah <strong>wizard</strong> memandu dari akun, akses administrator, <strong>organisasi beserta perannya</strong>, akses kontrak, sampai pemeriksaan akhir.</p>
+
+          <a id="challenge" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Business Friction</h2>
+          <h2 data-lang="id">Tantangan Bisnis (The Business Friction)</h2>
+          <ul data-lang="en">
+            <li><strong>Role codes explain nothing:</strong> “ROLE_ORGANIZATION_USER” does not tell an admin what that person will be able to open.</li>
+            <li><strong>The form promised more than the server gave:</strong> organisation roles come from memberships, so ticking them by hand had no lasting effect.</li>
+            <li><strong>Written descriptions go out of date:</strong> a sentence written by hand for each role is wrong as soon as a permission changes.</li>
+            <li><strong>Some areas are for admins only:</strong> address and permission management were also linked to organisation roles that should not have them.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Kode peran tidak menjelaskan apa-apa:</strong> “ROLE_ORGANIZATION_USER” tidak memberi tahu admin apa saja yang nanti bisa dibuka orang itu.</li>
+            <li><strong>Formulir menjanjikan lebih dari yang diberikan server:</strong> peran organisasi berasal dari keanggotaan, jadi mencentangnya secara manual tidak berpengaruh apa-apa.</li>
+            <li><strong>Penjelasan tertulis cepat usang:</strong> kalimat yang ditulis manual untuk tiap peran langsung salah begitu ada hak akses yang berubah.</li>
+            <li><strong>Ada area yang hanya untuk admin:</strong> pengelolaan alamat dan hak akses ternyata ikut terhubung ke peran organisasi yang seharusnya tidak memilikinya.</li>
+          </ul>
+
+          <a id="approach" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">The Strategic Bet</h2>
+          <h2 data-lang="id">Keputusan Produk &amp; Pendekatan Strategis (The Strategic Bet)</h2>
+          <ul data-lang="en">
+            <li><strong>Describe roles from their real permissions:</strong> the overview reads the permissions stored for each role and groups them by area of the app, so the description changes when the permissions do.</li>
+            <li><strong>Only one role is given by hand:</strong> administrator is the only role assigned directly; organisation roles follow from the memberships chosen in the wizard.</li>
+            <li><strong>Show what will happen before saving:</strong> the wizard explains, for example, that managing a parent organisation already covers the ones below it, and lists every change before it is saved.</li>
+            <li><strong>Keep admin areas with admins:</strong> address and permission management were taken away from both organisation roles and no longer appear in what they cover.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Jelaskan peran dari hak akses yang nyata:</strong> ringkasan membaca hak akses yang tersimpan untuk setiap peran lalu mengelompokkannya per bagian aplikasi, jadi penjelasannya ikut berubah saat hak aksesnya berubah.</li>
+            <li><strong>Hanya satu peran yang diberikan manual:</strong> administrator adalah satu-satunya peran yang diberikan langsung; peran organisasi mengikuti keanggotaan yang dipilih di wizard.</li>
+            <li><strong>Tunjukkan akibatnya sebelum disimpan:</strong> wizard menjelaskan, misalnya, bahwa mengelola organisasi induk sudah mencakup organisasi di bawahnya, lalu menampilkan semua perubahan sebelum disimpan.</li>
+            <li><strong>Area admin tetap untuk admin:</strong> pengelolaan alamat dan hak akses dicabut dari kedua peran organisasi dan tidak lagi muncul di cakupannya.</li>
+          </ul>
+
+          <div class="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400"><span data-lang="en">What each role means</span><span data-lang="id">Arti setiap peran</span></div>
+            <p class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white"><span data-lang="en">The four roles, in plain words</span><span data-lang="id">Empat peran, dengan bahasa sederhana</span></p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-sm text-left text-slate-700 dark:text-slate-300">
+                <thead class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr><th class="py-2 pr-4 font-bold"><span data-lang="en">Role</span><span data-lang="id">Peran</span></th><th class="py-2 pr-4 font-bold"><span data-lang="en">How someone gets it</span><span data-lang="id">Cara mendapatkannya</span></th><th class="py-2 pr-4 font-bold"><span data-lang="en">What it allows</span><span data-lang="id">Yang bisa dilakukan</span></th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr><td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">System administrator</span><span data-lang="id">Administrator sistem</span></td><td class="py-2.5 pr-4"><span data-lang="en">Given directly</span><span data-lang="id">Diberikan langsung</span></td><td class="py-2.5 pr-4"><span data-lang="en">Every organisation, contract and system setting, including users and permissions</span><span data-lang="id">Semua organisasi, kontrak, dan pengaturan sistem, termasuk pengguna dan hak akses</span></td></tr>
+                  <tr><td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Organisation manager</span><span data-lang="id">Manajer organisasi</span></td><td class="py-2.5 pr-4"><span data-lang="en">Manager role in at least one organisation</span><span data-lang="id">Peran manajer di minimal satu organisasi</span></td><td class="py-2.5 pr-4"><span data-lang="en">All contracts of that organisation and its sub-organisations, and managing its members</span><span data-lang="id">Semua kontrak di organisasi itu dan sub-organisasinya, serta mengelola anggotanya</span></td></tr>
+                  <tr><td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">Organisation member</span><span data-lang="id">Anggota organisasi</span></td><td class="py-2.5 pr-4"><span data-lang="en">A membership, or direct access to a contract</span><span data-lang="id">Keanggotaan, atau akses langsung ke kontrak</span></td><td class="py-2.5 pr-4"><span data-lang="en">Only the contracts they are assigned to</span><span data-lang="id">Hanya kontrak yang ditugaskan kepadanya</span></td></tr>
+                  <tr><td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white"><span data-lang="en">User</span><span data-lang="id">Pengguna</span></td><td class="py-2.5 pr-4"><span data-lang="en">Every signed-in account</span><span data-lang="id">Setiap akun yang login</span></td><td class="py-2.5 pr-4"><span data-lang="en">Their own profile and settings; no contract data until access is given</span><span data-lang="id">Profil dan pengaturan akunnya sendiri; belum ada data kontrak sampai aksesnya diberikan</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">Organisation roles are worked out again every time a user’s memberships are saved, so the screen and the server always agree.</span><span data-lang="id">Peran organisasi dihitung ulang setiap kali keanggotaan seorang pengguna disimpan, jadi yang tampil di layar dan yang berlaku di server selalu sama.</span></p>
+          </div>
+
+          <h2 data-lang="en">Supporting Visual Architecture</h2>
+          <h2 data-lang="id">Arsitektur Visual Pendukung</h2>
+          <div class="not-prose my-8 grid grid-cols-1 gap-8 items-start">
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">1. Organisations, Each With Its Own Role</span><span data-lang="id">1. Organisasi, Masing-masing dengan Perannya</span></div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400"><span data-lang="en">Create user</span><span data-lang="id">Buat pengguna</span></span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/wizard-organisations-BsYn1h1c.jpg" width="1250" height="849" loading="lazy" alt="User wizard on the organisation step with five steps at the top, two organisations with role selectors, and a note that one sub-organisation is already covered by a manager role" class="w-full h-auto block" />
+              </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">A user can belong to several organisations. The wizard points out when a manager role higher up already covers one of them.</span><span data-lang="id">Seorang pengguna bisa menjadi anggota beberapa organisasi. Wizard memberi tahu kalau salah satunya sudah tercakup oleh peran manajer di atasnya.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="mb-3 font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">2. Checked Before Anything Is Saved</span><span data-lang="id">2. Diperiksa Dulu sebelum Disimpan</span></div>
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[11px] font-medium text-slate-400"><span data-lang="en">Create user</span><span data-lang="id">Buat pengguna</span></span>
+              </div>
+              <div class="max-h-[48rem] overflow-y-auto bg-white">
+                <img src="/assets/wizard-review-BE3qlCWm.jpg" width="1250" height="883" loading="lazy" alt="User wizard review step summarising account, access, organisations and contracts, with a list of what this save will change" class="w-full h-auto block" />
+              </div>
+              </div>
+              <figcaption class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed"><span data-lang="en">The last step lists every change to the user’s access.</span><span data-lang="id">Langkah terakhir menampilkan semua perubahan pada akses pengguna.</span></figcaption>
+            </figure>
+          </div>
+
+          <a id="capabilities" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Key Capabilities Built</h2>
+          <h2 data-lang="id">Kapabilitas Utama yang Dibangun</h2>
+          <ul data-lang="en">
+            <li><strong>Roles in plain words:</strong> what each role is for and what it can do, in everyday language.</li>
+            <li><strong>Coverage from real permissions:</strong> the parts of the app listed come from the permissions actually linked to each role.</li>
+            <li><strong>Five-step wizard:</strong> account, access, organisation, contracts and review, for new and existing users.</li>
+            <li><strong>Contract access for members:</strong> only members need contracts picked, because managers already reach every contract below their organisation.</li>
+            <li><strong>Admin-only areas:</strong> address and permission management stay with system administrators.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Peran dalam bahasa sederhana:</strong> untuk apa setiap peran dan apa yang bisa dilakukannya, dengan bahasa sehari-hari.</li>
+            <li><strong>Cakupan dari hak akses yang nyata:</strong> bagian aplikasi yang ditampilkan berasal dari hak akses yang benar-benar terhubung ke setiap peran.</li>
+            <li><strong>Wizard lima langkah:</strong> akun, akses, organisasi, kontrak, dan pemeriksaan akhir, untuk pengguna baru maupun lama.</li>
+            <li><strong>Akses kontrak untuk anggota:</strong> hanya anggota yang perlu dipilihkan kontraknya, karena manajer sudah menjangkau semua kontrak di bawah organisasinya.</li>
+            <li><strong>Area khusus admin:</strong> pengelolaan alamat dan hak akses tetap hanya untuk administrator sistem.</li>
+          </ul>
+
+          <h2 data-lang="en">Limits Worth Knowing</h2>
+          <h2 data-lang="id">Batasan yang Perlu Diketahui</h2>
+          <ul data-lang="en">
+            <li><strong>Direct contract access is only removed here:</strong> new access to a single contract is still given in that contract’s settings.</li>
+            <li><strong>Making someone a manager tidies up below:</strong> their memberships and contract access under that organisation are removed, and they do not come back if the role is changed back later.</li>
+          </ul>
+          <ul data-lang="id">
+            <li><strong>Akses langsung ke kontrak hanya bisa dicabut di sini:</strong> akses baru ke satu kontrak tetap diberikan lewat pengaturan kontrak tersebut.</li>
+            <li><strong>Menjadikan seseorang manajer merapikan akses di bawahnya:</strong> keanggotaan dan akses kontraknya di bawah organisasi itu dihapus, dan tidak kembali kalau perannya diubah lagi nanti.</li>
+          </ul>
+
+          <a id="impact" class="block scroll-mt-28" aria-hidden="true"></a>
+          <h2 data-lang="en">Operational Impact</h2>
+          <h2 data-lang="id">Dampak Operasional &amp; Kesiapan Bisnis (Operational Impact)</h2>
+          <div class="not-prose grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70">
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">Admins know what they are giving before they give it</span><span data-lang="id">Admin tahu apa yang diberikan sebelum memberikannya</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">Each role is explained in plain words, taken from the permissions it really has. That makes it much harder to give someone too much access by accident, or too little so they get stuck on their first day.</span><span data-lang="id">Setiap peran dijelaskan dengan bahasa sederhana, diambil dari hak akses yang benar-benar dimilikinya. Jadi jauh lebih sulit memberi seseorang akses berlebihan secara tidak sengaja, atau terlalu sedikit sampai ia tidak bisa bekerja di hari pertamanya.</span></p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">A new colleague is set up in one go</span><span data-lang="id">Rekan baru siap dalam satu kali alur</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">Account, organisations and contracts are all set in one wizard. The admin does not have to jump between screens or remember which role code goes with which access.</span><span data-lang="id">Akun, organisasi, dan kontrak diatur dalam satu wizard. Admin tidak perlu berpindah-pindah layar atau mengingat kode peran mana yang cocok untuk akses yang mana.</span></p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-display font-bold text-slate-900 dark:text-white"><span data-lang="en">No surprises after pressing save</span><span data-lang="id">Tidak ada kejutan setelah menekan simpan</span></div>
+              <p class="mt-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"><span data-lang="en">Before saving, the wizard lists every change, including access that disappears when someone becomes a manager. A role that quietly vanishes on save, like it did with the old form, can no longer happen.</span><span data-lang="id">Sebelum disimpan, wizard menampilkan semua perubahan, termasuk akses yang hilang saat seseorang dijadikan manajer. Peran yang diam-diam lenyap setelah disimpan, seperti di formulir lama, tidak bisa terjadi lagi.</span></p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="case-study-nav" data-slug="roles-and-permissions-explained"></div>
+    <div id="site-cta"></div>
+    <div id="site-footer"></div>
+
+  </body>
+</html>
